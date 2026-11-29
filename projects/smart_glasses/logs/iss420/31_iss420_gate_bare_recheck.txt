@@ -1,0 +1,78 @@
+══ ISS-420 · S8 官方锚点臂 (方案 A) 可布通性预演闸 ══
+板   : HW/PCB/demo_mainboard.kicad_pcb
+真相页: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md
+
+── 真相页机器块 (fail-closed) ──
+   OK
+── 候选配方 ──
+   来源: 真相页机器块 + 官方板现读 (★方案 A 20 钉位★) · 钉位 20 个
+      R_SEL_CK_N     (98.10, 5.50)
+      R_SEL_CK_P     (102.90, 5.50)
+      R_SEL_D0_N     (78.90, 5.50)
+      R_SEL_D0_P     (83.70, 5.50)
+      R_SEL_D1_N     (88.50, 5.50)
+      R_SEL_D1_P     (93.30, 5.50)
+      R_SEL_D2_N     (107.70, 5.50)
+      R_SEL_D2_P     (112.50, 5.50)
+      R_SEL_D3_N     (117.30, 5.50)
+      R_SEL_D3_P     (122.30, 5.50)
+      TP_DSI_CK_N    (78.70, 79.70)
+      TP_DSI_CK_P    (83.10, 79.70)
+      TP_DSI_D0_N    (75.70, 5.50)
+      TP_DSI_D0_P    (87.50, 79.70)
+      TP_DSI_D1_N    (91.90, 79.70)
+      TP_DSI_D1_P    (96.30, 79.70)
+      TP_DSI_D2_N    (100.70, 79.70)
+      TP_DSI_D2_P    (105.10, 79.70)
+      TP_DSI_D3_N    (120.50, 5.50)
+      TP_DSI_D3_P    (75.70, 9.50)
+
+── T1 · 锚点坐标一致 (19 个官方现读 ±0.01 + `R_SEL_D3_P` 方案 A 换位) ──
+   ★逐个一致 = 20 / 20
+
+── T2 · lane 交叉数 (LAYOUT_FIX_SPEC.md §2.2 位序判据·现算) ──
+   目标端 (x,y) 升序 = ['R_SEL_D0_N', 'R_SEL_D0_P', 'R_SEL_D1_N', 'R_SEL_D1_P', 'R_SEL_CK_N', 'R_SEL_CK_P', 'R_SEL_D2_N', 'R_SEL_D2_P', 'R_SEL_D3_N', 'R_SEL_D3_P'] · 置换 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] ⇒ lane 交叉数 = 0 (目标 0)
+
+── T3 · ISS-417 闸的 T3/T4 (★复用 HW/check_s8_arm_geometry_prescreen.py·一字未改★) ──
+   阻塞冲突 = 0 · 命中规则 = (无)
+
+── T0 · 判据校准自证 (官方板自己的 20 个 lane 端子) ──
+   ISS-417 判据阻塞 = 0 (★官方板自己 0 阻塞 ⇒ 判据不过紧★)
+   lane 交叉数 = 8 (★机器块登记 8★)
+
+── T4/T5 · 名单制闸 + unc 读数 (★复用 state/compare_arm_official.py·一字未改★) ──
+   候选板: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss420/chain/final_chain.kicad_pcb
+   候选 DRC json: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/logs/iss420/candidate_drc_65adcc134d9d.json
+   官方 DRC json: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/logs/iss420/official_drc_611b869e1351.json
+   候选: DRC=214 · unc=29 · 段=4947 · 过孔=659 · 零铜网=12 · 差分单边零铜=6
+   官方: DRC=0 · unc=45 · 段=18092 · 过孔=433 · 零铜网=24 · 差分单边零铜=11
+   ★退铜名单 (1): CSI_MCLK_SRC
+   ★差分死腿 (0): (空)
+   ★逐网孤岛变多 (7): BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D
+   判定: REJECT
+     · ★**DRC=214 (必须 0)**
+     · DRC 变差 0→214
+     · ★**逐网孤岛变多 7 个网 (官方项数⇒候选更多 ⇒ 网被拆碎): BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D**
+   候选 unc=29 · 基线(现盘)=45 ⇒ 不许变多
+
+── T6 · 零写板 / 零落表 (前后指纹逐字比较) ──
+   OK  /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss420/chain/final_chain.kicad_pcb md5 65adcc134d9d35d5450c0bd25929303b→65adcc134d9d35d5450c0bd25929303b · size 3652065→3652065 · mtime_ns 1795966894390457876→1795966894390457876
+   OK  HW/BOM_v1.csv                          md5 5b9993992405904a60ac96a020b375d8→5b9993992405904a60ac96a020b375d8 · size 44881→44881 · mtime_ns 1794932468953119601→1794932468953119601
+   OK  HW/PCB/demo_mainboard.kicad_pcb        md5 611b869e13518c3c023fb178f91a0075→611b869e13518c3c023fb178f91a0075 · size 4940213→4940213 · mtime_ns 1793920037362193413→1793920037362193413
+   OK  HW/netlist_v1.csv                      md5 6aee500e60ba0732f83a9cf557ba90ab→6aee500e60ba0732f83a9cf557ba90ab · size 143198→143198 · mtime_ns 1794932468701116490→1794932468701116490
+   OK  HW/netlist_v1_pins.csv                 md5 9174309df1ec9411ac8e8d9e80ee386a→9174309df1ec9411ac8e8d9e80ee386a · size 146055→146055 · mtime_ns 1795432755443437584→1795432755443437584
+
+── T7 · 零挂链自证 (state/gate_check.py 里不许出现本闸) ──
+   命中 = (无) ⇒ 零挂链
+
+════ 判定 ════
+  T0a 真相页机器块可读                                     PASS  (OK)
+  T1 锚点坐标一致 (官方板现读 + 方案 A 换位)                      PASS  (20/20 一致 · 问题 0 条)
+  T2 lane 交叉数 = 0                                  PASS  (交叉数 = 0)
+  T3 ISS-417 T3/T4 转绿 (0 阻塞冲突)                     PASS  (blocking=0 rules=无)
+  T0 判据校准 (官方板自测 0 阻塞 + 交叉数与登记一致)                  PASS  (blocking=0 · crossings=8(登记 8))
+  T4 名单制闸判决 (退铜空 + 差分死腿空)                          FAIL  (verdict=REJECT · 退铜名单 1 · 差分死腿 0 · 逐网孤岛变多 7)
+  T5 unc 读数 (≤ 基线 45)                              PASS  (候选 unc=29 · 基线(现盘)=45 ⇒ 不许变多)
+  T6 零写板 + 零落表 (前后指纹逐字相同)                          PASS  (5 个受保护文件指纹前后一致)
+  T7 零挂链 (gate_check.py 无本闸引用)                     PASS  (hits=无)
+  ⇒ 裸跑 rc = 1

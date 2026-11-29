@@ -1,0 +1,145 @@
+══ ISS-425 · 方案 C3 (SoM 下移) 板面几何 / 布线可行域 · 机器闸 ══
+根目录 : /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+板     : HW/PCB/demo_mainboard.kicad_pcb
+真相页 : HW/PCB/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_GEOMETRY.md
+
+── T3 预备 · 真源 / 库可达性 (★fail-closed★) ──
+   全部 11 项真源可达
+
+── T1 · C3 候选集自守 (★档位集合必须与真相页逐条一致★) ──
+   闸内期望 Δy 档 = [0, 2, 4, 6, 8, 10]
+   真相页登记 Δy 档 = [0, 2, 4, 6, 8, 10]
+   闸内期望轴 = ['A_B160x100', 'B_F30A'] ; 真相页登记轴 = ['A_B160x100', 'B_F30A']
+
+── T5 · 板顶条带口径 (★板面现读基线 vs 规格页 3.56 / 9★) ──
+   板面现读: 几何净空基线 = 1.560 mm (R_SEL 主排焊盘下沿 6.050 → J_SOM_P3 上排焊盘上沿 7.610)
+   板面现读: 官方板 SRC 铜占带 = 3.560 mm (y 5.600..9.160, DSI_D0_CK_N_SRC)
+   板面现读: DSI 扇出口袋 (J_SOM_P3 两排焊盘之间净空) = 2.380 mm  ★不随 Δy 变★
+   规格页 §方案C C3 行逐字: 「SoM 下移 (y 6 → 12), 板顶条带从 3.56mm 加宽到 ~9mm」
+   ⇒ 3.56 = 官方板【铜占带口径】(不是几何净空) · 3.56 + 6 = 9.56 ≠ 9 · 几何口径下 Δy=6 只到 7.560
+
+── T2 · 逐档几何判据 (★每档每条都要出数·不许只给红绿★) ──
+   Δy = 0  mm  (SoM 承载区 y 6.00..56.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                     0 处  GREEN
+      G2b 庭院重叠 (footprint)              0 对  GREEN
+      G3 顶部通道净空                    1.560 mm  RED
+      G4 铜占带 (规格页口径)               3.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                    7.64 mm  GREEN
+      G7 板底带侵占 (y56..80)            0.00 mm  GREEN
+      G8 板底带剩余高                    25.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y24.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G3 顶部通道净空', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G3 顶部通道净空', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+   Δy = 2  mm  (SoM 承载区 y 8.00..58.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                     0 处  GREEN
+      G2b 庭院重叠 (footprint)              2 对  RED
+      G3 顶部通道净空                    3.560 mm  GREEN
+      G4 铜占带 (规格页口径)               5.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                    5.64 mm  GREEN
+      G7 板底带侵占 (y56..80)            0.39 mm  RED
+      G8 板底带剩余高                    23.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y26.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+   Δy = 4  mm  (SoM 承载区 y 10.00..60.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                    27 处  RED
+      G2b 庭院重叠 (footprint)              9 对  RED
+      G3 顶部通道净空                    5.560 mm  GREEN
+      G4 铜占带 (规格页口径)               7.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                    3.64 mm  GREEN
+      G7 板底带侵占 (y56..80)            2.39 mm  RED
+      G8 板底带剩余高                    21.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y28.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+   Δy = 6  mm  (SoM 承载区 y 12.00..62.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                    21 处  RED
+      G2b 庭院重叠 (footprint)              8 对  RED
+      G3 顶部通道净空                    7.560 mm  GREEN
+      G4 铜占带 (规格页口径)               9.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                    1.64 mm  GREEN
+      G7 板底带侵占 (y56..80)            4.39 mm  RED
+      G8 板底带剩余高                    19.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y30.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+   Δy = 8  mm  (SoM 承载区 y 14.00..64.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                    53 处  RED
+      G2b 庭院重叠 (footprint)             17 对  RED
+      G3 顶部通道净空                    9.560 mm  GREEN
+      G4 铜占带 (规格页口径)              11.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                   -0.36 mm  RED
+      G7 板底带侵占 (y56..80)            6.39 mm  RED
+      G8 板底带剩余高                    17.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y32.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G6 CSI 逃逸窗', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G6 CSI 逃逸窗', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+   Δy = 10 mm  (SoM 承载区 y 16.00..66.00)
+      判据                                实算数  红绿
+      G1 板框容纳 (轴甲)               X0.00/Y0.00  GREEN
+      G2 真铜重叠 (逐焊盘)                    21 处  RED
+      G2b 庭院重叠 (footprint)             10 对  RED
+      G3 顶部通道净空                   11.560 mm  GREEN
+      G4 铜占带 (规格页口径)              13.560 mm  GREEN
+      G5 lane 交叉数                         8  RED
+      G6 CSI 逃逸窗                   -2.36 mm  RED
+      G7 板底带侵占 (y56..80)            8.39 mm  RED
+      G8 板底带剩余高                    15.61 mm  GREEN
+      G9 扇出口袋 (J_SOM_P3 两排间)       2.380 mm  RED
+      G10 乙轴承载区外溢                X8.90/Y34.39  RED
+      ⇒ 轴甲 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G6 CSI 逃逸窗', 'G9 扇出口袋 (J_SOM_P3 两排间)']
+      ⇒ 轴乙 成立=NO ; 断点=['G2 真铜重叠 (逐焊盘)', 'G2b 庭院重叠 (footprint)', 'G5 lane 交叉数', 'G6 CSI 逃逸窗', 'G9 扇出口袋 (J_SOM_P3 两排间)', 'G10 乙轴承载区外溢']
+
+── T6 · 400 脚映射影响 (★脚数与位移量必须与真相页一致★) ──
+   逐档逐座 脚数 / 位移量 / 新撞铜脚数 与真相页逐条比对 ⇒ 一致
+
+── T4 · 两层结论自守 (★结论表每一格都要能追溯到 T2 的某一行读数★) ──
+   结论格 12 格 (2 轴 × 6 档) 逐格追溯到 T2 读数 ⇒ 全部可追溯
+
+── T7 · 零写板自证 (★板 md5/size/mtime 前后逐字相同 + 三张真源表 md5 未变★) ──
+   板  md5=611b869e13518c3c023fb178f91a0075 size=4940213
+   页  登记 md5=611b869e13518c3c023fb178f91a0075 size=4940213 ⇒ 一致=True
+   HW/netlist_v1.csv          md5=6aee500e60ba0732f83a9cf557ba90ab ⇒ 与登记一致=True
+   HW/netlist_v1_pins.csv     md5=9174309df1ec9411ac8e8d9e80ee386a ⇒ 与登记一致=True
+   HW/BOM_v1.csv              md5=5b9993992405904a60ac96a020b375d8 ⇒ 与登记一致=True
+
+── 机器判决 ──
+   轴甲/轴乙 × 6 档 里, 全部判据同时成立的档位 = 【无】
+   ⇒ C3 (SoM 下移) 在板面几何 / 布线可行域侧【不能】给 23 条高速腿开出路
+   ⇒ 第一个断的判据 = G3 顶部通道净空
+
+── 判据汇总 ──
+   [PASS] T3 真源/库可达性 (fail-closed)                 11 项真源全部可达
+   [PASS] T1 C3 候选集自守                              Δy 档一致=True · 轴一致=True · 含规格页原档 Δy=6=True · 档位单调唯一=True
+   [PASS] T5 板顶条带口径 (板面现读)                         几何基线 1.56=True · 铜占带 3.56=True · 扇出口袋 2.38=True · 口径=board_read · 未照抄规格页 3.56=True
+   [PASS] T2 逐档几何判据 (每档每条出数)                       逐档 6 档 × 每档 11 条判据全部出数
+   [PASS] T6 400 脚映射影响自守                           4 座 × 100 脚 = 400 脚 · 逐档位移量与新撞铜脚数与真相页一致=True
+   [PASS] T4 两层结论自守                                12 格结论全部可追溯到 T2 逐档读数 (verdict + blockers + evidence 数值)
+   [PASS] T7 零写板自证                                 板 md5/size 与登记一致=True · 三张真源表 md5 未变=True · 登记齐全=True
+
+GATE PASS: 全部 7 项判据通过 (★rc=0 = 真相页与板面现读逐条一致, 不等于 C3 可行★)

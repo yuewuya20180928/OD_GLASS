@@ -79,14 +79,20 @@ _NEG_AFTER = re.compile(
 # ★**★为什么要"显式声明"而不是"猜语境"**: ★**猜 ⇒ 闸会被"只写: HW/xxx.md"这类写法误豁免真实缺失命令** ★
 #   ⇒ ★**改成【brief 里写一句"★新建★ <路径>"】⇒ ★**由 brief 作者显式背书 ⇒ 闸只认这句 ⇒ 不误伤也不漏** ★
 _CREATE_RE = re.compile(
-    r"(新建|新增|新文件|新脚本|产出|输出文件|输出路径|交付文件|交付物|交卷|交付清单|产出物)")
+    r"(新建|新增|新文件|新脚本|新闸|新闸门|新生成器|新真相页|产出|输出文件|输出路径|交付文件|交付物|交卷|交付清单|产出物)")
 
 # ★★**列表项行 (★"交卷物 (N 件)" 标题下面的 1. 2. 3. …★)** ★
-_LIST_ITEM_RE = re.compile(r"^\s*(?:★\*\*|★)?\s*(?:\d+[.、)]|[-*])\s")
+# ★★**★第五类误报修正 (★2026-11-30 02:1x fb67af40 实测·ISS-428/430★)**: ★**本项目现在的【房屋风格】用圈号列表项 (①②③④) 而不是 "1. 2. 3."** ★
+#   ⇒ ★**旧正则只认 `\d+[.、)]` ⇒ 圈号行【不算列表项】⇒ 往上找标题那一步直接失效 ⇒ 交付物被误报成"引用了不存在的路径"★ ★
+_LIST_ITEM_RE = re.compile(r"^\s*(?:★\*\*|★)?\s*(?:\d+[.、)]|[-*]|[①-⑳])\s")
 # ★★**【交卷物/交付物】标题行 (★必须带"N 件"这种份量单位, 防止把普通段落标题误当标题★)** ★
+# ★★**★第五类误报修正 (★2026-11-30 02:1x fb67af40 实测★)**: ★**① 份量用【中文数字】("交付四件") 而不是阿拉伯数字 ("交卷物 (4 件)")** ★
+#   ★**② 关键词允许【"交卷/交付/产出"】裸词 (★房屋风格写的是 "★交付四件 ★", 不写 "交付物 (4 件)"★)** ★
+#   ★**⇒ 两条一起改成: ★★`交卷物|交付物|产出物|交卷清单|交付清单|产出清单` (★长词优先★) + ★★`交卷|交付|产出` (★裸词★) + ★★份量 = 阿拉伯数字 或 一~十★ ★
+#   ★★**③ 边界纪律不变: ★★仍然【必须带"N 件"这种份量单位】⇒ "验收标准 (…输出…)" 这种标题依旧不算 (★不许放宽成"整段豁免"★)★★ ★
 _DELIV_HEAD_RE = re.compile(
-    r"(交卷物|交付物|产出物|交卷清单|交付清单|产出清单)\s*[（(]?\s*\d+\s*件"
-    r"|本单要交[^\n]{0,8}\d+\s*件")
+    r"(交卷物|交付物|产出物|交卷清单|交付清单|产出清单|交卷|交付|产出)\s*[（(【]?\s*(?:\d+|[一二三四五六七八九十])\s*件"
+    r"|本单要交[^\n]{0,8}(?:\d+|[一二三四五六七八九十])\s*件")
 
 
 def _declared_by_prev_heading(text: str, line_start: int) -> bool:
@@ -243,12 +249,39 @@ def self_test() -> int:
     rc10, m10 = check_text(plain_list, "plain-list")
     if rc10 != 1 or "HW/definitely_missing_file.md" not in m10:
         fails.append("⑩ 普通列表项里的缺失路径没被抓到 (rc=%s, missing=%s)" % (rc10, m10))
+    # ★★**⑪ 房屋风格用例 (★2026-11-30 02:1x fb67af40 实测第五类误报·ISS-428/430★)**:
+    #   本项目现在的 brief 用【"★交付四件 ★"标题 + 圈号列表项 (①②③④)】⇒ 交付物路径本单才建 ⇒ 不该报
+    house_style = ("★★【★交付四件 ★】★★\n"
+                   "① ★**真相页 `SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md`** (★§0~§6★)\n"
+                   "② ★**新生成器 `SW/tools/build_c4_bucket_table.py`** (★带 `--selftest`★)\n"
+                   "③ ★**新闸 `HW/check_som_area_overlap.py`** (★机器可判★)\n")
+    rc11, m11 = check_text(house_style, "house-style")
+    if rc11 != 0:
+        fails.append("⑪ 房屋风格(交付四件+圈号)的交付物被误判成坏命令 (missing=%s)" % m11)
+    # ★★**⑫ ⑪ 的反向用例**: ★**圈号列表项【不在】交付标题下 ⇒ 缺失路径照样被抓** ★
+    circled_no_head = ("本单要做两件事:\n"
+                       "① 改 `HW/definitely_missing_circled.md` 里的内容\n")
+    rc12, m12 = check_text(circled_no_head, "circled-no-head")
+    if rc12 != 1 or "HW/definitely_missing_circled.md" not in m12:
+        fails.append("⑫ 无交付标题的圈号列表项里的缺失路径没被抓到 (rc=%s, missing=%s)" % (rc12, m12))
+    # ★★**⑬ ⑪ 的反向用例**: ★**交付标题下【非列表项】的一行 ⇒ 真缺失命令照样被抓** ★
+    house_style_bad = (house_style +
+                       "另跑 `python3 state/does_not_exist_house.py`\n")
+    rc13, m13 = check_text(house_style_bad, "house-style-bad")
+    if rc13 != 1 or "state/does_not_exist_house.py" not in m13:
+        fails.append("⑬ 房屋风格豁免把真缺失命令一起放过了 (rc=%s, missing=%s)" % (rc13, m13))
+    # ★★**⑭ ⑪ 的反向用例**: ★**"交付"裸词 + 中文数字份量 本身【不足以】当标题 ⇒ 必须【带"N 件"份量单位】** ★
+    no_count_head = ("★本单交付以下内容★\n"
+                     "① ★**真相页 `HW/definitely_missing_nocount.md`** (★§0★)\n")
+    rc14, m14 = check_text(no_count_head, "no-count-head")
+    if rc14 != 1 or "HW/definitely_missing_nocount.md" not in m14:
+        fails.append("⑭ 无份量单位的标题被误当成交付标题 (rc=%s, missing=%s)" % (rc14, m14))
     if fails:
         for f in fails:
             print("❌", f)
         print("SELFTEST FAILED")
         return 1
-    print("ALL TESTS PASS (10 条: 正常brief不误报 / 坏brief被抓 / 反向用例 / 否定语境不误报 / 否定语境下真命令仍被抓 / 本单新建不误报 / 新建语境下真缺失仍被抓 / 交卷物标题交付物不误报 / 交卷物豁免不放过错失命令 / 普通列表项缺失路径仍被抓)")
+    print("ALL TESTS PASS (14 条: 正常brief不误报 / 坏brief被抓 / 反向用例 / 否定语境不误报 / 否定语境下真命令仍被抓 / 本单新建不误报 / 新建语境下真缺失仍被抓 / 交卷物标题交付物不误报 / 交卷物豁免不放过错失命令 / 普通列表项缺失路径仍被抓 / 房屋风格交付四件+圈号不误报 / 无交付标题的圈号列表项仍被抓 / 房屋风格豁免不放过真缺失命令 / 无份量单位标题不算交付标题)")
     return 0
 
 

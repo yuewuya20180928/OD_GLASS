@@ -2592,3 +2592,233 @@ grep -c check_sw_unc45_fw_usage state/gate_check.py   # ⇒ 0
 }
 ```
 
+
+---
+
+## ★★【★追加块 · 2026-11-30 01:5x · main 落地 (★追加式 · 老字一字未删★)★★】★★
+
+★**★本块由 main 落地 (★ISS-427 交卷页 §B5-10 的口径: 「先跑 ISS-424 那道闸看红不红 ⇒ 绿了再落」★)★**
+★**落地前实测**: ★**`python3 SW/tools/check_sw_unc45_fw_usage.py` 裸跑 rc=0 (T1~T6 全绿)· 落地前 md5 = `36ac28907c8e729ce700f5819bebf8b2` (119,999 B)** ★
+★**落地后必须复核**: ★**该闸仍须 rc=0 · 否则 main 自动回滚 (旧字一字不丢) 并如实登记** ★
+
+★**★main 对 ISS-427 §B5-11 的【点头】(★口径自洽修正·不是替老板拍板★)★**:
+★**ISS-424 §4-1 判据 (「两侧任一没结论 ⇒ 不可判」) 与 §4-2 现值 (ISS-322 落桶原样复跑) 本不自洽** ★
+★**⇒ main 裁定: 【以 §4-1 判据为准】⇒ 追加块里 4 行 (`SPI_SCLK_BOOT` / `SPI_MOSI_BOOT` / `SPI_MISO_BOOT` / `KEY_CAM`) 的桶值方向 「可布 → 不可判」 = 口径自洽修正, 予以采纳** ★
+★**★但这 4 行的桶值【最终值仍是老板的】: 4 行全部带条件式 ⇒ 老板拍 `q3_storage_and_audio` (Q3 启动存储档 · due 2026-10-27 已逾期) 与「CAM 键做不做」后 ⇒ sw-lead 按条件式改回并更新本块常量 ★**
+★**★其余 8 行 (`BAT_DET` / `LIGHT_5V` / `LED_G` / `LED_G_D` / `PWR_GOOD` / `ID_DETECT_0` / `ID_DETECT_1`) 的桶值全部是【建议值】(`bucket_status` = 「建议」) · `c4_disposition` 一个字都没填 ⇒ 老板未拍 ★**
+★**★死因归属零代拍**: `LIGHT_5V` / `LED_G` / `LED_G_D` / `ID_DETECT_0` / `ID_DETECT_1` 的板面动作分别归 hw-lead (5V 源 + 走线 / `LED_G` 逃逸策略 / `Q_PG` 三根线按写法 A 重画 / `R_PU_ID*`+`R_ID_JMP*` 编码网络改 0~1.8V 分压码) ⇒ **板那一趟的板侧清单要加这 5 条** ★
+★**★注意**: ★**本块【只覆盖那 12 行】的 `bucket_c4` / `fw_verdict` / `basis` / `confidence` / `evidence_grade` / `evidence_lines` 六个字段; 其余字段 (idx / net / domain / endpoints / l1 / ref_form / escape_margin_mm …) 一律不动; ★45 行表的其余 33 行逐字未动 ★**
+
+## §5 45 行表的建议追加块 (★ready-to-paste · ★只给建议值 · 一件不代拍★)
+
+★**★用法 (★main 落★)★**: ★**本块是【追加块】, 请追加到 `SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md` 的机器可读表之后 (★**不许改那一页的既有正文·那是 ISS-424 已签收件★**)★ ⇒ ★**追加块只改这 12 行的 `bucket_c4` / `fw_verdict` / `basis` / `confidence` / `evidence_grade` / `evidence_lines` 六个字段, 其余字段 (idx / net / domain / endpoints / l1 / ref_form / escape_margin_mm …) 一律不动** ★
+
+★**★追加块 (★机器可读 · ★`bucket_c4` 全部是【建议值】, `c4_disposition` 一个字都没填★)★** ★
+
+```json iss427-unc45-unjudgeable-append
+{
+ "schema": "iss427.unc45.unjudgeable.append.v1",
+ "owner": "sw-lead",
+ "issue": "ISS-427",
+ "append_to": "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md",
+ "note": "★本块只覆盖 12 行的 6 个字段; 其余字段不动; bucket_c4 是建议值, c4_disposition 留空 = 老板未拍★",
+ "rows": [
+  {
+   "net": "BAT_DET",
+   "fw_verdict": "用",
+   "fw_impact": "ADC 判决对象断 ⇒ 电量读数无硬件支撑 ⇒ SW_REQUIREMENTS M7-R6 判据失效",
+   "bucket_c4": "可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[官网]",
+   "evidence_lines": ["HW/netlist_v1.csv:186", "HW/PCB/FET3572C_PIN_TABLE.csv:39", "HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1851"],
+   "axis_endpoint": "SARADC_VIN5 (J_SOM_P1.pin38, 球位 1AE17, 1.8V 域)",
+   "axis_polarity": "N/A (纯阻容分压链)",
+   "axis_placement": "N/A (四颗无源件)",
+   "death_cause_owner": "SW 侧可收",
+   "death_cause_ref": "A1=V-3 已拍 E (100k+60k+100nF) 并已落表 ⇒ ISS-322 的「A1 终点未定义」已过期",
+   "if_boss_decides": "若 A1/V-3 改回 1M+1M ⇒ 终点不变, 桶仍可布, 但功能后果改写为「电池电压测不到」"
+  },
+  {
+   "net": "LIGHT_5V",
+   "fw_verdict": "用",
+   "fw_impact": "相机模组 VCC5V 无 5V ⇒ 相机不出图 ⇒ 端到端测量无对象",
+   "bucket_c4": "可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "低",
+   "evidence_grade": "[实测]+[推算]",
+   "evidence_lines": ["HW/netlist_v1.csv:288", "HW/netlist_v1.csv:289", "HW/netlist_v1.csv:160", "HW/BOM_v1.csv:60"],
+   "axis_endpoint": "CONN_CAM.pin30 + CONN_CAM.pin31 = 相机模组 VCC5V (5.0V 轨)",
+   "axis_polarity": "N/A (纯电源轨)",
+   "axis_placement": "SW 不可收: D_ESD_LIGHT 整件 DNP + 「ESD 阵列 [待选型]」",
+   "death_cause_owner": "hw-lead 侧",
+   "death_cause_ref": "板面 5V 源缺失 (网表 LIGHT_5V 只有 3 行, RAIL_LIGHT_5V 是别名节点) + D_ESD_LIGHT DNP",
+   "if_boss_decides": "若 hw-lead 补 5V 源并改走线 ⇒ 桶 = 可布; 若改「相机由另一侧供电」⇒ 终点要重写 ⇒ 桶退回不可判"
+  },
+  {
+   "net": "LED_G",
+   "fw_verdict": "用",
+   "fw_impact": "绿灯不亮 (SoC GPIO4_B7_d → R_LED_G 55Ω → D_LED_G → GND)",
+   "bucket_c4": "不可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[推算]",
+   "evidence_lines": ["HW/netlist_v1.csv:303", "HW/netlist_v1_pins.csv:349", "HW/PCB/FET3572C_PIN_TABLE.csv:319", "MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:113"],
+   "axis_endpoint": "J_SOM_P4.pin19 (GPIO4_B7_d, 3.3V) → R_LED_G.1 → TP_LED_G.1",
+   "axis_polarity": "3.3V 高有效; LED 阳极接 R_LED_G.2, 阴极接 GND",
+   "axis_placement": "SW 不可收, 但位置半已被 main 2026-11-25 锁死 = 假设 B 位置不动",
+   "death_cause_owner": "hw-lead 侧",
+   "death_cause_ref": "J_SOM_P4 0.40mm 针距 ⇒ LED_G/LED_B 边缘净距 0.200mm ⇒ 挪 D_LED_G 解不了 ⇒ 归 hw-lead 逃逸策略 (不是 MECH)",
+   "if_boss_decides": "若 hw-lead 改逃逸策略 ⇒ 桶 = 可布; 不改 ⇒ 桶 = 不可布"
+  },
+  {
+   "net": "LED_G_D",
+   "fw_verdict": "用",
+   "fw_impact": "绿灯串联段断 ⇒ 绿灯不亮",
+   "bucket_c4": "不可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[推算]",
+   "evidence_lines": ["HW/netlist_v1.csv:304", "HW/netlist_v1_pins.csv:176", "HW/netlist_v1_pins.csv:350", "MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72"],
+   "axis_endpoint": "R_LED_G.2 → D_LED_G.1",
+   "axis_polarity": "D_LED_G pad1 = 阳极 (LED_G_D) / pad2 = 阴极 (GND)",
+   "axis_placement": "SW 不可收, 但位置半已被 main 2026-11-25 锁死 = 假设 B ⇒ 段长 93.492727 mm 不变",
+   "death_cause_owner": "hw / 布线器 侧",
+   "death_cause_ref": "93.492727 mm 直线段几何钉死 (93.30 mm 全是 X 向 = 跨板宽)",
+   "if_boss_decides": "若 D_LED_G 挪位 (推翻假设 B) ⇒ 段长重算 ⇒ 桶重新判"
+  },
+  {
+   "net": "PWR_GOOD",
+   "fw_verdict": "用",
+   "fw_impact": "充电板 PG (开漏) 断 ⇒ Q_PG 不导通 ⇒ 整机开不了机 ⇒ 一切板测做不了",
+   "bucket_c4": "可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[官网]",
+   "evidence_lines": ["HW/netlist_v1.csv:59", "HW/netlist_v1_pins.csv:304", "HW/netlist_v1_pins.csv:518", "HW/BOM_v1.csv:85"],
+   "axis_endpoint": "Q_PG.pad1 = 栅极 G (DMP3098L 1=G/2=S/3=D); 对端 R_PU_PG.2 (10k 上拉) / TP_PG.1 / J_CHG.pin6 (BQ25896 PG)",
+   "axis_polarity": "低有效: PG 低 ⇒ VGS≈-4.2V ⇒ 导通 ⇒ PWR_ON=BAT_SW 高 = 开机; PG 高 ⇒ VGS≈-0.9V ⇒ 关断",
+   "axis_placement": "N/A (Q_PG 落位已定 84.80,29.50)",
+   "death_cause_owner": "SW 侧可收",
+   "death_cause_ref": "W-4=G-1 已由老板 2026-11-17 09:49 拍「写法 A」并真落表 ⇒ ISS-322 的「W-4 极性未定」已过期",
+   "if_boss_decides": "若板面不按写法 A 重画 (维持 pad3=PWR_GOOD) ⇒ G/D 对调 ⇒ PG 高低都关 ⇒ 桶 = 不可布"
+  },
+  {
+   "net": "ID_DETECT_0",
+   "fw_verdict": "用",
+   "fw_impact": "板版本 ID 位 0 读不出 ⇒ 板型识别失效 (降级方案 = 读 SoM 侧 eMMC/EEPROM 里的板型信息)",
+   "bucket_c4": "可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[官网]+[媒体]",
+   "evidence_lines": ["HW/PCB/FET3572C_PIN_TABLE.csv:33", "HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1845", "HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864", "HW/netlist_v1.csv:193"],
+   "axis_endpoint": "J_SOM_P1.pin32 = SARADC_VIN2_HW_ID (球位 1AE19, 1.8V 域, General ADC2)",
+   "axis_polarity": "不是 GPIO (SoM 引脚表 gpio 列 = —— ⇒ 不可 mux); 10k 上拉到 3.3V 超出 ADC 上限 AVDD18=1.8V ⇒ 跳线不装时过压",
+   "axis_placement": "N/A (R_PU_ID0 at 83.70,17.50 / R_ID_JMP0 at 78.90,17.50)",
+   "death_cause_owner": "SW 侧可收",
+   "death_cause_ref": "本单自研究已收 (ISS-424 的「零数据 · 要不要问原厂」已不成立); 剩余 = 编码网络要改成 0~1.8V 分压码 (hw-lead)",
+   "if_boss_decides": "若不改编码网络 ⇒ 读出来恒为满量程/过压 ⇒ 桶虽仍可布, 但功能后果要写「板型识别失效 + SoC 球位过压风险」"
+  },
+  {
+   "net": "ID_DETECT_1",
+   "fw_verdict": "用",
+   "fw_impact": "板版本 ID 位 1 读不出 ⇒ 板型识别失效 (降级方案 = 读 SoM 侧 eMMC/EEPROM 里的板型信息)",
+   "bucket_c4": "可布",
+   "bucket_status": "建议",
+   "basis": "实测证据",
+   "confidence": "中",
+   "evidence_grade": "[实测]+[官网]+[媒体]",
+   "evidence_lines": ["HW/PCB/FET3572C_PIN_TABLE.csv:37", "HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1849", "HW/netlist_v1.csv:197"],
+   "axis_endpoint": "J_SOM_P1.pin36 = SARADC_VIN4 (球位 1AD17, 1.8V 域, General ADC4)",
+   "axis_polarity": "不是 GPIO (gpio 列 = ——); 3.3V 上拉超出 ADC 上限 ⇒ 过压",
+   "axis_placement": "N/A (R_PU_ID1 at 93.30,17.50 / R_ID_JMP1 at 88.50,17.50)",
+   "death_cause_owner": "SW 侧可收",
+   "death_cause_ref": "本单自研究已收; 剩余 = 编码网络要改成 0~1.8V 分压码 (hw-lead)",
+   "if_boss_decides": "同 ID_DETECT_0"
+  },
+  {
+   "net": "SPI_SCLK_BOOT",
+   "fw_verdict": "不可判",
+   "fw_impact": "若 SoM 侧改用 SPI-NOR 启动 ⇒ 该腿断 = 砖; 但 J_BOOT1 整件 DNP 且启动存储类型/容量 = 待原厂 ⇒ 判不了",
+   "bucket_c4": "不可判",
+   "bucket_status": "建议",
+   "basis": "零数据",
+   "confidence": "低",
+   "evidence_grade": "[实测]",
+   "evidence_lines": ["HW/netlist_v1.csv:202", "HW/netlist_v1_pins.csv:186", "SW/STORAGE_CAPACITY_MATRIX.md:83"],
+   "axis_endpoint": "J_BOOT1.pin1 (焊盘位) · 串阻 R_SER_SPI_SCLK.2 (0Ω 必装) · 对端网名 SPI_SCLK",
+   "axis_polarity": "N/A (数字总线)",
+   "axis_placement": "SW 不可收: J_BOOT1 整件 DNP ⇒ 装不装 = 存储档决策",
+   "death_cause_owner": "老板待拍",
+   "death_cause_ref": "q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期)",
+   "if_boss_decides": "若 Q3 拍「只 ADB push」⇒ J_BOOT1 整件 DNP ⇒ 无功能后果 ⇒ 建议 fw_verdict=不用 + bucket_c4=可布; 若拍「外挂 SPI-NOR」⇒ bucket_c4=不可布 (必须布通, 断了=砖)"
+  },
+  {
+   "net": "SPI_MOSI_BOOT",
+   "fw_verdict": "不可判",
+   "fw_impact": "同 SPI_SCLK_BOOT",
+   "bucket_c4": "不可判",
+   "bucket_status": "建议",
+   "basis": "零数据",
+   "confidence": "低",
+   "evidence_grade": "[实测]",
+   "evidence_lines": ["HW/netlist_v1.csv:206", "HW/netlist_v1_pins.csv:188"],
+   "axis_endpoint": "J_BOOT1.pin3 · 串阻 R_SER_SPI_MOSI.2 (0Ω 必装) · 对端网名 SPI_MOSI",
+   "axis_polarity": "N/A (数字总线)",
+   "axis_placement": "SW 不可收: J_BOOT1 整件 DNP",
+   "death_cause_owner": "老板待拍",
+   "death_cause_ref": "q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期)",
+   "if_boss_decides": "同 SPI_SCLK_BOOT"
+  },
+  {
+   "net": "SPI_MISO_BOOT",
+   "fw_verdict": "不可判",
+   "fw_impact": "同 SPI_SCLK_BOOT",
+   "bucket_c4": "不可判",
+   "bucket_status": "建议",
+   "basis": "零数据",
+   "confidence": "低",
+   "evidence_grade": "[实测]",
+   "evidence_lines": ["HW/netlist_v1.csv:208", "HW/netlist_v1_pins.csv:189"],
+   "axis_endpoint": "J_BOOT1.pin4 · 串阻 R_SER_SPI_MISO.2 (0Ω 必装) · 对端网名 SPI_MISO",
+   "axis_polarity": "N/A (数字总线)",
+   "axis_placement": "SW 不可收: J_BOOT1 整件 DNP",
+   "death_cause_owner": "老板待拍",
+   "death_cause_ref": "q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期)",
+   "if_boss_decides": "同 SPI_SCLK_BOOT"
+  },
+  {
+   "net": "KEY_CAM",
+   "fw_verdict": "不可判",
+   "fw_impact": "若产品不做 CAM 键 ⇒ 无损失; SW_KEY_CAM/C_KEY_CAM 整件 DNP ⇒ 产品是否要这个键 = 未拍板",
+   "bucket_c4": "不可判",
+   "bucket_status": "建议",
+   "basis": "零数据",
+   "confidence": "低",
+   "evidence_grade": "[实测]",
+   "evidence_lines": ["HW/netlist_v1.csv:324", "HW/netlist_v1.csv:325", "HW/netlist_v1_pins.csv:339", "HW/PCB/FET3572C_PIN_TABLE.csv:303"],
+   "axis_endpoint": "J_SOM_P4.pin3 (GPIO0_C7_d, 3.3V, default_function=I2C3_SDA_M1_3V3 ⇒ 拿来做键要显式改 pinmux) → R_KEY_CAM.1 (10k 上拉) → SW_KEY_CAM.1 → C_KEY_CAM.1 (100nF RC)",
+   "axis_polarity": "低有效 (按下到 GND), RC 消抖 τ≈1ms",
+   "axis_placement": "SW 不可收: SW_KEY_CAM / C_KEY_CAM 整件 DNP ⇒ 装不装 = 产品决策",
+   "death_cause_owner": "产品决策",
+   "death_cause_ref": "ISS-424 §6 Q-F 已问过 (产品做不做 CAM 键)",
+   "if_boss_decides": "若产品拍「不做」⇒ 建议 fw_verdict=不用 + bucket_c4=可布, 且 SW 侧须把 KEY_CAM 从 SW/tools/check_debug_header_fw_impact.py 的必检网表摘掉; 若拍「做」⇒ bucket_c4=可布 + FW 判据 = GPIO 边沿 + RC 消抖 + 长按"
+  }
+ ]
+}
+```
+
+★**★追加块的四条使用纪律 (★main 落之前先读★)★** ★
+
+1. ★**`bucket_c4` 是建议值, `bucket_status` 一律 = 「建议」, `c4_disposition` 一个字都没填** ⇒ ★**老板拍完才由 main 填 `c4_disposition`** ★
+2. ★**追加块只碰 12 行的 6 个字段** ⇒ ★**ISS-424 的 45 行表其余 33 行 + 全部既有字段 = 一个字节都不许动** ★
+2b. ★**★【必须先说清的一处方向性改动】★ 追加块里有 ★4 行的 `bucket_c4` 是从【可布】改成【不可判】★ (`SPI_SCLK_BOOT` / `SPI_MOSI_BOOT` / `SPI_MISO_BOOT` / `KEY_CAM`) ⇒ ★★这不是把行【做小】, 是把 ISS-424 自己的两条判据对齐★★** ★ ⇒ ★**ISS-424 §4-1 的桶定义逐字写的是: 不可判 = ★两侧任一没有结论★: 布线可行性口径未定 (终点/钉位/极性未拍板) ★**或 固件侧 0 数据**★ ⇒ 既不许当可布, 也不许进遗留清单** ★ ⇒ ★**而 §4-2 的桶表是 ISS-322 落桶逻辑的【原样复跑】(★那一版只看布线轴, 没套上面这条 固件侧 0 数据 ⇒ 不可判★) ⇒ 所以 §4-2 里那 4 行的「可布」与 §4-1 的判据本身是不自洽的** ★ ⇒ ★**本单【不代 ISS-424 改它·已签收件★】, 只把「按 §4-1 判据应该是什么样」摆出来 ⇒ ★**⇒ ★**追加块的方向 = 4 行从 可布 改 不可判 + 5 行从 不可判 改 可布/不可布 ⇒ 合起来是 ★**10 行动 + 1 行不动** (`ID_DETECT_0` / `ID_DETECT_1` 的桶本来就是「可布」, 本单只把它们的 `fw_verdict` 从「不可判」升到「用」) ★** ⇒ ★**⇒ 落进 ISS-424 页之前, 这 4 行的方向性改动请 main 先点头 (★见 §7 Q-8 附带一问★)** ★
+3. ★**追加块落进 ISS-424 页之后, `SW/tools/check_sw_unc45_fw_usage.py` 的 T5 (R1/R2/R3 三道轴分离) 会重新吃到这 12 行的 `bucket_c4`** ⇒ ★**⇒ 落之前必须先跑一遍 `python3 SW/tools/check_sw_unc45_fw_usage.py` 看它今天红不红; ★**若它今天已红, 追加块只会让它更红 ⇒ 追加块要等它转绿再落** ★ ⇒ ★**本单【不改】那道闸 (已签收件)★**
+
+---

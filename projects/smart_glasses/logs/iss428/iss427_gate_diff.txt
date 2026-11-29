@@ -1,0 +1,67 @@
+--- logs/iss428/check_sw_unc45_unjudgeable_closure.py.bak_before_iss428	2026-11-30 04:27:08.397565813 +0800
++++ SW/tools/check_sw_unc45_unjudgeable_closure.py	2026-11-30 04:27:21.570640551 +0800
+@@ -72,12 +72,19 @@
+ TABLE_MARK = "iss427-unc45-unjudgeable-table"
+ 
+ # ★**本单自产文件 + ISS-424 自产文件 + ISS-338 原页 (★含 9 条网名★) ⇒ 全部排除★**
++# ★**2026-11-30 (ISS-428) 追加登记 3 件 (★范围登记 · 不是判据变更★)**:
++#   · `BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md` = ISS-428 真相页 (含 45 条网名)
++#   · `build_c4_bucket_table.py`                 = ISS-428 生成器 (含 45 条网名)
++#   · `BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md.bak_...` = main 落追加块时留的
++#     ★**已排除页的备份副本**★ (★副本与原件同属一类 ⇒ 一并排除·见 `_excluded()`★)
+ SELF_PRODUCED = {
+     "BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",   # ★本单真相页★
+     "check_sw_unc45_unjudgeable_closure.py",          # ★本闸自身★
+     "BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md", # ISS-424 真相页 (已签收件)
+     "check_sw_unc45_fw_usage.py",                    # ISS-424 闸 (已签收闸)
+     "ONETRIP_ZERO_COPPER_SINGLE_END_FW_USAGE.md",    # ISS-338 原页 (含 9 条网名)
++    "BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",       # ISS-428 真相页 (含 45 条网名)
++    "build_c4_bucket_table.py",                      # ISS-428 生成器 (含 45 条网名)
+ }
+ EXCL_DIRS = {"__pycache__"}
+ 
+@@ -111,7 +118,10 @@
+     "HW/netlist_v1_pins.csv": "9174309df1ec9411ac8e8d9e80ee386a",
+     "HW/BOM_v1.csv": "5b9993992405904a60ac96a020b375d8",
+ }
+-BASELINE_ISS424_MD5 = "36ac28907c8e729ce700f5819bebf8b2"
++# ★**2026-11-30 (ISS-428) 更新: main 已把 ISS-427 §5 追加块合法落进 ISS-424 已签收页★**
++#   ★落地前 md5 = 36ac28907c8e729ce700f5819bebf8b2 (119,999 B) ⇒ 落地后 = 8d40e575f3802e5016eada6aa78986ff (136,139 B)★
++#   ★**这是【已签收页的追加式合法变更】⇒ 常量随之更新 (★判据逻辑一个字未动★)★**
++BASELINE_ISS424_MD5 = "8d40e575f3802e5016eada6aa78986ff"
+ 
+ 
+ # ═══════════════════════════════════════════════════════════════════════════
+@@ -183,13 +193,31 @@
+     return out
+ 
+ 
++def _excluded(fname: str, exclude_names=None) -> bool:
++    """★排除判定 (★2026-11-30 ISS-428 追加·★范围登记·判据逻辑未动★)★
++    ① 名单内文件 ⇒ 排除 (★原有行为, 一字未改★)
++    ② ★**名单内文件的备份副本** (`<base>.bak…`) ⇒ 一并排除 (★副本与原件同属一类★)
++       ⇒ 理由: main 往已签收页落追加块时会在同目录留一份 `.bak_` 备份 (★本单实测:
++       `BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md.bak_20261130_0150_main_land_iss427_append`
++       里 LED_G×11 / ID_DETECT_0×12 / ID_DETECT_1×7 行 ⇒ 把【分析产物的备份】当成【固件引用】★
++       ⇒ T5「声明零引用但实测命中」会假红) ★
++    """
++    names = exclude_names if exclude_names is not None else SELF_PRODUCED
++    if fname in names:
++        return True
++    for base in names:
++        if fname.startswith(base + ".bak"):
++            return True
++    return False
++
++
+ def collect_files(sw_root: str, exclude_names=None):
+     exclude_names = exclude_names or SELF_PRODUCED
+     files = []
+     for root, dirs, fs in os.walk(sw_root):
+         dirs[:] = [d for d in dirs if d not in EXCL_DIRS]
+         for f in fs:
+-            if f in exclude_names:
++            if _excluded(f, exclude_names):
+                 continue
+             files.append(os.path.join(root, f))
+     return sorted(files)

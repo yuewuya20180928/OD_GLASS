@@ -124,6 +124,11 @@ ITEMS = [
      "ask": "OI-1 (结构口径): `J_UART` 座体必须清空区按 2.5400 还是 3.4700 出件?",
      "sugg": "★**3.4700** (★结构侧已把数推到 4.0700 = 现行判据链 铜箔 2.2700 加 2×0.9000·与 OI-14 同源★; "
              "★必须与 OI-14 一起拍否则互相矛盾★) (★main 建议·非已决定★)"},
+    {"code": "iss427_key_cam_gate_removal_conditioned_on_product_decision", "key": "iss427_key_cam_gate_removal_conditioned_on_product_decision", "path": "answers",
+     "ask": "CAM 键做不做? (★若拍「不做」⇒ SW 侧 `SW/tools/check_debug_header_fw_impact.py:49` 把 `KEY_CAM` 写进必检网表"
+            " ⇒ 那道闸恒红 ⇒ 摘的动作在 sw-lead 地界·main 零改别人的闸★)",
+     "sugg": "★**做** (★main 建议·非已决定★) ⇒ 理由: 相机是 demo 端到端测量的必需件, CAM 键是自然入口; "
+             "若拍「不做」⇒ 连带从 `SW/tools/check_debug_header_fw_impact.py` 必检网表摘掉 `KEY_CAM`★) "},
 ]
 # ★★撞码表: 老板若回这些裸字母 ⇒ 必须拒收并说明它真正的含义 ★★
 COLLIDE = {

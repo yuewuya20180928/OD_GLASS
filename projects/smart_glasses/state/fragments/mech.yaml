@@ -1,7 +1,7 @@
 agent: mech-lead
 role: 结构总工(带散热)
-updated_at: '2026-11-25'
-updated_by: mech-lead (ISS-415)
+updated_at: '2026-11-30'
+updated_by: mech-lead (ISS-410 cont2 复核补记)
 status:
   phase: iss421_delivered
   progress_pct: 100
@@ -2092,6 +2092,37 @@ artifacts:
   version: '1.0'
   updated_at: '2026-10-25'
   summary: ''
+- path: MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: 'ISS-426 真相页: C3(SoM下移)结构侧代价 + 与C1的约束集合边界; §0一句话/§1候选集/§2逐档机器判决表(48档)/§3约束集合对拍表(26格机器探针)/§4C1与C3结论相反的机器解释/§5顶条带3.56与9对拍/§6ISS-423两条尾巴归属/§7留给main的6条问句/§8证据分级与复现命令;
+    含4个机器块 cal:C3_TIERS/cal:CONCLUSION/cal:TOPSTRIP/cal:CONSTRAINT_CROSSCHECK'
+- path: MECH/check_optionc_c3_som_shift_struct_cost.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: 'ISS-426 新机器闸: T1候选集自守/T2逐档结构判据(48档)/T3库缺失fail-closed/T4两层结论自守/T5约束集合对拍表自守/T6顶条带口径/T7零写板自证(含零挂链);
+    --selftest rc=0末行逐字ALL TESTS PASS(反向8条 a~h); 裸跑rc=1=现状判决C3不成立; 只读复用ISS-423那一趟的闸的判据来源, 零挂链'
+- path: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md
+  kind: caliber
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: ★ISS-429 真相页 (新建) · §0 口径与边界 (★含「规格页 4→6 vs 板面实测 8 铜层」的冲突登记★) · §1 叠层增量 (★板厚档 → 成品板厚 9 档对照表
+    + 2.0484 / 1.1608 两个派生值 + 行业佐证★) · §2 ISS-126 联动 (★逐档 板厚档 ⇒ 检修口净空 ⇒ 过/不过 4.50 + 台账 title↔desc 矛盾登记
+    + 现役 1.60mm 已破的发现★) · §3 V-A 逐档 (★甲乙 14 档全读数 + V-B 装载侧逐字不变 + 骨架/石墨片 = 整板 H 向层★) · §4 转绿条件 (★无窗口 +
+    形式下界 T116 的三重例外说清★) · §5 零成本替代口径 (★结构侧代价 = 0★) · §6 Q3 SOM_AREA↔TP_CSI 1.25mm 重叠 (★结构侧影响 = 0·只登记不修★)
+    · §7 证据分级 · §8 复现 · §9 机器块 · §10 七条未决 · ★**含 5 个机器块**★ `cal:C2_TIERS` · `cal:CONCLUSION` (14 行) ·
+    `cal:ISS126_LINK` (7 行) · `cal:SOM_AREA_CONFLICT` · `cal:ZERO_COST_ALT`
+- path: MECH/check_optionc_c2_layer_cost.py
+  kind: gate
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: ★ISS-429 新机器闸 (新建) · T1~T9 九条判据 + `--selftest` 八条反向用例 (a)~(h) ⇒ 末行逐字 `ALL TESTS PASS` (rc=0)
+    · ★**裸跑 rc=1 = 现状判决「C2 在结构侧不成立」, 不是闸坏** (T1~T9 全绿, self_check_red=[])★ · ★**阈值零自造** (只读 import `MECH/board_frame_feasibility.py`
+    / `MECH/service_port_check.py` / `MECH/check_board_frame_candidate_compat_gate.py` / `state/read_board_stackup.py`)
+    ★ · ★**零挂链** (state/gate_check.py 里 grep -c = 0) ★ · ★**零写板/零落表** (T7 前后快照逐字比对) ★ · ★**判决只认 C2 专属新档**
+    (T205/T116/T147/T125), 不许拿旧档充数 ★
 blockers:
 - id: MECH-B1
   desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -3340,7 +3371,37 @@ needs_from:
   waiting_on: boss
   due: '2026-11-18'
   answered_by: boss (拍板) + mech-lead (MECH 侧落位口径 · 本单已交)
-  not_decided_consequence: LED_G_D 93.49 mm 这条 + LED_G 净距那条布不了 ⇒ S8 归不了零 ⇒ G1 开不了
+  not_decided_consequence: ★**本条已关闭 ⇒ 「不拍的后果」不再挂在老板清单上; 但 LED_G 的残余后果 (绿灯不亮 / `45→0` 不成立) 归 hw-lead 的逃逸轴,
+    登记在本分片 `iss324_d_led_g_som_escape_criterion` ★**
+  decision: '★**作废 —— 关的是【问法失效】, 不是【LED_G 不需要钉位】★** ① **位置半已被 main 2026-11-25 00:1x 裁「假设 B = 位置不动」锁死**
+    ⇒ `LED_G_D` 段长 **93.492727 mm 逐位不变** (ISS-324 两套独立实现吻合) ⇒ 位置这一半【已无待拍余地】; ② **ISS-427 实测: `LED_G` 的真死因不在钉位**
+    ⇒ 在 `J_SOM_P4` 的 **0.40 mm 针距**上 (pad19(net LED_G) @ (31.20,50.96) ↔ pad21(net LED_B) @ (30.80,50.96),
+    焊盘宽 0.200 ⇒ 边缘净距 **0.200 mm**) ⇒ 挪 `D_LED_G` 一根汗毛都解不了 ⇒ 归 **hw-lead 的逃逸策略** (换层 / 换过孔 / 让 `LED_B`
+    改道) ⇒ **MECH 侧死因归属 = 0 条**; ⇒ ★**所以「落哪个点」这个问法本身已经失效 ⇒ 本条关闭, 残余 (绿灯不亮 / `45→0` 不成立) 归 hw-lead 的逃逸轴
+    + C4 分级★**'
+  closed: true
+  closed_at: '2026-11-30T02:50:06+08:00'
+  closed_by: mech-lead
+  cls: ④问法失效 (★关的是问法, 不是「LED_G 不需要钉位」★)
+  reason: ★**问法失效** (不是「LED_G 不需要钉位」)★ —— ① 位置半已被 main 2026-11-25 00:1x 裁「假设 B = 位置不动」锁死 ⇒ `LED_G_D` 段长
+    93.492727 mm 逐位不变; ② `LED_G` 的真死因在 `J_SOM_P4` 的 0.40 mm 针距 (边缘净距 0.200 mm), 挪 `D_LED_G` 解不了 ⇒ 归 hw-lead
+    逃逸策略; ⇒ **关的是【问法失效】, 不是【LED_G 不需要钉位】—— 这两件事不许混** ★
+  evidence: '★[官方]★ main 的闭合条件 (硬边界, 逐字): `state/fragments/pm.yaml:3023` 『关的理由必须写【位置半已被 main 2026-11-25
+    00:1x 裁「假设 B = 位置不动」锁死 (★`LED_G_D` 段长 93.492727 mm 逐位不变★) + 【「LED_G 的死因不在钉位」⇒ 那条问法已失效】⇒ ★**关的是【问法失效】,
+    不是【LED_G 不需要钉位】—— 这两件事不许混**』; ★[官方]★ 「假设 B = 位置不动」的两处原文: `state/fragments/pm.yaml:715` (「★**假设 B (无光孔)
+    ⇒ 板面落位不用改 ⇒ 现状 93.492727 mm 也合法 ⇒ 零板面动作** ★」) 与 `state/fragments/pm.yaml:2768` (「★**按【假设 B (无光孔 /
+    位置不动)】推进…⇒ 【本趟零板面动作 ⇒ 不卡「板只改一次」】** ★」); ★[实测]★ `LED_G` 掐口: `MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:113`
+    逐字 「★**`LED_G` 与 `LED_B` 的 0.200 mm 掐口不在器件侧, 在 `J_SOM_P4` 连接器的 0.40 mm 针距上** (pad19 与 pad21 同排相邻,
+    焊盘宽 0.200 ⇒ 边缘净距 = 0.400 − 0.200 = 0.200) ★」; ★[实测]★ 归属改写的源头: `HANDOFF/2026-11-30_sw-lead_ISS427_unc45不可判条closure.md:61`
+    逐字 「★**⇒ MECH 侧死因归属 = 0 条** ★ (`MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:113` + `state/fragments/mech.yaml:3335`
+    逐字)」; ★[实测]★ 本分片里对应的接口取值: `state/fragments/mech.yaml:6804` (`iss324_d_led_g_som_escape_criterion`)'
+  evidence_level: '[官方]/[实测]'
+  residual_to: '★**LED_G 逃逸轴 → hw-lead 的板那一趟 (ISS-425 / ISS-430 改板那一趟: 换层 / 换过孔位置 / 让 `LED_B` 改道)★** ⇒
+    ★**本条关闭 ≠ LED_G 有解** ⇒ 残余后果 (绿灯不亮 / `45→0` 不成立) 归 hw-lead 的逃逸账 + ISS-427 的 C4 分级桶★ ⇒ ★**「关了就没人了」的风险已由本分片的
+    `iss324_d_led_g_som_escape_criterion` (在, 已追记) + 本条 `residual_to` 堵住; 但【要不要在老板清单里另立一条】= main / 老板的地界,
+    本单不代拍**★'
+  closed_ref: HANDOFF/2026-11-30_mech-lead_ISS429_方案C2加内层结构侧代价.md B4 · MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md
+    §10 Q5
 - key: iss326_mech_ref_disposition
   to: main
   item: 'ISS-326 MECH侧S1改名安全性体检: 处置表已落盘 logs/iss326/mech_ref_disposition.tsv (1935行逐行分类; 三清单分开=判据脚本(要改)/历史落地脚本(不改)/注释ref(无功能影响);
@@ -4194,6 +4255,29 @@ needs_from:
   to: null
   item: ''
   since: '2026-10-25'
+- key: iss429_c2_iss126_closure_and_ledg_residual_registration
+  to: main
+  item: '★**ISS-429 交 main 两问 (★本单不代 main 拍★)★** —— ★**① ISS-126 (板厚档位, owner=main, open, due 2026-10-20
+    已逾期) 要不要随本单一起闭合?** ★ ⇒ 本单已把真状态算出来: ★**现役板厚 1.60mm ⇒ 检修口净空 4.10 ⇒ 已破 4.50 (差 0.40)**★ (台账四档 0.41/0.80/1.00/1.22
+    之外的一档); ★**且台账 title「只有 4.90 那一档过」与 desc 自身数字矛盾** (desc 里 5.29 / 4.90 / 4.70 三档都 ≥ 4.50, 真正不过的是 1.22
+    档差 0.02)★; ⇒ ★**若 C2 (加内层) 走 ⇒ 净空 3.6516 ⇒ 这条红只会更深 ⇒ ISS-126 不会被 C2 解开** ★ (★台账是 main 地界 ⇒ 本单一个字没改,
+    只登记★ · 出处 `MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md` §2.3 · 机器块 `cal:ISS126_LINK`). ★★**②
+    `iss324_d_led_g_placement_decision` 关掉后, LED_G 的残余后果要不要在别的 boss 待拍项里显式登记?** ★ ⇒ 本单已按 main 的硬条件把那条**关在【问法失效】上**
+    (key 保留不删 + `decision`/`closed` + 作废理由 + 出处行号 + `residual_to`); ⇒ ★**残余 (0.200mm 掐口 ⇒ hw-lead 逃逸轴:
+    换层 / 换过孔 / 让 `LED_B` 改道) 已登记在本分片的 `iss324_d_led_g_som_escape_criterion` 里** ⇒ 「关了就没人了」的风险已堵 ★ ⇒ ★**但【要不要在老板清单里另立一条】=
+    main / 老板的地界, 本单不代拍** ★ (★出处: `state/fragments/pm.yaml:3023` + `HANDOFF/2026-11-30_sw-lead_ISS427_unc45不可判条closure.md:61`★)'
+  since: '2026-11-30'
+  waiting_on: agent
+  due: '2026-12-07'
+- key: iss410_q7_roster_ledger_behind_9_gates
+  to: main
+  item: '★**ISS-410 签收后 (main 2026-11-25 03:4x 独立复核签收) 复跑时新冒出来的一条事实, 交 main 拍**★ —— ★**ISS-405 那道闸 (MECH/check_mech_gate_hook_coverage.py)
+    的 M1「盘上未登记的闸」红项, 已从 2026-11-25 03:1x 的 2 道涨到 2026-11-30 04:0x 的 9 道**★ ⇒ ★**roster (MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md
+    机器块) 逐字只记 roster_entries=30, 该页 mtime 2026-11-25 01:43 一字未动, 而盘上现有 39 道闸 ⇒ 落后 9 道**★ ⇒ ★**其中 7 道是别的单
+    (ISS-421/423/426/429 等) 落的闸, 本单只占 1 道 (check_premise_tier_decision.py)**★ ⇒ ★**ISS-405 那道闸原本是「台账自洽」的判据来源,
+    它自己现在 M1 红 ⇒ 正退化成「一个永远 rc=1 的装饰闸」**★ ⇒ 请 main 拍: ★**谁在什么时点把这 9 道补登记进 roster (★本单无权代改 ISS-405 已签收页★)**★
+    ⇒ 同时把本单 §B9.2 的这条事实与真相页 §11.2 / §11.5 的 OI-410-7 对上'
+  since: '2026-11-30'
 answers:
 - key: pcb_outline_confirm
   to: hw-lead
@@ -6795,7 +6879,13 @@ interface_claims:
     @ (31.20,50.96) 与 pad21(net LED_B) @ (30.80,50.96), 焊盘 0.200 x 0.700 ⇒ 中心距 0.400 ⇒ 边缘净距 0.200 (★同排
     50 脚最小相邻针距 = 0.400mm★) · ★关键: 这是 G12 第二条死因的根因, 与 `D_LED_G` 落在哪一点无关 ⇒ 挪 `D_LED_G` 解不了它 ⇒ 归 hw-lead
     逃逸策略 (换层/换过孔/让 LED_B 改道)★ · 新闸设计 = §8.1 D8 (必须独立于 D1, 不许被 D1 的判红掩盖) + 反向用例 R8 (挪 pad19 0.5mm ⇒ D8
-    红而 D1 仍绿) · 出处: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md §1.3 / §8.1 D8 / §8.2 R8 · 原始输出 logs/iss324/01c_probe_som_pad_pitch.log'
+    红而 D1 仍绿) · 出处: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md §1.3 / §8.1 D8 / §8.2 R8 · 原始输出 logs/iss324/01c_probe_som_pad_pitch.log
+    ★★【ISS-429 (2026-11-30) 追记 · main 硬条件的落实】★★ ★**归属改写: MECH 侧死因归属 = 0 条** ★ —— `LED_G` 的 0.200 mm 掐口
+    = `J_SOM_P4` 的 0.40 mm 针距 (★`MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:113` 逐字★) ⇒ 挪 `D_LED_G` 解不了
+    ⇒ **归 hw-lead 的逃逸策略** (换层 / 换过孔 / 让 `LED_B` 改道) ⇒ ★**MECH 侧 (落位/钉位) 对 `LED_G` 这条死因的归属 = 0 条**★; ★**连带**:
+    `state/fragments/mech.yaml` 的待拍项 `iss324_d_led_g_placement_decision` 已于 2026-11-30 按「★**关的是【问法失效】,
+    不是【LED_G 不需要钉位】**★」作废关闭 (key 保留不删) ⇒ ★**本条接口取值就是那条残余的唯一落点 —— 关掉了需求, 没关掉后果★**; ★出处: `HANDOFF/2026-11-30_sw-lead_ISS427_unc45不可判条closure.md:61`
+    + `state/fragments/pm.yaml:3023` + `HANDOFF/2026-11-30_mech-lead_ISS429_方案C2加内层结构侧代价.md` B4★'
   ref: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md#18
 - key: iss326_hard_metric_provenance
   value: 12类硬指标逐条带判据脚本+行号+复算命令
@@ -7693,6 +7783,88 @@ interface_claims:
     甲口径两者结论相反(C1全红, C3在本页已判的5条判据下不判红), 乙口径也相反(C1腔体侧部分成立, C3承载区Y外溢24.39->>=30.39更红)'
   note: '[实测]承载区bbox + [推算]位移量; 建议给main: 若两条都要做, 建议合到同一趟算(同一次改板), 但不可当成一个板形方案合并判断'
   ref: MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md §5
+- key: iss426_c3_som_shift_struct_verdict
+  value: '方案C3 (SoM承载区整体下移 y6->12, 板框/层数/板厚一律不动) 在结构侧【不成立】: 甲乙两轴 x Δy{0,2,4,6,8,10}mm 共12档增量判据全红, 零窗口;
+    甲轴(160x100台架板)板框级红(盖板内腔4.10<4.50 / V链-68.00 / L链-85.50)与Δy逐字无关(C3不动板框)所以C3救不了甲族; 乙轴(60x30产品内板)承载区外溢24.39->34.39mm单调恶化'
+  note: '[实测]板面只读实读 + [推算]既有闸阈值(CRIT=0.60/cavity_req=4.50/mass_total_lo=48.90); 新闸 MECH/check_optionc_c3_som_shift_struct_cost.py
+    T1~T7全绿, 裸跑rc=1(现状判决不是闸坏), --selftest rc=0末行逐字ALL TESTS PASS(反向8条真红); 本闸零挂链(不在state/gate_check.py里)'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md §0 / §2
+- key: iss426_c3_first_binding_constraint_neighbor_gap
+  value: 'C3的结构侧第一断点 = 承载区↔邻近器件净空: J_SOM_P2座带下沿y=54.39 与 TP_CSI_D0_N焊盘上沿y=54.75 只差0.36mm < CRIT 0.60 (基线就欠0.24mm)
+    => C3可用下移量=0.00mm, 规格页要的Δy=+6.00mm会让净空变-2.24mm(实体重叠); 乙轴另加承载区外溢24.39->34.39mm与框边净空-24.39->-34.39mm;
+    该判据此前从未被任何一页登记过(现役板本来就欠0.24mm)'
+  note: '[实测]四个SoM座带逐带算最近邻(不用大bbox, 否则会漏掉吞没形态); 判据阈值CRIT=0.60取自 MECH/service_port_check.py; 反向用例(a)在沙盒副本里把
+    fdm_part 0.30->0.10 (CRIT 0.60->0.20) => 甲族Δy=0档V-B 从红变绿, 证明这条阈值是活的'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md §2.4 / §6
+- key: iss426_c1_c3_constraint_boundary_crosscheck
+  value: 'C1与C3不是同一族(判据集合层面)但同属板形杠杆这一族(决策层面): C1触发5条全在V-A腔体/板框级(V链/L链/板重/开口末端承接/套A孔位), C3触发4条全在V-B承载区级(邻近器件净空/板顶条带净空/框边净空),
+    共用只有3条(承载区外溢/框边净空/配重偏移); 甲乙两轴结论相反的根因=两轴判据层分布互补(甲 V-A红V-B绿, 乙 V-A绿V-B红) => C1与C3互相被对方活着的层挡住, 板形杠杆在结构侧是一层一层死;
+    另: V链要求板短边<=32.00mm 而SoM承载区高46.78mm => SoM承载区形态在产品腔里根本放不下(46.78>32.00), C1/C2/C3改板形都改不了'
+  note: '[推算]13条约束x2轴=26格, 每一格由C1闸(ISS-423,只读调用compute_rows)与C3闸同一套机器探针算出, T5逐格验; 反向用例(e)改坏对拍表一格 => T5判红;
+    配重偏移=共用项且C1/C3方向相反(甲轴 C1推歪15.69mm / C3推正3.44mm), 但全仓无配重阈值(M-B10逐字[0数据]) => 本闸只给数不判红'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md §3 / §4
+- key: iss426_c3_topstrip_caliber_3p56_is_routing_corridor
+  value: '规格页的板顶条带3.56->~9 不是结构侧净空: 3.56 = 铜级布线走廊(y 5.60..9.16), 规格页 LAYOUT_FIX_SPEC.md:152 自己逐字写它是「官方板那条通道」,
+    且板面实测 y=9.16 就是一条 F.Cu 铜迹端点(网 DSI_D0_CK_N_SRC, 段 (21.2,7.96)->(21.2,9.16)); 结构侧自己的顶条带净空(板框顶边->承载区上沿)=
+    7.61mm(板面实测J_SOM焊盘并集口径) / 6.00mm(生成器SOM_AREA真源口径), Δy=+6时分别13.61/12.00; 3.56+6.00=9.56≈~9 说明规格页的增量是对的只是基线锚在布线上'
+  note: '[实测]板面只读实读 + 规格页原文; 布线可行域归 hw-lead (ISS-425) 本单不越界; T6 判两个条件: 登记值必须==实算值, 且登记值不得==3.56(照抄即判红),
+    反向用例(h)已验证'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md §5
+- key: iss429_c2_layer_cost_struct_verdict
+  value: ★**C2 (加内层 8→10 铜层 / 6→8 内层) 在结构侧【无窗口】★** —— 加内层只加厚不扩面 ⇒ 厚度相关的结构侧红线 (检修口净空 / 盖板内腔 / H 链余) 单调恶化,
+    板重单调超预算 ⇒ **没有任何一条结构侧红线能被 C2 转绿** ⇒ ★**C1 / C2 / C3 三条「板形/层数」杠杆在结构侧全部判死**★
+  note: ★[推算] (既有闸阈值, 零自造) ★ 机器闸 `MECH/check_optionc_c2_layer_cost.py` (T1~T9) · 真相页 `MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md`
+    §4 · 裸跑 verdict=NOT_ESTABLISHED rc=1 self_check_red=[] · ★**本单只给数, 不代拍** (拍不拍 = 老板)★
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#4
+- key: iss429_c2_thickness_tier_to_clearance_table
+  value: '检修口净空 = 5.70 − t ⇒ **过 4.50 硬要求 ⇔ t ≤ 1.20**; 逐档: T041 0.4100→5.2900 ✅ / T080 0.8000→4.9000
+    ✅ / T100 1.0000→4.7000 ✅ / T122 1.2200→4.4800 ❌ / T160 1.6000→4.1000 ❌ / ★**T205 2.0484→3.6516 ❌ (C2
+    甲轴落点)**★ / ★**T116 1.1608→4.5392 ✅ (C2 甲轴形式下界, 余 +0.0392)**★ / ★**T147 1.4683→4.2317 ❌ (C2 乙轴落点)**★
+    / ★**T125 1.2464→4.4536 ❌ (C2 乙轴形式下界)**★'
+  note: ★[推算] + ★[实测] (板厚档出处逐档可追) ★ 判据 = `MECH/service_port_check.py` 的 `h_outer_out 7.30 / wall 0.80
+    / pad_thermal 0.50 / air_gap 0.30 / cavity_req 4.50` (只读 import, 零自造) · ★**与台账 ISS-126 的四档逐字吻合 (5.29
+    / 4.90 / 4.70 / 4.48) ⇒ 口径同源**★ · 机器块 `cal:ISS126_LINK` (7 行) · 真相页 §2.2
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#2
+- key: iss429_c2_stackup_derivation
+  value: '★**C2 的正确口径 = 加内层 (现 8 铜层 / 6 内层 → 10 铜层 / 8 内层)** ★ —— 规格页 `HW/PCB/LAYOUT_FIX_SPEC.md:209`
+    写的「层数 4 → 6」与板面实测 (8 铜层) 冲突 ⇒ ★**对称外推成品板厚 = 2.0484 (Δ +0.4683) · 同材料体系绝对下界 = 1.1608** ★ (材料体系从板文件反读:
+    PR2116 0.1052 ×4 + FR4 0.3271 ×3 + 内层铜 0.018 ×6 + 外层铜 0.035 ×2 = 1.5801)'
+  note: '★[实测] (叠层从板文件反读, `state/read_board_stackup.py`) + ★[推算] (对称外推) ★ ★**规格页那一行一个字没改** (改它 = 改权威规格
+    ⇒ 越界) ⇒ 只登记冲突, 正确口径写死成「加内层 8→10 / 6→8」★ · ★[媒体] 行业佐证: 10 层板成品厚常见 1.3/1.6/2.0/2.4/3.0mm (Venture Electronics《10
+    层 PCB 堆叠专家》/ sfxpcb《Standard PCB Thickness》/ 景阳电子《10层PCB的标准厚度是多少？》) ⇒ 2.0484 落在行业主流档, 1.1608 落在下沿★
+    · 机器块 `cal:C2_TIERS` · 真相页 §1'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#1
+- key: iss429_c2_zero_cost_alternative
+  value: ★**「不加内层 + 把那 10 条 SRC 腿换到现有内层 (In1..In6) 里」的结构侧代价 = 0mm** ★ —— 板框不动 (160.00×100.00) · 板厚不动 (1.60mm)
+    · 承载区不动 (J_SOM bbox x 15.10..68.90 / y 7.61..54.39) · 骨架/石墨片是整板 H 向层 ⇒ **所有结构侧判据逐字不变** ⇒ ★**这是老板那条待拍项
+    `boss_optionC_board_shape_layer_decision_20261129` 的【低成本选项】**★ (★**拍不拍是老板的, 本单不代拍**★)
+  note: '★[推算] (结构侧逐项对拍) + ★[实测] (板框/承载区/占位并集 来自板文件实读) ★ ★**残余全在板面侧**: 现有 6 个内层能不能铺下那 10 条 SRC 腿 = 布线可布通性/DRC/阻抗
+    ⇒ 归 hw-lead 的板那一趟 (ISS-425 / ISS-430) · 结构侧一句话: 不动★ · 对拍: 检修口净空 4.1000 (现状) vs 3.6516 (加内层) ⇒ **Δ
+    −0.4484**; 甲族板重 47.36g vs 60.63g ⇒ **Δ +13.27g** · 机器块 `cal:ZERO_COST_ALT` · 真相页 §5'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#5
+- key: iss429_c2_vb_carrier_unchanged
+  value: ★**V-B 装载侧在 C2 前后逐字不变** ★ —— `J_SOM` 承载区 bbox 实测 x 15.10..68.90 / y 7.61..54.39; 甲族 (160×100)
+    承载区外溢 0.00/0.00 + 占位并集外溢 0.00/0.00 ⇒ **GREEN**; 乙族 (60×30) 承载区外溢 8.90/24.39 + 占位并集外溢 97.60/50.05 ⇒
+    **RED (与 C2 无关的老账)**
+  note: ★[实测] (板文件实读 `J_SOM` 座与 186 封装焊盘并集) + ★[推算] (`_fit_frame` 口径, 只读复用 `MECH/check_board_frame_candidate_compat_gate.py`)
+    ★ ★**C2 不动板框 · 不动承载区 ⇒ V-B 的 4 条判据全部逐字不变**★ · 机器块 `cal:CONCLUSION` 的 `vb` 列 · 真相页 §3.2
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#3
+- key: iss429_iss126_true_state_and_title_conflict
+  value: '★**台账 ISS-126 (owner=main, open, due 2026-10-20 已逾期) 的真状态 = 「现役 1.60mm ⇒ 净空 4.10 ⇒ 已破 4.50」**
+    ★ —— 不是台账 title 写的「只有 4.90 那一档过」; ★**台账 title 与 desc 互相矛盾**: desc 自己的逐档数字 5.29 / 4.90 / 4.70 **三档都
+    ≥ 4.50**, 真正不过的是 1.22 档 (差 0.02)★; ★**且现役板厚 1.60mm 根本不在那四档里** ⇒ 「板厚档位未定」这个前提在【现役板】上已是【已定且已破】★'
+  note: '★[实测] (台账原文逐字, 只读) ★ 出处: `state/issue_log.yaml` ISS-126 的 title 与 desc (本单一个字没改, 改它 = main 地界)
+    · 机器块 `cal:ISS126_LINK` 的 `title_verbatim` + `title_desc_conflict` · 真相页 §2.3 · ★**本单不代 main 裁 ISS-126
+    的关闭** ⇒ 已按 needs_from 给 main 留了问句★'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#2
+- key: iss429_som_area_tp_csi_overlap_struct_impact
+  value: ★**`SOM_AREA` 真源框 (y→56.00) 与 `TP_CSI_*` 焊盘带 (54.75..55.65) 重叠 1.25mm ⇒ 结构侧影响 = 0** ★ —— 承载区板面实测下沿
+    y 54.39 ⇒ 距焊盘带上沿 54.75 差 **0.36mm** (不重叠); 骨架 (frame_thk 1.00) 与石墨片 (GRAPHITE_T 0.30) 是 **H 向整板层**
+    (XY 投影 = 板同长同宽 X∈[0,160]×Y∈[0,100]) ⇒ 与板面 Y 向条带无干涉
+  note: '★[实测] (真源常量 + 板文件焊盘 abs 坐标) ★ 出处: `state/gen_pcb_netlist_board.py` 的 `SOM_AREA = (8, 6, 68, 50)`
+    (★**只读, 本单一个字没改 —— 改它 = 动板 = 硬红线**★) + `MECH/skeleton_section_check.py:204` (H 向整板层) · ★**处置: 只登记
+    · 不修 ⇒ 归 ISS-430 (owner=hw-lead) 的改板那一趟**★ · 机器块 `cal:SOM_AREA_CONFLICT` · 真相页 §6'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md#6
 open_questions:
 - id: MECH-Q1
   to: main
@@ -9471,3 +9643,13 @@ needs_open_ledger:
   board: Y
   evidence: '[实测] MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md §5 + MECH/check_premise_tier_decision.py
     T4 登记册'
+- key: iss410_ledger_oq7_roster_ledger_behind_9_gates
+  owner: main (谁在什么时点补登记 + 挂不挂链)
+  why: ISS-405 的 roster 登记 30 条 (mtime 2026-11-25 01:43 未动) vs 盘上 39 道闸 ⇒ 落后 9 道 ⇒ M1「台账自洽」自己判红 ⇒ 这道闸会退化成永远
+    rc=1 的装饰闸 ⇒ 而 ISS-410 这类单子正是靠这道闸证明「台账与盘面对得上」
+  oneline: 'main: 请拍「roster 补登记 9 道闸 (谁做·什么时点) + 7 道判决链闸挂不挂 state/gate_check.py」'
+  board: Y
+  evidence: '[实测] python3 MECH/check_mech_gate_hook_coverage.py ⇒ rc=1 合计 8/10, M1 红「盘上未登记的闸 9 道」; MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md
+    机器块 roster_entries=30 (mtime 2026-11-25 01:43); 盘上 MECH/check_*.py + MECH/tools/check_*.py = 39 道;
+    真相页 MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md §11.2 + §11.5 (OI-410-7); 交卷页 HANDOFF/2026-11-25_mech-lead_ISS410_前提量选档决策表与闸.md
+    §B9.2'

@@ -101,7 +101,7 @@ FLOORS = {
     "SW/tools/check_onepass_sw_sync.py": 15,
 }
 # ★现状在册的硬编位号闸道数 (★口径A★) ★
-HARD_REF_GATE_COUNT = 8
+HARD_REF_GATE_COUNT = 9
 # ★现状在册的「无真源依赖」闸道数 (★真源面 = board/table/bom/firm★) ★
 DOC_ONLY_GATE_COUNT = 10
 
@@ -138,7 +138,14 @@ FORBIDDEN_IMPORTS = ("smtplib", "requests", "urllib", "urllib.request", "http",
 # ★★建册日: 2026-11-25 · sw-lead · ISS-411 · 本机实读 31 道闸源码生成★★
 #   ★它的唯一用途 = 算 `FROZEN_REGISTRY_SHA256` ⇒ 与真相页机器块的 `registry_sha256` 对拍 (T8)★
 #   ★**它不是判据来源** —— 判据来源永远是【源码实读】★★
-FROZEN_REGISTRY_SHA256 = "fa0a902f96e1474740a1dda154a0b6886f2a8cd0123a3ebdb6879a9aad47caf3"
+# ★★增量 (★2026-11-30 · sw-lead · ISS-411 cont3·追加式补·不推倒重写★):
+#   ★**盘上闸 33 → 37 道** (★11-25 06:42 后新增 4 道: rename_detect_coverage / rename_detect_repair /
+#     unc45_fw_usage / unc45_unjudgeable_closure★) ⇒ 本快照同步重锚到 37 条 ⇒ 摘要 = 4cb42d43…★
+#   ★**`HARD_REF_GATE_COUNT` 8 → 9**: ★**新增的 `check_sw_rename_detect_repair.py` 硬编了 1 个位号字面量**
+#     (★源码 762 行自测夹具里的一对改名对: R_CC1 → R_CC1_1·★★此处【刻意不写引号】★
+#       ⇒ 带引号的形状会被本闸自己的口径B 当成硬编位号·把本闸自己的登记册打漂★) ⇒ 硬编闸道数 8 → 9 ★
+#   ★**登记册/摘要两个数都是【登记值】不是【判据值】**: 判据永远是源码实读 ⇒ 这两个常量漂了 T1/T8 当场红 ★
+FROZEN_REGISTRY_SHA256 = "4cb42d43b381d15ad40f4ed5961f8165e9c610af606b8c3a6d245356a0585b42"
 
 
 # ===================================================================== 小工具

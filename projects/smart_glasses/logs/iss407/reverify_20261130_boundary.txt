@@ -1,0 +1,61 @@
+==============================================================================
+ISS-407 · 边界自证复跑 (2026-11-30 04:0x · gateway reload 后重跑 · 与 2026-11-25 02:3x 交卷读数对拍)
+★口径说明: 指纹一律按真相页机器块 baseline_files 登记的路径取 (netlist = HW/netlist_v1.csv, 不是 .net)
+★         outbox 树摘要一律用闸自己的口径 (relpath 相对项目根, 不是绝对路径)
+==============================================================================
+
+★[1] 零写板 三证 (板 md5 / mtime / size) ★
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+mtime=2026-11-06 07:07:17.362193413 +0800  size=4940213
+基线: 611b869e13518c3c023fb178f91a0075 / 2026-11-06 07:07:17.362193413 / 4940213  ⇒ 逐字相同
+
+★[2] 零落表 (网表 / 脚表 / BOM md5) ★
+6aee500e60ba0732f83a9cf557ba90ab  HW/netlist_v1.csv
+9174309df1ec9411ac8e8d9e80ee386a  HW/netlist_v1_pins.csv
+5b9993992405904a60ac96a020b375d8  HW/BOM_v1.csv
+基线: 6aee500e60ba0732f83a9cf557ba90ab / 9174309df1ec9411ac8e8d9e80ee386a / 5b9993992405904a60ac96a020b375d8  ⇒ 逐字相同
+
+★[3] 零改既有页正文 (6 张 · ISS-393/397/399/400/403/405) ★
+0cb3ff2de940522b467ca3b01feda11c  MECH/BOARD_ONEPASS_FTS_VS_GENERIC_COURTYARD_DELTA.md
+f977bc86b52b3a43d32d4d06d2f8ddc4  MECH/BOARD_ONEPASS_FTS_SEAT_SAMPLE_MEASURE_PLAN.md
+25e1472a8418749403990e68cdca40c3  MECH/BOARD_ONEPASS_SIGNED_APPEND_LEDGER_DESIGN.md
+865274a97fec6537a117d8fa75c7f39f  MECH/BOARD_ONEPASS_MACHINE_BLOCK_POINTER_AUDIT.md
+28e6b8560055708191eb37052e8dd32a  MECH/BOARD_ONEPASS_PAD_SIZE_COUPLING.md
+81a616af771f8fd54a19456128028e4e  MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md
+交卷页 B6.4 记录: 0cb3ff2d… / f977bc86… / 25e1472a… / 865274a9… / 28e6b856… / 81a616af…  ⇒ 逐字相同
+
+★[4] 零改既有闸判据/阈值 (判决链 9 道 + ISS-403/405 交卷闸) ★
+667e6006280cc8c0533d8ce8fa39f8be  MECH/check_debug_seat_3d_fit.py
+babadd6b073d691374051ea7409a6a1f  MECH/check_debug_seat_rework_spec.py
+1cdc6e9838419647e018c9a4c41319a2  MECH/check_fts_seat_body_geometry.py
+8f8424a5e632fa3d223271850109c6d0  MECH/check_fts_vs_generic_courtyard_delta.py
+7b6ae98c04d32dea87e90f9a683bcac7  MECH/check_fts_seat_sample_plan.py
+a9914b2c3e9f8f92f1fbb60d1d8bdd86  MECH/check_jdebug_1p27_clearance.py
+daf8fa367d89e22f6d3af3d5049bdfb6  MECH/check_juart_1p27_clearance.py
+fc8d97d48cacafb43a1be4e1fe3a6524  MECH/check_connector_clearance_caliber.py
+dd4e4a732bbec81dc1f343e92ddb5ab6  MECH/check_pad_size_coupling_closed.py
+8741cd92712cde78e689d2e6e4536538  MECH/check_mech_gate_hook_coverage.py
+
+★[5] 零外发 (state/outbox 全树 · 闸口径) ★
+tree_md5=7c5f45e922447340349a224cf05a9807  files=22
+基线: 7c5f45e922447340349a224cf05a9807 / 22 个文件  ⇒ 逐字相同
+
+★[6] 零挂链 (本闸名在 state/gate_check.py 出现次数, 必须 = 0) ★
+0
+
+★[7] 本单 5 件交付物在盘 ★
+-rw-rw-r-- 1 yuewuya yuewuya  38497 Nov 25 02:38 HANDOFF/2026-11-25_mech-lead_ISS407_判决链前提依赖与作废传播.md
+-rw-rw-r-- 1 yuewuya yuewuya  68107 Nov 25 02:36 MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md
+-rw-rw-r-- 1 yuewuya yuewuya  30587 Nov 25 02:29 MECH/check_verdict_premise_dependency.py
+-rw------- 1 yuewuya yuewuya 896069 Nov 30 02:50 state/fragments/mech.yaml
+
+★[8] 自指悖论行 (台账里「本闸自身」= 待 main 挂链) ★
+5
+
+★[9] 台账状态 (ISS-407 · 签收归 main · 本单不自签 · 本次复跑也没写) ★
+    fix_ref: main 2026-11-25 02:5x 独立复核签收 (★零写板·零落表·零改既有闸判据·零改既有页面正文·零挂链·零外发·未代老板拍板★)
+
+★[10] 分片自检 (ISS-407 落地时四项自检 · logs/iss407/frag_selfcheck.txt) ★
+==============================================================================
+RESULT: PASS (条数只增不减 · 零丢 key · 多的 key 全是本单新增 · 零条内容被改)
+==============================================================================

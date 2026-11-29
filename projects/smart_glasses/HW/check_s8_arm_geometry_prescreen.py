@@ -906,8 +906,15 @@ def run(json_mode=False):
     for (n, s, d) in rep.checks:
         rep.say("  %-46s %s  (%s)" % (n, s, d))
     rep.say("  ⇒ 裸跑 rc = %d" % (0 if all_ok else 1))
-    rep.say("  ⇒ 红的是现状 (★盘上 %d 个配方全部有阻塞冲突·官方板自测 0 阻塞⇒判据没过紧★), 不是判据坏了"
-            % len(recipes))
+    # ★汇总句必须【数据驱动】: 不能写死「全部有阻塞冲突」——盘上出现 0 阻塞配方时那句就是假的
+    n_block = sum(1 for r in recipe_reports if r.get("blocking"))
+    n_clean = len(recipe_reports) - n_block
+    if n_clean == 0:
+        tail = "★盘上 %d 个配方全部有阻塞冲突" % len(recipe_reports)
+    else:
+        tail = ("★盘上 %d 个配方: %d 个有阻塞冲突 + %d 个无 (★这 %d 个几何上合法·判据已放行★)"
+                % (len(recipe_reports), n_block, n_clean, n_clean))
+    rep.say("  ⇒ 红的是现状 (%s·官方板自测 0 阻塞⇒判据没过紧★), 不是判据坏了" % tail)
 
     out["checks"] = [dict(name=n, status=s, detail=d) for (n, s, d) in rep.checks]
     out["recipes"] = recipe_reports

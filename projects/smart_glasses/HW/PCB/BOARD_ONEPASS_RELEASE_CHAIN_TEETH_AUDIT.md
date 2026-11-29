@@ -963,3 +963,62 @@
 
 > ★**本单零写板 · 零落表 (除自有分片) · 零改既有闸判据 · 零改既有脚本 · 零改既有页正文 · 零挂链 · 零外发 · 不代拍 · 不自签** ★
 > ★**真相页** = `HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md` (§0~§9) · ★**新闸** = `HW/check_onepass_release_chain_teeth.py` · ★**留证** = `logs/iss409/` + `tmp/iss409/` ★
+
+---
+
+## §10 · ★**cont2 复跑 (2026-11-30 04:0x · 网关重载后接着做 · 追加式 · 不推倒重写)★**
+
+★**本单已于 2026-11-25 03:55 由 main 独立复核签收 (`state/issue_log.yaml` 里 ISS-409 条目 `status: verified` · `verify_by: main`)** ⇒ ★**本节不是重开单, 是【5 天后把现状复核一遍 + 把 §2~§4 的三张表再对一次账】★ ★
+
+### ★10.1 · ★**§2 表 (a) 的 7 个真调用点: 今天逐条复测, argv 逐字未变★**
+
+| # | 文件 | 行 | ★**今天 argv (★逐字★)** ★ | `--strict`? | ★**与 11-25 比** ★ |
+|---|---|---|---|---|---|
+| ★**CS01** ★ | `state/chain_gate.py` | 296 | ★`run([sys.executable, "state/check_pcb_drc.py"])` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS02** ★ | `state/board_report.sh` | 59 | ★`bash state/pcbnew_py.sh state/check_pcb_drc.py "$PCB" >/tmp/_c2.log 2>&1` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS03** ★ | `state/verify_candidate.sh` | 26 | ★`bash "$PROJ/state/pcbnew_py.sh" "$PROJ/state/check_pcb_drc.py" "$CAND" 2>&1 \| grep -vE "^$\|Debug:" \| tail -25` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS04** ★ | `state/daily_check.py` | 344 | ★`run("check_pcb_drc.py")` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS05** ★ | `state/replay_patch_chain.sh` | 240 | ★`bash state/pcbnew_py.sh state/check_pcb_drc.py "$WORK/final_chain.kicad_pcb" ...` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS06** ★ | `state/run_grid_ladder.sh` | 44 | ★`bash state/pcbnew_py.sh state/check_pcb_drc.py "$OUT" ...` ★ | ★**❌ 无** ★ | ★**逐字未变** ★ |
+| ★**CS07** ★ | `state/verify_and_release.sh` | 53 | ★`python3 state/check_pcb_drc.py --strict` ★ | ★**✅ 有** ★ | ★**逐字未变** ★ (★全仓仍然只有它一处带 `--strict`★) ★ |
+
+★⇒ ★**§2 表 (a) 今天复测: 7/7 逐字未变 ⇒ ★**6 个宽松档真调用点仍然宽松, 唯一那个严格档仍然是唯一的★ ★**
+
+### ★10.2 · ★**§4 表 (c) 的缺口清单: 今天仍然缺, 而且缺的原因没变★**
+
+| ★**闸** ★ | ★**该闸该不该拦住「未布线 ⇒ 不可下单」** ★ | ★**今天实测** ★ |
+|---|---|---|
+| ★**`state/check_pcb_drc.py` (本体)** ★ | ★**该 (★但只在 `--strict` 档才有牙齿★)** ★ | ★**宽松档恒绿 (★今天重跑 rc=0 + 「✅ C4 unconnected items = 45」★)· 严格档红 (★rc=1★)★** ★ |
+| ★**`state/chain_gate.py` ③PCB 环 (投产准入)** ★ | ★**该** ★ | ★**❌ 不该而没拦: 跑宽松档 ⇒ ★**对 unconnected 零敏感** ★ ★ |
+| ★**`state/board_report.sh`** ★ | ★**该 (★它是假绿的第一传播口★)** ★ | ★**❌ 跑宽松档 ⇒ 「✅ C4 unconnected items = 45」被抄进板报告** ★ ★ |
+| ★**`state/daily_check.py`** ★ | ★**该 (★巡检得有牙齿★)** ★ | ★**❌ 跑宽松档 ⇒ ★**巡检至今没看见过 unconnected=45** ★ ★ |
+| ★**`state/verify_candidate.sh`** ★ | ★**该** ★ | ★**❌ 跑宽松档 ⇒ 「①号尺子」对 unc 零牙齿 (★rc 还被管道吃掉★)** ★ ★ |
+| ★**`state/verify_and_release.sh`** ★ | ★**该** ★ | ★**✅ 这一处是真正的闸 (★严格档 + rc 进 FAIL 判定★)** ★ |
+| ★**`state/stage_gate.py`** ★ | ★**该 (★G1 的那条缺口就是 unconnected=45⇒0★)** ★ | ★**✅ 它卡住了 G1 (★今天复核: G1 还差 1 项 = unconnected 45→0★)★** ★ |
+
+★⇒ ★**§4 表 (c) 的结论今天一字不改: ★**「未布线 ⇒ Gerber 不可下单」这条, 今天只在 3 道闸上成立 (`check_pcb_drc.py --strict` / `stage_gate.py` / `verify_and_release.sh`), 放行链上的 4 道 (投产准入 / 板报告 / 巡检 / 候选验证) 仍然拦不住★ ★ ★
+
+### ★10.3 · ★**§0/§1 的推论 ⑤ 今天依然成立 (★最硬的那一句★)★**
+
+★**今天实测的三个读数**: ★`check_pcb_nets.py` rc=**1** (C1: 缺失 0 · 多余 2 · 同号异网 3) ★ + ★`check_pcb_drc.py` (宽松) rc=**0** ★ + ★`check_pcb_drc.py --strict` rc=**1** ★
+★⇒ ★**板侧同步 (C1) 一清零 ⇒ ③PCB 的两个因子变成 (绿·绿) ⇒ ★**投产链准入闸判绿 ⇒ Gerber 可下单 ⇒ 板改第二次 (2-4 周 + 一批板的钱 + 一轮留证链作废)★★ ★
+★⇒ ★**这条推论今天一字不改 —— ★**它 5 天前成立, 今天依然成立, 因为 §2 的 argv 一个字节都没变★★ ★
+
+### ★10.4 · ★**cont2 复跑留证 + 边界 (★全在交卷页 §B10)★**
+
+| 项 | ★**读数** ★ |
+|---|---|
+| ★**新闸裸跑** ★ | ★**rc=1** ★ (★红的是现状: T2 四处 + T3c 两处 · T1/T4/T5/T6/T7 全绿★) ★ |
+| ★**新闸 `--selftest`** ★ | ★**rc=0** ★ · 末行逐字 ★**`ALL TESTS PASS`** ★ · ★**正向 1 + 反向 20 = 21 条 (失败 0)★** ★ |
+| ★**板三证** ★ | ★**`611b869e13518c3c023fb178f91a0075` / `4940213` / `2026-11-06 07:07:17.362193413`** ★ (★24 天未动★) ★ |
+| ★**零挂链** ★ | ★**`grep -c check_onepass_release_chain_teeth state/gate_check.py` = 0** ★ (★今天复测仍 0★) ★ |
+| ★**零外发** ★ | ★**`state/outbox/` 22 件逐件 md5 与 11-25 基线逐字相同** ★ ★ |
+| ★**那 6 条 needs_from** ★ | ★**今天仍然零答复** ★ (★决定还是没做, 闸还是没挂 —— ★**都是 main 的地界, 本单不代拍★**★) ★ |
+| ★**留证** ★ | ★`logs/iss409/cont2_gate_runs_20261130.log` · `logs/iss409/cont2_boundary_20261130.txt` · `tmp/iss409/recheck_drc_lenient_20261130.log` · `tmp/iss409/recheck_drc_strict_20261130.log` · `tmp/iss409/recheck_pcb_nets_20261130.log` ★ |
+
+★⇒ ★**本节是【追加】, §0~§9 的正文一个字都没删改 (★追加式 · 不推倒重写★) ⇒ ★**§6 机器块的台账与新闸 T1b 的双向对拍仍然成立 (★裸跑 T1b 仍然绿, 证明台账与今天的实读仍然一致★)★★ ★
+
+---
+
+> ★**本单零写板 · 零落表 (除自有分片) · 零改既有闸判据 · 零改既有脚本 · 零改既有页正文 · 零挂链 · 零外发 · 不代拍 · 不自签** ★
+> ★**真相页** = `HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md` (§0~§10) · ★**新闸** = `HW/check_onepass_release_chain_teeth.py` · ★**留证** = `logs/iss409/` + `tmp/iss409/` ★

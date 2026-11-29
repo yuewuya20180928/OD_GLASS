@@ -1,0 +1,26 @@
+══ ISS-420 官方锚点臂闸 自测 ══
+  PASS  T0a 真相页机器块可读
+  PASS  复用脚本可加载 (ISS-417 闸 + 名单制闸)
+  PASS  正向用例: 方案 A 20 钉位 ⇒ T1 绿
+  PASS  正向用例: 方案 A ⇒ T2 lane 交叉数 = 0
+  PASS  正向用例: 方案 A ⇒ T3 (ISS-417) 0 阻塞
+  PASS  校准: 官方板自己 0 阻塞
+  PASS  校准: 官方板 lane 交叉数 = 8 (★与 LAYOUT_FIX_SPEC §2.2 一致★)
+  PASS  校准: 左上臂 (ISS-325 配方) lane 交叉数 = 45
+  PASS  ★反向用例 (a): R_SEL_CK_N 改偏 0.5mm ⇒ T1 判红
+  PASS  ★反向用例 (b): R_SEL_D3_P 改回官方原位 ⇒ T2 判红 (交叉 8 > 0)
+  PASS  ★反向用例 (b) 附带: 同一改动 ⇒ T1b 也判红 (★那是方案 B 不是方案 A★)
+  PASS  ★反向用例 (c): TP_DSI_CK_N 挪到左上 x=35 ⇒ T3 的 T4 判红
+  PASS  ★反向用例 (c) 附带: TP 挪位【不】改 lane 交叉数 (★T2 的目标端 = R_SEL 排·判据口径·见 LAYOUT_FIX_SPEC §2.2★)
+  PASS  ★反向用例 (c) 附带: ★R_SEL 挪到左上 ⇒ T2 判红 (交叉 5 > 0)★
+  PASS  ★反向用例 (d): 伪造退铜名单非空 ⇒ T4 判红 (verdict=REJECT)
+  PASS  ★反向用例 (e): 伪造差分死腿非空 ⇒ T4 判红 (verdict=REJECT)
+  PASS  ★反向用例 (f): 沙盒副本 md5 被改 ⇒ T6 判红
+  PASS  ★反向用例 (f) 附带: ★真板 md5 没被碰★
+  PASS  反向用例: unc 46 > 基线 45 ⇒ T5 判红
+  PASS  正向用例: unc 45 == 基线 45 ⇒ T5 绿
+  PASS  反向用例: 少钉 1 个 ref ⇒ T1 判红
+  PASS  T7 零挂链: gate_check.py 里没有本闸
+  PASS  T6 零写板: 真板指纹 = 基线
+
+ALL TESTS PASS

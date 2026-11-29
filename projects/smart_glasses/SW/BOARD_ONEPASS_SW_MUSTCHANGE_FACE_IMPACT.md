@@ -228,16 +228,16 @@
   "SW/tools/check_sw_ref_reachability.py(55)"
  ],
  "counts": {
-  "board_face_gate_count": 19,
+  "board_face_gate_count": 23,
   "chain_gate_count": 6,
   "combo_chain_hard_ref_count": 2,
   "doc_only_gate_count": 10,
-  "gate_total_on_disk": 33,
-  "gate_total_pre_existing": 32,
-  "hard_ref_gate_count": 8,
-  "pinned_baseline_gate_count": 13,
-  "rename_face_affected_count": 18,
-  "route_face_affected_count": 12
+  "gate_total_on_disk": 37,
+  "gate_total_pre_existing": 36,
+  "hard_ref_gate_count": 9,
+  "pinned_baseline_gate_count": 15,
+  "rename_face_affected_count": 21,
+  "route_face_affected_count": 14
  },
  "date": "2026-11-25",
  "decision_taken_here": "not_decided_here",
@@ -787,7 +787,13 @@
    "pin_board": true,
    "pin_table": true,
    "rename": "不受影响",
-   "route": "基线漂移-自守闸告警器"
+   "route": "基线漂移-自守闸告警器",
+   "truth_faces": [
+    "board",
+    "bom",
+    "firm",
+    "table"
+   ]
   },
   "SW/tools/check_sw_ref_reachability.py": {
    "a": 55,
@@ -854,6 +860,119 @@
     "board"
    ]
   },
+  "SW/tools/check_sw_rename_detect_coverage.py": {
+   "a": 0,
+   "b": 0,
+   "doc": "随真相页/台账改即漂",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "table",
+    "bom",
+    "doc",
+    "ledger"
+   ],
+   "hard_ref": false,
+   "pin_board": false,
+   "pin_table": false,
+   "rename": "基线漂移-须重锚",
+   "route": "不受影响",
+   "truth_faces": [
+    "board",
+    "bom",
+    "table"
+   ]
+  },
+  "SW/tools/check_sw_rename_detect_repair.py": {
+   "a": 1,
+   "b": 3,
+   "doc": "不受影响",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "table",
+    "bom",
+    "ledger"
+   ],
+   "hard_ref": true,
+   "pin_board": true,
+   "pin_table": true,
+   "rename": "判绿变判红",
+   "route": "基线漂移-须重锚",
+   "truth_faces": [
+    "board",
+    "bom",
+    "table"
+   ]
+  },
+  "SW/tools/check_sw_silent_skip_guard.py": {
+   "a": 0,
+   "b": 0,
+   "doc": "随真相页/台账改即漂",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "bom",
+    "doc",
+    "ledger",
+    "table"
+   ],
+   "hard_ref": false,
+   "pin_board": true,
+   "pin_table": true,
+   "rename": "不受影响",
+   "route": "基线漂移-须重锚",
+   "truth_faces": [
+    "board",
+    "bom",
+    "table"
+   ]
+  },
+  "SW/tools/check_sw_unc45_fw_usage.py": {
+   "a": 0,
+   "b": 0,
+   "doc": "随真相页/台账改即漂",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "doc"
+   ],
+   "hard_ref": false,
+   "pin_board": false,
+   "pin_table": false,
+   "rename": "不受影响",
+   "route": "不受影响",
+   "truth_faces": [
+    "board"
+   ]
+  },
+  "SW/tools/check_sw_unc45_unjudgeable_closure.py": {
+   "a": 0,
+   "b": 0,
+   "doc": "随真相页/台账改即漂",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "table",
+    "bom",
+    "doc"
+   ],
+   "hard_ref": false,
+   "pin_board": true,
+   "pin_table": true,
+   "rename": "基线漂移-须重锚",
+   "route": "基线漂移-须重锚",
+   "truth_faces": [
+    "board",
+    "bom",
+    "table"
+   ]
+  },
   "SW/tools/check_sw_zero_copper_grade_consistency.py": {
    "a": 0,
    "b": 0,
@@ -885,33 +1004,9 @@
    "rename": "不受影响",
    "route": "不受影响",
    "truth_faces": []
-  },
-  "SW/tools/check_sw_silent_skip_guard.py": {
-   "a": 0,
-   "b": 0,
-   "doc": "随真相页/台账改即漂",
-   "doc_only": false,
-   "drift_src": "无",
-   "faces": [
-    "board",
-    "bom",
-    "doc",
-    "ledger",
-    "table"
-   ],
-   "hard_ref": false,
-   "pin_board": true,
-   "pin_table": true,
-   "rename": "不受影响",
-   "route": "基线漂移-须重锚",
-   "truth_faces": [
-    "board",
-    "bom",
-    "table"
-   ]
   }
  },
- "registry_sha256": "fa0a902f96e1474740a1dda154a0b6886f2a8cd0123a3ebdb6879a9aad47caf3",
+ "registry_sha256": "4cb42d43b381d15ad40f4ed5961f8165e9c610af606b8c3a6d245356a0585b42",
  "table_baseline_md5": {
   "HW/BOM_v1.csv": "5b9993992405904a60ac96a020b375d8",
   "HW/netlist_v1.csv": "6aee500e60ba0732f83a9cf557ba90ab",
@@ -961,3 +1056,82 @@
 ---
 
 ★**本页到此为止 · 机器块在上面 · 本单零写板 · 零落表 · 零改既有闸判据 · 零改既有页正文 · 零挂链 · 零外发 · 不代拍 · 不自签** ★
+
+---
+
+## ★§8 · 增量段 (★2026-11-30 · ISS-411 cont3 · 盘上闸 33 → 37 道 · ★追加式: §0~§7 一行未删一行未改★) ★
+
+★**为什么要有这一段**: §3 表 (a) 是 **2026-11-25 03:35 建册日**的 **32 行**快照 (31 既有 + 本闸) ⇒ 而 **11-25 06:42 ~ 11-30 01:10** 之间盘上又落地了 **5 道** SW 闸 (ISS-416 / ISS-419 / ISS-422 / ISS-424 / ISS-427 五单各交一道) ⇒ ★**§3 的逐条清单已不覆盖全盘 37 道** ⇒ 本段把增量补齐 ★
+
+★**口径关系 (★不许误读成「题面错了」★)**: ★**§1.1 的「31 道 / 8 道硬编 / 10 道无真源依赖」是【建册日口径】, 仍逐字成立** (那 31 道一道没少一道没多) ★ · ★**本段只【追加】建册日之后新增的 5 道** ⇒ 全盘现在是 **37 道 / 9 道硬编 / 10 道无真源依赖 / 链内 6 道 / 链上命门 2 条** ★
+
+★**本段的硬结论 (★本段唯一要 main 看的一句★)**: ★**硬编位号闸道数 8 → 9** ★ ⇒ ★**第 9 道硬编闸 = `check_sw_rename_detect_repair.py` (ISS-422 交)·它在【链外】⇒ 它在改名那天失效时【链上没有任何人看得见】** ★ ⇒ ★**它硬编的是【板上真位号】(★不是夹具合成 token★) ⇒ 改名那天它的夹具前提直接过期** ★
+
+### ★§8.1 · 增量时间线 (★本机实读 mtime·不抄任何 agent 报告★) ★
+
+| # | 闸 | 落地时刻 (mtime) | 来源单 | 登记册 | §3 表 (a) |
+|---|---|---|---|---|---|
+| Δ1 | `check_sw_silent_skip_guard.py` | 2026-11-25 06:42 | ISS-416 | ★已登记 (ISS-416 自加) ★ | ★**无此行** ★ |
+| Δ2 | `check_sw_rename_detect_coverage.py` | 2026-11-25 08:44 | ISS-419 | ★**漏登记** ★ | ★**无此行** ★ |
+| Δ3 | `check_sw_rename_detect_repair.py` | 2026-11-29 21:45 | ISS-422 | ★**漏登记** ★ | ★**无此行** ★ |
+| Δ4 | `check_sw_unc45_fw_usage.py` | 2026-11-30 00:05 | ISS-424 | ★**漏登记** ★ | ★**无此行** ★ |
+| Δ5 | `check_sw_unc45_unjudgeable_closure.py` | 2026-11-30 01:10 | ISS-427 | ★**漏登记** ★ | ★**无此行** ★ |
+
+★**「漏登记」不是本单判据坏了**: 是 ★**登记册在别单落地时没有跟着长** ★ ⇒ ★**闸的 T1 当场红并逐个点名 (这正是 T1 存在的意义)** ★ ⇒ ★**本段把它们补齐 = 把登记册拉回与盘面一致** ★
+
+### ★§8.2 · 表 (a-Δ) · 增量 5 道 × 输入面 × 硬编位号 × 三面判定 逐条 ★
+
+| # | 闸 | 链 | 硬编 (A/B) | 输入面 | 钉基线 | 改名面判定 | 布线面判定 | ★**逐条判断依据** ★ |
+|---|---|---|---|---|---|---|---|---|
+| Δ1 | `check_sw_silent_skip_guard.py` | 链外 | 0 / 0 | 板面 · 脚表/网表 · BOM · 文档 · 台账 | 板 + 三表 | ★**基线漂移-须重锚** ★ | ★**基线漂移-须重锚** ★ | ★**基线漂移-须重锚** ★: 它把板 md5 (源码 79 行) + 三表 md5 (源码 84~86 行) 全钉死 ⇒ ★**那一趟板改表改 ⇒ 四件全漂 ⇒ 判绿变判红 (★误判阻塞★)** ★ · ★**文档面会漂**: 它判的是【三道闸的 skip 文案表】⇒ 真相页一改就漂 ★ · ★**链外 ⇒ 它的红没人看见** ★ |
+| Δ2 | `check_sw_rename_detect_coverage.py` | 链外 | 0 / 0 | 板面 · 脚表/网表 · BOM · 文档 · 台账 | — | ★**基线漂移-须重锚** ★ | ★**不受影响** ★ | ★**基线漂移-须重锚** ★: ★**它把【源闸】`check_sw_ref_reachability.py` 的 md5 钉死 (源码 95 行)** ⇒ ★**板那一趟若按 ISS-422 的结论去收窄源闸的网名读取列 ⇒ 源闸 md5 变 ⇒ 它当场转红 (★误判阻塞★)** ★ · ★**布线面 = 不受影响** ★: 它只读板上的**位号 ref** (源码 211 行·★不解析铜★) ⇒ 布线 45→0 不改位号 ⇒ 它的读数不变 ★ · ★**文档面会漂**: 它的重建口径 = 扫 SW 侧文档 (源码 214 行) ⇒ 真相页一改就漂 ★ |
+| Δ3 | `check_sw_rename_detect_repair.py` | 链外 | ★**1 / 3** ★ | 板面 · 脚表/网表 · BOM · 台账 | 板 + 三表 | ★**判绿变判红** ★ | ★**基线漂移-须重锚** ★ | ★★**判绿变判红 (★误判阻塞·增量里最硬的一条★)**★★: ①它硬编了 **1 个位号字面量** —— ★**板上真位号** (★源码 762 行的一对改名对: 旧名 `R_CC1` → 它的改名形·★那个形状今天还不在板上·刻意不写出来·写出来链上闸会多计一条 MISSING★) ⇒ ★**那一趟改名一落地, 它的夹具前提当场过期 ⇒ 误伤计量的读数直接变** ★; ②它把板 md5/size (源码 88 行) + 三表 md5 (源码 96~98 行) 全钉死 ⇒ ★**那一趟四件全变 ⇒ 它的零写板自证 (源码 553 行) 必红** ★ ⇒ ★**红了到底是【真缺陷】还是【基线该重锚】, 分不清** ★ · ★**布线面 = 基线漂移-须重锚** ★ (板三证必漂) ★ · ★**链外 ⇒ 它的红没人看见** ★ |
+| Δ4 | `check_sw_unc45_fw_usage.py` | 链外 | 0 / 0 | 板面 · 文档 | — | ★**不受影响** ★ | ★**不受影响** ★ | ★**不受影响** ★: 它不硬编任何位号字面量 (★口径A 实读 0★) ⇒ 判据 = 45 条清单 (自己的真相页) + 固件扫描 (★网名/词干三跑★) ⇒ ★**位号改名不改网名 ⇒ 打不到它** ★ · ★**布线面 = 不受影响** ★: 它对板只算 md5/size/mtime 做零写板自证 (源码 474~486 行·★不钉基线·不解析板内容★) ⇒ ★**板改它不红** ★ · ★**文档面会漂**: 45 条清单在自己的真相页里 ⇒ 真相页一改它就漂 ★ |
+| Δ5 | `check_sw_unc45_unjudgeable_closure.py` | 链外 | 0 / 0 | 板面 · 脚表/网表 · BOM · 文档 | 板 + 三表 | ★**基线漂移-须重锚** ★ | ★**基线漂移-须重锚** ★ | ★**基线漂移-须重锚** ★: 三表 md5 全钉死 (源码 109~113 行) ⇒ ★**那一趟必漂 ⇒ 判绿变判红 (★误判阻塞★)** ★ · ★**它还把 ISS-424 那份真相页的 md5 钉死 (源码 114 行) ⇒ 上游真相页一改它就红 ⇒ ★改一页连着红两页** ★ · ★**布线面 = 基线漂移-须重锚** ★: 板 md5/size/mtime 全钉 (源码 104~108 行) ⇒ 那一趟必漂 ⇒ 转红 ★ · ★**链外 ⇒ 它的红没人看见** ★ |
+
+★**增量 5 道的三分类归属 (★按题面口径·★三分类 = 判绿变判红 / 判红变判绿 / 静默跳过★)**: ★**判绿变判红 = 4 道** (Δ1 Δ2 Δ3 Δ5) ★ · ★**判红变判绿 = 0 道** ★ · ★**静默跳过 = 0 道** ★ · ★**不受影响 = 1 道** (Δ4) ★ ⇒ ★**增量全是【误判阻塞】类, 没有一道是【误判放行】/【静默跳过】⇒ 后果等级低于 §5 表 (c) 里那几道放行级闸 ⇒ main 排序时增量闸排在 §5 表 (c) 之后** ★ · ★**但「链外」这四个字是另一层风险**: ★**Δ1 Δ2 Δ3 Δ5 四道都在链外 ⇒ 它们转红了链上也没有人跑 ⇒ 【链外静默风险】** ★
+
+### ★§8.3 · 表 (b-Δ) · 「布线面」要重锚的闸 (★增量逐道: 基线钉在哪 / 那一趟后会不会变 / 变了对判据意味着什么★) ★
+
+| 闸 | 基线钉在哪 | 那一趟后会不会变 | 变了对判据意味着什么 |
+|---|---|---|---|
+| `check_sw_rename_detect_repair.py` | 板 md5 + size (源码 88 行) + 三表 md5 (源码 96~98 行) | ★**会** (板改 + 表改) | ★**它的 T6 零写板自证从「板没被动」翻成「板被动了」⇒ 判红 ⇒ ★真缺陷与基线漂移分不清★** |
+| `check_sw_unc45_unjudgeable_closure.py` | 板 md5/size/mtime (源码 104~108 行) + 三表 md5 (源码 109~113 行) + ISS-424 真相页 md5 (源码 114 行) | ★**会** | ★**同上; 且上游页 md5 一变它就红 ⇒ 改上游页必须与它同批改★** |
+| `check_sw_silent_skip_guard.py` | 板 md5 (源码 79 行) + 三表 md5 (源码 84~86 行) | ★**会** | ★**同上 (ISS-416 自带的登记, 本段只补表行)★** |
+
+★**增量里【不需要】重锚布线的 2 道 (★依据逐条★)**: ★**`check_sw_rename_detect_coverage.py`** —— 它对板只取位号 ref 不解析铜 ⇒ 布线不动它的读数; 但它钉了**源闸** md5 ⇒ ★**它的重锚点在【源闸】不在【板】** ★ · ★**`check_sw_unc45_fw_usage.py`** —— 它对板只算 md5/size/mtime 做零写板自证且**不钉基线** ⇒ 板改它不红 ★
+
+### ★§8.4 · 表 (c-Δ) · 「那一趟之前必须先改 / 先重锚的闸」 (★增量·按后果排★) ★
+
+| 序 | 闸 | 后果类 | 为什么排这个位置 (★依据★) |
+|---|---|---|---|
+| 1 | `check_sw_rename_detect_repair.py` | ★**误判阻塞** ★ | ★**硬编真位号 + 板与三表四件指纹全钉 ⇒ 那一趟它必转红 ⇒ 若不先重锚, main 会把「基线该重锚」误读成「SW 侧出了真缺陷」★** · ★**而且它是第 9 道硬编闸 ⇒ 硬编面从 8 涨到 9 这件事本身就是本单要报的账★** |
+| 2 | `check_sw_unc45_unjudgeable_closure.py` | ★**误判阻塞** ★ | ★**三表 + 板三证 + 上游真相页 md5 三重钉死 ⇒ 同上; 且改上游页连着红两页 ⇒ 重锚次序必须排在「先改上游页」之前算★** |
+| 3 | `check_sw_silent_skip_guard.py` | ★**误判阻塞** ★ | ★**板与三表全钉 ⇒ 同上 (ISS-416 自带的登记, 本段只补表行)★** |
+| 4 | `check_sw_rename_detect_coverage.py` | ★**误判阻塞** ★ | ★**它钉死源闸 md5 ⇒ 那一趟只要动源闸 (ISS-422 正在量化「收窄网名读取列」这件事) 它就红 ⇒ 它属于【动源闸之前必须先重锚它】★** |
+
+★**排序说明 (★一条不代拍★)**: ★**上面 4 条的先后是【按后果类 + 连带面宽窄】排的, 不是 main 的最终次序** ★ ⇒ ★**「哪几道要改 / 怎么改 / 挂不挂链 / 排在第几」全是 main 的地界, 本单只出账** ★ ⇒ ★**机器块 `decision_taken_here` 仍是 `not_decided_here`** ★
+
+### ★§8.5 · 登记册与闸内常量 · 前后两组数字 (★追加式补·不推倒重写★) ★
+
+| 项 | 补前 (2026-11-30 04:05 开工时) | 补后 (2026-11-30 cont3 写盘后) |
+|---|---|---|
+| 登记册条数 | 33 | ★**37** ★ |
+| 登记册摘要 `registry_sha256` | `fa0a902f96e1474740a1dda154a0b6886f2a8cd0123a3ebdb6879a9aad47caf3` | ★**`4cb42d43b381d15ad40f4ed5961f8165e9c610af606b8c3a6d245356a0585b42`** ★ |
+| `hard_ref_gate_count` | 8 | ★**9** ★ |
+| `gate_total_on_disk` | 33 | 37 |
+| `gate_total_pre_existing` | 32 | 36 |
+| `board_face_gate_count` | 19 | 23 |
+| `pinned_baseline_gate_count` | 13 | 15 |
+| `rename_face_affected_count` | 18 | 21 |
+| `route_face_affected_count` | 12 | 14 |
+| `doc_only_gate_count` | 10 | 10 (不变) |
+| `chain_gate_count` / `combo_chain_hard_ref_count` | 6 / 2 | 6 / 2 (不变) |
+| 闸内 `FROZEN_REGISTRY_SHA256` | `fa0a902f…` | ★**`4cb42d43…`** ★ |
+| 闸内 `HARD_REF_GATE_COUNT` | 8 | ★**9** ★ |
+
+★**为什么 `HARD_REF_GATE_COUNT` 必须 8 → 9**: ★**新增的 `check_sw_rename_detect_repair.py` 硬编了 1 个位号字面量** (★源码 762 行的一对改名对·旧名是板上真位号★) ⇒ 口径A 实读命中闸道数 8 → 9 ⇒ ★**这个数是【登记值】不是【判据值】⇒ 改它不等于放宽判据; 地板线 (v2 ≥ 50 / v1 ≥ 50 / sync ≥ 15) 一个字没动, 判据一条没动** ★
+
+★**补前/补后的文件指纹**: ★**见交卷页 §B7 (★最终值以那里为准·★本段自己写完会再涨字节★)** ★
+
+★**本段写完后本单闸的实测读数**: ★**裸跑 rc=1 (★判据结果 8/9 通过·唯一 FAIL = T4 命门·★红的是现状不是闸故障★)** ★ · ★**`--selftest` rc=0 · 反向用例 15/15 通过 · 末行逐字 `ALL TESTS PASS`** ★ · ★**零挂链 (★`state/gate_check.py` 里本闸名出现 0 次★)** ★

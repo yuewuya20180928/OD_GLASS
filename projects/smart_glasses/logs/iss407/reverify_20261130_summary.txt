@@ -1,0 +1,53 @@
+==============================================================================
+ISS-407 · 复跑结论 (2026-11-30 04:0x · gateway reload 后续跑 · mech-lead)
+==============================================================================
+
+【一句话】
+本单 (ISS-407) 的 5 件交付物早在 2026-11-25 02:2x~02:3x 已全部落地, main 于
+2026-11-25 02:5x 独立复核签收 (台账 status=verified · fix_ref 逐字在案)。
+本次是 gateway reload 后的续跑 ⇒ 本次【没有重做任何一页】, 只做【复跑自证】:
+把 brief §2.2 的 7 条必跑命令 + §2.3 的每一条边界重新实跑一遍, 逐条对拍基线。
+
+【复跑结论表】
+| 项 | 期望 | 实跑读数 | 判定 |
+|---|---|---|---|
+| state/check_brief_commands.py | rc=0 | rc=0 | ✅ |
+| MECH/check_verdict_premise_dependency.py (裸跑) | rc=1 (红的是现状) | rc=1 · 4 条红 (PQ13/PQ14/PQ15/PQ16 无真值读取点) | ✅ |
+| MECH/check_verdict_premise_dependency.py --selftest | rc=0 · 末行 ALL TESTS PASS | rc=0 · 末行 ALL TESTS PASS · 正向 2 · 反向 12 | ✅ |
+| MECH/check_mech_gate_hook_coverage.py (ISS-405) | 读数不被本单弄红 | rc=1 · 8/10 (红 M1 + M2) | ⚠ 见下 |
+| MECH/check_pad_size_coupling_closed.py (ISS-403) | 读数不被本单弄红 | rc=0 · 8/8 通过 | ✅ |
+| state/merge.py | rc=0 | rc=0 · STATE.yaml 已刷新 | ✅ |
+| state/gate_check.py | rc=0 · Q1 18/18 | rc=0 · Q1 18/18 · Q7 钉板闸 10/10 | ✅ |
+
+【关于 ISS-405 那道闸现在的 8/10 —— 读数差异归因 (★不甩锅, 逐条查清★)】
+· ISS-407 落地那一刻的读数: 9/10, 只有 M2 红 (交卷页 B7.0 逐条记着)。
+· 现在: 8/10, M1 + M2 红。M1 = 「盘上未登记的闸 9 道」, 逐字点名:
+  check_verdict_premise_dependency.py (★本单★) + check_gate_failclosed_and_libpath.py
+  + check_live_read_capability_closed.py + check_optionc_c1_widen_feasibility.py
+  + check_optionc_c2_layer_cost.py + check_optionc_c3_som_shift_struct_cost.py
+  + check_premise_0data_closure.py + check_premise_landing_gate.py
+  + check_premise_tier_decision.py
+  ⇒ 9 道里【只有 1 道是本单造的】, 其余 8 道是 ISS-410/413/418/421/423/426/429
+    等兄弟单在 2026-11-25 02:5x 之后陆续造的新闸 ⇒ M1 的红点扩大【不是本单造成的】,
+    是「盘上新增闸 ⇒ roster 必须同步登记」这条机制在多单并发下集体欠账。
+· M2 的 10 道必挂闸名单与 ISS-407 交卷时【逐字相同】⇒ 本单没有动到它。
+· 本单【无权】去登记: roster 住在 ISS-405 已签收真相页 `MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md`
+  里 ⇒ 改它 = 改既有页正文 (纪律 ⑦ 禁止) ⇒ 现成的那一行已交给 main (见交卷页 B5-⑥)。
+
+【边界复跑 (逐条·全绿·明细见 reverify_20261130_boundary.txt)】
+零写板 (md5+mtime+size 三项逐字同) · 零落表 (网表/脚表/BOM md5 逐字同) ·
+零改既有页正文 (6 张页 md5 逐字同) · 零改既有闸判据 (判决链 9 道 + ISS-403/405 闸 md5 同) ·
+零外发 (outbox 22 件 · 闸口径树摘要 7c5f45e9… 同) · 零挂链 (grep -c = 0) ·
+不自签 (issue_log.yaml 本次一个字没写) · 不代拍 (decision_taken_here = not_decided_here) ·
+零碰 HW/ · 沙盒只落项目盘 tmp/iss407/。
+
+【自指悖论 (★未解决, 仍是 main 的地界★)】
+`MECH/check_verdict_premise_dependency.py` 自己零挂链 ⇒ 台账里「本闸自身」这一行
+已写成 `待 main 挂链` (state/fragments/mech.yaml 命中 5 处) ⇒ 交 main 裁决, 本单不自己解决。
+
+【本次复跑只写了这 3 个文件 (★全在 logs/iss407/ · 全在 tmp/iss407/ · 全是留证★)】
+logs/iss407/reverify_20261130_boundary.txt · logs/iss407/reverify_20261130_cmds1.txt ·
+logs/iss407/reverify_20261130_cmds2.txt · logs/iss407/reverify_20261130_cmds3.txt ·
+logs/iss407/reverify_20261130_summary.txt · tmp/iss407/reverify_20261130_cmds{1,2,3}.txt
+⇒ 【零改交付物正文】(真相页 / 新闸 / 交卷页 / 分片 一个字节没动 —— 它们已被 main 签收)
+⇒ 【零改任何既有闸判据】· 【零改任何既有页正文】· 【零写板】· 【零落表】· 【零挂链】· 【零外发】

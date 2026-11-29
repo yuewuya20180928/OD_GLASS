@@ -1,0 +1,92 @@
+=== ISS-410 cont2 · 【最终态】复跑 (★全部追加动作完成之后★) · 2026-11-30 04:2x ===
+--- 追加完成后三件 + 分片指纹 ---
+0e2ca2d04e6c67f4a39482f8522a244b  MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md
+061863a400a16295049c92b173a04324  MECH/check_premise_tier_decision.py
+20c6489cbe7089583a39bb27e711db73  HANDOFF/2026-11-25_mech-lead_ISS410_前提量选档决策表与闸.md
+674bca70ce3cf15d5ba39d8dd4552cef  state/fragments/mech.yaml
+
+$ python3 MECH/check_premise_tier_decision.py   (裸跑)
+RC=1
+==============================================================================
+ISS-410 · MECH · 焊盘前提量选档 ⇒ 下游作废传播 · 机器闸
+真相页: MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md
+==============================================================================
+
+── 四来源实读 (T1) ─────────────────────────────────────────────
+  SRC_BOM          记没记=False 记的档=None         命中=-
+  SRC_WORKPACKET   记没记=False 记的档=None         命中=-
+  SRC_TRUTH_PAGE   记没记=True  记的档=P1000        命中={'P1000': ['1.000', '1.000', '1.000']}
+  SRC_BOARD_FACE   记没记=False 记的档=None         命中=-
+  板面实读: {"J_DEBUG": {"pad_count": 4, "tht_pad_count": 0, "pad_size_mm": [0.275, 0.9], "has_drill": false, "copper_x_mm": 1.775, "copper_y_mm": 0.9}, "J_UART": {"pad_count": 2, "tht_pad_count": 0, "pad_size_mm": [0.275, 0.9], "has_drill": false, "copper_x_mm": 0.775, "copper_y_mm": 0.9}}
+  板面判定: 板面 J_DEBUG 是 SMD 占位 land (焊盘 0.2750×0.9000 · 无钻孔) ⇒ 没有 THT 焊盘 ⇒ 四档哪一档都不是
+
+── 盲闸登记 + 漂移 (T4) ───────────────────────────────────────
+  MECH/check_debug_seat_3d_fit.py              BLIND(hardcoded-pad-value)   rc=0 md5=a64fd53091c1
+  MECH/check_debug_seat_rework_spec.py         BLIND(hardcoded-pad-value)   rc=0 md5=b86c561098d8
+  MECH/check_fts_seat_body_geometry.py         BLIND(no-lib-read)           rc=0 md5=5d17b5e23afa
+  MECH/check_connector_clearance_caliber.py    BLIND(hardcoded-pad-value)   rc=1 md5=7ade27949541
+  MECH/check_fts_vs_generic_courtyard_delta.py BLIND(no-lib-read)           rc=0 md5=7839434d7e69
+  MECH/check_jdebug_1p27_clearance.py          SENSITIVE(lib-read)          rc=0 md5=3bbd512a94a6
+  MECH/check_juart_1p27_clearance.py           SENSITIVE(lib-read)          rc=0 md5=bf3a434cd122
+
+── 边界自证 (T6/T7) ───────────────────────────────────────────
+  零挂链 grep 命中 = 0 (必须 0)
+  outbox 树摘要 = 7c5f45e922447340349a224cf05a9807 (22 件) · 基线 = 7c5f45e922447340349a224cf05a9807
+  decision_taken_here = 'not_decided_here'
+  板指纹 跑前 = 611b869e13518c3c023fb178f91a0075 / 2026-11-06 07:07:17.362193413
+  板指纹 跑后 = 611b869e13518c3c023fb178f91a0075 / 2026-11-06 07:07:17.362193413
+  板指纹 基线 = 611b869e13518c3c023fb178f91a0075 / 2026-11-06 07:07:17.362193413
+
+------------------------------------------------------------------------------
+RESULT: FAIL (5 条判据不通过)
+  [FAIL] T1 来源 SRC_BOM 【没记】前提量这一格 (⇒ 四个来源之间没有可比对的记录)
+  [FAIL] T1 来源 SRC_WORKPACKET 【没记】前提量这一格 (⇒ 四个来源之间没有可比对的记录)
+  [FAIL] T1 来源 SRC_BOARD_FACE 【没记】前提量这一格 (⇒ 四个来源之间没有可比对的记录)
+  [FAIL] T1 只有 1/4 个来源真记着这一格 (⇒ 「现在盘上是哪一档」无人能答)
+  [FAIL] T2 板面实读判定不出当前档位: 板面 J_DEBUG 是 SMD 占位 land (焊盘 0.2750×0.9000 · 无钻孔) ⇒ 没有 THT 焊盘 ⇒ 四档哪一档都不是
+------------------------------------------------------------------------------
+★★ 红的是【现状】, 不是闸故障 ★★
+现状: ① T1 四来源不一致 (BOM / 作业包 / 板面 都没记这一格, 只有真相页记 P1000) ② T2 板面是 SMD 占位 ⇒ 判定不出当前档位 ③ 档位至今没拍板
+
+$ python3 MECH/check_premise_tier_decision.py --selftest
+RC=0
+==============================================================================
+ISS-410 · check_premise_tier_decision · selftest
+  [PASS] POS-01 合成世界全绿 (T1/T2/T3/T3b/T4/T5/T6/T7)
+  [PASS] NEG-01 T1 有一个来源没记这一格 ⇒ 红
+  [PASS] NEG-02 T1 四来源档位不一致 ⇒ 红
+  [PASS] NEG-03 T1 真相页登记漂移 ⇒ 红
+  [PASS] NEG-04 T2 板面判定不出档位 ⇒ 红
+  [PASS] NEG-05 T2 档位不在四档里 ⇒ 红
+  [PASS] NEG-06 T3 清单少一个判决链数 ⇒ 红
+  [PASS] NEG-07 T3 清单里有依赖图找不到的节点 ⇒ 红
+  [PASS] NEG-08 T3b 抄错一个数 ⇒ 红
+  [PASS] NEG-09 T3b 与 ISS-403 登记值不符 ⇒ 红
+  [PASS] NEG-10 T4 stdout md5 漂移 ⇒ 红
+  [PASS] NEG-11 T4 静态分类从盲变不盲 ⇒ 红
+  [PASS] NEG-12 T4 登记册缺一道闸 ⇒ 红
+  [PASS] NEG-13 T5 依赖图页读不到 ⇒ 红
+  [PASS] NEG-14 T5 BOM 读不到 ⇒ 红
+  [PASS] NEG-15 T6 挂链数≠0 ⇒ 红
+  [PASS] NEG-16 T6 outbox 动了 ⇒ 红
+  [PASS] NEG-17 T6 代拍了 ⇒ 红
+  [PASS] NEG-18 T7 板指纹在跑动期间变了 ⇒ 红
+  [PASS] NEG-19 T7 板指纹与基线不符 ⇒ 红
+------------------------------------------------------------------------------
+正向 1 条 · 反向 19 条
+ALL TESTS PASS
+
+$ python3 state/merge.py
+RC=0
+✅ STATE.yaml 已刷新 (2026-11-30T04:19:13+08:00)
+   产出 979 | 阻塞 43 (高危 33) | 未闭合需求 506 | 冲突 0 | 健康度 red
+
+$ python3 state/gate_check.py
+RC=0
+【Q1 交付齐备率】 18/18 个必填验收块齐全
+【Q2 证据分级率】 3/3 个总工的交付做了证据分级
+【Q6 硬件真源闸】 HW pinout 真源闸: ✅ 通过 (rc=0)
+【Q7 钉板 md5 闸链】 10/10 道绿 (★9 道全部 fail-closed 挂在门禁链里★)
+--- 追加完成后板三证 ---
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+size=4940213 mtime=2026-11-06 07:07:17.362193413 +0800

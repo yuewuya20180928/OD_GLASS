@@ -2551,6 +2551,49 @@ artifacts:
   summary: ISS-420 臂的最终板 (边际净距修复后, 由 /tmp/_clrfix_iss420_official_anchor_final.kicad_pcb 只读拷回项目盘, md5
     03f4c002cea63bf4f9b38e28a6e43ad1 一字节未改); 配套 .kicad_pcb.drc.json (DRC 1 / unc 29) 与 .kicad_pro (臂自己的项目设置,
     不补拷则 DRC 会读出假数 214)
+- path: HW/PCB/BOARD_ONEPASS_SOM_AREA_OVERLAP_AUDIT.md
+  kind: audit
+  summary: 'ISS-430 真相页: §0 一句话 / §1 实读证据(板面坐标+铜面+真源框, 带行号锚) / §2 三修法代价对照 / §3 落进「板那一趟」要改哪几件产物 / §4 给
+    main 的问句 / §5 证据分级与复现命令 + cal:ISS430_FACTS 机器块'
+- path: HW/check_som_area_overlap.py
+  kind: gate
+  summary: 'ISS-430 新闸 (C1~C8, 机器可判, 只读, fail-closed, 零挂链): C1 真源+第二真源交叉 / C2 焊盘带实测 / C3 三口径重叠量 / C4 真铜净空
+    / C5 同层异网铜净空 / C6 根因复现 / C7 板面铜冲突 / C8 改真源框对板面的效果 + --selftest 11 条反向用例 (ALL TESTS PASS)'
+- path: HANDOFF/2026-11-30_hw-lead_ISS430_SOM_AREA_TP_CSI焊盘带重叠审计.md
+  kind: handoff
+  summary: 'ISS-430 交卷页 (B0~B6): 结论 / 自评 / 证据 / 接口取值 / 未决 / 复现'
+- path: logs/iss417_rerun_20261130/
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: 'ISS-417 2026-11-30 复核留证 (网关重载后重跑): 01_brief_commands(rc=0) / 02_gate_bare(rc=1) / 03_gate_selftest(rc=0·21
+    项 ALL TESTS PASS) / 04_compare_arm_selftest(rc=0) / 05_gate_live_help(rc=2) / 06_merge(rc=0) / 07_gate_check(rc=0·Q1
+    18/18) / 08_gate_run.json(8 个配方逐条判定)'
+- path: logs/iss420/29_nameplate_verdict_recheck.txt
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 名单制闸 2026-11-30 复核判决 (REJECT · DRC 1 · unc 29 · 退铜 1 · 死腿 0 · 孤岛变多 7) 本机实跑留证
+- path: logs/iss420/36_iss420_gate_bare_after_thirdparty_edit.txt
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: '新闸裸跑 (第三方改闸后) 判决留证: rc=1 · T4 FAIL · T1/T2/T3/T5/T6/T7 PASS'
+- path: logs/iss420/35_iss420_gate_selftest_after_thirdparty_edit.txt
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 新闸 --selftest (第三方改闸后) rc=0 末行 ALL TESTS PASS
+- path: logs/iss420/34_iss417_gate_selftest_after_thirdparty_edit.txt
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-417 闸 --selftest (新指纹 0fb25e1a) rc=0 末行 ALL TESTS PASS
+- path: logs/iss420/28_nameplate_selftest_recheck.txt
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 名单制闸 --self-test 复核 rc=0 末行 ALL TESTS PASS
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5249,6 +5292,12 @@ needs_from:
   since: '2026-11-25'
   item: '★ISS-417 问句5: 官方板自带的 R_SEL_D3_P 现读在 (78.90, 9.50), 而 LAYOUT_FIX_SPEC.md:183 方案 A 要它去 (122.30,
     5.50) ⇒ 这次动板要不要一起搬? (本单不代拍)'
+- key: iss417_q1b_clean_recipe
+  to: main
+  since: '2026-11-30'
+  item: '★ISS-417 问句1b (2026-11-30 复核): 盘上 8 个配方里, 配方 #3 (state/iss420_s8_official_anchor_arm.sh · ISS-420
+    官方锚点臂 · 2026-11-29 新增) 阻塞冲突 = 0, 20 个 lane 端子 x 全部 >= 75.70 ⇒ 盘上已有 1 组几何上合法的 lane 钉位; 闸裸跑仍 rc=1 (其余
+    7 个配方仍红) ⇒ 这组钉位用不用 / 什么时候用 / 要不要连 ISS-420 的 unc 层结论一起收, 谁拍? (本单不代拍; 判据一字未改, 变的是盘)'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -9473,8 +9522,8 @@ interface_claims:
   note: ★[实测] 本次按『任一端点落入区域即计入, 长度算整段』口径重算, 与 HW/PCB/LAYOUT_FIX_SPEC.md:132-137 的表逐格逐字相同 (换『段中点』口径则变 1.45x/4.95x/4.89x)
     ⇒ 口径已对齐★
 - key: iss417_prescreen_gate_path
-  value: HW/check_s8_arm_geometry_prescreen.py (md5 c2c38f7339d63c26178cfd6fca729f92 · 45744 B)
-  note: ★[实测] 新闸落盘路径 + 指纹; 与交卷页 B2-1 / B2A-3 是同一份★
+  value: HW/check_s8_arm_geometry_prescreen.py (md5 710b7b68a25aeaf4bf9b6aba9d8078dc · 46240 B)
+  note: '★[实测] 新闸落盘路径 + 指纹; 与交卷页 B2-1 / B2A-3 是同一份★ (★2026-11-30 刷新: 末行汇总句改成数据驱动, 判据零改动·见 iss417_gate_summary_line_fix_20261130★)'
   ref: HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md
 - key: iss417_prescreen_gate_bare_rc
   value: '1'
@@ -9577,6 +9626,97 @@ interface_claims:
   note: '★[实测] 本单已只读补拷 final_chain.kicad_pro (9969 B) 到 tmp/iss420/chain/ 与 tmp/iss420/clrfix/ ⇒ 项目盘 DRC
     现在可复现 (15 / 1, 与臂日志逐字一致); ★含义: 这条臂的板只在臂自己那套项目设置下才是 15/1 条 DRC, 一旦按官方板项目设置上位, DRC 会炸 214 条'
   ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B9-C / §B9-J
+- key: iss425_c3_som_shift_board_geometry_verdict
+  value: '方案 C3 (SoM 承载区整体下移 Δy) 在【板面几何 / 布线可行域】侧【不成立】: 候选 6 档 (Δy=0/2/4/6/8/10mm) × 2 轴 (甲 B160x100 /
+    乙 F30A) = 12 格, 全部 NOT_ESTABLISHED, 【无一个窗口】。轴甲断点: Δy=0 起 G3 顶部通道净空只有 1.560mm (< 3.50 需求, 差 1.940mm)
+    + G9 扇出口袋只有 2.380mm 且不随 Δy 变 (整座平移) + G5 lane 交叉数恒为 8 (只跟 x 序有关, y 平移改不了); Δy≥2 起新增 G2b 庭院重叠 (J_SOM_P2
+    × TP_CSI_D0_P/N); Δy≥4 起新增 G2 真铜重叠 (Δy=4: 27 处 / 9 对器件; Δy=6 规格页原档: 21 处全砸在 J_SOM_P4 × CONN_LIGHT
+    上, 而 CONN_LIGHT 正是 7 条高速长腿的终点连接器 ⇒ C3 亲手把要救的腿的落脚点埋掉); Δy≥8 起 G6 CSI 逃逸窗转负 (-0.36mm)。轴乙: J_SOM 承载区
+    53.80×46.78 装不进 60×30 (X 外溢 8.90 / Y 外溢 24.39, 与 ISS-423 同源), 每加 1mm Δy 再加 1mm ⇒ 方向本来就错。★关键数: 规格页
+    §方案C 的『板顶条带 3.56→~9mm』与板面实测不一致 —— 3.56 是 DSI_D0_CK_N_SRC 一条已布通腿的铜迹包络 (y 5.600..9.160), 不是几何净空; 真几何净空
+    = 1.560mm (R_SEL_* 主排焊盘下沿 6.050 → J_SOM_P3 上排焊盘上沿 7.610), Δy=6 时 7.560mm; 且 3.560 + 6 = 9.560 ≠ 9。⇒
+    C3 加宽的那条通道 10 条 SRC 腿走不到 (它们走 J_SOM_P3 两排之间 2.380mm 的口袋), C3 没碰的那条 (口袋 + 8 处交叉 + J_SOM_P1/P2/P4 三座实体)
+    才是瓶颈 ⇒ C3 卖点本身不成立。⇒ 建议: C3 按原文档 (SoM 下移) 否掉; 若保留为派生候选, 档位改 0/2 且把『TP_CSI_D0_P/N 让位』写成前置条件; 真要加宽 10
+    轨道窗口, 该动的是 J_SOM_P3 两排焊盘间距(改封装) 而不是板形。'
+  note: '★[实测] 本条全部数字来自本机板面现读 + 既有闸只读复用 (零布线臂产物): 板三证 md5 611b869e13518c3c023fb178f91a0075 / size 4940213
+    / mtime 2026-11-06 07:07:17.362193413; SOM_AREA (8.0,6.0,68.0,50.0) AST 现读 state/gen_pcb_netlist_board.py:97;
+    8 铜层 (F.Cu+In1..In6.Cu+B.Cu) 板面实测; 4 座 × 100 焊盘 = 400 脚 (有网名 52 脚, 与 netlist_v1_pins.csv 的 52 行逐行一致),
+    400 脚全部随 Δy 位移, 落进新禁布区的脚数逐档 0/0/27/21/53/21; 23 条高速腿逐条账 (22 个网名) 来自 state/official_18092_unc.drc.json
+    (45 条 unconnected 里 DSI_/CSI_ 前缀 23 条), 其中 9 条端点在 SoM 座上, 跨 SoM 承载区的腿 19→23 (Δy=0→6), 跨 4 座真铜实体的腿
+    14→23; 阈值 3.50 / 73.45 / 交叉目标 0 全部从既有真相页机器块现读 (零重抄); lane 交叉数只读复用 HW/check_s8_official_anchor_rehearsal.py
+    的 lane_context() (不改它一字); 真铜重叠逐焊盘盒相交算 (不是 bbox 粗算)。★[推算] C3 是否有窗口 = 基于上述实测数按真相页 §2 判据表推导, 几何自洽。★[0数据]
+    过孔数: 过孔数是布线器输出, 不是板面几何的函数; 本单零写板不跑布线臂 ⇒ 只给『窗口恒红 ⇒ 只会更挤』的方向判断, 不给具体数。★[不代拍] 真相页 §7 六条问句全部留给 main /
+    老板; 本单只给数 + 建议 + 置信度 (HIGH)。★边界: 零写板 / 零落表 / 零改既有闸 / 零挂链 (本闸不进 state/gate_check.py) / 零外发 / 未代拍, 只写本分片。'
+  ref: HW/PCB/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_GEOMETRY.md + HW/check_optionc_c3_som_shift_geometry.py
+    (--selftest 末行 ALL TESTS PASS rc=0) + logs/iss425/01_gate_bare.txt + logs/iss425/02_gate_selftest.txt
+- key: iss430_som_area_tp_csi_overlap_verdict
+  value: '板面侧判: 1.25mm 非重叠深度而是口径错位(带100%在框内); 板面铜零冲突(DRC violations=0); 真缺陷=4只TP_CSI_*落进SOM承载区内部(距J_SOM_P2真铜0.360mm);
+    根因=生成器TP落位候选表(+0.0,-3.2)+SOM_AREA不在_KO_BOX'
+  note: '[实测] 板三证 611b869e13518c3c023fb178f91a0075/4940213/2026-11-06 07:07:17.362193413; SOM_AREA=(8.0,6.0,68.0,50.0)
+    AST 现读 @state/gen_pcb_netlist_board.py:97; 第二真源 som_btb_params.json soM_size=[68,50]/som_origin=[8,6]
+    交叉一致(框没画大); TP_CSI_* 四只焊盘绝对盒 x[39.610..63.790] y[54.750..55.650] 全 F.Cu; kicad-cli DRC violations=0/unconnected=45;
+    同层异网铜最近 0.4250/0.4637/0.5350/0.8720mm > 0.20 阈值; J_SOM_P2 真铜排下沿 54.390 => 真铜净空 0.360mm < CRIT 0.60;
+    口径A=1.250(框下沿-带上沿, 非重叠深度) 口径C净空=0.350; 根因复现 4/4 命中生成器候选 (+0.0,-3.2); 板面 SOM_AREA 派生图元仅 1 条(只有上边);
+    框外合法空位已算出(离伙伴 1.50mm); [推算] 三修法代价(改框=1行但零效果且污染下游承载区判据 / 挪板=md5变1次+全套投产包重出+3网重布 / 不改=0改动但丧失4个CSI差分测试点可达性);
+    [0数据] 结构侧后果(承载区/骨架/石墨片)=ISS-429 地界; [不代拍] Q1~Q4 全交 main/老板; 边界: 零写板/零落表/零改既有闸/零改既有页正文/零挂链/零外发/未代拍/不自签
+    issue_log.yaml'
+  ref: HW/PCB/BOARD_ONEPASS_SOM_AREA_OVERLAP_AUDIT.md + HW/check_som_area_overlap.py (selftest ALL TESTS
+    PASS rc=0) + HANDOFF/2026-11-30_hw-lead_ISS430_SOM_AREA_TP_CSI焊盘带重叠审计.md
+- key: iss409_cont2_hole_still_open_20261130
+  value: '2026-11-30 复核: ISS-409 的洞 5 天后仍原样开着 —— chain_gate.py L296 / board_report.sh L59 / verify_candidate.sh
+    L26 / daily_check.py L344 四处 argv 逐字未变且仍无 --strict; 全仓仍只有 verify_and_release.sh L53 带 --strict; 宽松档今天重跑仍印「✅
+    C4 unconnected items = 45」+「✅ 全过 —— 图纸可下单」rc=0, 严格档仍 rc=1; check_pcb_nets 仍 rc=1 ⇒ 板侧同步清零后 ③PCB 环仍会
+    (绿·绿) 判绿 ⇒ 板改第二次仍畅通无阻'
+  note: '★cont2 复跑 (2026-11-30 04:0x, 网关重载后续做·追加式)★ —— 本单不代拍: 该不该给这四处加 --strict / 新闸该不该挂链 仍是 main 的地界,
+    本单零改既有脚本、零挂链; 本单自审: 新闸裸跑 rc=1 (红的是现状), --selftest rc=0 末行 ALL TESTS PASS (正向 1 + 反向 20 = 21 条); 板三证
+    611b869e13518c3c023fb178f91a0075 / 4940213 / 2026-11-06 07:07:17.362193413 未动; 7 件受保护脚本 md5 与 11-25
+    基线逐字相同; grep -c 本闸名 state/gate_check.py = 0; state/outbox 22 件逐件 md5 未动; issue_log.yaml 里 ISS-409
+    是 main 于 2026-11-25 03:55 签的 verified (本单未自签)'
+  ref: HANDOFF/2026-11-25_hw-lead_ISS409_放行链牙齿清账与闸.md §B10
+- key: iss417_recheck_20261130_bare_rc
+  value: '1'
+  note: '★[实测] 2026-11-30 复核: 闸裸跑 rc 仍 = 1; T3 FAIL (J2=4 · J3=2 · T5=0) · T4 FAIL (76 处) · 判据校准官方板自测
+    PASS (20 个 lane 端子 · 阻塞 0) ⇒ 红的是现状 (8 个配方 = 7 红 + 1 绿), 不是判据坏了'
+  ref: logs/iss417_rerun_20261130/02_gate_bare.txt
+- key: iss417_recheck_20261130_recipe_count
+  value: '8 个配方 (臂数 60/1/1/1/1/1/1/1); 扫到 71 个含 PCB_PART_POS 的 *.sh · 解析成功 67 · NO_PINS 4 · UNRESOLVED
+    0; 其中配方 #3 = state/iss420_s8_official_anchor_arm.sh · 20 ref · 阻塞冲突 0 (绿) · lane 端子 x 75.70..122.30
+    ⇒ 其余 7 个红'
+  note: '★[实测] 2026-11-30 复核; ★★配方编号相对 2026-11-25 快照整体后移一位★★ (旧 #3..#7 ⇒ 新 #4..#8, 新 #3 = ISS-420 官方锚点臂)
+    ⇒ 跨日期引用配方编号必须带日期'
+  ref: logs/iss417_rerun_20261130/08_gate_run.json
+- key: iss417_recheck_20261130_criteria_unchanged
+  value: 'SOM_AREA 现读 (8.0, 6.0, 68.0, 50.0)@L97 · 长腿 x 下限现读 73.45 · 官方板自测 0 阻塞 · --selftest 21 项 ALL
+    TESTS PASS (与 2026-11-25 那份逐行 diff 只差一行: 扫到臂数 70⇒71) ⇒ 判据逐字未动'
+  note: ★[实测] 2026-11-30 复核; ⇒ 闸没有变松, 是盘上多了一个本来合法的配方
+  ref: HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md
+- key: iss417_recheck_20261130_gatelive_help_rc
+  value: 2 (不是派活单写的 0)
+  note: '★[实测] state/gate_live_check.py 无 argparse: argv 里没有 --arm-script 时 print(__doc__) 后 return 2
+    ⇒ sys.exit(2); 与 2026-11-25 那份输出逐字节相同 (md5 77c47afc0c5b23665cfa03caa6fddea5) ⇒ 无漂移, 是派活单预期与脚本实际行为不符;
+    本单零改既有脚本 ⇒ 交 main 知悉'
+  ref: logs/iss417_rerun_20261130/05_gate_live_help.txt
+- key: iss417_gate_summary_line_fix_20261130
+  value: '闸末行汇总句改为数据驱动: 盘上 8 个配方 = 7 个有阻塞冲突 + 1 个无 (这 1 个几何上合法·判据已放行); 判据/阈值/规则零改动 (把该块改回去可重建出 md5 c2c38f7339d63c26178cfd6fca729f92
+    · 45744 B 逐字相同)'
+  note: ★[实测] 2026-11-30 复核时发现旧句写死「全部有阻塞冲突」, 与闸自己的明细行自相矛盾 ⇒ 改为现算计数; ★不是改松判据★
+  ref: HW/check_s8_arm_geometry_prescreen.py
+- key: iss420_recheck_20261130_readings
+  value: 'ISS-420 二次实读复核 (2026-11-30 04:1x~04:2x, 零重跑臂): unc = 29 (28 个网名) · DRC = 1 (clearance, 逐字 Clearance
+    violation ( clearance 0.2000 mm; actual 0.1634 mm)) · 走线段 = 4947 · 过孔 = 659 · 退铜名单 = 1 个网 (CSI_MCLK_SRC)
+    · 差分死腿 = 0 对 · 逐网孤岛变多 = 7 个网 · 官方板基线 = DRC 0 / unc 45 / 段 18092 / 过孔 433 · 名单制闸判决 = REJECT (rc=1)'
+  note: ★[实测] 本机现读 tmp/iss420/chain/final_chain.kicad_pcb.drc.json 与 tmp/iss420/clrfix/clrfix_final.kicad_pcb.drc.json
+    + 板文件裸计数 (segment 4947 / via 659) + 本机实跑 state/compare_arm_official.py (留证 logs/iss420/29_nameplate_verdict_recheck.txt);
+    ★判决对 DRC 读数口径不敏感 (臂自己的 .kicad_pro 读 1 或 15 条 = REJECT; 官方板项目设置读 214 条 = 一样 REJECT) ⇒ 结论稳
+  ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B10-A 与 §B10-B
+- key: iss420_iss417_gate_concurrent_edit_20261130
+  value: '并发改动登记: HW/check_s8_arm_geometry_prescreen.py 在本单复核期间 (2026-11-30 04:26:31) 被第三方改动 (sha256 b651bfe7...
+    -> 0fb25e1a..., size 45744 -> 46240); 同分钟 HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md 与 04:21
+    的 HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md 也被更新 ⇒ 同一 hw-lead 线的并发会话在收 ISS-417; 本会话一个字未碰它 (只写真相页
+    + 本交卷页 + 自有分片)'
+  note: '★[实测] 改动前后各跑一遍: 旧指纹版 (04:25:25) ISS-417 selftest rc=0 + 新闸 selftest rc=0 + 裸跑 rc=1; 新指纹版 (04:27:12)
+    同样 rc=0 / rc=0 / rc=1 ⇒ 判决对这次改动不敏感; ★给 main: 引用 ISS-417 闸结论的页面 (含本页 §B2-5 第 5 条与真相页 §1-2 指纹表) 复现时要按当前指纹核'
+  ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B10-C
 open_questions:
 - id: HW-Q1
   to: main

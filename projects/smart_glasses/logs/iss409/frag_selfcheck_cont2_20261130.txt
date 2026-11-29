@@ -1,0 +1,51 @@
+=== 自检 1 · 条数 (before vs now) ===
+  agent              before=1     now=1    
+  answers            before=90    now=90   
+  artifacts          before=388   now=388  
+  blockers           before=7     now=7    
+  interface_claims   before=583   now=584    ★变动 +1
+  needs_from         before=358   now=358  
+  open_questions     before=2     now=2    
+  risks              before=5     now=5    
+  role               before=1     now=1    
+  status             before=1     now=1    
+  updated_at         before=1     now=1    
+  updated_by         before=1     now=1    
+
+=== 自检 2 · 丢 key (顶层) ===
+  丢失: 无 ✅
+
+=== 自检 3 · 多的 key (顶层) ===
+  多出: 无 ✅
+
+=== 自检 4 · 内容有变的条 (老条目逐字比对) ===
+   ⚠️  artifacts :: HANDOFF/2026-11-22_hw-lead_ISS340_板网表C1差异归属判定.md / note / 1.0
+  老条目内容有变的条数 = 1
+
+=== 老条目逐条完整性 (身份键不得消失) ===
+  丢失的老条目身份键总数 = 0 ✅
+
+=== 本单 (ISS-409) 自己的条目清单 (现在) ===
+  [artifacts] HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md
+  [artifacts] HW/check_onepass_release_chain_teeth.py
+  [artifacts] HANDOFF/2026-11-25_hw-lead_ISS409_放行链牙齿清账与闸.md
+  [needs_from] iss409_chain_gate_strict_decision
+  [needs_from] iss409_board_report_daily_check_strict_decision
+  [needs_from] iss409_verify_candidate_semantics_decision
+  [needs_from] iss409_self_gate_hookup_decision
+  [needs_from] iss409_gen_production_pack_gate_decision
+  [needs_from] iss409_promote_arm_routing_gate_decision
+  [interface_claims] iss409_release_chain_invoke_sites
+  [interface_claims] iss409_chain_gate_pcb_loop_lenient
+  [interface_claims] iss409_pcb_drc_lenient_reading
+  [interface_claims] iss409_c1_is_what_makes_pcb_red
+  [interface_claims] iss409_no_order_gates_ledger
+  [interface_claims] iss409_board_fingerprint
+  [interface_claims] iss409_cont1_gate_check_rc1_attribution
+  [interface_claims] iss409_cont2_hole_still_open_20261130
+  本单相关条目 = 17
+
+=== 补记 · 自检 4 的假阳性更正 (★出现次数感知复算·★脚本 tmp/iss409/frag_selfcheck_cont2.py 里的第 4 项用 dict 身份键, 遇到【同一身份键重复出现】的老条目会误判★) ===
+★现象: artifacts 里 'HANDOFF/2026-11-22_hw-lead_ISS340_板网表C1差异归属判定.md' 有 2 条【path/kind/version 全同】的历史条目 (★cont2/cont3 两版交卷页, ★11-25 之前就存在★) ⇒ dict 映射把第 2 次出现覆盖掉第 1 次 ⇒ 被误报为『内容有变』★
+★复算方法: 按【同身份键的第 N 次出现】两两互相比 (occurrence-aware) ⇒ 老条目内容真有变的条数 = 0 ✅
+★结论: cont2 写分片【只新增了 1 条 claim】, 【零改动】任何老条目 ✔
