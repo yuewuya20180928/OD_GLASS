@@ -1,0 +1,65 @@
+==============================================================================
+ISS-422 · sw-lead · 改名漂移检测面修复方案机器闸 · check_sw_rename_detect_repair.py
+==============================================================================
+项目根        : /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+源闸          : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/tools/check_sw_ref_reachability.py
+改名清单      : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/logs/iss321/rename_sets.json (★186 条 `new != old_pins`★)
+仓内真源      : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json
+冻结表        : 重建 206 条 (★只读 stdout·未写回源文件★)
+
+【T1 收窄后果计量】 ⇒ ✘ 红
+   源闸现状口径 NET_COLUMNS = ['net', 'node1', 'node2', 'board'] · 推荐收窄口径 = ['net'] · 收窄前基线 = ['net', 'node1', 'node2', 'board']
+   网名索引条数: 收窄前 654 · 推荐收窄 164
+   场景 P1: 新增抓到 123 条 · 丢失 0 条 · 误伤 0 条 (★真网名被当位号 0 条★)
+      收窄前落空 128 条 · 收窄后落空 5 条
+   场景 P2: 新增抓到 0 条 · 丢失 0 条 · 误伤 0 条 (★真网名被当位号 0 条★)
+      收窄前落空 4 条 · 收窄后落空 4 条
+   ★新增抓到 (P1, 逐条): C_AC_CSI_D0_CK_N, C_AC_CSI_D0_CK_P, C_AC_CSI_D0_D0_N, C_AC_CSI_D0_D0_P, C_AC_CSI_D0_D1_N, C_AC_CSI_D0_D1_P, C_AC_CSI_D0_D2_N, C_AC_CSI_D0_D2_P, C_AC_CSI_D0_D3_N, C_AC_CSI_D0_D3_P, C_BAT, C_BST, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_VDD_1V8_IO, C_BULK_VDD_3V3_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_VDD_1V8_IO, C_HF_VDD_3V3_IO, C_HF_V_CORE, C_HF_V_SOC_IO, C_KEY_CAM, C_KEY_PWR, C_KEY_VM, C_KEY_VP, C_PMID, C_SUPV, C_SYS, C_TEMP, C_VBUS_IC, C_VBUS_IN, C_XTAL_IN, C_XTAL_OUT, D_ESD_CAM, D_ESD_LIGHT, D_ESD_TC, D_TVS_VBUS, FB_VBUS, J_UART, R_CC1_D, R_CC2_D, R_CHG_LED, R_JTAG_TCK, R_JTAG_TDI, R_JTAG_TDO, R_JTAG_TMS, R_KEY_CAM, R_KEY_PWR, R_KEY_VM, R_KEY_VP, R_LED_B, R_LED_G, R_LED_R, R_NTC_BAT, R_OTG, R_PSEL, R_PU_I2CA_SDA, R_PU_I2CB_SDA, R_PU_INT, R_PU_SCL, R_PU_SDA, R_SEL_CK_N, R_SEL_CK_P, R_SEL_D0_N, R_SEL_D0_P, R_SEL_D1_N, R_SEL_D1_P, R_SEL_D2_N, R_SEL_D2_P, R_SEL_D3_N, R_SEL_D3_P, R_SER_CSI_MCLK, R_SER_FSIN, R_SER_SPI_MISO, R_SER_SPI_MOSI, R_SER_SPI_SCLK, R_SER_USB_D_N, R_STAR_PGND, R_TS_PULL, R_TS_TOP, TP_BAT, TP_BAT_CHG, TP_CHG_STAT, TP_CSI_CK_N, TP_CSI_CK_P, TP_CSI_D0_N, TP_CSI_D0_P, TP_DSI_CK_N, TP_DSI_CK_P, TP_DSI_D0_N, TP_DSI_D0_P, TP_DSI_D1_N, TP_DSI_D1_P, TP_DSI_D2_N, TP_DSI_D2_P, TP_DSI_D3_N, TP_DSI_D3_P, TP_FSIN, TP_I2CA_SCL, TP_I2CA_SDA, TP_I2CB_SCL, TP_I2CB_SDA, TP_ID, TP_JTAG, TP_KEY_VM, TP_KEY_VP, TP_LED_B, TP_LED_G, TP_LED_R, TP_MCLK, TP_PG, TP_SYS, TP_TS, TP_UART, TP_USB_D_P, TP_VBUS, TP_VCORE, TP_VIO
+
+【T2 永久落空判据】 ⇒ ✘ 红
+   冻结表=current: P2 落空 4 条 ['CHG_GND_STAR', 'L_CHG', 'R_SER_SPI_CSn', 'SW_KEY_CAM']
+      ★CHG_GND_STAR ⇒ NET_NAME (C11)
+      ★L_CHG ⇒ DOC_INTERNAL (C10)
+      ★R_SER_SPI_CSn ⇒ DOC_INTERNAL (C7)
+      ★SW_KEY_CAM ⇒ DOC_INTERNAL (C13)
+   冻结表=rebuilt: P2 落空 0 条 []
+
+【T3 源表新鲜度】 ⇒ ✘ 红
+   源表 74 条 · 现跑重建 206 条 · 缺 132 条 · 陈旧 0 条
+
+【T4 仓内真源接口】 ⇒ ✘ 红
+   路径 /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json · 存在 False (★降级口径★)
+
+【T5 P1/P2 重算】 ⇒ ✘ 红
+   P1 落空: 收窄前 128 · 推荐收窄 5 · 源闸现状 128
+   P2 落空: 收窄前 4 · 推荐收窄 4 · 源闸现状 4
+
+【T6 零写板自证】 ⇒ ✔ 绿
+   板 md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime_ns=1793920037362193413
+
+【★判据逐条 verdict★】
+   T1 ⇒ ✘ 红
+   T2 ⇒ ✘ 红
+   T3 ⇒ ✘ 红
+   T4 ⇒ ✘ 红
+   T5 ⇒ ✘ 红
+   T6 ⇒ ✔ 绿
+
+[FAIL] T1: ★★源闸 `NET_COLUMNS` 还没收窄: 现状 ['net', 'node1', 'node2', 'board'] vs 推荐 ['net'] ⇒ ★收窄未落地 ⇒ 判红
+[FAIL] T1: ★★按推荐收窄口径 (NET_COLUMNS=['net']): 场景 P1 仍有 5 条改名后落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING) ⇒ ★改了名没人抓 ⇒ 判红
+[FAIL] T1: ★场景 P1 落空清单: CHG_GND_STAR, J_DEBUG, L_CHG, R_SER_SPI_CSn, SW_KEY_CAM
+[FAIL] T1: ★★按推荐收窄口径 (NET_COLUMNS=['net']): 场景 P2 仍有 4 条改名后落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING) ⇒ ★改了名没人抓 ⇒ 判红
+[FAIL] T1: ★场景 P2 落空清单: CHG_GND_STAR, L_CHG, R_SER_SPI_CSn, SW_KEY_CAM
+[FAIL] T2: ★★按推荐收窄口径 + 【现状冻结表 (74 条)】: 场景 P2 有 4 条旧名落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING) ⇒ ★改了名没人抓 ⇒ 判红
+[FAIL] T2: ★落空清单: CHG_GND_STAR, L_CHG, R_SER_SPI_CSn, SW_KEY_CAM
+[FAIL] T2:    ★CHG_GND_STAR ⇒ NET_NAME (C11)
+[FAIL] T2:    ★L_CHG ⇒ DOC_INTERNAL (C10)
+[FAIL] T2:    ★R_SER_SPI_CSn ⇒ DOC_INTERNAL (C7)
+[FAIL] T2:    ★SW_KEY_CAM ⇒ DOC_INTERNAL (C13)
+[FAIL] T3: ★★源文件冻结表 ≠ 现跑重建表: 源表 74 条 · 重建表 206 条 · 差 132 条 ⇒ ★C2 改名漂移检测面已失守 ⇒ 判红
+[FAIL] T3: ★【盘面 live·表里没有】132 条 (★C2 抓不到它们·逐条列出★): CHG_GND_STAR, C_AC_CSI_D0_CK_N, C_AC_CSI_D0_CK_P, C_AC_CSI_D0_D0_N, C_AC_CSI_D0_D0_P, C_AC_CSI_D0_D1_N, C_AC_CSI_D0_D1_P, C_AC_CSI_D0_D2_N, C_AC_CSI_D0_D2_P, C_AC_CSI_D0_D3_N, C_AC_CSI_D0_D3_P, C_BAT, C_BST, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_VDD_1V8_IO, C_BULK_VDD_3V3_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_VDD_1V8_IO, C_HF_VDD_3V3_IO, C_HF_V_CORE, C_HF_V_SOC_IO, C_KEY_CAM, C_KEY_PWR, C_KEY_VM, C_KEY_VP, C_PMID, C_SUPV, C_SYS, C_TEMP, C_VBUS_IC, C_VBUS_IN, C_XTAL_IN, C_XTAL_OUT, D_ESD_CAM, D_ESD_LIGHT, D_ESD_TC, D_TVS_VBUS, FB_VBUS, J_BOOT1, J_DEBUG, J_SOM_P4, J_UART, L_CHG, R_CC1, R_CC1_D, R_CC2, R_CC2_D, R_CHG_LED, R_JTAG_TCK, R_JTAG_TDI, R_JTAG_TDO, R_JTAG_TMS, R_KEY_CAM, R_KEY_PWR, R_KEY_VM, R_KEY_VP, R_LED_B, R_LED_G, R_LED_R, R_NTC_BAT, R_OTG, R_PSEL, R_PU_I2CA_SDA, R_PU_I2CB_SDA, R_PU_INT, R_PU_SCL, R_PU_SDA, R_SEL_CK_N, R_SEL_CK_P, R_SEL_D0_N, R_SEL_D0_P, R_SEL_D1_N, R_SEL_D1_P, R_SEL_D2_N, R_SEL_D2_P, R_SEL_D3_N, R_SEL_D3_P, R_SER_CSI_MCLK, R_SER_FSIN, R_SER_SPI_CSn, R_SER_SPI_MISO, R_SER_SPI_MOSI, R_SER_SPI_SCLK, R_SER_USB_D_N, R_STAR_PGND, R_TS_PULL, R_TS_TOP, SW_KEY_CAM, TP_BAT, TP_BAT_CHG, TP_CHG_STAT, TP_CSI_CK_N, TP_CSI_CK_P, TP_CSI_D0_N, TP_CSI_D0_P, TP_DSI_CK_N, TP_DSI_CK_P, TP_DSI_D0_N, TP_DSI_D0_P, TP_DSI_D1_N, TP_DSI_D1_P, TP_DSI_D2_N, TP_DSI_D2_P, TP_DSI_D3_N, TP_DSI_D3_P, TP_FSIN, TP_I2CA_SCL, TP_I2CA_SDA, TP_I2CB_SCL, TP_I2CB_SDA, TP_ID, TP_JTAG, TP_KEY_VM, TP_KEY_VP, TP_LED_B, TP_LED_G, TP_LED_R, TP_MCLK, TP_PG, TP_SYS, TP_TS, TP_UART, TP_USB_D_P, TP_VBUS, TP_VCORE, TP_VIO
+[FAIL] T4: ★★仓内受控真源不存在: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json ⇒ ★必须 fail-closed 判红 (★不许静默放过★) ⇒ ★这是【输入问题】不是判据问题★ ⇒ 判红
+[FAIL] T5: ★★场景 P1 (★源闸现状口径★): 128 条旧名改名后落不进任何 FAIL 桶 ⇒ ★改了名没人抓 ⇒ 判红
+[FAIL] T5: ★★场景 P2 (★源闸现状口径★): 4 条旧名改名后落不进任何 FAIL 桶 ⇒ ★改了名没人抓 ⇒ 判红
+
+【判决】 ✘ 红 (rc=1) · 红的是现状 (★设计意图·零挂链★)

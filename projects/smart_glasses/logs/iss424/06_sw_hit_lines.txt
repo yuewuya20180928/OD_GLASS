@@ -1,0 +1,311 @@
+==============================================================================================================
+FILE: SW/ADC_CALIBER_TABLE.md
+  --- net BAT_DET  (4 行)
+      SW/ADC_CALIBER_TABLE.md:13 | | ★1 | ★**ADC 判决对象** (`active_chain`) | ★`VBUS_DET_D` (元组顺序第一条 populated 链) | ★**`BAT_DET`** (唯一一条**落在 SAR-ADC 脚上**的装机链) | ★网表 `HW/netlist_v1.csv:186`
+      SW/ADC_CALIBER_TABLE.md:19 | | 7 | **源阻抗 R_th** | 500 kΩ (VBUS_DET_D 1M‖1M) | ★**37.5 kΩ** (BAT_DET 100k‖60k) | 网表 `:182` / `:183` | [实测] |
+      SW/ADC_CALIBER_TABLE.md:27 | | 15 | **数字链 静态电流 (新判据)** | ★未判 (它被当 ADC 判了) | ★**4.81 µA** (理想 2.5 µA; 含内部 40kΩ 降级) ≤ 上限 **26.25 µA** ⇒ 绿 | 上限取同板 BAT_DET 链 V-3 已裁决值 (网表 `:182` note)
+      SW/ADC_CALIBER_TABLE.md:39 | ⇒ ★**把数字脚当 12bit ADC 在判**★; 而**真 ADC 链** `BAT_DET` (pin38) ★**一条判据都没有**★。
+==============================================================================================================
+FILE: SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md
+  --- net JTAG_TDI  (29 行)
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:1 | # `J_DEBUG` / `J_UART` 排针换 land 后的**固件影响面清单** + `JTAG_TDI` 口径冲突收敛（SoC / SoM 两侧 JTAG 自查证）
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:6 | > **本页不代拍**: `J_DEBUG`/`J_UART` 的 pin1 朝向（A/B）、`JTAG_TDI` 口径终裁（①改口径 / ②改网表 / ③换 SoM）—— **两条都归 main / 老板裁**。
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:25 | - ★**本页做**: ①逐网影响面（§1）②三条救砖链（§2）③`JTAG_TDI` 口径冲突的三条路 + 代价（§3）④SoC / SoM 两侧 JTAG 的官方自查证（§4）⑤未决项（§5）
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:48 | | `JTAG_TDI` | `J_DEBUG pin3` / `R_JTAG_TDI` | `J_DEBUG.pin3` + `R_JTAG_TDI` (100Ω 串阻) | ★**固件零引用** —— `grep -rnw JTAG_TDI SW` = **52 行**，但代码侧只有 `chec
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:52 | | `JTAG_TDI_SOC` | `R_JTAG_TDI` / `SoC_NC` | `R_JTAG_TDI.1` ↔ ★**`SoC_NC`** ★ | ★**固件零引用**；★**这一条就是 ISS-344 与本单冲突的落点**（ISS-344 把 `JTAG_TDI` 判「必需 · 板侧不
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:64 | | `USB_CC2` | `J_USB_C B5` / `R_CC2_D` / `J_TYPE_C B5` / `R_CC2` | `J_USB_C.B5` + `R_CC2_D` (5.1k Rd) + （充电板）`J_TYPE_C.B5` + `R_CC2` | ★**固件零引用**（同上，`
+      ... 共 29 行
+  --- net KEY_CAM  (2 行)
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:60 | | `KEY_CAM` | `J_SOM_P4 pin3` / `R_KEY_CAM` / `SW_KEY_CAM` / `C_KEY_CAM` | `J_SOM_P4.pin3` + `R_KEY_CAM` (10k) + `C_KEY_CAM` (100nF) + `SW_KEY_CAM`（★整
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:367 | {"net": "KEY_CAM",    "pads": [], "nature": "无"},
+  --- net UART_RX  (7 行)
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:18 | | ★**A 层：网名 → pad 号 映射**（`J_DEBUG.pin1 = JTAG_TCK` 这类**逻辑**对应） | ★**不变** ★ | 网表 `HW/netlist_v1_pins.csv:202-205`（`J_DEBUG.pin1=JTAG_TCK` / `pin2=TMS` 
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:55 | | `UART_RX` | `J_UART pin2` / `J_SOM_P2 pin9` | `J_UART.pin2` + `J_SOM_P2.pin9` | ★**主机→板方向零需求** —— ★**`stty` / `> /dev/tty` / `write..tty` 三个模式在 `SW`
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:71 | | `UART_TX` / `UART_RX` | ★**电气映射不变 + 物理顺序与现状同向（TX→RX）** ★ | ★**电气映射不变 + 物理顺序反转（RX→TX）** ⇒ 工装线序要反 ★ | `需改代码`（取严档）★ |
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:79 | > ① ★**固件侧零网名引用** —— `JTAG_TCK` / `JTAG_TMS` / `JTAG_TDI` / `JTAG_TDO` / `UART_TX` / `UART_RX` 在 `SW/**` 的**代码文件**（`.py`/`.sh`/`.json`）里命中 **0 行**（JTA
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:119 | | ★**C-4** ★ | `SW/ONETRIP_ZERO_COPPER_SINGLE_END_FW_USAGE.md:156`（`UART_RX` 行）已被 ISS344-CORR 改判「必需 · 进 S8 布线目标」★ | ★**`UART_RX` 在板面是 0 段铜**（ISS-375 实
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:247 | | ★**`HW/netlist_v1_pins.csv:202-205,275-276`** ★ | ★**`J_DEBUG.pin1=JTAG_TCK` / `pin2=TMS` / `pin3=TDI` / `pin4=TDO`；`J_UART.pin1=UART_TX` / `pin2=UA
+      ... 共 7 行
+  --- net USB_CC2  (3 行)
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:64 | | `USB_CC2` | `J_USB_C B5` / `R_CC2_D` / `J_TYPE_C B5` / `R_CC2` | `J_USB_C.B5` + `R_CC2_D` (5.1k Rd) + （充电板）`J_TYPE_C.B5` + `R_CC2` | ★**固件零引用**（同上，`
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:73 | | `BOOT_N` / `KEY_*` ×4 / `RESET_N` / `RESET_N_SOC` / `USB_CC1` / `USB_CC2` | ★**不变**（不经过排针）★ | ★**不变**（不经过排针）★ | `无` ★ |
+      SW/BOARD_ONEPASS_DEBUG_HEADER_FW_IMPACT.md:371 | {"net": "USB_CC2",    "pads": [], "nature": "无"}
+==============================================================================================================
+FILE: SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md
+  --- net JTAG_TDI  (26 行)
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:30 | - ★**不能由脚表推出的那句**: 「`JTAG_TDI` 在 SoC 芯片上根本不存在」——**本单不能这么写**。逐针表覆盖的是**模块引出的引脚**，不是芯片内部信号清单 ⇒ 脚表无 JTAG 只能支持「**该模块未把 JTAG 引出来**」，不能支持「**芯片内部没有 JTAG**」。`H
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:38 | | 1 | 裁决说 `JTAG_TDI` **必需**、**板侧不许标 NC / no-connect** | 网表里 `JTAG_TDI_SOC` 的 SoM 侧就是 `SoC_NC`；且 `JTAG_TDI` 在**板上是 0 段铜**（`JTAG_TCK` 36 段 / `JTAG_TMS` 
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:51 | | **`J_DEBUG` 1×4** | ★**X 最小端**（pad1 `JTAG_TCK` @ X=**142.2000**）★ | ★**无**（4 个 pad 全 `RECT` / 全 `SMD` / 全 0.275×0.900 ⇒ **四个长得一模一样**，板面**看不出**哪端是 pi
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:80 | | 3 | 143.5850 | 56.6000 | CIRCLE | PTH | 1.0×1.0 | 0.65 | `JTAG_TDI` |
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:88 | | 3 | 142.3150 | 56.6000 | CIRCLE | PTH | `JTAG_TDI` |
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:132 | "rot90":  {"origin_mm": [141.0450, 56.6000], "pin1_end": "X_MIN", "order_label": "顺排", "order_by_x": ["JTAG_TCK", "JTAG_TMS", "JTAG_TDI", "JTAG_TDO"]}
+      ... 共 26 行
+  --- net UART_RX  (8 行)
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:52 | | **`J_UART` 1×2** | ★**X 最小端**（pad1 `UART_TX` @ X=**18.6400**）★ | ★**无**（2 个 pad 全 `RECT` / 全 `SMD` / 全 0.275×0.900）★ | ★**`thru_hole rect`（pad1）** ★
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:96 | | A (rot 90 @ `18.2550, 68.6000`) | ★`UART_TX` @ X=**18.2550** ★RECT | `UART_RX` @ X=19.5250 | `17.7550..20.0250`（宽 2.2700） | `16.1698..21.6102` | `17
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:97 | | B (rot 270 @ `19.5250, 68.6000`) | ★`UART_TX` @ X=**19.5250** ★RECT | `UART_RX` @ X=18.2550 | `17.7550..20.0250`（宽 2.2700） | `16.1698..21.6102` | `1
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:136 | "rot90":  {"origin_mm": [18.2550, 68.6000], "pin1_end": "X_MIN", "order_label": "顺排", "order_by_x": ["UART_TX", "UART_RX"]},
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:137 | "rot270": {"origin_mm": [19.5250, 68.6000], "pin1_end": "X_MAX", "order_label": "逆排", "order_by_x": ["UART_RX", "UART_TX"]}
+      SW/BOARD_ONEPASS_DEBUG_PIN_ORDER_CONTRACT.md:142 | "J_UART":  {"pads": 2, "pad1_x": 18.6400,  "pin1_end": "X_MIN", "pad1_marker": false, "pad_shape": "RECT", "pad_attr": "SMD", "net_by_pad": {"1": "UAR
+      ... 共 8 行
+==============================================================================================================
+FILE: SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md
+  --- net BAT_DET  (12 行)
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:31 | {"no": 1,  "text": "ADC 源阻抗 = 37.5k (★ISS-291: 判决对象 = BAT_DET 链 → pin38 SARADC_VIN5★)", "class": "语义破坏", "fix": "在 resolve_chain_landing() 的节点比较前加一层归一
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:37 | {"no": 7,  "text": "F4' 实读: ADC 判决对象 = BAT_DET 链 (落点 J_SOM_P1 pin38 = SARADC_VIN5, 1.8V 域); BAT_DET 三颗必装", "class": "语义破坏", "fix": "同上 (落点取不到 ⇒ 判决对象判不
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:44 | {"no": 14, "text": "REV-14 反向: 把 BAT_DET 三颗 (R_BAT_DET_1 / R_BAT_DET_2 / C_DET_BAT) 改回 DNP ⇒ 「ADC 输入悬空」判据必须变红", "class": "反向用例", "fix": "派生红 (同第 12 条)
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:45 | {"no": 15, "text": "REV-15 反向: 把 BAT_DET 的下臂 60k 改成 100k ⇒ @4.2V 节点 2.1V > 1.98V abs-max ⇒ 过压判据必须变红", "class": "反向用例", "fix": "派生红 (同第 12 条); 修好第 1 件后
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:117 | ★**腿 B 前后的 BAT_DET 链行 (★本单实读两行网表★)**:
+      SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:119 | | | 网表 L181 `net=BAT_DET` |
+      ... 共 12 行
+==============================================================================================================
+FILE: SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md
+  --- net CAM_RESET_N  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:93 | | 1 | `CAM_RESET_N` | 必需·单端脚 | CONN_CAM.27 J_SOM_P1.54 | CONN_CAM.27 J_SOM_P1.54 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜长>0」) |
+  --- net CSI_D0_D0_N  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:94 | | 2 | `CSI_D0_D0_N` | 必需·差分腿 | CONN_CAM.14 C_AC_CSI_D0_D0_N.2 TP_CSI_D0_N.1 | CONN_CAM.14 C_AC_CSI_D0_D0_N.2 TP_CSI_D0_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:133 | | `CSI_D0_D0_P` / `CSI_D0_D0_N` | 165 / 41.2 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net CSI_D0_D0_N_SRC  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:95 | | 3 | `CSI_D0_D0_N_SRC` | 必需·差分腿 | C_AC_CSI_D0_D0_N.1 J_SOM_P4.65 | C_AC_CSI_D0_D0_N.1 J_SOM_P4.65 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D0_P_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:132 | | `CSI_D0_D0_P_SRC` / `CSI_D0_D0_N_SRC` | 151 / 44.4 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net CSI_D0_D1_N  (3 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:96 | | 4 | `CSI_D0_D1_N` | 必需·差分腿 | CONN_CAM.11 C_AC_CSI_D0_D1_N.2 | CONN_CAM.11 C_AC_CSI_D0_D1_N.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D1_P | **
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:98 | | 6 | `CSI_D0_D1_P` | 必需·差分腿 | CONN_CAM.12 C_AC_CSI_D0_D1_P.2 | CONN_CAM.12 C_AC_CSI_D0_D1_P.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D1_N | **
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:135 | | `CSI_D0_D1_P` / `CSI_D0_D1_N` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net CSI_D0_D1_N_SRC  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:97 | | 5 | `CSI_D0_D1_N_SRC` | 必需·差分腿 | C_AC_CSI_D0_D1_N.1 J_SOM_P4.71 | C_AC_CSI_D0_D1_N.1 J_SOM_P4.71 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D1_P_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:134 | | `CSI_D0_D1_P_SRC` / `CSI_D0_D1_N_SRC` | 116 / 32.8 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net CSI_D0_D1_P  (4 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:96 | | 4 | `CSI_D0_D1_N` | 必需·差分腿 | CONN_CAM.11 C_AC_CSI_D0_D1_N.2 | CONN_CAM.11 C_AC_CSI_D0_D1_N.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D1_P | **
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:98 | | 6 | `CSI_D0_D1_P` | 必需·差分腿 | CONN_CAM.12 C_AC_CSI_D0_D1_P.2 | CONN_CAM.12 C_AC_CSI_D0_D1_P.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D1_N | **
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:126 | ★**板面现状 [实测]**: 15 条必需差分腿 **全部零铜**; 20 对差分腿里 **11 对尚不是「两腿都有铜」** —— 其中 **7 对是「一腿有铜、一腿零铜」的不对称** (`CSI_D0_D0_P_SRC/N_SRC` · `CSI_D0_D0_P/N` · `CSI_D0_D1_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:135 | | `CSI_D0_D1_P` / `CSI_D0_D1_N` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net CSI_D0_D2_N  (3 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:99 | | 7 | `CSI_D0_D2_N` | 必需·差分腿 | CONN_CAM.5 C_AC_CSI_D0_D2_N.2 | CONN_CAM.5 C_AC_CSI_D0_D2_N.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D2_P | **红*
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:100 | | 8 | `CSI_D0_D2_P` | 必需·差分腿 | CONN_CAM.6 C_AC_CSI_D0_D2_P.2 | CONN_CAM.6 C_AC_CSI_D0_D2_P.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D2_N | **红*
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:137 | | `CSI_D0_D2_P` / `CSI_D0_D2_N` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net CSI_D0_D2_P  (4 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:99 | | 7 | `CSI_D0_D2_N` | 必需·差分腿 | CONN_CAM.5 C_AC_CSI_D0_D2_N.2 | CONN_CAM.5 C_AC_CSI_D0_D2_N.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D2_P | **红*
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:100 | | 8 | `CSI_D0_D2_P` | 必需·差分腿 | CONN_CAM.6 C_AC_CSI_D0_D2_P.2 | CONN_CAM.6 C_AC_CSI_D0_D2_P.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D2_N | **红*
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:126 | ★**板面现状 [实测]**: 15 条必需差分腿 **全部零铜**; 20 对差分腿里 **11 对尚不是「两腿都有铜」** —— 其中 **7 对是「一腿有铜、一腿零铜」的不对称** (`CSI_D0_D0_P_SRC/N_SRC` · `CSI_D0_D0_P/N` · `CSI_D0_D1_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:137 | | `CSI_D0_D2_P` / `CSI_D0_D2_N` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net CSI_D0_D3_N  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:101 | | 9 | `CSI_D0_D3_N` | 必需·差分腿 | CONN_CAM.2 C_AC_CSI_D0_D3_N.2 | CONN_CAM.2 C_AC_CSI_D0_D3_N.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D3_P | **红*
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:139 | | `CSI_D0_D3_P` / `CSI_D0_D3_N` | 301 / 81.1 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net CSI_D0_D3_N_SRC  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:102 | | 10 | `CSI_D0_D3_N_SRC` | 必需·差分腿 | C_AC_CSI_D0_D3_N.1 J_SOM_P4.89 | C_AC_CSI_D0_D3_N.1 J_SOM_P4.89 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: CSI_D0_D3_P
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:138 | | `CSI_D0_D3_P_SRC` / `CSI_D0_D3_N_SRC` | 46 / 15.0 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net DSI_D0_CK_N  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:141 | | `DSI_D0_CK_P` / `DSI_D0_CK_N` | 299 / 84.1 | 297 / 88.7 | ✔ 两腿都有铜 |
+  --- net DSI_D0_CK_P  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:141 | | `DSI_D0_CK_P` / `DSI_D0_CK_N` | 299 / 84.1 | 297 / 88.7 | ✔ 两腿都有铜 |
+  --- net DSI_D0_D0_N  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:143 | | `DSI_D0_D0_P` / `DSI_D0_D0_N` | 300 / 81.0 | 18 / 4.8 | ✔ 两腿都有铜 (★铜长严重不对称 76.2mm · 阈值未裁·见 §5-①★) |
+  --- net DSI_D0_D0_N_SRC  (3 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:103 | | 11 | `DSI_D0_D0_N_SRC` | 必需·差分腿 | J_SOM_P3.57 R_SEL_D0_N.1 | J_SOM_P3.57 R_SEL_D0_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D0_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:104 | | 12 | `DSI_D0_D0_P_SRC` | 必需·差分腿 | J_SOM_P3.59 R_SEL_D0_P.1 | J_SOM_P3.59 R_SEL_D0_P.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D0_N_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:142 | | `DSI_D0_D0_P_SRC` / `DSI_D0_D0_N_SRC` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net DSI_D0_D0_P  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:143 | | `DSI_D0_D0_P` / `DSI_D0_D0_N` | 300 / 81.0 | 18 / 4.8 | ✔ 两腿都有铜 (★铜长严重不对称 76.2mm · 阈值未裁·见 §5-①★) |
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:183 | | ① | ★**to=main**: 差分腿**铜长对称性阈值** (Δ铜长 / Δ段数上限) 裁不裁 · 裁多少 —— `iss334_need4a` 一线只裁了分级, 没裁对称性 | ★本闸 K2 **只判「成对都有铜」**, 不自造 Δ 阈值; §3.1 已把 20 对的实测 Δ 铜长全部列
+  --- net DSI_D0_D0_P_SRC  (4 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:103 | | 11 | `DSI_D0_D0_N_SRC` | 必需·差分腿 | J_SOM_P3.57 R_SEL_D0_N.1 | J_SOM_P3.57 R_SEL_D0_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D0_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:104 | | 12 | `DSI_D0_D0_P_SRC` | 必需·差分腿 | J_SOM_P3.59 R_SEL_D0_P.1 | J_SOM_P3.59 R_SEL_D0_P.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D0_N_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:126 | ★**板面现状 [实测]**: 15 条必需差分腿 **全部零铜**; 20 对差分腿里 **11 对尚不是「两腿都有铜」** —— 其中 **7 对是「一腿有铜、一腿零铜」的不对称** (`CSI_D0_D0_P_SRC/N_SRC` · `CSI_D0_D0_P/N` · `CSI_D0_D1_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:142 | | `DSI_D0_D0_P_SRC` / `DSI_D0_D0_N_SRC` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net DSI_D0_D1_N  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:145 | | `DSI_D0_D1_P` / `DSI_D0_D1_N` | 311 / 79.5 | 300 / 78.3 | ✔ 两腿都有铜 (★Δ1.2mm★) |
+  --- net DSI_D0_D1_N_SRC  (3 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:105 | | 13 | `DSI_D0_D1_N_SRC` | 必需·差分腿 | J_SOM_P3.63 R_SEL_D1_N.1 | J_SOM_P3.63 R_SEL_D1_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D1_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:106 | | 14 | `DSI_D0_D1_P_SRC` | 必需·差分腿 | J_SOM_P3.65 R_SEL_D1_P.1 | J_SOM_P3.65 R_SEL_D1_P.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D1_N_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:144 | | `DSI_D0_D1_P_SRC` / `DSI_D0_D1_N_SRC` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net DSI_D0_D1_P  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:145 | | `DSI_D0_D1_P` / `DSI_D0_D1_N` | 311 / 79.5 | 300 / 78.3 | ✔ 两腿都有铜 (★Δ1.2mm★) |
+  --- net DSI_D0_D1_P_SRC  (4 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:105 | | 13 | `DSI_D0_D1_N_SRC` | 必需·差分腿 | J_SOM_P3.63 R_SEL_D1_N.1 | J_SOM_P3.63 R_SEL_D1_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D1_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:106 | | 14 | `DSI_D0_D1_P_SRC` | 必需·差分腿 | J_SOM_P3.65 R_SEL_D1_P.1 | J_SOM_P3.65 R_SEL_D1_P.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D1_N_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:126 | ★**板面现状 [实测]**: 15 条必需差分腿 **全部零铜**; 20 对差分腿里 **11 对尚不是「两腿都有铜」** —— 其中 **7 对是「一腿有铜、一腿零铜」的不对称** (`CSI_D0_D0_P_SRC/N_SRC` · `CSI_D0_D0_P/N` · `CSI_D0_D1_
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:144 | | `DSI_D0_D1_P_SRC` / `DSI_D0_D1_N_SRC` | **0 / 0.0** | **0 / 0.0** | ✘ 两腿都零铜 |
+  --- net DSI_D0_D2_N  (1 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:147 | | `DSI_D0_D2_P` / `DSI_D0_D2_N` | 617 / 168.7 | 608 / 168.7 | ✔ 两腿都有铜 |
+  --- net DSI_D0_D2_N_SRC  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:107 | | 15 | `DSI_D0_D2_N_SRC` | 必需·差分腿 | J_SOM_P3.75 R_SEL_D2_N.1 | J_SOM_P3.75 R_SEL_D2_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D2_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:146 | | `DSI_D0_D2_P_SRC` / `DSI_D0_D2_N_SRC` | 372 / 95.8 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net DSI_D0_D3_N_SRC  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:108 | | 16 | `DSI_D0_D3_N_SRC` | 必需·差分腿 | J_SOM_P3.81 R_SEL_D3_N.1 | J_SOM_P3.81 R_SEL_D3_N.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔); 差分对: DSI_D0_D3_P_SRC | **红**
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:148 | | `DSI_D0_D3_P_SRC` / `DSI_D0_D3_N_SRC` | 250 / 66.3 | **0 / 0.0** | ✘ **不对称** (N 腿零铜) |
+  --- net FSIN_OUT  (6 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:15 | ★**当前板面事实 [实测]**: 23 条必需网 **【全部零铜】** (铜段数 0 / 铜长 0.0 mm) · 焊盘集合 **23/23 与脚表一致** · `FSIN_OUT` 零铜且不在必需表 ⇒ ★**板那一趟要做的正是把这 23 条逐条接上, 而验收线必须逐条点名, 不能只看 45 这
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:25 | | 3 | 零铜网全集 (pad≥2 口径) | **24 条** = 15 条高速差分腿 (`CSI_D0_*` / `DSI_D0_*`) + 8 条单端脚 + 1 条可悬空 (`FSIN_OUT`) | `python3 HW/check_s8_target_list.py HW/PCB/de
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:88 | ★**覆盖全部 23 条必需网, 一条不许漏**; ★**`FSIN_OUT` 单列为「可悬空」一行, 不许混进必需表**。 ★
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:121 | | F1 | `FSIN_OUT` | 可悬空 | R_SER_FSIN.1 TP_FSIN.1 | R_SER_FSIN.1 TP_FSIN.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (板侧标 NC 是板那一趟动作) | **绿** (零铜且不在必需表 ⇒ 合 K3) |
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:184 | | ② | ★**to=main**: 「删网 / 标 NC / 改名」三种刷法**该不该被允许** (★例: `FSIN_OUT` 已被明确登记为「板侧标 NC 是板那一趟动作」⇒ 说明项目里**已有**先例允许 NC★) | ★本单给三条机器判据 (K1a/K1b/K1c/K5) + 三条刷法的
+  --- net JTAG_TDI  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:109 | | 17 | `JTAG_TDI` | 必需·单端脚 | J_DEBUG.3 R_JTAG_TDI.2 | J_DEBUG.3 R_JTAG_TDI.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜长>0」) |
+  --- net LED_G_D  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:110 | | 18 | `LED_G_D` | 必需·单端脚 | D_LED_G.1 R_LED_G.2 | D_LED_G.1 R_LED_G.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜长>0」) |
+  --- net SPI_MISO_BOOT  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:111 | | 19 | `SPI_MISO_BOOT` | 必需·单端脚 | J_BOOT1.4 R_SER_SPI_MISO.2 | J_BOOT1.4 R_SER_SPI_MISO.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜
+  --- net SPI_MOSI_BOOT  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:112 | | 20 | `SPI_MOSI_BOOT` | 必需·单端脚 | J_BOOT1.3 R_SER_SPI_MOSI.2 | J_BOOT1.3 R_SER_SPI_MOSI.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜
+  --- net SPI_SCLK_BOOT  (2 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:113 | | 21 | `SPI_SCLK_BOOT` | 必需·单端脚 | J_BOOT1.1 R_SER_SPI_SCLK.2 | J_BOOT1.1 R_SER_SPI_SCLK.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜
+  --- net UART_RX  (12 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:13 | ★**本单同时订正 main 的 need 口径一处误述**: 「unc 判据抓不到 UART_RX」这半句**已被本机实测证伪** —— `UART_RX` 现在就是那 45 条 unconnected 里的一条 (逐网计数 = 1 项) ⇒ ★**零铜且 pad≥2 的网【必然】贡献 ≥1 条 
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:24 | | 2 | `UART_RX` 铜箔清单 | **0 段走线 · 0 过孔 · 2 个焊盘** (`J_UART.2` + `J_SOM_P2.9`) ⇒ 整网零铜 | `python3 SW/tools/check_sw_false_connectivity_gate.py --print-net
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:43 | ★**`UART_RX` 全网 0 段走线 0 过孔, 只有 `J_UART.2` + `J_SOM_P2.9` 两个焊盘 ⇒ 它在板上【一寸铜都没有】⇒ 【现在就没接】⇒ 这是【独立于 land 换装的缺口】。 (证据等级 [实测]) ★
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:71 | | ★**闸 (post 相) 判定** ★ | 红 · 逐条点名 23 条 | ★**红 · 点名 `UART_RX`: 「K1a: 板面查不到该网 (身份缺失)」** ★ | ★**判红且点名** ★ |
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:114 | | 22 | `UART_RX` | 必需·单端脚 | J_SOM_P2.9 J_UART.2 | J_SOM_P2.9 J_UART.2 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜长>0」) |
+      ... 共 12 行
+  --- net USB_CC2  (3 行)
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:48 | ★**本机实测证伪**: `UART_RX` **现在就是那 45 条 unconnected 里的一条** (DRC JSON `unconnected_items` 逐网计数: `UART_RX` → **1 项**; 同批还有 `FSIN_OUT` 1 · `JTAG_TDI` 1 · `LE
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:115 | | 23 | `USB_CC2` | 必需·单端脚 | J_USB_C.B5 R_CC2_D.1 | J_USB_C.B5 R_CC2_D.1 | 0 | 0.0 | 焊盘集合一致; 零铜 (无走线/无过孔) | **红** (零铜 ⇒ 不满足「铜段数≥1 且 铜长>0」) |
+      SW/BOARD_ONEPASS_ZERO_FALSE_CONNECTIVITY.md:189 | ★**另: 本页 §3 的「期望焊盘集合」口径有一处需要 main 知悉 (不构成未决项)**: 脚表 `HW/netlist_v1_pins.csv` 里 `USB_CC2` 同时存在 `J_TYPE_C.B5` / `R_CC2.1` 两行 (`board=CHG_BOARD`) 与 `J_US
+==============================================================================================================
+FILE: SW/DEMO_PANEL_SPEC_TRIAGE.md
+  --- net LIGHT_3V3  (1 行)
+      SW/DEMO_PANEL_SPEC_TRIAGE.md:161 | | **U-5** | 屏的**背光电压/电流/功耗** [0数据] ⇒ `LIGHT_3V3` 预算 150mA 是否要抬到 200mA | ★**hw-lead 裁决** (本单不改网表) | 见 `HW/PCB/WAVESHARE_2P8_INIT_AND_BACKLIGHT.md` §2.4
+==============================================================================================================
+FILE: SW/DEMO_PANEL_WAVESHARE_2P8_SPEC.md
+  --- net LIGHT_3V3  (2 行)
+      SW/DEMO_PANEL_WAVESHARE_2P8_SPEC.md:286 | | **V0** | 供电与地 | 示波器/万用表量 `CONN_LIGHT` pin14/15 | **3.3 V** (且 pin1/4/7/10/13 都是 GND) | ✅ 3.3 V ±5% · ❌ 无 3.3 V ⇒ 先查 `LIGHT_3V3` (R-F1 LDO dropout 风险
+      SW/DEMO_PANEL_WAVESHARE_2P8_SPEC.md:335 | | 屏的**背光电压/电流/功耗** | 官方商品页规格表 (10 个字段, 无电流) / wiki / 同族 4"/3.4"/5" 商品页 / 3D 图 zip | ⇒ 板侧按 `LIGHT_3V3` 轨预算走 (见 `HW/PCB/WAVESHARE_2P8_INIT_AND_BACKLIGHT
+==============================================================================================================
+FILE: SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md
+  --- net BAT_DET  (1 行)
+      SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md:202 | | **C5** | ★`SOC 上报单调不减` ★ | ★**保留** ★ | ★**判读法**: 采样 `SOC` 序列, 检查无回退 (相邻两点 `SOC[i+1] ≥ SOC[i]`) ⇒ 与 C1/C3 同一份 `chrg_current.csv` 采样列一起记 ⇒ ★**注意**: SO
+==============================================================================================================
+FILE: SW/RK3572_GPIO0_VCCIO_DOMAIN_FACTS.md
+  --- net I2C_A_SCL  (1 行)
+      SW/RK3572_GPIO0_VCCIO_DOMAIN_FACTS.md:321 | net_name_scl: "I2C_A_SCL"
+  --- net I2C_A_SDA  (1 行)
+      SW/RK3572_GPIO0_VCCIO_DOMAIN_FACTS.md:322 | net_name_sda: "I2C_A_SDA"
+==============================================================================================================
+FILE: SW/SHUTDOWN_SEMANTICS_SPEC.md
+  --- net BAT_DET  (2 行)
+      SW/SHUTDOWN_SEMANTICS_SPEC.md:266 | | **N-9** | **整机**: `VBUS_DET` 分压的**实际阻值**要说清 (文档写 100k+100k, 网表里 demo 是 1M+1M, 整机 BAT_DET 是 1M+1M) ⇒ 关机账的 50µA 项待修 | `MAIN_PCB` P2 / `CHG_BOARD` | 现状
+      SW/SHUTDOWN_SEMANTICS_SPEC.md:304 | | VBUS_DET 分压 | **100k + 100k** (`HW/POWER_SHUTDOWN_V3.md` §6 注) ⇒ 记 **50µA** | ★**现行网表里没有 100k 的分压**: demo 是 `R_VBUS_DET_D1/D2` = **1M+1M** (`RAIL_DE
+==============================================================================================================
+FILE: SW/STORAGE_CAPACITY_MATRIX.md
+  --- net SPI_MISO_BOOT  (1 行)
+      SW/STORAGE_CAPACITY_MATRIX.md:91 | 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `R_SER_SPI_SCLK` / `R_SER_SPI_CSn` / `R_SER_SPI_MOSI` / `R_SER_SPI_MISO` (0Ω, `必装`) ⇒ 分别接 `
+  --- net SPI_MOSI_BOOT  (1 行)
+      SW/STORAGE_CAPACITY_MATRIX.md:91 | 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `R_SER_SPI_SCLK` / `R_SER_SPI_CSn` / `R_SER_SPI_MOSI` / `R_SER_SPI_MISO` (0Ω, `必装`) ⇒ 分别接 `
+  --- net SPI_SCLK_BOOT  (1 行)
+      SW/STORAGE_CAPACITY_MATRIX.md:91 | 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `R_SER_SPI_SCLK` / `R_SER_SPI_CSn` / `R_SER_SPI_MOSI` / `R_SER_SPI_MISO` (0Ω, `必装`) ⇒ 分别接 `
+==============================================================================================================
+FILE: SW/SW_NEEDS_TRIAGE.md
+  --- net BAT_DET  (2 行)
+      SW/SW_NEEDS_TRIAGE.md:276 | | `iss293_sw_m7r6_sync_to_main` | main (PM 域派单) | ★请 main 拍板并派单: SW/SW_REQUIREMENTS.md 的 M7-R6 要不要同步改 ⇒ 现状描述仍是旧口径 (「电池过充/过放保护电路验证通过 (硬件, 软件侧确认电量读取正常)」
+      SW/SW_NEEDS_TRIAGE.md:364 | | BAT_DET 链已补装 (100k+60k+100nF 必装) | [实测] | 本单实读网表 L181~L186 |
+  --- net PWR_GOOD  (1 行)
+      SW/SW_NEEDS_TRIAGE.md:247 | | `sw_charge_page_full` | main (ISS-093 · 充电板整页) | ★充电板整页仍未画 ⇒ 我对 CHG_STAT/PWR_GOOD 的评审只覆盖网表现状不是最终电路 ⇒ 请 main 补 BQ25896 的 STAT/PG 极性 (开漏拉低 = 充电中?) + C
+==============================================================================================================
+FILE: SW/SW_TIMING_REVIEW.md
+  --- net BAT_DET  (24 行)
+      SW/SW_TIMING_REVIEW.md:7 | > ★**【ISS-293 订正 (2026-11-17, sw-lead)】**: ★**本文的 ADC 段已按【盘面真值 + ISS-291 现行闸】整体订正**★ —— ISS-291 把【判决对象】(`VBUS_DET_D` → `BAT_DET`) 和【满量程口径】(3.3V → **1.
+      SW/SW_TIMING_REVIEW.md:39 | | **F6** | ADC 检测通道 (源阻抗/建立时间) | **★仍成立 (数值不变) + 新增一条★** —— 装机的是 `VBUS_DET_D` 链 (1M+1M+100nF) ⇒ 500kΩ / 50ms / 451ms / 0.50V (15.2%FS) **不变**; ★**新增: 
+      SW/SW_TIMING_REVIEW.md:57 | | ADC 检测通道 500kΩ / 451ms / 15.2%FS | 不变; ★新增 BAT_DET 链全 DNP | **仍成立 + 新增** ★**【ISS-293 订正 2026-11-17 · sw-lead】★ ⇒ ★**判决对象 = `BAT_DET` (pin38 / `SARAD
+      SW/SW_TIMING_REVIEW.md:67 | 3. **电量读数**: `BAT_DET` 分压链在现网表**整条 DNP** ⇒ `SW_REQUIREMENTS` M7-R6"软件侧确认电量读取正常"**当前无硬件支撑** ⇒ 判据要改成"待 hw-lead 补 DNP 决策"。 ★**【ISS-293 订正 2026-11-17 · sw
+      SW/SW_TIMING_REVIEW.md:197 | └─ C_DET_VBUS_D 100nF ─→ J_SOM_P1 pin100 (SoM USB_DRD1_VBUSDET) ★【ISS-293 订正】★ pin100 = `USB_DRD1_VBUSDET` = **USB OTG 插入检测数字脚** (脚表 signal 列) ⇒ 该链**不
+      SW/SW_TIMING_REVIEW.md:198 | BAT_DET:    RAIL_BAT ─ R_BAT_DET_1 1M ─┬─ R_BAT_DET_2 1M ─ GND   ★★三颗全是 DNP★★ ★【ISS-293 订正 2026-11-17 · sw-lead】★ ★上句 (1M+1M, 三颗全是 DNP) = 老网表口径 ⇒ **已作
+      ... 共 24 行
+  --- net I2C_B_SCL  (3 行)
+      SW/SW_TIMING_REVIEW.md:40 | | **F7** | TMP117 测点与温控档位 | **★部分推翻 (总线换了)★** —— TMP117 **现在挂 I2C_B** (`U_TEMP pin1` = `I2C_B_SCL`), camera 在 I2C_A ⇒ 上一版"TMP117 与 camera 同总线、camera 拉
+      SW/SW_TIMING_REVIEW.md:233 | - ★**总线归属变了 (推翻)**: 现网表 `U_TEMP pin1` (L173) = **`I2C_B_SCL`** ⇒ TMP117 现在挂 **I2C_B** (3.3V), camera 在 **I2C_A** (板内 FPC) ⇒ **上一版 §6-10 "TMP117 与 came
+      SW/SW_TIMING_REVIEW.md:234 | - ★**新事实**: TMP117 现在和光机 (`CONN_LIGHT` 22p FPC, `I2C_B_SCL` pin11 / `I2C_B_SDA` pin12) 共总线 ⇒ I2C_B 的 t_r 才是决定 TMP117 读数速度的那条 (4.7k/3.3V ⇒ 398ns@100pF)
+  --- net I2C_B_SDA  (1 行)
+      SW/SW_TIMING_REVIEW.md:234 | - ★**新事实**: TMP117 现在和光机 (`CONN_LIGHT` 22p FPC, `I2C_B_SCL` pin11 / `I2C_B_SDA` pin12) 共总线 ⇒ I2C_B 的 t_r 才是决定 TMP117 读数速度的那条 (4.7k/3.3V ⇒ 398ns@100pF)
+  --- net PWR_GOOD  (3 行)
+      SW/SW_TIMING_REVIEW.md:213 | | **同名不同义的三个 "PG"** | 必须按来源命名 | ✅ **不变**, ★**且新增第四个**: `PWR_GOOD` (充电板 PG, 低=源良好) 现在还驱动 `Q_PG` 去开机 ⇒ 它的语义再叠加一层 | [实测] |
+      SW/SW_TIMING_REVIEW.md:273 | | 跨铰链 USB D+/D− 由 `J_CHG` 载 | ★**`J_CHG` 的 10 个脚里没有一根 USB**: pin1/2=BAT_CHG(载流), pin3/4=GND, pin5=CHG_STAT, pin6=PWR_GOOD, pin7=NC, pin8=TS_BAT, pin9/
+      SW/SW_TIMING_REVIEW.md:323 | | **16** | 同名不同义的 "PG" + STAT 1Hz 闪烁 | P10 页极性仍写明; ★新增 `PWR_GOOD` 还驱动 `Q_PG` 开机 | 信号名按来源区分 + 三态 + 闪烁检测 | 高 | ★**仍成立 + 新增一路 PG** |
+==============================================================================================================
+FILE: SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py
+  --- net BAT_DET  (24 行)
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:13 | ★B2★ `SW/tools/timing_check.py` 的 F4' 期望从「BAT_DET 三颗全 DNP」改成
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:14 | 「BAT_DET 三颗必装 (V-3=E 落表后)」⇒ ★按【器件本体行】逐颗读 dnp★。
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:15 | ★B3★ `SW/tools/timing_check.py` 追加一条反向用例 REV-11 (把 BAT_DET 三颗改回 DNP ⇒ 必须变红)。
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:55 | "B2-3 F4' 判据": "; BAT_DET 三颗必装",
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:56 | "B3 REV-11 反向用例": "REV-11 反向: 把 BAT_DET 三颗",
+      SW/patches/ISS-285_sw_judgment_alignment/apply_iss285_sw_judgment_alignment.py:254 | "★BAT_DET 链 (R_BAT_DET_1/2 + C_DET_BAT) 三颗**全是 DNP** ⇒ **电量检测分压在现网表上不存在**"
+      ... 共 24 行
+==============================================================================================================
+FILE: SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py
+  --- net BAT_DET  (11 行)
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:51 | "F4'": (["F4' 实读", "BAT_DET 三颗必装"], ["REV-11"]),
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:52 | "REV-11": (["REV-11", "BAT_DET 三颗"], []),
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:57 | K_F4 = "F4' 实读: ADC 装机链是 VBUS_DET_D; BAT_DET 三颗必装 (V-3=E 落表后)"
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:58 | K_REV11 = ("REV-11 反向: 把 BAT_DET 三颗 (R_BAT_DET_1 / R_BAT_DET_2 / C_DET_BAT) 改回 DNP ⇒ "
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:59 | "F4'『BAT_DET 三颗必装』必须变红")
+      SW/patches/ISS-285_sw_judgment_alignment/sbx_iss285_reverse_cases.py:67 | ★**为什么用例 ④ 走 exact=False**: ISS-291 起 F4' 段重做过 (判决对象 = BAT_DET 链)
+      ... 共 11 行
+==============================================================================================================
+FILE: SW/patches/ISS-288_timing_check_land/verify_iss288_land.py
+  --- net BAT_DET  (9 行)
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:35 | ⑥ BAT_DET 三颗改回 DNP + 【合法补记把链头前移】     ⇒ ★只红 F4' + REV-11★
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:80 | K_F4 = "F4' 实读: ADC 装机链是 VBUS_DET_D; BAT_DET 三颗必装 (V-3=E 落表后)"
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:81 | K_REV11 = ("REV-11 反向: 把 BAT_DET 三颗 (R_BAT_DET_1 / R_BAT_DET_2 / C_DET_BAT) 改回 DNP ⇒ "
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:82 | "F4'『BAT_DET 三颗必装』必须变红")
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:281 | """⑥ 把 BAT_DET 三颗改回 DNP + 【合法补记把链头前移】⇒ 期望【只红 F4' + REV-11】。
+      SW/patches/ISS-288_timing_check_land/verify_iss288_land.py:289 | want = {("BAT", "R_BAT_DET_1"), ("BAT_DET", "R_BAT_DET_2"),
+      ... 共 9 行
+==============================================================================================================
+FILE: SW/tools/check_debug_header_fw_impact.py
+  --- net JTAG_TDI  (4 行)
+      SW/tools/check_debug_header_fw_impact.py:46 | "JTAG_TCK", "JTAG_TMS", "JTAG_TDI", "JTAG_TDO",
+      SW/tools/check_debug_header_fw_impact.py:215 | "has_tdi": any(n.startswith("JTAG_TDI") for n in names),
+      SW/tools/check_debug_header_fw_impact.py:217 | "datasheet_tdi_tdo_hits": len(re.findall(r"JTAG_TDI|JTAG_TDO", txt)),
+      SW/tools/check_debug_header_fw_impact.py:831 | p, "JTAG_TDI", "SW/tools/NO_SUCH_FILE_ISS378.py"))),
+  --- net KEY_CAM  (3 行)
+      SW/tools/check_debug_header_fw_impact.py:49 | "BOOT_N", "KEY_PWR", "KEY_VOL_P", "KEY_VOL_M", "KEY_CAM",
+      SW/tools/check_debug_header_fw_impact.py:834 | mutate_page=lambda p: drop_row(p, "KEY_CAM"))),
+      SW/tools/check_debug_header_fw_impact.py:862 | mutate_page=lambda p: rename_net(p, "KEY_CAM", "KEY_NOT_EXIST"))),
+  --- net UART_RX  (1 行)
+      SW/tools/check_debug_header_fw_impact.py:48 | "UART_TX", "UART_RX",
+  --- net USB_CC2  (1 行)
+      SW/tools/check_debug_header_fw_impact.py:50 | "RESET_N", "RESET_N_SOC", "USB_CC1", "USB_CC2",
+==============================================================================================================
+FILE: SW/tools/check_debug_pin_order_contract.py
+  --- net JTAG_TDI  (1 行)
+      SW/tools/check_debug_pin_order_contract.py:552 | for net in ("JTAG_TCK", "JTAG_TMS", "JTAG_TDI", "JTAG_TDO"):
+==============================================================================================================
+FILE: SW/tools/check_rk3572_target_caliber.py
+  --- net DSI_D0_CK_P  (2 行)
+      SW/tools/check_rk3572_target_caliber.py:397 | "| DSI_D0_CK_P | R_SEL_CK_P | CONN_LIGHT pin6 | R_SEL_CK_P | 0Ω | R | 必装 | MAIN_PCB | "
+      SW/tools/check_rk3572_target_caliber.py:398 | "[官方] | TBD-04 | [DSI_D0_CK_P] DSI 直通位 (SoC 原生 DSI → 光机; "
+==============================================================================================================
+FILE: SW/tools/check_sw_false_connectivity_gate.py
+  --- net UART_RX  (1 行)
+      SW/tools/check_sw_false_connectivity_gate.py:46 | python3 SW/tools/check_sw_false_connectivity_gate.py --print-net UART_RX
+==============================================================================================================
+FILE: SW/tools/check_sw_zero_copper_grade_consistency.py
+  --- net FSIN_OUT  (1 行)
+      SW/tools/check_sw_zero_copper_grade_consistency.py:36 | ② 含「板那一趟 / 现在只定口径 / 不落 NC / 条件」 ⇒ 【可悬空·条件式】 (★**FSIN_OUT 走这条★)
+==============================================================================================================
+FILE: SW/tools/check_timing_review_adc_sync.py
+  --- net BAT_DET  (11 行)
+      SW/tools/check_timing_review_adc_sync.py:9 | ISS-291 把【判决对象】(VBUS_DET_D → BAT_DET) 和【满量程口径】(3.3V → 1.8V 域) 改对了,
+      SW/tools/check_timing_review_adc_sync.py:27 | - 同一行还必须至少带一个**现值锚点** (37500 / 33.791 / 2.1%FS / 0.439 / 1.575 / 1.98 / 87.5 / BAT_DET)
+      SW/tools/check_timing_review_adc_sync.py:62 | CURRENT_TOKENS = ("37500", "33.791", "2.1%FS", "0.439", "1.575", "1.98", "87.5", "BAT_DET")
+      SW/tools/check_timing_review_adc_sync.py:66 | r"(ADC|adc_det|SARADC|源阻抗|建立时间|满量程|LSB|BAT_DET|VBUS_DET_D|电量)")
+      SW/tools/check_timing_review_adc_sync.py:247 | # 文档必须写得出「判决对象 = BAT_DET」
+      SW/tools/check_timing_review_adc_sync.py:248 | has_decision = any(("BAT_DET" in ln and DECISION_CLAIM_RE.search(ln) and MARK_RE.search(ln))
+      ... 共 11 行
+==============================================================================================================
+FILE: SW/tools/timing_check.py
+  --- net BAT_DET  (36 行)
+      SW/tools/timing_check.py:960 | #     ⇒ ★【USB 数字脚被当 12bit SAR-ADC 在判】★, 而★【真 ADC 链 BAT_DET (pin38 = SARADC_VIN5,
+      SW/tools/timing_check.py:1017 | (BAT_DET ⇒ 网表 L183; VBUS_DET_D ⇒ 网表 L435)
+      SW/tools/timing_check.py:1290 | #        ⇒ ★【真 ADC 链 BAT_DET (落点 = 网表 L186 ⇒ J_SOM_P1 pin38 = SARADC_VIN5, 1.8V 域) 无判据】★
+      SW/tools/timing_check.py:1292 | #        ⇒ 同一个 BAT_DET 分压链, 网表 L182 note 写 2.1% FS 而闸算 15% FS (差 7 倍)
+      SW/tools/timing_check.py:1295 | #     ② 落点 = 网表实读 ⇒ 按【落点是不是 SAR-ADC 脚】取链 ⇒ ADC 链 = BAT_DET
+      SW/tools/timing_check.py:1301 | ("R_BAT_DET_1", "R_BAT_DET_2", "C_DET_BAT", "BAT_DET")):
+      ... 共 36 行

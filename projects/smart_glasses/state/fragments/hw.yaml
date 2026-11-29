@@ -2495,6 +2495,62 @@ artifacts:
   updated_at: '2026-11-25'
   summary: 'ISS-417 交卷页 (B1~B7 全填): B1 目标 + B2 交付物清单+md5 + B3 判据逐条与 rc 实跑输出 + B4 自证逐条 + B5 边界自证 + B6 证据分级表
     ([官网]/[媒体] 零条·[实测]/[推算]/[0数据] 逐条标) + B7 留给 main 的 5 条问句 (一条不代拍)'
+- path: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md
+  kind: truth-page
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: 'ISS-420 官方锚点臂 (方案A) 可布通性预演真相页: §0 一句话结论 / §1 臂配方+env 快照+工具指纹 sha256 / §2 实跑读数 / §3 还差什么三层归因
+    / §4 A·B·C 对照 / §5 问句 / §6 证据分级+复现命令 / §7 边界自证; 机器块 decision_taken_here=not_decided_here'
+- path: HW/check_s8_official_anchor_rehearsal.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: 'ISS-420 新机器闸: T0 校准 / T1 锚点坐标(19 官方现读 + R_SEL_D3_P 方案A 换位, ±0.01mm) / T2 lane 交叉数现算 / T3 复用
+    ISS-417 判据 / T4 复用名单制闸 decide / T5 unc / T6 零写板 / T7 零挂链; --selftest 26 项全过含 (a)~(f) 6 条反向用例, 末行 ALL
+    TESTS PASS rc=0; 零挂链 (state/gate_check.py 一字未改)'
+- path: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_SOP.md
+  kind: sop
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: 'ISS-420 作业包: 8 步逐字可执行顺序 (每步期望 rc + 产物落哪) + 本趟不动板边界声明 (哪些沙盒/哪些那一趟) + 三档回滚阶梯 (方案B / 现盘不许开臂+方案C4
+    / 方案C) + 那一趟必须同批做的 A0~A8 清单'
+- path: state/iss420_s8_official_anchor_arm.sh
+  kind: arm-script
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: 'ISS-420 沙盒臂 (新增·不碰任何历史臂): TAG iss420_official_anchor, env 与 iss325 对照臂逐位相同, 唯一变量 = PCB_PART_POS
+    换成 20 个官方锚点; PCB_OUT/PCB_REPORT 落项目盘 tmp/iss420/, 绝不设 PCB_ALLOW_OFFICIAL=1'
+- path: logs/iss420/17_geometry_findings.json
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: 'ISS-420 几何实读证据 JSON: 官方板 20 个 lane 端子现位 + 4 个配方 (官方现位/方案A/方案B/左上臂) 的 lane 交叉数 + ISS-417 阻塞数
+    + T4 违反数 + 钉位 x 范围'
+- path: logs/iss420/20_nameplate_verdict_chain.txt
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: '名单制闸判决 (候选 = 链终板 tmp/iss420/chain/final_chain.kicad_pcb, 基线 = 官方板): REJECT · DRC 15 · unc
+    29 · 段 4947 · 过孔 659 · 退铜名单 1 (CSI_MCLK_SRC) · 差分死腿 0 · 逐网孤岛变多 7'
+- path: logs/iss420/21_nameplate_verdict_clrfix.txt
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: '名单制闸判决 (候选 = 边际净距修复后的最终板 tmp/iss420/clrfix/clrfix_final.kicad_pcb): REJECT · DRC 1 · unc 29
+    · 段 4947 · 过孔 659 · 退铜名单 1 (CSI_MCLK_SRC) · 差分死腿 0 · 逐网孤岛变多 7 ⇒ 与链终板那张名单逐字相同 (clrfix 只改线宽不增一根铜)'
+- path: logs/iss420/24_iss420_gate_bare_after_arm.txt
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: '新闸 HW/check_s8_official_anchor_rehearsal.py 臂跑完后裸跑: rc=1 · T1/T2/T3/T0/T5/T6/T7 PASS, T4 FAIL
+    (verdict=REJECT, 退铜名单 1 · 差分死腿 0 · 逐网孤岛变多 7); 闸报的 DRC=214 是缺 .kicad_pro 的假读数 (见 §B9-C / §B9-J)'
+- path: tmp/iss420/clrfix/clrfix_final.kicad_pcb
+  kind: artifact
+  version: '1.0'
+  updated_at: '2026-11-29'
+  summary: ISS-420 臂的最终板 (边际净距修复后, 由 /tmp/_clrfix_iss420_official_anchor_final.kicad_pcb 只读拷回项目盘, md5
+    03f4c002cea63bf4f9b38e28a6e43ad1 一字节未改); 配套 .kicad_pcb.drc.json (DRC 1 / unc 29) 与 .kicad_pro (臂自己的项目设置,
+    不补拷则 DRC 会读出假数 214)
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -9450,6 +9506,77 @@ interface_claims:
     ⑤ 名单制闸 REJECT ⇒ 不许拿 unc 变少当成功
   note: ★[实测] 作业包逐字执行顺序; 这是本闸对外的使用契约 (别的总工按这个顺序用)★
   ref: HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md
+- key: iss420_official_anchor_recipe
+  value: 方案A 20 个钉位 = 19 个官方板现读 (R_SEL_D0_N 78.90,5.50 / D0_P 83.70 / D1_N 88.50 / D1_P 93.30 / CK_N 98.10
+    / CK_P 102.90 / D2_N 107.70 / D2_P 112.50 / D3_N 117.30, 全部 y=5.50; TP_DSI_D0_N 75.70,5.50 / D0_P
+    87.50,79.70 / D1_N 91.90,79.70 / D1_P 96.30,79.70 / CK_N 78.70,79.70 / CK_P 83.10,79.70 / D2_N 100.70,79.70
+    / D2_P 105.10,79.70 / D3_N 120.50,5.50 / D3_P 75.70,9.50) + R_SEL_D3_P 换位到 122.30,5.50 (官方原位 78.90,9.50)
+  note: ★[实测] 本机现读官方板 md5 611b869e 得到的 20 个封装原点; 坐标帧 B160x100; 真实位移只有 R_SEL_D3_P 一个, 其余 19 个是固化钉位 (★返工量按
+    1 个真实位移 + 19 个固化钉位算, 按 20 个算会高估★)★
+  ref: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md
+- key: iss420_lane_crossing_measured
+  value: 官方锚点臂 (方案A) = 0; 官方板现位 = 8; 左上臂 (ISS-325 配方) = 45; 方案B (R_SEL_D3_P 留原位) = 8
+  note: ★[实测] 本机按 LAYOUT_FIX_SPEC.md 2.2 的位序判据现算 (SoM 端 J_SOM_P3 的 10 个 DSI_*_SRC 焊盘 x 降序 vs 目标端 R_SEL
+    排 (x,y) 升序 的逆序数); 官方板的 8 与 spec 2.2 表逐格相同 => 判据口径对齐
+  ref: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md
+- key: iss420_iss417_first_zero_block_recipe
+  value: 'ISS-417 闸复跑 (加进本单臂之后): 配方从 7 个变 8 个; 配方 #3 = state/iss420_s8_official_anchor_arm.sh · 20 个被钉
+    ref · 阻塞冲突 0; 其余 7 个配方仍撞 T4 (76 个端子违反) 与 J2/J3 ⇒ 闸裸跑仍 rc=1'
+  note: ★[实测] 本机跑 HW/check_s8_arm_geometry_prescreen.py 的读数 ⇒ 官方锚点臂是盘上第一个 0 阻塞配方 (★ISS-417 的现盘不许开臂结论被本配方打开一个口子,
+    但闸整体仍红★)★; 留证 logs/iss420/06_iss417_prescreen_bare_after_iss420.txt
+  ref: logs/iss420/06_iss417_prescreen_bare_after_iss420.txt
+- key: iss420_new_gate_and_arm
+  value: 新建机器闸 HW/check_s8_official_anchor_rehearsal.py (T1 锚点 / T2 lane 交叉 / T3 复用 ISS-417 判据 / T4 复用名单制闸
+    decide / T5 unc / T6 零写板 / T7 零挂链, --selftest 26 项全过含 6 条反向用例 a~f, 末行 ALL TESTS PASS rc=0) + 新沙盒臂
+    state/iss420_s8_official_anchor_arm.sh (TAG iss420_official_anchor, env 与 iss325 对照臂逐位相同, 唯一变量 = PCB_PART_POS
+    20 个官方锚点)
+  note: ★[实测] 新闸零挂链 (state/gate_check.py 一字未改, T7 自证); 两个既有判据 (ISS-417 闸 / compare_arm_official.py) 只调用一字未改
+  ref: HW/check_s8_official_anchor_rehearsal.py
+- key: iss420_zero_write_proof
+  value: 官方板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime 2026-11-06 07:07:17.362193413
+    三证开工前后逐字相同; 网表 6aee500e60ba0732f83a9cf557ba90ab / 脚表 9174309df1ec9411ac8e8d9e80ee386a / BOM 5b9993992405904a60ac96a020b375d8
+    前后逐字相同
+  note: ★[实测] 本单全程零写板零落表; 沙盒产物一律落项目盘 tmp/iss420/ + logs/iss420/; 绝不设 PCB_ALLOW_OFFICIAL=1; PCB_REPORT
+    指向沙盒不覆盖 HW/PCB/PCB_NETLIST_FILL.txt
+  ref: logs/iss420/00_prefix_md5.txt
+- key: iss420_gap_to_zero_unc
+  value: '官方锚点臂把几何层 (lane 交叉 0 + ISS-417 T3/T4 0 阻塞) 全部转绿, 但 unc 45 归零还差三层: 布局层已解决; 路由器层缺 (生成器 mtime 2026-11-17
+    与官方链 stage-1 md5 8b33af51 2026-11-06 不同工艺, replay_patch_chain.sh 自校准闸只能判档2 只报数不许宣称可比); 板形/层数层缺 (45
+    条里 23 条高速 DSI/CSI 腿全部要跨 SoM 主体 x 8..76 y 6..56, 官方板自己这 13 条 DSI 腿一根没布通 ⇒ 官方板就是当前板形的布线天花板 ⇒ 归零要动板形或层数
+    = 方案 C 老板拍)'
+  note: ★[实测] 本单实跑读数; 归因分层与方案 C 的代价见 LAYOUT_FIX_SPEC.md 3 节; 本单不代拍 (机器块 decision_taken_here = not_decided_here)
+  ref: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md
+- key: iss420_sop_rollback_ladder
+  value: '三档回滚阶梯: 档1 方案B (R_SEL_D3_P 留官方原位, lane 交叉 8, 零新增风险, 但 T2 目标要 main 改口径才绿) -> 档2 回到 ISS-417 结论现盘不许开臂
+    + 方案C4 分级放行带遗留清单投板 -> 档3 方案C 动板形/层数 (C1 板加宽 10..20mm / C2 层数 4->6 / C3 SoM 下移)'
+  note: ★[实测] 作业包 BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_SOP.md 第 3 节; 退档不许靠改判据让它绿 (每退一档 T2 目标必须同步改否则闸门形同虚设);
+    那一趟必须同批做的 9 项清单 A0~A8 在同页第 4 节
+  ref: HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_SOP.md
+- key: iss420_cont1_arm_final_readings
+  value: 'ISS-420 官方锚点臂最终读数 (臂 2026-11-29 23:41:34 跑完): unconnected = 29 (28 个网名, I2C_B_SCL 占 2 项) · DRC
+    违规 = 1 (clearance, 逐字 Clearance violation ( clearance 0.2000 mm; actual 0.1634 mm)) · 走线段数 = 4947
+    · 过孔数 = 659 · 退铜名单 = 1 个网 (CSI_MCLK_SRC) · 差分死腿 = 0 对 · 逐网孤岛变多 = 7 个网 (BAT, CSI_D0_CK_N, CSI_MCLK,
+    CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D) · 官方板基线 = DRC 0 / unc 45 / 段 18092 / 过孔 433'
+  note: '★[实测] 本机实读: logs/iss420/00_arm_driver.log L11/L22/L26/L28/L31/L32/L54/L60/L66/L72/L78 + tmp/iss420/chain/final_chain.kicad_pcb.drc.json
+    + tmp/iss420/clrfix/clrfix_final.kicad_pcb.drc.json + 名单制闸输出; 本单零重跑臂, 全部读数来自盘上产物; ★官方板 45 与本臂 29 不是同一工艺的两个数
+    (自校准档②), 不许相减当改善'
+  ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B9-B
+- key: iss420_cont1_nameplate_verdict
+  value: '名单制闸 (state/compare_arm_official.py, 判据一字未改只调用) 对这条臂的判决 = REJECT (rc=1)。理由逐条: ① DRC=1 (必须 0)
+    ② DRC 变差 0→1 ③ 逐网孤岛变多 7 个网 (网被拆碎: BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D)。候选
+    = tmp/iss420/clrfix/clrfix_final.kicad_pcb, 基线 = 官方板 HW/PCB/demo_mainboard.kicad_pcb (零写板)'
+  note: '★[实测] 这把尺子能判: 候选板能不能上位到官方板 (DRC 硬指标 + 退铜名单 + 差分死腿 + 逐网孤岛名单)。★不能判: 官方锚点臂这条路走不通 (档②自校准已判两臂不同工艺:
+    臂输入 3798 段 vs 官方 stage-1 17022 段, 路由器代码已漂移) ⇒ 名单里混着工艺差与真退铜; ★也不能判 unc 归零路线成立 (29 != 0, 其中 14 个高速 DSI/CSI
+    网名一条没布通)'
+  ref: logs/iss420/20_nameplate_verdict_chain.txt + logs/iss420/21_nameplate_verdict_clrfix.txt + logs/iss420/22_nameplate_metrics.json
+- key: iss420_cont1_drc_projectfile_caveat
+  value: '★同一个板文件 md5 65adcc134d9d35d5450c0bd25929303b, DRC 数随旁边的 .kicad_pro 变: 带臂自己的 .kicad_pro (min
+    track width = 0.15) = 15 违规 (全 clearance); 不带或换成官方板那份 .kicad_pro = 214 违规 (15 clearance + 199 track_width)。臂日志
+    L8~L9 放宽的 min track width 只写在 .kicad_pro 里, 臂脚本 L82~L83 拷回项目盘时漏了它 ⇒ 在项目盘 tmp/iss420/chain/ 直接重跑 DRC
+    会读出假数 214 (新闸 23:53 那次就跑到了)'
+  note: '★[实测] 本单已只读补拷 final_chain.kicad_pro (9969 B) 到 tmp/iss420/chain/ 与 tmp/iss420/clrfix/ ⇒ 项目盘 DRC
+    现在可复现 (15 / 1, 与臂日志逐字一致); ★含义: 这条臂的板只在臂自己那套项目设置下才是 15/1 条 DRC, 一旦按官方板项目设置上位, DRC 会炸 214 条'
+  ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B9-C / §B9-J
 open_questions:
 - id: HW-Q1
   to: main
@@ -9481,3 +9608,8 @@ risks:
     §6 (其中 B-1: J_SOM_P2+J_SOM_P4 共 23 个 SoM 脚整条从 .net 消失 ⇒ KiCad 导入即悬空; B-2: USB D+ 串阻/ESD 双失效)。★根因:
     改了网表内容没同步跑生成链 ⇒ 建议加一条"改了 gen_netlist.py 必须重跑 gen_kicad_net → gen_netlist_pins"的门禁'
   severity: high
+- id: R-hw-iss420-drc-projectfile-carryover
+  text: ★ISS-420 臂放宽的 min track width=0.15 只存在于 .kicad_pro 里, 臂脚本拷回项目盘时漏拷 ⇒ 谁在项目盘 tmp/iss420/chain/ 直接重跑
+    DRC 就会读出 214 条假违规 (含 199 条 track_width) ⇒ 下一趟接班的人若拿这个数当真实 DRC, 会把一条已收敛到 1 条的臂误判成炸了 214 条★ (本单已补拷 .kicad_pro,
+    但★任何新臂脚本都必须把 .kicad_pro 和板一起拷回项目盘★)
+  severity: medium

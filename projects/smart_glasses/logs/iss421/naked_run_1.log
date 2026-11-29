@@ -1,0 +1,78 @@
+==============================================================================
+[ISS-421] 「闸在库缺失时会不会假装自己判过了」+「绝对库路径怎么收」 · mech-lead
+==============================================================================
+★官方 KiCad 库根 (环境变量 KICAD_LIB_DIR 优先, 本单闸自身不硬写绝对路径): /home/yuewuya/kicad/AppDir/share/kicad/footprints
+★真相页: MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md
+★沙盒: tmp/iss421/  (★零系统 /tmp 写入★)
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+[T1] 全仓 .kicad_mod 读取入口: 49 处 · T2 实测宇宙: 19 道闸
+[T2/T3] 逐道闸「库缺失时 rc」实测 (★差分法: 库在 / 库不在★)
+      HW/check_fp_libid_truth.py                     基线 rc=0    末行「ALL CHECKS PASS」/ 缺库 rc=1    末行「RED: L4」 ⇒ fail-closed ✓
+      HW/check_fp_truth_baseline.py                  基线 rc=0    末行「ALL CHECKS PASS」/ 缺库 rc=1    末行「RED: C2」 ⇒ fail-closed ✓
+      HW/check_fp_truth_coverage_gap.py              基线 rc=0    末行「ALL CHECKS PASS」/ 缺库 rc=1    末行「RED: G4」 ⇒ fail-closed ✓
+      HW/check_fp_truth_land_swap.py                 基线 rc=0    末行「ALL CHECKS PASS」/ 缺库 rc=1    末行「RED: L4,L5」 ⇒ fail-closed ✓
+      HW/check_fts_land_drill_same_batch.py          基线 rc=0    末行「✅ 全绿 (★改孔这一条已经进了作业包 §0.2 ③ + 预检清单 」/ 缺库 rc=1    末行「❌ 有 1 条判据红 (★D1/D2/D3 = 「改孔」这条板侧动作」 ⇒ fail-closed ✓
+      HW/check_fts_land_drill_same_batch_sbx.py      基线 rc=0    末行「✅ 全绿 (★改孔这条登记在生成器重跑之后仍在页上·且页与生成器同源」/ 缺库 rc=1    末行「❌ 有 1 条判据红 (★登记在重跑后蒸发 / 页面与生成器不同源 」 ⇒ fail-closed ✓
+      HW/check_jdebug_land_fit.py                    基线 rc=0    末行「GATE GREEN」/ 缺库 rc=1    末行「」 ⇒ fail-closed ✓
+      HW/check_juart_land_fit.py                     基线 rc=0    末行「GATE GREEN」/ 缺库 rc=1    末行「」 ⇒ fail-closed ✓
+      MECH/check_debug_seat_3d_fit.py                基线 rc=0    末行「PASS」/ 缺库 rc=0    末行「PASS」 ⇒ ★假绿★
+      MECH/check_debug_seat_rework_spec.py           基线 rc=0    末行「PASS」/ 缺库 rc=0    末行「PASS」 ⇒ ★假绿★
+      MECH/check_jdebug_1p27_clearance.py            基线 rc=0    末行「合计: 7/7 条判据通过」/ 缺库 rc=1    末行「==================================」 ⇒ fail-closed ✓
+      MECH/check_jdebug_arrangement_truth.py         基线 rc=0    末行「合计: 6/6 条判据通过」/ 缺库 rc=2    末行「  · `.kicad_mod` 不在盘: /home/yuewuy」 ⇒ fail-closed ✓
+      MECH/check_juart_1p27_clearance.py             基线 rc=0    末行「RESULT: PASS (9/9 判据通过)」/ 缺库 rc=1    末行「」 ⇒ fail-closed ✓
+      MECH/check_live_read_capability_closed.py      基线 rc=1    末行「FAIL」/ 缺库 rc=1    末行「FAIL」 ⇒ 基线红(与库缺失无关)
+      MECH/check_onepass_s10_fp_swap_impact.py       基线 rc=0    末行「口径提醒: 一切「实测」= 文件实读 + 脚本实跑; **实物 [实」/ 缺库 rc=1    末行「口径提醒: 一切「实测」= 文件实读 + 脚本实跑; **实物 [实」 ⇒ fail-closed ✓
+      MECH/check_onepass_s10_led_spec_sync.py        基线 rc=0    末行「口径提醒: 一切「实测」= 文件实读 + 脚本实跑; **实物 [实」/ 缺库 rc=1    末行「口径提醒: 一切「实测」= 文件实读 + 脚本实跑; **实物 [实」 ⇒ fail-closed ✓
+      MECH/check_pad_size_coupling_closed.py         基线 rc=0    末行「合计: 8/8 条判据通过」/ 缺库 rc=1    末行「合计: 5/8 条判据通过」 ⇒ fail-closed ✓
+      MECH/check_premise_tier_decision.py            基线 rc=1    末行「现状: ① T1 四来源不一致 (BOM / 作业包 / 板面 都没」/ 缺库 rc=1    末行「现状: ① T1 四来源不一致 (BOM / 作业包 / 板面 都没」 ⇒ 基线红(与库缺失无关)
+      SW/tools/check_debug_pin_order_contract.py     基线 rc=0    末行「ALL CHECKS PASS」/ 缺库 rc=2    末行「AttributeError: 'NoneType' object 」 ⇒ fail-closed ✓
+      ★假绿点名: MECH/check_debug_seat_3d_fit.py, MECH/check_debug_seat_rework_spec.py
+[T4] 写死值 == 现读值: 19 格 (库派生 15 格必须差 = 0)
+      C01  official[J_DEBUG].copper.x                           写死=4.81     现读=4.81                         差=0.0
+      C02  official[J_DEBUG].copper.y                           写死=1.0      现读=1.0                          差=0.0
+      C03  official[J_UART].copper.x                            写死=2.27     现读=2.27                         差=0.0
+      C04  official[J_UART].copper.y                            写死=1.0      现读=1.0                          差=0.0
+      C05  want_cover = (value - 4.81) / 2                      写死=4.81     现读=4.81                         差=0.0
+      C06  mc = (v - 4.81) / 2                                  写死=4.81     现读=4.81                         差=0.0
+      C07  protrusion_per_side = (4.81 - v) / 2                 写死=4.81     现读=4.81                         差=0.0
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                      写死=4.81     现读=4.81                         差=0.0
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                       写死=1.775    现读=n/a_non_library_design_tier  差=n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                       写死=4.085    现读=n/a_non_library_design_tier  差=n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                              写死=4.81     现读=4.81                         差=0.0
+      C12  OFFICIAL_COPPER_Y                                    写死=1.0      现读=1.0                          差=0.0
+      C13  copper = ... else 2.2700 (J_UART)                    写死=2.27     现读=2.27                         差=0.0
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                        写死=4.81     现读=4.81                         差=0.0
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)                     写死=1.775    现读=n/a_non_library_design_tier  差=n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)                 写死=6.61     现读=6.61                         差=0.0
+      C17  K4 交叉校验字面量 w0 期望 1.0                                 写死=1.0      现读=1.0                          差=0.0
+      C18  K4 交叉校验字面量 w90 期望 2.27                               写死=2.27     现读=2.27                         差=0.0
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★                     写死=None     现读=4.81                         差=None
+[T5] 机器相关绝对库路径: 17 处 (★本单只报不治理★)
+      HW/check_fp_libid_truth.py                   L112   LIBROOT_DEFAULT    库根
+      HW/check_fp_truth_baseline.py                L77    LIBROOT_DEFAULT    库根
+      HW/check_fp_truth_coverage_gap.py            L83    LIBROOT_DEFAULT    库根
+      HW/check_fp_truth_land_swap.py               L84    LIBROOT_DEFAULT    库根
+      HW/check_fts_land_drill_same_batch.py        L89    lib_dir            库根
+      HW/check_fts_land_drill_same_batch_sbx.py    L100   LIB_DIR            库根
+      HW/check_jdebug_land_fit.py                  L35    LIBDIR             目标库目录(.pretty)
+      HW/check_juart_land_fit.py                   L32    LIBDIR             目标库目录(.pretty)
+      MECH/check_debug_seat_3d_fit.py              L98    KICAD_LIB          目标库目录(.pretty)
+      MECH/check_jdebug_1p27_clearance.py          L85    LIBROOT            库根
+      MECH/check_jdebug_arrangement_truth.py       L110   LIBROOT            库根
+      MECH/check_juart_1p27_clearance.py           L84    LIBROOT            库根
+      MECH/check_live_read_capability_closed.py    L73    LIB_DIR            目标库目录(.pretty)
+      MECH/check_onepass_s10_fp_swap_impact.py     L56    LIBROOT            库根
+      MECH/check_onepass_s10_led_spec_sync.py      L62    LIBROOT            库根
+      MECH/check_pad_size_coupling_closed.py       L60    LIBROOT_DEFAULT    库根
+      SW/tools/check_debug_pin_order_contract.py   L47    LAND_DIR           目标库目录(.pretty)
+------------------------------------------------------------------------------
+  T1   PASS
+  T3   FAIL
+  T4   FAIL
+  T5   FAIL
+  T6   PASS
+  T0   FAIL
+判据组 6 条 · 失败组 4 条
+FAIL
+(耗时 111.7s)

@@ -926,6 +926,34 @@ needs_from:
     unc 45→0 抓到 (★unc 判据只看「该连的没连」·★看不见「本就不该连却也没连」★) ⇒ ★**⇒ 那一趟的布线验收线要加一条【每条网按预期拓扑逐条列铜】·★不然「45→0」会给人一个「全接上了」的错觉★★**
     ★'
   since: '2026-11-24'
+- key: boss_optionC_board_shape_layer_decision_20261129
+  to: boss
+  waiting_on: boss
+  due: '2026-11-30'
+  since: '2026-11-29'
+  item: "★★【2026-11-29 22:5x main 新登记 · ★本机实读·零抄任何 agent 报告★】★★\n★**题**: 「板那一趟」要把 **unconnected 45 → 0**,\
+    \ 要不要走 **方案 C (动板形或层数)**?\n★**三个选项 (★逐字抄 `HW/PCB/LAYOUT_FIX_SPEC.md` §方案C·原样·不增不减★)**:\n  ★**C1**\
+    \ = 板加宽 (x 方向 +10..20mm) 或加高, 给右侧走廊更多内层通道 ⇒ 板框变 ⇒ `HW/PCB/demo_mainboard_params.json` 板段要同步改 ⇒ 结构侧要确认边框\
+    \ ⇒ ★**老板 (板框) + mech**\n  ★**C2** = 层数 4 → 6 (加 2 个内层), 把 10 条 SRC 腿铺到 4 层 ⇒ 叠层/阻抗要重算 + 成本↑ ⇒ ★**老板\
+    \ (层数) + hw**\n  ★**C3** = SoM 下移 (y 6 → 12), 板顶条带从 3.56mm 加宽到 ~9mm ⇒ SoM 座 (J_SOM_P1..P4) 要整体挪 ⇒\
+    \ 改了会牵动 400 脚映射 ⇒ 风险最大 ⇒ ★**老板 + 主总工**\n  ★**C4** = **不归零**, 把 45 条按「可布 / 不可布」分级放行 (带遗留清单投板) ⇒ 必须在\
+    \ Gerber 评审页显式登记, 不许默默带过 ⇒ ★**老板**\n★**★为什么今天才变成一条独立的待拍项 (★本机实跑链★)**:\n  ① ★**ISS-417** (11-25 签收)\
+    \ 实测: 盘上 7 个配方**全部撞 T4** ⇒ 现盘不许开臂\n  ② ★**ISS-420** (今天 21:3x 交卷) 实测: **官方锚点臂** (把 10 个 `R_SEL_*`\
+    \ + 10 个 `TP_DSI_*` 钉回官方板坐标) 把几何层**全部转绿** ⇒ lane 交叉数 **45 → 0** · ISS-417 的 T3/T4 阻塞冲突 **= 0** ⇒ ★**它是盘上第一个\
+    \ 0 阻塞配方** ⇒ ★**布局层已榨干** (ISS-420 交卷页 §B1-4 逐字「布局层【不缺】」)\n  ③ ★**LAYOUT_FIX_SPEC.md:203** 逐字: 「45\
+    \ 条里 **23 条是高速 DSI/CSI 腿, 全部要跨 SoM 主体** (x 8..76, y 6..56) ⇒ ★**官方板自己这 13 条 DSI 腿一根都没布通** ⇒ ★**官方板就是当前板形的布线天花板**」\n\
+    \  ⇒ ★**合起来: 归零的唯一路径 = 方案 C** ⇒ ★**这条不是「要不要绕路」, 是「这一趟的验收目标定在哪」**\n★**★★必须先订正的一处【板面事实冲突】 (★本机实读·老板拍之前必须看清楚★)**:\n\
+    \  ★ `LAYOUT_FIX_SPEC.md:209` 的 C2 写「层数 **4 → 6**」⇒ 但 `HW/PCB/STACKUP.md:6` (★该文件由 `state/read_board_stackup.py`\
+    \ **从板文件反读**★) 逐字「**8 铜层**」⇒ 板文件实测 = F.Cu + In1..In6.Cu + B.Cu = **8 层 (内层 6 层)** ⇒ ★**C2 那一行的「4 →\
+    \ 6」与现役板面不符** ⇒ ★**main 不代拍, 但请以板面实测的 8 铜层为准 ⇒ C2 的实际含义应重述为「加内层 (现 6 内层)」** ★\n★**★建议默认值 (★建议·非已决定·main\
+    \ 不代拍★)**: ★**C4 (分级放行 + 显式遗留清单)** ⇒ ★理由: ① C1/C2/C3 三条都要动板形或层数 ⇒ 板 md5 变第二次的代价 (2-4 周 + 一批板的钱 + 一轮留证链作废)\
+    \ 只在【归零是硬要求】时才值 ⇒ 而 45 条里 23 条是高速腿 ⇒ 「归零」本身对高速信号完整性有代价 ② C4 把「归零」换成「可布/不可布分级 + 遗留清单显式登记」⇒ 投板时老板看得见哪\
+    \ 45 条没布 ③ ★**但 C4 与板框第一问 (甲/乙) 正交** ⇒ 若上位问题答「乙」, 则整块板换框 ⇒ 45 条重新算 ⇒ C4 的清单也要重做\n★**★与【板框第一问】的关系 (★main\
+    \ 2026-11-29 22:5x 核对★)**: ★**上位问题 (甲=160×100 台架板 / 乙=60×30 产品内板) 决定的是【画哪块板】; 本条决定的是【这一趟的验收目标是 unc=0\
+    \ 还是分级放行】⇒ ★**两条正交, 都要老板答** ⇒ ★**建议先答上位问题 (它是所有落点坐标的前提) 再答本条** ★"
+  main_rerouted_to_main: ★**本条由 main 于 2026-11-29 22:5x 新登记** (★不是 agent 登记的 ⇒ 所以它此前不在 39 条清单里, 老板在一页纸上【看不见】⇒
+    也回不了★) ⇒ 落点 = main 自己的 pm.yaml needs_from · to=boss · waiting_on=boss ⇒ ★**已同步登记进 `state/board_decision_reply_mapper.py`
+    的 ITEMS (码 = need key 本身) ⇒ 老板可回函** ★
 answers:
 - key: reva_stl_regen
   to: mech-lead
@@ -2867,6 +2895,74 @@ answers:
     【告知型 need 不该进老板清单】★★ ★★ ★**★⇒ ★★边界: 本条只裁【【知悉 + 已转 ISS-289 收口 ⇒ 告知型 need 不占老板待办位】】; ★【S7 的验收目标该写多少
     (★40 还是别的数★)】= 不裁·★那要盘面实测·★ISS-289 的闸会拿盘面说话·★本条不自己改数★★ ★ ★'
   ref: state/issue_log.yaml ISS-289 (hw-lead) · 作业包 §3-S7 验收目标 vs 老板 11-17 09:49 已落表三颗必装 · 一页 §㊿ B4
+- key: iss418_q1_hardcoded_to_live_read
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界 · 非老板拍板): 【不改成每次现读】⇒ 理由: 19 格对拍表 12 格库派生差 = 0 ⇒ 现在改它
+    = 零收益的改动量; 且『每次现读』会把 4 道闸的 rc 绑到【本机装了哪个 KiCad 版本】上 ⇒ 判据不再稳定 ⇒ 反而更坏。★改做: 【保留写死值 + 新建一条『写死值 == 现读值』的持续对拍闸】(★由
+    ISS-421 交付 MECH/check_gate_failclosed_and_libpath.py ⇒ 差 ≠ 0 时自动判红★)。★边界: 本轮零改那 4 道已签收闸。'
+  ref: ISS-421 brief §0 Q1 · ISS-418 交卷页 B7.1 Q1 · 真相页 MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+- key: iss418_q2_dead_live_read_function
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界): 【留着, 但不许继续零调用】⇒ 理由: 它能用且读数准 (4.81 / 2.27 / 49.26
+    逐位对) ⇒ 删掉 = 扔掉唯一能用的库件读入入口; 而零调用点 = 一份没人验证过的读数 (★L-38: 从没被调用过的函数, 正确性是零证据★)。★改做: 【在 ISS-421 新闸里给它补一个真实调用点,
+    并由闸证明它读的数与写死值逐位相同】。★边界: 它所在文件 MECH/check_debug_seat_3d_fit.py 是已签收件 ⇒ 本轮零改 (★改它要重签 + 留痕 = main 地界,
+    不许 agent 顺手改★)。'
+  ref: ISS-421 brief §0 Q2 · ISS-418 交卷页 B7.1 Q2 · MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+- key: iss418_q3_false_green_gates_failclosed
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界): 【要 fail-closed, 但本轮不改那两道已签收闸】⇒ 理由: 改 MECH/check_debug_seat_3d_fit.py
+    / MECH/check_debug_seat_rework_spec.py = 改已签收件 ⇒ 要重签 + 留痕 ⇒ 那是 main 的地界, 而不该由 agent 顺手改。★改做: 【ISS-421
+    新建一道『闸 fail-closed 自检闸』: 把『全仓闸在库缺失时是否都判红』做成机器可判的表 ⇒ 并能自动点名那 2 道假绿闸 (★缺库仍 rc=0 末行 PASS★) ⇒ 供 main 拿去签那两道的重签】。★机制留证:
+    前者 KICAD_LIB 常量在但从未被引用, 后者源码里连一个库路径常量都没有。'
+  ref: ISS-421 brief §0 Q3 · ISS-418 交卷页 B7.1 Q3 + B3-4 缺库实跑表
+- key: iss418_q4_absolute_lib_path_governance
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界): 【要治理, 但本轮不批量改那 17 个 live .py】⇒ 理由: 17 次改动 ⇒ 每次都要跑它各自的闸
+    ⇒ 风险面 ≫ 收益面; 而治理方案本身可以先被机器判出来。★改做: 【ISS-421 只出【收敛方案三选一 (可覆盖常量 / 环境变量 / 相对仓根) + 各自代价 + 一道【治理前/后对照】新闸】+
+    逐文件逐行清单 ⇒ 治理落地由 main 排窗口一次做完】。★事实: 17 处硬写同一条绝对路径 ⇒ 换机器 ⇒ MECH 侧 2 道闸照绿 / HW 侧 2 道闸变红 ⇒ 今天的绿灯换个机器就变红灯
+    (★不是稳定判据★)。'
+  ref: ISS-421 brief §0 Q4 · ISS-418 交卷页 B7.1 Q4 + 真相页 §4.1/§4.3
+- key: iss418_q5_new_gate_hook_decision
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界): 【不挂 state/gate_check.py】⇒ 理由: 挂进去今天就恒红 (裸跑 rc=1
+    · T1/T4 FAIL) ⇒ 恒红的闸不传递信息 ⇒ 反而淹没真红 (★L-29★)。★改做: 【ISS-418 新闸写死零挂链, 并在交卷页写明『它今天为什么是红的 / 什么时候能转绿』】。★自证:
+    本轮亲跑 grep -c check_live_read_capability_closed state/gate_check.py = 0。'
+  ref: ISS-421 brief §0 Q5 · ISS-418 交卷页 B7.1 Q5 · 闸 T6.hook 自证
+- key: iss418_q6_issue_log_premise_correction
+  to: mech-lead
+  value: '★main 裁 (2026-11-29 21:3x · internal 机制地界): 【main 自己订正, 不归你】⇒ 理由: state/issue_log.yaml 是 main
+    的台账 ⇒ agent 不许写。★已落 (2026-11-29 22:1x · 本脚本): 在 state/issue_log.yaml 的 ISS-418 条目【追加式】写 note_addendum
+    ⇒ 把派活单那条错前提逐字订正为 (★pad 过滤条件是 thru_hole 不是 through_hole ⇒ 三个官方真 footprint 实跑全部返回真值 ⇒ 「现读入口是坏的」不成立★);
+    真病灶 = parse_footprint_copper() 零调用点 + 2 道闸缺库仍判绿。★老字一字未删。'
+  ref: ISS-421 brief §0 Q6 · ISS-418 交卷页 B7.1 Q6 · 本脚本 2026-11-29 22:1x 落盘
+- key: iss417_q1_arm_coords
+  to: hw-lead
+  value: '★main 裁 (2026-11-29 22:0x · internal 机制地界 · 非老板拍板): 【方向已定 = 官方锚点臂】⇒ 依据: ISS-417 已证盘上 7 个配方【全部撞
+    T4 (DSI lane 端子 x < 73.45) ⇒ 不许开臂】; 而同一套判据跑在官方板自己的 20 个 lane 端子 (x 全 ≥ 75.70) ⇒ 阻塞冲突 = 0 ⇒ 判据不过紧 ⇒
+    ⇒ 只有『把 10 个 R_SEL_* + 10 个 TP_DSI_* 钉回官方板坐标』这条配方能过 T4。★**最终坐标集不由人拍** ⇒ 由 ISS-420 在沙盒真跑 + 名单制闸 (state/compare_arm_official.py)
+    判决给出 ⇒ 那才是机器判据。★本轮零写板。'
+  ref: ISS-417 交卷页 B7 Q1 + 真相页 HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md §4-3 · 新闸 HW/check_s8_arm_geometry_prescreen.py
+    (--selftest ALL TESTS PASS · 含反向 F) · ISS-420 brief §1
+- key: iss417_q2_spec_anchor
+  to: hw-lead
+  value: '★main 裁 (2026-11-29 22:0x · internal 机制地界): 【能改, 但不在本轮改】⇒ HW/PCB/LAYOUT_FIX_SPEC.md 是已签收页 ⇒
+    改正文要重签 + 留痕 ⇒ 归入『板那一趟』同批改 (★那趟本来就要重出作业包/清单 ⇒ 单独改一次 = 多一次重签留痕★)。★只改锚点 (:84 → 本机实读在 :97) 不改值 (值逐字一致
+    = (8.0, 6.0, 68.0, 50.0)) ⇒ 零板面影响。'
+  ref: ISS-417 交卷页 B7 Q2 · 真相页 BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md (T1b) · 生成器 state/gen_pcb_netlist_board.py
+    L97
+- key: iss417_q3_j1_caliber
+  to: hw-lead
+  value: '★main 裁 (2026-11-29 22:0x · internal 机制地界 · 判据校准, 不是偏好): 【采信『J1 (落位矩形与名义 SoM 承载区重叠) 只记录不阻塞 /
+    J2 (真实 SoM 实体 J_SOM_P1..P4) 阻塞』】⇒ 依据: 同一判据跑官方板自己的 20 个 lane 端子 ⇒ 阻塞冲突 = 0 ⇒ 判据不过紧 (★若 J1 也阻塞 ⇒ 官方板自己被判红
+    ⇒ 这道闸就变成恒红, 失去信息★)。★边界: 这是判据口径 (main 地界), 已裁; ★**你若要 J1 也阻塞 ⇒ 那是改判据 ⇒ 告诉我 ⇒ 我按『官方板自测必须 0 冲突』重新校准后再改**
+    ⇒ 绝不静默改判据。'
+  ref: ISS-417 交卷页 B7 Q3 + B4-3 判据校准自证 (官方板自测 0 阻塞) + HW/PCB/LAYOUT_FIX_SPEC.md:64 (承载区外形只作装配参考不是铜)
+- key: iss417_q4_lane_crossing
+  to: hw-lead
+  value: '★main 裁 (2026-11-29 22:0x · internal 机制地界): 【要做成机器闸, 但不另开单 ⇒ 并进 ISS-420 的 T2】⇒ 理由: ISS-420 的新闸
+    T2 就是【按 LAYOUT_FIX_SPEC.md §2.2 位序判据重算 lane 交叉数, 目标 = 0】⇒ 另开一条 = 重复一条 + 多一次跨 agent 口径漂移风险。★ISS-417
+    当初没做是越权 (它不属于那三条带 + x 红线) ⇒ 现在授权 = 由 ISS-420 承担。'
+  ref: ISS-417 交卷页 B7 Q4 + HW/PCB/LAYOUT_FIX_SPEC.md:149 (lane 交叉数 = 45 硬约束) · ISS-420 brief 交付② T2
 interface_claims:
 - key: display_frame_rate
   value: 60fps
@@ -2986,3 +3082,16 @@ risks:
   text: RK3572 原厂口径 670mW @1080P 播放 vs 贴皮肤可持续上限 0.15-0.2W ⇒ 超 3.4~4.5 倍 ⇒ 43°C 红线大概率违反; 且眼镜腔体无主动散热 ⇒ 满载降频会反噬
     60ms 判定 ⇒ 两个硬指标必须同一次测量里一起判 (ISS-130)
   severity: high
+- key: main_ledger_broken_need_key_20261129
+  value: '★**台账缺陷 (★2026-11-29 22:3x main 本机实读 `state/fragments/mech.yaml` 发现★): ★**ISS-421 交回的 2 条 need
+    被写成了【坏行】** ⇒ `needs_from` 里那两条的 `key` 字段装的是【整条 CLI 串】(★形如 `iss421_failclosed_fix_signoff to=main item=''...''`★),
+    且 `to` 字段 = `None` ⇒ ★**后果: 它们永远配不上任何 answer (★merge 的配对要求 `key` 逐字相同 且 `ask_to == 答方 agent`★) ⇒ 【机制静默失效:
+    问句挂在台账上, 永远闭不了】★ ★**main 本轮【不改别人的分片】(★零写别的 agent 分片纪律★) ⇒ 处置**: ① 本单的两条裁决 逐字登记在 ISS-421 的签收 note_addendum
+    里 (★人读可查★) ② 本条登记成 main 自己的 risk (★机器可追★) ③ **下一轮 whoever 能写 mech.yaml 时 (★mech-lead 自己或带写权限的 job★)
+    把这两行重写成正常形状**: `key=iss421_failclosed_fix_signoff` + `to=main` + `item=<题面>` ⇒ 改完那两条 need 才真正闭合。★**教训
+    (★与 L-32 同族★)**: 【agent 写 need 时若把 `key=... to=... item=...` 整段塞进 key 字段, 台账不会报错, 只是这条永远闭不上】⇒ ★**任何
+    need 落盘后必须回读确认 `key` 字段里【没有空格】且 `to` 非空**★'
+  note: '★★判据: `state/fragments/mech.yaml` 的 `needs_from` 里存在 `to` 为 None 或 `key` 含空格的条目 ⇒ 那些条目【永远配不上
+    answer】⇒ 【静默失效】★★ ★现状: 2026-11-29 22:3x main 实读 = 2 条 (ISS-421 的 Q1/Q3) ★ ★影响: 老板/内部未闭合需求计数会一直挂着这两条
+    ⇒ merge 读数偏高 ★'
+  ref: state/fragments/mech.yaml (needs_from 末尾两条) · state/merge.py L295 (needs×answers 按 key+ask_to 配对)

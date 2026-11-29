@@ -3,11 +3,13 @@ role: 结构总工(带散热)
 updated_at: '2026-11-25'
 updated_by: mech-lead (ISS-415)
 status:
-  phase: iss418_delivered
+  phase: iss421_delivered
   progress_pct: 100
   health: green
-  summary: 'ISS-418 交卷: 真相页+新闸+交卷页+自有分片 4 件落盘; 核心读数 4.81/2.27 差=0 (现读实算), 现读入口可用不是坏的, 真正缺陷是死代码+2 道假绿;
-    新闸裸跑 rc=1 (红的是现状), selftest rc=0 ALL TESTS PASS (反向 6 条), 零挂链零写板零落表'
+  summary: 'ISS-421 交卷: 真相页+新闸+交卷页+自有分片 4 件落盘; 核心读数=全仓 19 道闸里 2 道假绿 (MECH/check_debug_seat_3d_fit.py 与
+    MECH/check_debug_seat_rework_spec.py, 缺库仍 rc=0 末行 PASS), 其余 15 道读库的闸缺库全红 fail-closed; 19 格对拍 15 格差=0
+    (派活书说 12 格, 实测 14 格库派生); 17 处绝对库路径零改动只报方案, 本单新闸自身零新增绝对路径占用; 新闸裸跑 rc=1 (红的是现状), selftest rc=0 ALL TESTS
+    PASS (反向 6 条), 零挂链零写板零落表不代拍'
   updated_at: '2026-11-25'
   updated_by: mech-lead (ISS-413 cont1)
 artifacts:
@@ -2075,6 +2077,21 @@ artifacts:
   updated_at: '2026-11-25'
   summary: 'ISS-418 交卷页: B1~B7 全填 (目标与答案 / 交付物+md5 / 判据逐条+rc 实跑输出 / 自证逐条 / 边界自证 / 证据分级表 / 6 条留给 main 的问句
     + 复现命令 + 分片四项自检)'
+- path: 'MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md kind=truth_page version=v1 summary=''ISS-421
+    真相页: 判决链 fail-closed 化 + 绝对库路径治理. §0 一句话结论 (19 道闸里 2 道假绿) + §1 全仓 19 道闸逐道实测表 (库在/库不在两遍 rc 与末行原文 +
+    2 道假绿闸的机制) + §2 19 格写死值==现读值对拍 (15 格差=0) + §3 17 处绝对库路径清单 + 收敛三方案代价 + §4 2 道假绿闸的逐字 fail-closed 改法清单
+    (给 main 签重签用) + §5 死函数 parse_footprint_copper 的接法 + §6 留给 main 的 7 条问句 (一条不代拍) + §7 证据分级与复现命令 + 机器块'''
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ''
+- path: 'MECH/check_gate_failclosed_and_libpath.py kind=gate version=v1 summary=''ISS-421 新机器闸: 判据 T1-T6
+    + T0; --selftest 6 条反向用例 (R1 假绿点名 / R2 4.81=>4.82 / R3 2.27=>2.28 / R4 删读取入口 T1 少一条 / R5 去掉一条路径 T5
+    判红 / R6 沙盒板 md5 改掉 T6 判红); 裸跑 rc=1 (红的是现状), selftest rc=0 末行 ALL TESTS PASS; 零挂链零写板'''
+  kind: note
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ''
 blockers:
 - id: MECH-B1
   desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -4164,6 +4181,19 @@ needs_from:
   item: '★ISS-418 问句⑥: 派活单与 state/issue_log.yaml ISS-418 条目里那条前提 (过滤条件 through_hole ⇒ 三个 footprint 全 None)
     本机实测不成立 (实为 thru_hole ⇒ 全返回真值), 要不要同步订正 issue_log 的 ISS-418 条目? 本单【不自签】, 未写 issue_log'
   since: '2026-11-25'
+- key: 'iss421_failclosed_fix_signoff to=main item=''ISS-421 Q1: 那 2 道假绿闸 (MECH/check_debug_seat_3d_fit.py
+    机制=KICAD_LIB 零引用; MECH/check_debug_seat_rework_spec.py 机制=源码无库路径) 要不要改 fail-closed? 改法 4A (3d_fit
+    加 5 行前置检查, 不动判据) / 4C (rework_spec 加 2 常量 + 5 行前置检查 + 订正 L119 假注释) / 4B (改成每次现读, 属改判据) 三选一; 本单只报方案不动手,
+    落不落与重签留痕是 main 的地界'''
+  to: null
+  item: ''
+  since: '2026-10-25'
+- key: 'iss421_libpath_convergence_decision to=main item=''ISS-421 Q3: 17 处机器相关绝对库路径 (库根 /home/<user>/kicad/AppDir/share/kicad/footprints)
+    按 A(可覆盖常量, 缺变量时静默指空) / B(纯环境变量无默认, 缺变量即 fail-closed) / C(仓根指针文件, 换机器只改 1 处) / B+C 组合 哪条收敛? 本单零改动那
+    17 个文件, 代价与风险见真相页 §3.3'''
+  to: null
+  item: ''
+  since: '2026-10-25'
 answers:
 - key: pcb_outline_confirm
   to: hw-lead
@@ -4896,6 +4926,12 @@ answers:
     = 0 (616 个全在 tmp/ 沙盒), 官方库在 /home/yuewuya/kicad/AppDir/... (278 个), 17 个 live .py 硬写绝对路径. 新闸 MECH/check_live_read_capability_closed.py:
     裸跑 rc=1 (红的是现状), --selftest rc=0 末行 ALL TESTS PASS (反向 6 条全真红), 零挂链. 6 条问句全交 main, 一条未代拍.'
   ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+- key: 'iss421_q1_hardcoded_value_delta_zero to=main value=''已执行: 保留写死值 + 新增一条机器可判的【写死值==现读值】19 格对拍闸 (新闸
+    T4), 15 格差=0 (含 4.81 / 2.27 / 6.61 逐位相同), 4.81=>4.82 与 2.27=>2.28 两条反向用例真红'' ref=''MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md
+    §2'''
+  to: null
+  value: ''
+  ref: ''
 interface_claims:
 - key: battery_capacity_tier
   value: 315mAh无桥/387mAh有桥
@@ -7594,6 +7630,69 @@ interface_claims:
     PASS (假绿 2/4); HW/check_juart_land_fit.py 与 HW/check_jdebug_land_fit.py rc=1 fail-closed
   note: '[实测] 4 道闸逐道实跑, 只改内存里的源码副本 (磁盘既有闸一字未动), 记录 rc 与末行原文; ⇒ 在没装 KiCad 的机器上, 那 2 道 MECH 闸的绿灯不携带任何库信息'
   ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md §4.2
+- key: 'iss421_two_mech_gates_false_green_on_missing_lib value=''本机实跑: 库缺失时 MECH/check_debug_seat_3d_fit.py
+    与 MECH/check_debug_seat_rework_spec.py 仍 rc=0 末行 PASS (假绿 2/19); 机制: 前者 KICAD_LIB(L98)+FOOTPRINT_FILE(L99)
+    定义了但 AST 零引用, 后者源码里连一个库路径常量都没有 (.kicad_mod 只出现在 L119 的注释里) => 天然绿'' note=''[实测] 全仓 19 道闸逐道跑两遍 (库在/库不在,
+    差分法), 只改内存里的源码副本, 磁盘既有闸一字未动; 其余 15 道读库的闸缺库全红 (fail-closed), 2 道基线本来就红与库无关'' ref=''MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md
+    §1'''
+  value: ''
+  note: ''
+  ref: ''
+- key: 'iss421_hardcoded_vs_live_19cell_delta_zero value=''19 格对拍表: 14 格库派生 + 1 格派生阈值 = 15 格差 = 0 (4.81
+    / 2.27 / 6.61 逐位相同); 3 格设计档位显式标注 n/a; 1 格覆盖缺口; 派活书写的 12 格与本机实测 14 格不符 (差的是 HW/check_juart_land_fit.py
+    的 C17/C18)'' note=''[实测] 现读值由两个独立读源交叉复核: A=MECH/check_pad_size_coupling_closed.py::parse_mod, B=MECH/check_debug_seat_3d_fit.py::parse_footprint_copper
+    (ISS-421 给它补了真实调用点 => 不再是死代码); 对拍已成为机器判据 T4, 4.81=>4.82 与 2.27=>2.28 两条反向用例真红'' ref=''MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md
+    §2'''
+  value: ''
+  note: ''
+  ref: ''
+- key: iss421_abs_libpath_17_inventory_governance_only value='全仓机器相关绝对库路径 17 处 / 17 个 live .py (库根 /home/<user>/kicad/AppDir/share/kicad/footprints);
+    本单零改动那 17 个文件, 只报清单 + 收敛三方案 (A 可覆盖常量 / B 纯环境变量 / C 仓根指针文件) 与代价; 本单新建闸自身零新增绝对路径占用 (KICAD_LIB_DIR 环境变量
+    + ~/ 回退)' note='[实测] AST/正则扫全仓逐条列出 (文件:行/常量名/形态), 并与真相页机器块逐条 1:1 对拍 (少一条/多一条即判红); 治理落不落/选哪条由 main
+    拍, 本单不代拍' ref='MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md §3'
+  value: ''
+  note: ''
+  ref: ''
+- key: 'iss421_new_gate_failclosed_selfcheck value=''新闸 MECH/check_gate_failclosed_and_libpath.py 落盘:
+    T1 全仓闸清点 (AST, 49 处读取入口 / 19 个文件) / T2 逐道闸缺库 rc 实测 (差分法, 19 道 x 2 遍) / T3 假绿点名 / T4 19 格写死值==现读值对拍
+    / T5 绝对库路径清点 + 与页清单 1:1 对拍 / T6 零写板自证 + T0 不代拍与零挂链自证; 裸跑 rc=1 (红的是现状: 2 道假绿闸), --selftest rc=0 末行
+    ALL TESTS PASS (反向 6 条 R1-R6 真红)'' note=''[实测] 零写板 (板 md5 611b869e13518c3c023fb178f91a0075 / size
+    4940213 / mtime 2026-11-06 07:07:17 三项前后逐字相同) 零落表 零改既有闸 零挂链 零外发 不代拍 不自签'' ref=''MECH/BOARD_ONEPASS_GATE_FAILCLOSED_AND_LIBPATH_GOVERNANCE.md
+    §7'''
+  value: ''
+  note: ''
+  ref: ''
+- key: iss423_c1_widen_struct_verdict
+  value: '甲口径(台架板B160x100派生12几何档 x 板厚四档 x 层数三档 = 144档) V-A腔体侧全红: V链余 -68.00 / L链余 -85.50, 加宽加高方向与两链欠账方向相反(L余=74.50-pcb_l,
+    V余=32.00-pcb_w, 斜率恒 -1.00mm/mm) => 甲口径零窗口; 乙口径(F30A派生12几何档) V-A唯一绿档=B_70x30 (板长60->70.00, 板宽保持30.00,
+    板厚<=1.00; t=1.22内腔4.48<4.50判红), B_80x30起L链-5.50判红, B_60x35起V链-3.00判红 => 加高一档都不成立; 但乙族 V-B装载侧全红(承载区Y外溢24.39mm,
+    占位并集X外溢>=122.00mm) => 结论=C1在结构侧不成立'
+  note: '[实测] 机器闸 MECH/check_optionc_c1_widen_feasibility.py 裸跑 rc=1 (红的是现状判决不是闸坏), T1/T3/T4/T5/T6 全PASS,
+    288档全出数; 阈值零自造(只读import MECH/board_frame_feasibility.py + MECH/check_board_frame_candidate_compat_gate.py);
+    真相页 MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md; 本单不代拍上位轴(甲/乙)'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md §0 / §3
+- key: iss423_c1_widen_gate_failclosed_selftest
+  value: '新机器闸 MECH/check_optionc_c1_widen_feasibility.py 落盘: T1候选集自守(闸内<->真相页cal:WIDEN_TIERS) / T2逐档结构判据(288档
+    x 9判据全出数) / T3库缺失fail-closed(判据来源库不可达即判红并点名环境问题不是判据问题) / T4两层结论自守(真相页cal:CONCLUSION每格==T2实算) / T5层数口径订正
+    / T6零写板自证(板三证+三张真源表); --selftest rc=0 末行逐字ALL TESTS PASS, 反向用例6条真红(a阈值改松T2红->绿 / b候选集删档T1红 / c库路径失效T3红
+    / d结论表改数T4红 / e层数口径改T5红 / f板md5改T6红) + 1条零挂链自证'
+  note: '[实测] 零写板 (板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime 2026-11-06 07:07:17.362193413
+    三项前后逐字相同) 零落表(网表6aee500e / 脚表9174309d / BOM5b999399 三md5不变) 零改既有闸 零改既有页正文 零挂链(state/gate_check.py
+    内0处引用) 零外发 不代拍 不自签'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md §7.2
+- key: iss423_layer_caliber_8_copper_not_4to6
+  value: '层数口径订正: 板文件实测 = 8铜层 (F.Cu + In1..In6.Cu + B.Cu, 内层6层), HW/PCB/STACKUP.md 逐字8铜层, HW/PCB/demo_mainboard_params.json
+    board.layers=8 三处一致 = 唯一真源; HW/PCB/LAYOUT_FIX_SPEC.md §方案C 的 C2 行写层数4->6 与板面实测不符 => 该口径被登记为冲突口径且不采用,
+    C2 的实际含义应重述为加内层(现6内层)'
+  note: '[实测] 新闸 T5 每次跑都自己核这三处 + 冲突口径是否被点名; 反向用例(e)在沙盒副本里把口径改成4->6 => T5 判红 => 这条订正是活的'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md §2.0 / MECH/check_optionc_c1_widen_feasibility.py
+    T5
+- key: iss423_c1_c3_shared_constraint_boundary
+  value: 'C1(加宽x+10..20mm或加高) 与 C3(SoM下移 y6->12 + 板顶条带3.56->~9mm) 的结构边界: 共用 = 同一次改板(板md5只该变一次) + 都动J_SOM承载区bbox(53.80x46.78)
+    + 都牵动400脚映射 + 都进demo_mainboard_params.json板段; 不共用 = V/L链与内腔板重只认板框(故C1加宽=加欠账), C3的判决来自承载区Y外溢与座体开口(板框可不动);
+    甲口径两者结论相反(C1全红, C3在本页已判的5条判据下不判红), 乙口径也相反(C1腔体侧部分成立, C3承载区Y外溢24.39->>=30.39更红)'
+  note: '[实测]承载区bbox + [推算]位移量; 建议给main: 若两条都要做, 建议合到同一趟算(同一次改板), 但不可当成一个板形方案合并判断'
+  ref: MECH/BOARD_ONEPASS_OPTIONC_C1_WIDEN_FEASIBILITY.md §5
 open_questions:
 - id: MECH-Q1
   to: main

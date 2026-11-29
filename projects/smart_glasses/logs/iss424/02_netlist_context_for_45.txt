@@ -1,0 +1,268 @@
+====================================================================================================
+### NET BAT_DET
+  page=P2 node1=R_BAT_DET_1 | node2=R_BAT_DET_2 | ref=NET_BAT_DET | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 充电板→SoC; 电平 0-1.8V (分压, SARADC_VIN5 1.8V 域); 阻抗 100k+60k 分压 + 100nF; 连接 电池 BAT → ADC; 测试点 TP_BAT
+  page=P2 node1=R_BAT_DET_2 | node2=GND | ref=R_BAT_DET_2 | type=R | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [BAT_DET] 分压下臂 地端 (60k ±1%)
+  page=P2 node1=C_DET_BAT | node2=R_BAT_DET_2 | ref=C_DET_BAT | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [BAT_DET] ADC 滤波电容 (★V1.2: 电池在镜脚, 本地检测, 不跨铰链)
+  page=P2 node1=J_SOM_P1 pin38 | node2=NET_BAT_DET | ref=NET_BAT_DET | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [BAT_DET] SoC ADC 输入节点 (跨板那一侧)
+====================================================================================================
+### NET CAM_RESET_N
+  page=P5 node1=CONN_CAM pin27 | node2=J_SOM_P1 pin54 | ref=CONN_CAM | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CAM_RESET_N] ★camera 模组 RESET (pin27, 低有效) ⇒ 接 SoC GPIO (★球位号 TBD-01); 参考 Radxa CM5 overlay dts 的 reset-gpios (gpio1 RK_PB3, 低有效) ⇒ ★**主板必须能拉它**
+====================================================================================================
+### NET CSI_D0_D0_N
+  page=P5 node1=C_AC_CSI_D0_D0_N | node2=CONN_CAM pin14 | ref=C_AC_CSI_D0_D0_N | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D0_N] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+  page=P7 node1=TP_CSI_D0_N | node2=CONN_CAM pin14 | ref=TP_CSI_D0_N | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: CSI D0 数据差分; 位置: 连接器出口
+====================================================================================================
+### NET CSI_D0_D0_N_SRC
+  page=P5 node1=J_SOM_P4 pin65 | node2=C_AC_CSI_D0_D0_N | ref=NET_CSI_D0_D0_N_SRC | type=NET | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: 方向 SoC→sensor; 电平 1.2V CML [待原厂]; 阻抗 100Ω ±10%; 连接 CONN_CAM pin14 (MDN1) + 100Ω 串阻; 测试点 TP_CSI_D0_N
+====================================================================================================
+### NET CSI_D0_D1_N
+  page=P5 node1=C_AC_CSI_D0_D1_N | node2=CONN_CAM pin11 | ref=C_AC_CSI_D0_D1_N | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D1_N] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+====================================================================================================
+### NET CSI_D0_D1_N_SRC
+  page=P5 node1=J_SOM_P4 pin71 | node2=C_AC_CSI_D0_D1_N | ref=NET_CSI_D0_D1_N_SRC | type=NET | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: 方向 SoC→sensor; 电平 1.2V CML [待原厂]; 阻抗 100Ω ±10%; 连接 CONN_CAM pin11 (MDN2) + 100Ω 串阻; 测试点 —
+====================================================================================================
+### NET CSI_D0_D1_P
+  page=P5 node1=C_AC_CSI_D0_D1_P | node2=CONN_CAM pin12 | ref=C_AC_CSI_D0_D1_P | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D1_P] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+====================================================================================================
+### NET CSI_D0_D2_N
+  page=P5 node1=C_AC_CSI_D0_D2_N | node2=CONN_CAM pin5 | ref=C_AC_CSI_D0_D2_N | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D2_N] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+====================================================================================================
+### NET CSI_D0_D2_P
+  page=P5 node1=C_AC_CSI_D0_D2_P | node2=CONN_CAM pin6 | ref=C_AC_CSI_D0_D2_P | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D2_P] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+====================================================================================================
+### NET CSI_D0_D3_N
+  page=P5 node1=C_AC_CSI_D0_D3_N | node2=CONN_CAM pin2 | ref=C_AC_CSI_D0_D3_N | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [CSI_D0_D3_N] AC 耦合电容位 (MIPI 标准 100nF) — 原厂是否内置 AC 耦合未回 (TBD-03); 内置则本位改 DNP, 未内置必须装
+====================================================================================================
+### NET CSI_D0_D3_N_SRC
+  page=P5 node1=J_SOM_P4 pin89 | node2=C_AC_CSI_D0_D3_N | ref=NET_CSI_D0_D3_N_SRC | type=NET | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: 方向 SoC→sensor; 电平 1.2V CML [待原厂]; 阻抗 100Ω ±10%; 连接 CONN_CAM pin2 (MDN4) + 100Ω 串阻; 测试点 —
+====================================================================================================
+### NET DSI_D0_CK_N
+  page=P4 node1=R_SEL_CK_N | node2=CONN_LIGHT pin5 | ref=R_SEL_CK_N | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_CK_N] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_CK_N | node2=CONN_LIGHT pin5 | ref=TP_DSI_CK_N | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI 时钟差分 (Pi5 DISPLAY pin5=DSI1_CN; 规格合并名 TP_DSI_D0_CK_P / _N); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_CK_P
+  page=P4 node1=R_SEL_CK_P | node2=CONN_LIGHT pin6 | ref=R_SEL_CK_P | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_CK_P] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_CK_P | node2=CONN_LIGHT pin6 | ref=TP_DSI_CK_P | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI 时钟差分 (Pi5 DISPLAY pin6=DSI1_CP); 位置: 连接器出口 (规格合并名 TP_DSI_D0_CK_P / _N)
+====================================================================================================
+### NET DSI_D0_D0_N
+  page=P4 node1=R_SEL_D0_N | node2=CONN_LIGHT pin8 | ref=R_SEL_D0_N | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_D0_N] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_D0_N | node2=CONN_LIGHT pin8 | ref=TP_DSI_D0_N | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI D0 数据差分 (Pi5 DISPLAY pin8=DSI1_DN0); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_D0_N_SRC
+  page=P4 node1=J_SOM_P3 pin57 | node2=R_SEL_D0_N | ref=NET_DSI_D0_D0_N_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC(或桥接)→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin8 (DSI1_DN0) + 100Ω 对地端接; 测试点 TP_DSI_D0_N
+====================================================================================================
+### NET DSI_D0_D0_P
+  page=P4 node1=R_SEL_D0_P | node2=CONN_LIGHT pin9 | ref=R_SEL_D0_P | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_D0_P] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_D0_P | node2=CONN_LIGHT pin9 | ref=TP_DSI_D0_P | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI D0 数据差分 (Pi5 DISPLAY pin9=DSI1_DP0); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_D0_P_SRC
+  page=P4 node1=J_SOM_P3 pin59 | node2=R_SEL_D0_P | ref=NET_DSI_D0_D0_P_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC(或桥接)→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin9 (DSI1_DP0) + R_SEL_D0 0Ω; 测试点 TP_DSI_D0_P
+====================================================================================================
+### NET DSI_D0_D1_N
+  page=P4 node1=R_SEL_D1_N | node2=CONN_LIGHT pin2 | ref=R_SEL_D1_N | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_D1_N] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_D1_N | node2=CONN_LIGHT pin2 | ref=TP_DSI_D1_N | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI D1 数据差分 (Pi5 DISPLAY pin2=DSI1_DN1); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_D1_N_SRC
+  page=P4 node1=J_SOM_P3 pin63 | node2=R_SEL_D1_N | ref=NET_DSI_D0_D1_N_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC(或桥接)→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin2 (DSI1_DN1) + 100Ω 对地端接; 测试点 —
+====================================================================================================
+### NET DSI_D0_D1_P
+  page=P4 node1=R_SEL_D1_P | node2=CONN_LIGHT pin3 | ref=R_SEL_D1_P | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_D1_P] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_D1_P | node2=CONN_LIGHT pin3 | ref=TP_DSI_D1_P | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI D1 数据差分 (Pi5 DISPLAY pin3=DSI1_DP1); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_D1_P_SRC
+  page=P4 node1=J_SOM_P3 pin65 | node2=R_SEL_D1_P | ref=NET_DSI_D0_D1_P_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC(或桥接)→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin3 (DSI1_DP1) + R_SEL_D1 0Ω; 测试点 —
+====================================================================================================
+### NET DSI_D0_D2_N
+  page=P4 node1=R_SEL_D2_N | node2=CONN_LIGHT pin16 | ref=R_SEL_D2_N | type=R | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [DSI_D0_D2_N] DSI 直通位 (SoC 原生 DSI → 光机; ★方案B 已随 RK3572 删除, 此位是**唯一通路**) — ★规格位 R_SEL_* 必须拆 P/N 两颗, 单颗 0Ω 会把差分对短接
+  page=P7 node1=TP_DSI_D2_N | node2=CONN_LIGHT pin16 | ref=TP_DSI_D2_N | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: DSI D2 数据差分 (自用脚); 位置: 连接器出口
+====================================================================================================
+### NET DSI_D0_D2_N_SRC
+  page=P4 node1=J_SOM_P3 pin75 | node2=R_SEL_D2_N | ref=NET_DSI_D0_D2_N_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin16 (自用: lane2 N) + 100Ω 对地端接; 测试点 —
+====================================================================================================
+### NET DSI_D0_D3_N_SRC
+  page=P4 node1=J_SOM_P3 pin81 | node2=R_SEL_D3_N | ref=NET_DSI_D0_D3_N_SRC | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC→光机; 电平 1.2V CML; 阻抗 100Ω ±10%; 连接 CONN_LIGHT pin18 (自用: lane3 N) + 100Ω 对地端接; 测试点 —
+====================================================================================================
+### NET FSIN_OUT
+  page=P7 node1=TP_FSIN | node2=R_SER_FSIN | ref=TP_FSIN | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 帧同步 (FSIN/VSYNC) 引出; 位置: SoC 侧 -> 回答原厂问询 Q4b.3
+  page=P8 node1=R_SER_FSIN | node2=TP_FSIN | ref=R_SER_FSIN | type=R | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [FSIN_OUT] FSIN 引出串阻 (50Ω 源端匹配)
+====================================================================================================
+### NET I2C_A_SCL
+  page=P2 node1=J_SOM_P2 pin31 | node2=R_PU_I2CA_SCL | ref=NET_I2C_A_SCL | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 双向 (主机); 电平 1.8V; 阻抗 上拉 2.2k 到 1.8V (RAIL_VDD_1V8_IO, 灌 0.64mA @VOL=0.4V, t_r=186ns@100pF / 559ns@300pF); 连接 SoC [待原厂] + sensor/NTC/桥接/充电IC; 测试点 TP_I2CA_SCL
+  page=P2 node1=CONN_CAM pin24 | node2=NET_I2C_A_SCL | ref=NET_I2C_A_SCL | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [I2C_A_SCL] 附加节点 (同 net) · ★**camera 模组 (IMX415) I2C 地址 0x1a** (Sony IMX415-AAQR-C datasheet p.26 SLAVE Address 表: SLAMODE1/0 = Low/Low ⇒ 0x1A; 全表见 HW/I2C_ADDR_TABLE.md)
+  page=P7 node1=TP_I2CA_SCL | node2=CONN_CAM pin24 | ref=TP_I2CA_SCL | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: I2C_A 时钟; 位置: 连接器出口
+====================================================================================================
+### NET I2C_A_SDA
+  page=P2 node1=J_SOM_P2 pin33 | node2=R_PU_I2CA_SDA | ref=NET_I2C_A_SDA | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 双向 (主机); 电平 1.8V; 阻抗 上拉 2.2k 到 1.8V; 连接 同上; 测试点 TP_I2CA_SDA
+  page=P2 node1=CONN_CAM pin25 | node2=NET_I2C_A_SDA | ref=NET_I2C_A_SDA | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [I2C_A_SDA] 附加节点 (同 net) · ★**camera 模组 (IMX415) I2C 地址 0x1a** (Sony IMX415-AAQR-C datasheet p.26 SLAVE Address 表: SLAMODE1/0 = Low/Low ⇒ 0x1A; 全表见 HW/I2C_ADDR_TABLE.md)
+  page=P7 node1=TP_I2CA_SDA | node2=CONN_CAM pin25 | ref=TP_I2CA_SDA | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: I2C_A 数据; 位置: 连接器出口
+====================================================================================================
+### NET I2C_B_SCL
+  page=P2 node1=U_TEMP pin1 | node2=NET_I2C_B_SCL | ref=U_TEMP | type=IC | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [I2C_B_SCL] ★TMP117 **pin1 = SCL** (TI SNOSD82D **Table 5-1 'Pin Functions' (p.4)**: 1=SCL 2=GND 3=ALERT 4=ADD0 5=V+ 6=SDA); ★V1.1 定型: TI TMP117 [官方 ti.com/product/TMP117] (1.7-5.5V 供电, 5µA max, WSON-6 2×2mm); ★**I2C 地址 0x48** (TI SNOSD82D **§7.5.3.1.2 + Table 7-2 'Address Pin and Slave Addresses' (p.21)**: 地址字节 1001000x = 0x48 ⇔ **ADD0 接 GND**; 本板 ADD0(pin4) 接地 ⇒ 地址锁死 0x48), ★**11-04 ISS-153 订正**
+  page=P4 node1=J_SOM_P2 pin11 | node2=R_PU_I2CB_SCL | ref=NET_I2C_B_SCL | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 双向; 电平 3.3V; 阻抗 上拉 4.7k, 放主板侧; 连接 CONN_LIGHT pin11 (SCL0) → 屏控制 I2C; 测试点 TP_I2CB_SCL
+  page=P4 node1=R_PU_I2CB_SCL | node2=NET_I2C_B_SCL | ref=NET_I2C_B_SCL | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [I2C_B_SCL] ★★2026-11-04 订正: I2C_B **不是触控线**, 而是**屏的控制总线** (模组内 MCU @0x45; 树莓派驱动实测 probe 0xC0/0xC2/0xAC · enable 0xAD=0x01 · 背光 0xAB/0xAA) ⇒ ★**必须接**, 否则屏点不亮且无法调光
+  page=P4 node1=CONN_LIGHT pin11 | node2=NET_I2C_B_SCL | ref=NET_I2C_B_SCL | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [I2C_B_SCL] ★Pi5 DISPLAY 座 pin11 = SCL0 ⇒ **屏控制 I2C** (屏内 MCU @0x45; 树莓派驱动实测 probe 0xC0/0xC2/0xAC · enable 0xAD=0x01 · 背光 0xAB/0xAA) ⇒ **必须接**, 否则屏不亮也无法调光; ★**屏模组内 MCU I2C 地址 0x45** (Raspberry Pi 官方 firmware overlay `vc4-kms-dsi-waveshare-panel.dtbo` 内 `panel_disp1@45`; ★地址全表见 HW/I2C_ADDR_TABLE.md); ★上拉在 VDD_3V3_IO (3.3V) ⇒ 与屏 3.3V 同域, 无需电平转换
+  page=P7 node1=TP_I2CB_SCL | node2=CONN_LIGHT pin11 | ref=TP_I2CB_SCL | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 屏控制 I2C 时钟 (Pi5 DISPLAY pin11=SCL0); 位置: 连接器出口
+====================================================================================================
+### NET I2C_B_SDA
+  page=P2 node1=U_TEMP pin6 | node2=NET_I2C_B_SDA | ref=U_TEMP | type=IC | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [I2C_B_SDA] TMP117 **pin6 = SDA**
+  page=P4 node1=J_SOM_P2 pin1 | node2=R_PU_I2CB_SDA | ref=NET_I2C_B_SDA | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 双向; 电平 3.3V; 阻抗 上拉 4.7k, 放主板侧; 连接 CONN_LIGHT pin12 (SDA0) → 屏控制 I2C; 测试点 TP_I2CB_SDA
+  page=P4 node1=R_PU_I2CB_SDA | node2=NET_I2C_B_SDA | ref=NET_I2C_B_SDA | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [I2C_B_SDA] ★★2026-11-04 订正: 屏的控制总线 (模组内 MCU @0x45) ⇒ **必须接** (它不是触控线)
+  page=P4 node1=CONN_LIGHT pin12 | node2=NET_I2C_B_SDA | ref=NET_I2C_B_SDA | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [I2C_B_SDA] ★Pi5 DISPLAY 座 pin12 = SDA0 ⇒ 屏控制 I2C (与 TMP117@0x48 同总线, 地址不冲突); ★**屏模组内 MCU I2C 地址 0x45** (同 SCL 行出处)
+  page=P7 node1=TP_I2CB_SDA | node2=CONN_LIGHT pin12 | ref=TP_I2CB_SDA | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 屏控制 I2C 数据 (Pi5 DISPLAY pin12=SDA0); 位置: 连接器出口
+====================================================================================================
+### NET ID_DETECT_0
+  page=P7 node1=J_SOM_P1 pin32 | node2=R_PU_ID0 | ref=NET_ID_DETECT_0 | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 板级→SoC; 电平 3.3V; 阻抗 GPIO 编码 (2 位); 连接 主 PCB (焊盘跳线); 测试点 TP_ID
+  page=P7 node1=R_ID_JMP0 | node2=NET_ID_DETECT_0 | ref=R_ID_JMP0 | type=R | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: [ID_DETECT_0] 板级 ID 位 0 跳线位 (焊盘跳线编码 2 位)
+  page=P7 node1=TP_ID | node2=R_PU_ID0 | ref=TP_ID | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 板级版本识别 (I2C EEPROM 或 GPIO 编码); 位置: 主 PCB
+====================================================================================================
+### NET ID_DETECT_1
+  page=P7 node1=J_SOM_P1 pin36 | node2=R_PU_ID1 | ref=NET_ID_DETECT_1 | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 板级→SoC; 电平 3.3V; 阻抗 GPIO 编码 (2 位); 连接 主 PCB (焊盘跳线); 测试点 TP_ID
+  page=P7 node1=R_ID_JMP1 | node2=NET_ID_DETECT_1 | ref=R_ID_JMP1 | type=R | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: [ID_DETECT_1] 板级 ID 位 1 跳线位 (焊盘跳线编码 2 位)
+====================================================================================================
+### NET JTAG_TDI
+  page=P8 node1=R_JTAG_TDI | node2=J_DEBUG pin3 | ref=R_JTAG_TDI | type=R | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [JTAG_TDI] JTAG TDI 串阻 (隔离 SoC 调试脚)
+====================================================================================================
+### NET KEY_CAM
+  page=P7 node1=J_SOM_P4 pin3 | node2=R_KEY_CAM | ref=NET_KEY_CAM | type=NET | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: 方向 按键→SoC; 电平 0/3.3V; 阻抗 同上; 连接 主 PCB (焊盘留, 不装); 测试点 —
+  page=P7 node1=SW_KEY_CAM | node2=NET_KEY_CAM | ref=SW_KEY_CAM | type=SW | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: [KEY_CAM] CAM 键 (焊盘必留, 不装) 按键
+  page=P7 node1=C_KEY_CAM | node2=GND | ref=C_KEY_CAM | type=C | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: [KEY_CAM] 按键 RC 消抖电容 (10k 上拉 + 100nF, τ≈1ms); 是否需要消抖取决于 SoC 驱动方式 (等 SW 总工确认, 不影响本版布线)
+====================================================================================================
+### NET LED_G
+  page=P7 node1=J_SOM_P4 pin19 | node2=R_LED_G | ref=NET_LED_G | type=NET | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 方向 SoC→LED; 电平 3.3V; 阻抗 55Ω 串阻 → LED → GND; 连接 主 PCB; 测试点 TP_LED_G
+  page=P7 node1=TP_LED_G | node2=R_LED_G | ref=TP_LED_G | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: LED 绿; 位置: 主 PCB
+====================================================================================================
+### NET LED_G_D
+  page=P7 node1=R_LED_G | node2=D_LED_G | ref=R_LED_G | type=R | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [LED_G_D] LED_G 串阻 = 55Ω ±1% (★**ISS-283 · G-5 裁决 (2026-11-17 09:49 老板拍「选项 ② = 改 R 到 20 mA 档」)★**; ★**红 68Ω / 绿 55Ω = ISS-244 [官网] 级实测折算的 20 mA 档真值 (★150Ω 只有 ~5 mA·达不到 20 mA 档★)★**) ⇒ 单颗 ~20 mA · 功耗 2.2 mW→66 mW (★两颗 ≈ 0.13 W 进电池账★) · ★**亮度 ×14 ⇒ IEC 62471 分级要重算 (★ISS-283 登记 need·不代拍★)**★)
+====================================================================================================
+### NET LIGHT_3V3
+  page=P1 node1=RAIL_LIGHT_3V3 | node2=U_LDO_L33 pin1 | ref=RAIL_LIGHT_3V3 | type=RAIL | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 电源域: 目标 3.3V / 最大电流 150mA; IC TPS7A20-33; SoC 侧球位号 TBD-01
+  page=P1 node1=RAIL_LIGHT_3V3 | node2=U_LDO_L33 | ref=U_LDO_L33 | type=IC | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [LIGHT_3V3] LDO 供 LIGHT_3V3 (3.3V/150mA); 电压 3.3V / 最大电流 150mA; 选型依据 规格 power_rails[LIGHT_3V3]; ★电压不确定性吸收: TPS7A20 **全部固定档共用 X2SON 封装** [官方 ti.com/product/TPS7A20, 30 档覆盖 0.8-5.5V] · 原厂/JBD 回信后**换料不换板** (7µVrms / PSRR 60dB 留给 sensor 轨, 噪声优先)
+  page=P1 node1=RAIL_LIGHT_3V3 | node2=C_BULK_LIGHT_3V3 | ref=C_BULK_LIGHT_3V3 | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [LIGHT_3V3] 体电容 (值随负载瞬态/原厂电源域表核, TBD-02)
+  page=P1 node1=RAIL_LIGHT_3V3 | node2=C_HF_LIGHT_3V3 | ref=C_HF_LIGHT_3V3 | type=C | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: [LIGHT_3V3] 高频去耦电容位 (紧贴 IC 引脚)
+  page=P4 node1=CONN_LIGHT pin14 | node2=RAIL_LIGHT_3V3 | ref=CONN_LIGHT | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_LIGHT] Pi5 DISPLAY 座 pin14 = 3V3 (★屏侧 15p 的 14/15 都是 3V3)
+  page=P4 node1=CONN_LIGHT pin15 | node2=RAIL_LIGHT_3V3 | ref=CONN_LIGHT | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_LIGHT] Pi5 DISPLAY 座 pin15 = 3V3 (★屏侧 15p 的 14/15 都是 3V3)
+  page=P5 node1=CONN_CAM pin28 | node2=RAIL_LIGHT_3V3 | ref=CONN_CAM | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_CAM] ★camera 模组 VCC3.3V (pin28) ⇒ 主板 3.3V 轨
+  page=P5 node1=CONN_CAM pin29 | node2=RAIL_LIGHT_3V3 | ref=CONN_CAM | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_CAM] ★camera 模组 VCC3.3V (pin29) ⇒ 主板 3.3V 轨 (两针并联载流)
+  page=P7 node1=TP_LIGHT_3V3 | node2=CONN_LIGHT pin14 | ref=TP_LIGHT_3V3 | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 屏轨 3.3V (Pi5 DISPLAY 座 pin14=3V3); 位置: LDO 输出
+====================================================================================================
+### NET LIGHT_5V
+  page=P1 node1=RAIL_LIGHT_5V | node2=D_ESD_LIGHT | ref=D_ESD_LIGHT | type=D | dnp=DNP | ev=[推算] | board=MAIN_PCB
+     note: [LIGHT_5V] 光机 5V 供电口 ESD 阵列位 (跨铰链, 随光机接口确认后定)
+  page=P5 node1=CONN_CAM pin30 | node2=RAIL_LIGHT_5V | ref=CONN_CAM | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_CAM] ★camera 模组 VCC5V (pin30) ⇒ 主板 5V 轨 (VBUS 直供 + 限流)
+  page=P5 node1=CONN_CAM pin31 | node2=RAIL_LIGHT_5V | ref=CONN_CAM | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [CONN_CAM] ★camera 模组 VCC5V (pin31) ⇒ 主板 5V 轨 (两针并联载流)
+====================================================================================================
+### NET PWR_GOOD
+  page=P1 node1=Q_PG | node2=J_CHG pin6 | ref=Q_PG | type=SW | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [PWR_GOOD] ★★**ISS-283 · G-1 裁决 (2026-11-17 09:49 老板拍板「写法 A」)★**: DMP3098L 厂商引脚序 ★**1=G / 2=S / 3=D**★ ⇒ ★**pad1 = 栅极 G = PWR_GOOD (充电板 PG)★** · ★**pad2 = 源极 S = BAT_SW**★ · ★**pad3 = 漏极 D = PWR_ON (负载侧)**★ ⇒ ★**写法 A**★ (★**原落表把 pad1↔pad3 写反 ⇒ G/D 对调 ⇒ 写法 B ⇒ PG 高低都关 ⇒ 开机路径彻底不通**★; ★**ISS-244 实跑**: PG 低 ⇒ VGS≈−4.2V ⇒ 导通 ⇒ ON=BAT_SW=高=开机; PG 高 ⇒ VGS≈−0.9V ⇒ 关断 ⇒ ON 落下拉=低=关★) ★**板上 `Q_PG` land 仍按旧接法
+  page=P2 node1=U_CHG | node2=R_PU_PG | ref=NET_PWR_GOOD | type=NET | dnp=必装 | ev=[推算] | board=CHG_BOARD
+     note: 方向 充电IC→SoC; 电平 3.3V (开漏); 阻抗 单端; 连接 BQ25896 PG 脚 → SoC GPIO; 测试点 TP_PG
+  page=P2 node1=J_CHG pin6 | node2=NET_PWR_GOOD | ref=NET_PWR_GOOD | type=NET | dnp=必装 | ev=[推算] | board=HINGE
+     note: [PWR_GOOD] 附加节点 (同 net, 经 J_CHG 到主 PCB)
+  page=P7 node1=TP_PG | node2=R_PU_PG | ref=TP_PG | type=TP | dnp=必装 | ev=[推算] | board=MAIN_PCB
+     note: 测什么: 电源好 (BQ25896 PG 脚); 位置: 充电板 -> 主 PCB 跨板点
+  page=P10 node1=U_CHG pin3 | node2=J_CHG pin6 | ref=U_CHG | type=IC | dnp=必装 | ev=[官方] | board=CHG_BOARD
+     note: ★PG (开漏): LOW = 输入源良好 (VBUS 在 VVBUS_OP 内且 IBATSRC>30mA); 上拉 10k 只放主板侧 (充电板无 3.3V); 主网表 P2 第 141 行用的是裸 'U_CHG' 节点 (没绑脚号), 本行给出 pin3 的显式绑定
+====================================================================================================
+### NET SPI_MISO_BOOT
+  page=P3 node1=R_SER_SPI_MISO | node2=J_BOOT1 pin4 | ref=R_SER_SPI_MISO | type=R | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: [SPI_MISO_BOOT] SPI_MISO 串阻位 (0Ω 调试用)
+====================================================================================================
+### NET SPI_MOSI_BOOT
+  page=P3 node1=R_SER_SPI_MOSI | node2=J_BOOT1 pin3 | ref=R_SER_SPI_MOSI | type=R | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: [SPI_MOSI_BOOT] SPI_MOSI 串阻位 (0Ω 调试用)
+====================================================================================================
+### NET SPI_SCLK_BOOT
+  page=P3 node1=R_SER_SPI_SCLK | node2=J_BOOT1 pin1 | ref=R_SER_SPI_SCLK | type=R | dnp=必装 | ev=[待原厂] | board=MAIN_PCB
+     note: [SPI_SCLK_BOOT] SPI_SCLK 串阻位 (0Ω 调试用)
+====================================================================================================
+### NET UART_RX
+  page=P8 node1=J_SOM_P2 pin9 | node2=J_UART pin2 | ref=NET_UART_RX | type=NET | dnp=可选 | ev=[待原厂] | board=MAIN_PCB
+     note: 方向 双向; 电平 3.3V [待原厂]; 阻抗 单端; 连接 同 B-19 排针 (复用脚); 测试点 TP_UART
+  page=P8 node1=J_UART | node2=J_UART pin2 | ref=J_UART | type=CONN | dnp=可选 | ev=[推算] | board=MAIN_PCB
+     note: [UART_RX] 规格: UART 与 JTAG 复用同一排针 -> 本版拆成 1×2 独立排针 (原厂要求复用则再合并)
+====================================================================================================
+### NET USB_CC2
+  page=P6 node1=J_TYPE_C B5 | node2=R_CC2 | ref=R_CC2 | type=R | dnp=必装 | ev=[推算] | board=CHG_BOARD
+     note: [USB_CC2] Type-C Rd (非 PD 时下拉; 接 PD 控制器时由控制器接管)
+  page=P6 node1=USB_CC2 | node2=J_TYPE_C B5 | ref=NET_USB_CC2 | type=NET | dnp=必装 | ev=[推算] | board=CHG_BOARD
+     note: [USB_CC2] CC2 网节点 (同 net)
+  page=P1 node1=J_USB_C B5 | node2=R_CC2_D | ref=J_USB_C | type=NET | dnp=必装 | ev=[官方] | board=MAIN_PCB
+     note: [J_USB_C] CC2 → 5.1k 下拉
+  page=P10 node1=J_TYPE_C B5 | node2=R_CC2 | ref=J_TYPE_C | type=CONN | dnp=必装 | ev=[官方] | board=CHG_BOARD
+     note: ★CC2 触点: Rd 5.1kΩ ±20% 到 GND (R_CC2 已在主网表 P6 第 286/288 行画出, 本行只登记触点归属)

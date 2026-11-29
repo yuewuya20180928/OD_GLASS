@@ -73,6 +73,57 @@ ITEMS = [
     {"code": "DNP-口径", "key": "boss_state_value_acceptance_drift_20261117", "path": "answers",
      "ask": "作业包 §3-S7 的「DNP 43 全标」已过期 (真值 40) ⇒ 按哪个数验收",
      "sugg": "认 40 (★main 建议·非已决定★; 以盘面实测为准)"},
+    # ★★2026-11-29 22:5x (main): 补齐【本机实算出的 12 条卡板那一趟】里, 工具原本【不认】的那几条 ★★
+    # ★★真因 (★零抄任何 agent 报告★): `state/advance.py --json` 的 decisions 段 = 39 条待拍板,
+    # ★★其中 12 条的 need 内容逐字命中板侧动作域关键词 (板那一趟 / 板 md5 / 换封装 / 网表 / 布板 / S8 / G1a / 板只改一次 …)
+    # ★★⇒ 老板若回这 12 条里的【任意一条】, 本工具原本会拒收 (★只认上面 9 个短码 + 上位/U-1/W-1c/W-3/…★)
+    # ★★⇒ 后果 = 【老板按一页纸的 need key 回函 ⇒ 被工具拒收 ⇒ 白回一次】★ ⇒ 与 L-28 同族 (★机制静默吃掉回函★)
+    # ★★⇒ 修法: 把这 12 条【全部登记成可回函项】(★码 = need key 本身 ⇒ 不造新码·零撞码·一页纸上的 key 逐字可用★) ★★
+    {"code": "iss260_boss_a3_arch_and_model", "key": "iss260_boss_a3_arch_and_model", "path": "answers",
+     "ask": "ESD 的【架构】与【型号】两件事 (★与 W-2 / W-1c 同链: 架构轴 = 2脚单通道 / 3脚双通道 / 2脚双向件; "
+            "型号轴 = D+ 那颗 ESD 的真 OPN★)",
+     "sugg": "架构轴 = ①2脚单通道 (★现状 = ISS-257 已落的真源·零返工·代价是 D− 仍裸奔★); "
+             "型号轴 = 现状 `TPD1E05U06DPYR` (★= ISS-241 矩阵 ③ 的推荐项★) ⇒ ★**换架构必须同时换型号 ⇒ 两轴一起拍** ★"
+             " (★main 建议·非已决定★)"},
+    {"code": "iss364_k2_d_esd_usb_d_2v3_pin", "key": "iss364_k2_d_esd_usb_d_2v3_pin", "path": "answers",
+     "ask": "`D_ESD_USB_D` 最终 2 脚还是 3 脚 (★与 W-1c / iss260 同链的【架构轴】★)",
+     "sugg": "跟架构轴一起拍 (★换架构 ⇒ 必须同时换 footprint + 布线重跑 ⇒ 投板风险最高★) "
+             "(★main 建议·非已决定★)"},
+    {"code": "iss340_c_bucket_boss_decisions", "key": "iss340_c_bucket_boss_decisions", "path": "answers",
+     "ask": "C 桶 2 条: ① `C_VBUS_GND` pad1/pad2 留位还是下板 ② `Q_PG` pad1/pad3 的 PWR_GOOD/PWR_ON 归属",
+     "sugg": "①下板 (★= C_VBUS_GND 同一件事★) ②`Q_PG` 极性 = 写法 A (★11-17 09:49 已拍并落表·不要重拍★) "
+             "(★main 建议·非已决定★)"},
+    {"code": "iss364_c_vbus_gnd_keep_or_drop", "key": "iss364_c_vbus_gnd_keep_or_drop", "path": "answers",
+     "ask": "`C_VBUS_GND` 的 2 个多余焊盘 (★与 `boss_c_vbus_gnd_reserve_pad_20261117` 同一件事·第二个登记名★)",
+     "sugg": "下板 (★main 建议·非已决定★)"},
+    {"code": "iss364_k3_button_3n_vs_1p5n", "key": "iss364_k3_button_3n_vs_1p5n", "path": "answers",
+     "ask": "5 只按键 (SW_BOOT/SW_KEY_PWR/SW_KEY_VM/SW_KEY_VP/SW_RST) 的 3N vs 1.5N: "
+            "①网表给这 5 只加 2 个具名脚 (脚表+网表两处都动·板 4 land) ②改选 2 焊盘按键封装 (板 2 land)",
+     "sugg": "①加 2 个具名脚 (★沙盒量化: 走①而网表不补脚 ⇒ C3 红 3 件; 走② ⇒ C3 绿 0 件·但按动力度 3N→1.5N "
+             "误触风险上升★) ⇒ ★**两轴分开拍: 脚数走①(功能不缺)·力度走①(不降误触)** ★ (★main 建议·非已决定★)"},
+    {"code": "boss_decide_reboard_mtime_size_caliber", "key": "boss_decide_reboard_mtime_size_caliber", "path": "answers",
+     "ask": "合法改板时 `mtime` / `size` 这两条要不要进 reboard 的四项原子 (by/file/prev_md5/md5)?",
+     "sugg": "★**进** (★它本就是「这次改板换了什么」的完整描述·不涉及放宽任何净距/电气判据★; "
+             "实测 `MECH/hinge_power_calc.json` 的 mtime 被外部改过 3 次而内容逐字未变 ⇒ mtime 单独看会骗人·"
+             "但四项原子里有 md5 就够判「内容变了」·把 mtime/size 记进去只是留痕★) ⇒ ★一票解掉 F5 / A-5 / W7 三处红★ "
+             "(★main 建议·非已决定★)"},
+    {"code": "boss_decide_second_reboard_stop_authority", "key": "boss_decide_second_reboard_stop_authority", "path": "answers",
+     "ask": "「板改第二次」时, 现场由【谁】当场判定并停手?",
+     "sugg": "★**老板本人** (★「板只改一次」是老板 11-17 定的铁律 ⇒ 执行权责归老板; "
+             "而判据本身没问题: 沙盒 T5 全红·当场红这件事本身可靠·纯 md5 硬保护支路没被放松★) "
+             "(★main 建议·非已决定★)"},
+    {"code": "iss389_oi11_seat_height_window", "key": "iss389_oi11_seat_height_window", "path": "answers",
+     "ask": "OI-11: 座体真实高 h 是 0数据 无实物依据 ⇒ 走三档参数化 0.90/2.54/4.00 还是定版一个值锁死?",
+     "sugg": "★**定版 4.0000** (★结构侧已算: X 向判决与 h 无关·所以 OI-11 不阻塞 OI-5; 而若 h 定 4.0000 ⇒ "
+             "清空区 Y 变 4.0000·罩开口 Y 必需 5.8000 ⇒ 一次改动可顺带解掉落点 C2 的 0.2000 死结★) "
+             "(★main 建议·非已决定★)"},
+    {"code": "SC", "key": "boss_optionC_board_shape_layer_decision_20261129", "path": "answers",
+     "ask": "「板那一趟」要把 unc 45 → 0, 要不要走【方案 C (动板形或层数)】? (★C1 板加宽 / C2 加内层 / C3 SoM 下移 / C4 不归零·分级放行★)",
+     "sugg": "★**C4 (不归零 · 按「可布/不可布」分级放行 + 遗留清单显式登记投板)** ★ ⇒ ★理由: ① C1/C2/C3 三条都要动板形或层数 ⇒ 板 md5 变第二次的代价 (2-4 周 + 一批板的钱 + 一轮留证链作废) 只在【归零是硬要求】时才值 ② 45 条里 23 条是高速腿 ⇒ 「归零」本身对高速信号完整性有代价 ③ C4 把「归零」换成「分级 + 遗留清单显式登记」⇒ 投板时看得见哪 45 条没布 ★**但 C4 与板框第一问 (甲/乙) 正交** ★ (★main 建议·非已决定★)"},
+    {"code": "iss389_oi1_housing_width_window", "key": "iss389_oi1_housing_width_window", "path": "answers",
+     "ask": "OI-1 (结构口径): `J_UART` 座体必须清空区按 2.5400 还是 3.4700 出件?",
+     "sugg": "★**3.4700** (★结构侧已把数推到 4.0700 = 现行判据链 铜箔 2.2700 加 2×0.9000·与 OI-14 同源★; "
+             "★必须与 OI-14 一起拍否则互相矛盾★) (★main 建议·非已决定★)"},
 ]
 # ★★撞码表: 老板若回这些裸字母 ⇒ 必须拒收并说明它真正的含义 ★★
 COLLIDE = {
@@ -157,7 +208,7 @@ def cmd_list():
         print("    老板要答 = %s" % it["ask"])
         print("    建议默认值 = %s" % it["sugg"])
     print("-" * 88)
-    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径)★")
+    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径 + 其余 9 条 need key 本身)★")
     print("  ★**不许回裸 A4 / A5** (★已被落表器占成 V-5 / V-6 ⇒ 会白回或落错项★)")
     print("  ★ 收到回函后 main 用 `python3 state/board_decision_reply_mapper.py --reply \"<原文>\"` 逐条对拍, 零错才落表 ★")
 
