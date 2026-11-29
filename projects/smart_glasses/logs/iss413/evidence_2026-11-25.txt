@@ -1,0 +1,42 @@
+=== ISS-413 cont1 · 本机实跑留证 (终版) ===
+date: 2026-11-25T06:20:25+08:00
+
+### 1. 板三证
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+4940213 bytes  2026-11-06 07:07:17.362193413 +0800
+
+### 2. 既有文件零改动 (md5 与开工前逐字相同)
+6d776fe7ed0ed1457231df0ac3dd5d08  MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md
+ad6fcde51586a1496d5388a78e3cee67  MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md
+a584a250fac7708f42fa741284a93a65  MECH/check_verdict_premise_dependency.py
+061863a400a16295049c92b173a04324  MECH/check_premise_tier_decision.py
+5f370bb8cf828473e70ccc5d6412da98  state/gate_check.py
+f6518782499b68eb8c9067536513e0e7  state/issue_log.yaml
+
+### 3. 零挂链
+grep -c check_premise_0data_closure state/gate_check.py = 0
+
+### 4. outbox 零外发
+tree_md5 7c5f45e922447340349a224cf05a9807 files 22
+
+### 5. ctx.json 未重算 (md5 与 main 本机实测逐字相同)
+b007cc2f414a7a04dcfa47fc56e0f62a  tmp/iss413/ctx.json
+5832 bytes
+
+### 6. gen_truth_page.py 追加式补 · 补之前 / 补之后
+before: 11576 bytes  md5 503b2319586b7dc715478a74ab34c072
+after : 51719 bytes  md5 c91779de979e5e24db4c84032c08ed70
+
+### 7. 本单新建件
+47874 bytes  MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md
+31325 bytes  MECH/check_premise_0data_closure.py
+47477 bytes  HANDOFF/2026-11-25_mech-lead_ISS413_前提量4格收口与降级.md
+
+### 8. 自检命令 rc
+check_brief_commands (cont1 brief) = 0
+check_verdict_premise_dependency.py = 1 (红的是现状)
+check_verdict_premise_dependency.py --selftest = 0
+check_premise_0data_closure.py = 1 (红的是现状: T1a x4)
+check_premise_0data_closure.py --selftest = 0 (ALL TESTS PASS · 正向1+反向19)
+state/merge.py = 0
+state/gate_check.py = 0 (Q1 18/18)

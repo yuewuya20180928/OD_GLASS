@@ -6,13 +6,18 @@ status:
   phase: delivered
   progress_pct: 100
   health: green
-  updated_at: '2026-11-24'
-  summary: '★ISS-411 cont2 交卷: ① 修回链上真隐患红 (自建真相页里 3 个沙盒合成 token 的写法 ⇒ check_sw_ref_reachability.py rc=1
-    → rc=0, 真隐患 6 条 → 3 条 = 基线内; 真相页 md5 b96d8c9d… 66293 B → 41876767… 66301 B) ② 自有分片收口 (artifacts +3
-    / interface_claims +4 / needs_open_ledger +1 / needs_from +1 / answers +1 · 走 state/frag_write.py
-    原子写) ③ 交卷页 B1~B7 ④ 自检 6 条全跑 (check_brief_commands rc=0 · ref_reachability rc=0 · 新闸裸跑 rc=1 · --selftest
-    rc=0 ALL TESTS PASS · merge rc=0 · gate_check rc=0 Q1 18/18) · 零写板 · 零落表 · 零改既有闸判据 · 零改既有页正文 · 零挂链
-    · 零外发 · 不代拍 · 不自签 issue_log★'
+  updated_at: '2026-11-25'
+  summary: '★ISS-419 交卷 (纯查证 + 纯分析 + 新建真相页 + 新建机器闸·零写板·零落表·零改既有闸·零改既有页正文·零挂链·零外发·不代拍·不自签): ① 查实那道【改名漂移检测闸】今天【已经过期】:
+    源文件冻结表 74 条 vs 现跑重建 126 条 (测量时点 61 份 SW/*.md) ⇒ 差 52 条 ⇒ C2 检测面失守 ⇒ 零闸覆盖 (gate_check.py L222 挂的是那道闸本身;
+    ISS-416 兜底闸对拍的是 skip 文案表·不是位号冻结表) ② 查实「板那一趟」S1 改名那天它【抓不到全部 186 个】: 186 里 58 个在源表 ⇒ 抓不到 128; 但 186
+    里只有 106 个被任何 SW/*.md 引用 ⇒ 闸看得见的只有 106 个 ⇒ 真缺口 48 条 (P1 静默放过 48 · P2 落成 MISSING 46 + 永久落空 2: R_SER_SPI_CSn
+    撞 C7 / SW_KEY_CAM 撞 C13) ③ 机制定位到判据源头: read_net_names() 的 NET_COLUMNS 含 node1/node2/board 三列 (位号列不是网名列)
+    ⇒ 182/186 个旧名被 C3 当成「网名」⇒ C3 先于 C2 命中 ⇒ 静默放过 ④ 查实「重建」只纠正标签不增覆盖面: DRIFT 58 → 106 (+48) · MISSING 50
+    → 4 (−46) ⑤ 口径澄清: SOP L8/L153/L161 那条恒等式约束的是【重建输出】⇒ 今天 126 == 126 仍然成立; 坏掉的是「源文件里那张表从来没被任何判据覆盖过」(74
+    ≠ 126 · 差 52 条) ⑥ 新闸 SW/tools/check_sw_rename_detect_coverage.py 建好 (T1 冻结表新鲜度 / T2 改名清单覆盖度 / T3 桶可判性实跑
+    / T4 覆盖闸自证 / T5 fail-closed / T6 零挂链+零写板零落表) ⇒ 裸跑 rc=1 (红=T1/T2/T3·红的是现状) · --selftest rc=0 11/11
+    末行 ALL TESTS PASS · 零挂链 ⑦ 真相页 + 交卷页 B1~B7 落盘 ⑧ 自有分片收口 (走 state/frag_write.py 原子写) ⑨ 自检全跑 (merge rc=0
+    · gate_check rc=0 Q1 18/18 Q7 10/10 · 板三证 · 源闸 md5 对拍 · 零挂链) · 机器块 decision_taken_here = not_decided_here'
 artifacts:
 - path: SW/SW_REQUIREMENTS.md
   kind: requirements
@@ -2239,6 +2244,53 @@ artifacts:
   summary: '★ISS-411 cont2 交卷页 (main 签收凭据): B1 结论摘要 / B2 验收标准自评 / B3 证据分级 ([官方]/[实测]/[媒体]/[推算]/[0数据])
     / B4 接口取值声明 / B5 未决项 (★全部 to=main · 一条不代拍★) / B6 自证复现命令 (逐条 rc) / B7 边界自证逐条读数 (零写板 / 零落表 / 零改既有闸判据
     / 零改既有页正文 / 零挂链 / 零外发 / 不代拍 / 不自签) + 未完成段 + 留给 main 的问句.'
+- path: SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md
+  kind: truthpage
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-416 真相页 (新建): §0 口径 (静默跳过 = 绿 + 跳过; 抓手 = skip 文案不是 rc) / §1 三道闸逐道: 跳过条件 (源码行锚 + 条件表达式原文)
+    + 跑出来的 skip 文案原文 + 已报红 vs 静默跳过的判别 / §1.4 闸2 豁免与闸3 真隐患的交叉 10 条 + 两个副本反向自证 / §2 为什么必须抓文案而不是抓 rc (源码依据
+    + 探针回声取证手法) / §3 兜底闸判据表 T0~T7 / §4 兜底闸挂进链后的影响 (绿/恒红后果 + 三个选项的代价) / §5 边界自证 + §5.1 本单唯一动过的既有文件 (上游登记册登记
+    + 摘要常量, 逐字 diff 自证) / §6 留给 main 的 3 条问句 / 机器块 decision_taken_here = not_decided_here.'
+- path: SW/tools/check_sw_silent_skip_guard.py
+  kind: gate
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-416 新闸 (零挂链): 跑那 3 道闸并抓它们 stdout 里承认自己没在判的 skip 文案 ⇒ 某道闸报了绿却同时打了 skip 标记 ⇒ 判红. 八条判据 T0
+    零扰动 / T1 闸账双绑 / T2 闸1 探针位号计数槽退化 / T3 闸2 形状豁免跳过与闸3 真隐患交叉 + 基线松弛 / T4 闸3 已报红则不兜底 / T5 零挂链 + 零外发 (AST)
+    / T6 outbox 不动 / T7 fail-closed. 裸跑 rc=1 (红的 = T2/T3, 现状即如此); --selftest rc=0 反向用例 12/12 末行 ALL TESTS
+    PASS.'
+- path: HANDOFF/2026-11-25_sw-lead_ISS416_静默跳过兜底闸.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-416 交卷页 (main 签收凭据): B1 结论摘要 / B2 验收标准自评 (逐条 通过/不通过/未验) / B3 证据分级 ([实测]/[源码]/[推算]/[0数据])
+    / B4 接口取值声明 / B5 未决项 (全部 to=main, 一条不代拍) / B6 自证复现命令 (逐条 rc) / B7 边界自证逐条读数 + 未完成段.'
+- path: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md
+  kind: note
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-419 真相页 §0 口径与边界自证 / §1 冻结表现状表 (源文件 74 条 vs 现跑重建 126 条 · 差 52 条逐条列出 · 测量时点 61 份 SW/*.md)
+    / §2 186 个待改名 × C2 可抓性矩阵 (186 行逐个 ref: 在不在源表 / 在不在重建表 / 在不在 SW 文档 / 改名后落哪个桶 (P1/P2 场景) / 那一趟有没有闸抓到它)
+    / §3 两场景 classify() 实跑分布 + C3 静默放过 48 条的机制拆解 (read_net_names 的 NET_COLUMNS 含位号列) + 把新名写进文档会触发 C14
+    的陷阱 / §4 SOP 那条判据的逐字澄清 (恒等式本身仍成立 · 源文件那张表已过期 52 条 · 树 46→61 份机制) / §5 机器块 (JSON 可解析 · decision_taken_here=not_decided_here)
+    + 交 main 的 7 条问句. 零写板 · 零落表 · 零改既有闸 · 零改既有页正文 · 零挂链 · 零外发 · 不代拍 · 不自签.'
+- path: SW/tools/check_sw_rename_detect_coverage.py
+  kind: gate
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-419 新建闸 (零挂链, 未改任何既有闸): 判【改名漂移检测面覆盖不覆盖得住】, 不判文档质量. 六条判据 T1 冻结表新鲜度 (源表 vs 现跑 --freeze-registry
+    · 集合相等) / T2 改名清单覆盖度 (186 条逐个查源表 · 判红口径 = 被文档引用 ∧ 待改名 ∧ 不在源表) / T3 桶可判性实跑 (用源闸自己的 classify() · P1/P2
+    两场景 · FAIL_CLASSES 现读) / T4 覆盖闸自证 (现读自证 + 重建输出自证 + 沙盒反事实 + AST 静态自证) / T5 fail-closed (是输入问题不是判据问题)
+    / T6 零挂链 + 零写板零落表 + 源闸 md5 前后逐字相同. 裸跑 rc=1 (红的是现状: T1/T2/T3) · --selftest rc=0 · 11/11 · 末行 ALL TESTS
+    PASS.'
+- path: HANDOFF/2026-11-25_sw-lead_ISS419_改名漂移检测覆盖度闸.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: ★ISS-419 交卷页 B1 目标 / B2 交付物清单 + md5 / B3 判据逐条 + rc 实跑输出 / B4 自证逐条 / B5 边界自证 / B6 证据分级表 ([官网]/[实测]/[媒体]/[推算]/[0数据])
+    / B7 留给 main 的问句 (一条都不代拍); 含验收自查 6 问逐字回答 (源表 74 vs 重建 126 · 186 个里 C2 抓到 58 抓不到 128 · 改名后落桶逐条 · SOP
+    恒等式的准确表述 · 反向用例 11 条 · 裸跑 rc=1 的理由).
 blockers:
 - id: SW-B1
   desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
@@ -3329,6 +3381,13 @@ needs_from:
     ③ 真·静默跳过 3 道 (静默放行) 要不要加兜底闸. ⇒ 账已出齐 (真相页 §3/§4/§5 + 本单交卷页) ⇒ sw-lead 只出账不落改 ⇒ 机器块 decision_taken_here
     = not_decided_here.'
   since: '2026-11-25'
+- key: iss416_silent_skip_guard_decision
+  to: main
+  item: '★ISS-416 请 main 拍板 (★sw-lead 不代拍★): ① 这 3 道闸的静默跳过要不要用兜底闸兜住 (闸1 与闸2 此刻正在静默跳过; 闸3 已经报红, 按口径不需要兜底)
+    ② 兜底闸挂不挂 state/gate_check.py (挂链 = 链上新成员 = main 的地界) ③ 挂进去会不会把门禁链从绿变成恒红 (★实测: 今日 T2/T3 就是红的 ⇒ 挂上去立刻恒红
+    ⇒ 要么同批修掉闸1 的 SW04 探针期望 + 闸2 的 C7/C8/C13 无条件豁免, 要么先挂链外★) ⇒ 事实已出齐 (真相页 §1/§3/§4 + 交卷页 §B1/§B5) ⇒ 机器块
+    decision_taken_here = not_decided_here.'
+  since: '2026-11-25'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -4099,6 +4158,30 @@ answers:
     6 道 / 无真源依赖 10 道 (全部从闸源码实读) ② 真·静默跳过 3 道 + 真·判红变判绿 2 道 + 链上命门 2 道 ③ 本单唯一动过的既有文件 = 自建真相页里 3 个沙盒合成 token
     的写法 (追加式 · 不删任何结论 · 不改任何既有闸判据) ⇒ 【不能答】= 改法 / 挂链 / 次序 ⇒ 那三条是 main 的地界 ⇒ 等 main 拍.'
   ref: SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md + HANDOFF/2026-11-25_sw-lead_ISS411_SW必改面影响面清账与闸.md
+- key: iss416_silent_skip_guard_decision
+  to: main
+  value: '★sw-lead 侧能答的部分 (证据等级 [实测]): ① 静默跳过此刻【正在发生】不是假想: 闸1 的现状探针 SW04 取值 = D_CHG_LED 0 次 · Q_CHG_LED
+    6 次 ⇒ 位号计数槽退化为 0 ⇒ W5 只比对 0 次 == 0 次; 闸2 把 10 个 token 判成形状豁免 (C7/C8/C13) ⇒ 不进 FAIL_CLASSES ⇒ 没判, 而闸3
+    把同一个 token 判成真隐患 (C14) ⇒ 链上那道闸的绿在这 10 个 token 上是假的 ② 两个副本反向自证: 闸2 副本摘掉 C7/C8/C13 ⇒ 实测 15 条 (真源 3 条)
+    转红; 闸3 副本把那 10 条登记进 EXEMPT_LEDGER ⇒ 实测 3 条 转绿 ⇒ 那 10 条确实是真隐患 ③ 抓手是 skip 文案不是 rc (静默跳过时 rc 就是 0; 闸1
+    绿时 stdout 与健康态逐字相同 ⇒ 用探针回声取证让闸1 自己吐出 8 个探针值, 真源清单页零写) ④ 兜底闸已建好: 裸跑 rc=1 (红 = T2/T3) · --selftest rc=0
+    12/12 末行 ALL TESTS PASS · 零挂链 (grep = 0) ⑤ 【不能答】= 改法 / 挂链 / 次序 ⇒ 那三条是 main 的地界.'
+  ref: SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md §1/§3/§4 + HANDOFF/2026-11-25_sw-lead_ISS416_静默跳过兜底闸.md
+    §B1/§B5/§B6
+- key: iss419_rename_detect_coverage_decision
+  to: main
+  value: '★sw-lead 侧能答的部分 (证据等级 [实测]·本机实跑): ① 那道【改名漂移检测闸】今天【已经过期】: 源文件冻结表 74 条 vs 现跑重建 126 条 (测量时点 61
+    份 SW/*.md) ⇒ 差 52 条 ⇒ C2 检测面失守 ⇒ 零闸覆盖 (gate_check.py L222 挂的是那道闸本身; ISS-416 兜底闸对拍的是 skip 文案表·不是位号冻结表).
+    ② 「板那一趟」S1 改名那天它【抓不到全部 186 个】: 186 个里只有 58 个在源表里 ⇒ 抓不到 128 个; 但 186 里只有 106 个被任何 SW/*.md 引用 ⇒ 闸看得见的只有
+    106 个 ⇒ 真正的缺口 48 条 (P1 场景静默放过·P2 场景落成 MISSING 46 条 + 永久落空 2 条: R_SER_SPI_CSn 撞 C7 / SW_KEY_CAM 撞 C13).
+    ③ 机制已定位到判据源头: read_net_names() 的 NET_COLUMNS 含 node1/node2/board 三列 (位号列不是网名列) ⇒ 182/186 个旧名被 C3 当成「网名」⇒
+    C3 先于 C2 命中 ⇒ 静默放过. ④ 「重建」这一步实测有实效但【不增加覆盖面】: DRIFT 58 → 106 (+48) · MISSING 50 → 4 (−46) ⇒ 它只是把 47
+    条从【贴错标签的真隐患】纠正成【真·改名漂移】, 判定面 58 → 58 不变. ⑤ SOP 那条恒等式今天【仍然成立】(重建输出 126 == dump OK 126 · 按构造必然成立) ⇒
+    真正坏掉的是「源文件里那张表从来没被任何判据覆盖过」(74 ≠ 126 · 差 52 条) ⇒ 口径要澄清. ⑥ 新闸已建好 (裸跑 rc=1 · --selftest rc=0 11/11 ALL
+    TESTS PASS · 零挂链) ⇒ 覆盖这件事本身现在有闸了. ★【不能答】= 冻结表什么时候重建 / 重建前还是重建后 / C3 规则要不要收窄 / SOP 那条判据怎么改 / 新闸挂不挂链
+    / 改名清单的仓内真源放哪 ⇒ 那 6 条全部是 main 的地界 (机器块 decision_taken_here = not_decided_here).'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §1/§2/§3/§4/§5 + HANDOFF/2026-11-25_sw-lead_ISS419_改名漂移检测覆盖度闸.md
+    §B1/§B3/§B7
 interface_claims:
 - key: latency_budget
   value: 口径A:55.7/67.0/83.7ms,口径C:42.3/50.3ms
@@ -6486,6 +6569,87 @@ interface_claims:
     改名面判定 / 布线面判定 / 逐条判断依据); §4 表(b) = 18 道读板面闸的基线钉在哪 + 那一趟后会不会变 + 变了对判据意味着什么; §5 表(c) = 「那一趟之前必须先改 /
     先重锚」的排序清单 ⇒ ★哪几道要改 / 怎么改 / 挂不挂链 = main 的地界★.'
   ref: SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md §3/§4/§5
+- key: iss416_silent_skip_guard_verdict
+  value: red={T2,T3} (裸跑 rc=1)
+  note: '★兜底闸当前的机器判决 (自报值 · 与 SW/tools/check_sw_silent_skip_guard.py 裸跑输出对拍): T2 = 闸1 探针位号计数槽退化为 0; T3
+    = 闸2 形状豁免 token 与闸3 真隐患 token 交叉 10 条; T4 绿 (闸3 已报红 ⇒ 按口径不兜底).'
+  ref: SW/tools/check_sw_silent_skip_guard.py
+- key: iss416_silent_skip_cross_tokens
+  value: '10'
+  note: '★闸2 此刻正在静默跳过的 token 条数 [实测]: 闸2 判成形状豁免 (DOC_INTERNAL/NET_NAME × C7~C13) 而闸3 判成真隐患 (C14) 的 token
+    = BT_ / CONN_ / L_ / R_ / SW_MD5 / SW_SYNC_ / SW_TEMP_ISSX / TP_INT_ISS_x / TP_TEMP_ISS_x / U_TEMP_.
+    ★闸2 在链上, 闸3 没挂链★.'
+  ref: SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md §1.4
+- key: iss416_silent_skip_gate1_degenerate_probe
+  value: SW04_CHG_LED_REF = D_CHG_LED 0 次 · Q_CHG_LED 6 次
+  note: '★闸1 此刻退化的那条现状探针 [实测]: W5 的抽取正则 \d+ 吃 0 ⇒ 探针 grep 不到位号时输出 0 次仍能抽到值 ⇒ W5 只比对了清单与盘面一致 ⇒ 闸绿而那个位号一次都没被测
+    ⇒ 真·静默跳过.'
+  ref: SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md §1.1
+- key: iss419_src_registry_count
+  value: '74'
+  note: '★[实测] 源文件 SW/tools/check_sw_ref_reachability.py L161 起的 DESIGNATOR_REGISTRY 元组 = 74 条 (本单用正则独立数了一遍
+    == 导入模块的值 ⇒ 读法一致). 它是 C2「改名漂移」唯一的判据源 (L415 `if token in idx["registry"]: return ("DESIGNATOR_DRIFT",
+    "C2", ...)`).'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §1-1
+- key: iss419_fresh_registry_count
+  value: '126'
+  note: '★[实测] 测量时点 (SW/*.md 61 份) 现跑 `python3 SW/tools/check_sw_ref_reachability.py --freeze-registry`
+    的产出 = 126 条 (stdout 自报「★共 126 条★」). ⇒ 源表 74 ≠ 重建 126 ⇒ 差 52 条 ⇒ C2 检测面已失守. ★注意: 本页落盘后该数变成 206 (本页自己把
+    80 个活位号写进了文档 ⇒ 进了 token 宇宙) ⇒ 差距 52 → 132 ⇒ 这就是「每一次长新页就再破一次」的现场演示.'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §1-1 / §4-4
+- key: iss419_rename_c2_catch_ratio
+  value: 58/106 (在被引用的 106 条里) · 58/186 (在 186 条上)
+  note: ★[实测] 186 个待改名 (logs/iss321/rename_sets.json 的 218 行里 new != old_pins 的) 里只有 58 个在源文件冻结表里 ⇒ C2
+    抓不到 128 个. 但 186 里只有 106 个被任何 SW/*.md 引用 ⇒ 闸【看得见】的只有那 106 个 ⇒ 真正的缺口 = 106 - 58 = 48 条 (★那 80 个没被引用的·闸的
+    token 宇宙里根本没有它们·改名当天没有旧名可漂·`--freeze-registry` 按构造也收不到·不构成检测面缺口★).
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §2-1 / §2-4
+- key: iss419_c3_silent_miss_mechanism
+  value: '48 条 (P1 场景) · 机制: read_net_names 的 NET_COLUMNS 含 node1/node2/board'
+  note: '★[实测] 源闸 read_net_names() 的 NET_COLUMNS = ("net", "node1", "node2", "board") —— 后三列装的是【位号】不是【网名】
+    ⇒ 186 个旧名里 182 个进了「网名」集合 ⇒ C3 (网名) 排在 C2 (冻结注册表) 前面 ⇒ 旧名不在源表时先被 C3 判成「它本来就不是位号」⇒ 静默放过. 反证: 182 个里唯一不在网名集合的
+    4 个 (J_USB_C / U_EN_SW / U_PWR_SW / U_TEMP) 恰好全都在源表里 ⇒ C2 先命中 ⇒ 反而被正确抓到 ⇒ ★同一批位号, 在不在表里, 抓到的概率完全不同★.'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §3-3
+- key: iss419_sop_identity_status
+  value: 恒等式本身仍成立 (重建输出 126 == dump OK 126) · 源文件那张表已过期 52 条
+  note: '★[实测·口径澄清] SOP L8/L153/L161 写的那条判据「冻结表条数 == 重建前 dump 的 OK 条数」约束的是【重建输出】⇒ 今天 126 == 126 逐字相等 ⇒
+    恒等式今天【仍然成立】(按构造必然成立 · SOP L161 自己写明了). ★真正坏了的是另一件事: 源文件里那张表 (74) 从来没有被任何判据覆盖过 ⇒ 今天它比盘面少 52 条 ⇒ 零闸覆盖.'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §4-1 / §4-3
+- key: iss419_gate_baseline
+  value: 裸跑 rc=1 (红 = T1/T2/T3) · --selftest rc=0 · 11/11 · ALL TESTS PASS
+  note: '★[实测] SW/tools/check_sw_rename_detect_coverage.py: 裸跑 rc=1 (★红的是现状·设计意图·不是判据故障★); --selftest
+    rc=0 · 反向用例 11/11 (正向 1 + 反向 10) · 末行逐字 ALL TESTS PASS. ★零挂链 (grep -c check_sw_rename_detect_coverage
+    state/gate_check.py = 0) ⇒ 挂进去今天就恒红 ⇒ 恒红的闸不传递信息.'
+  ref: HANDOFF/2026-11-25_sw-lead_ISS419_改名漂移检测覆盖度闸.md §B3
+- key: iss419_registry_freshness_gap_live
+  value: '源表 74 条 · 现跑重建 206 条 (62 份 SW/*.md 时点) ⇒ 差 132 条 (★61 份 md 时点: 重建 126 条 · 差 52 条★)'
+  note: '★[实测] 源文件 SW/tools/check_sw_ref_reachability.py 的 DESIGNATOR_REGISTRY = 74 条 (建闸日一次性快照·不会自己长)
+    vs 现跑 `python3 SW/tools/check_sw_ref_reachability.py --freeze-registry` 的产出 = 206 条 (★62 份 SW/*.md
+    时点·日志 logs/iss419/07_gate_bare.txt 与 14_gate_json_now.json 实测★) ⇒ 差 132 条 ⇒ C2「改名漂移」检测面已失守. ★口径: 真相页
+    §1/§2/§3 的数字一律以【测量时点 61 份 SW/*.md·重建 126 条·差 52 条】为准 (那份在 logs/iss419/02_matrix.json / 10_summary.json
+    里逐条留痕); 真相页自己落盘后 (62 份) 差距变 132 条 ⇒ 这就是「每一次长新页就再破一次」那条机制的现场演示.'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §1-1 / §4-4 + logs/iss419/07_gate_bare.txt
+- key: iss419_t2_gap_count
+  value: 128 条 (62 份 md 时点) · 48 条 (61 份 md 时点)
+  note: '★[实测] 判红口径 = 【被 SW 文档引用】∧【在待改名名单里】∧【不在源文件冻结表里】⇒ 那才是「C2 抓不到它」的真实缺口. ★为什么不是 186: 186 个待改名里有 80
+    个今天没被任何 SW/*.md 引用 ⇒ 闸的 token 宇宙里根本没有它们 ⇒ 改名当天没有旧名可漂 ⇒ 不构成检测面缺口 (★且 --freeze-registry 按构造收不到它们★).
+    ★61 份 md 时点: 被引用 106 条 ⇒ 106-58=48 条缺口; 62 份 md 时点: 被引用 186 条 ⇒ 186-58=128 条缺口 (真相页自己把那 80 条写进文档·把它们变成了真缺口·这是机制不是数据错).'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §2-1 / §2-4 + logs/iss419/10_summary.json
+- key: iss419_t3_p2_fallthrough
+  value: '4 条 (62 份 md 时点): CHG_GND_STAR · L_CHG · R_SER_SPI_CSn · SW_KEY_CAM (★61 份 md 时点: 2 条·R_SER_SPI_CSn
+    · SW_KEY_CAM★)'
+  note: '★[实测] P2 场景 (= 板 + 网表都改名 = ★真·S1 那天★) 下落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING)
+    的 ref ⇒ ★改了名没人抓★. 机制 (★用源闸自己的 classify() 实跑·判据一个字没改★): `R_SER_SPI_CSn` 撞 C7 (后缀含小写) · `SW_KEY_CAM`
+    撞 C13 (SW_ 前缀) ⇒ 形状豁免 ⇒ 连【重建冻结表】也救不回来 (重建后 P1/P2 都是 186/186 全 DRIFT). ★P1 场景 (板改名·网表未改名) 的落空数更大 (61
+    份 md 时点 48 条 · 62 份 md 时点 128 条) ⇒ 机制是源闸 read_net_names() 的 NET_COLUMNS 含 node1/node2/board 三列 (装的是位号不是网名)
+    ⇒ C3 排在 C2 前面 ⇒ 旧名不在源表时先被 C3 判成「它本来就不是位号」.'
+  ref: SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §3-2 / §3-3 + logs/iss419/14_gate_json_now.json
+- key: iss419_gate_rc_contract
+  value: 裸跑 rc=1 (★红的是现状·设计意图★) · --selftest rc=0 (11/11 · 末行 ALL TESTS PASS) · 零挂链 (grep -c = 0)
+  note: '★[实测] SW/tools/check_sw_rename_detect_coverage.py: 裸跑 rc=1 (T1/T2/T3 红 = 现状真缺口 · T4/T5/T6 绿)
+    ⇒ ★rc=1 是【设计意图】不是判据故障★ (若 rc=0 就等于说「改名漂移检测面覆盖得住」⇒ 那是骗人); --selftest rc=0 · 反向用例 11/11 (正向 1 + 反向 10)
+    · 末行逐字 ALL TESTS PASS; ★零挂链★ ⇒ `grep -c check_sw_rename_detect_coverage state/gate_check.py` = 0 ⇒
+    ★挂进去今天就恒红 ⇒ 恒红的闸不传递信息 ⇒ 要不要挂 / 挂了怎么不恒红 = main 的地界 (本单不代拍).'
+  ref: HANDOFF/2026-11-25_sw-lead_ISS419_改名漂移检测覆盖度闸.md §B3 / §B6
 open_questions:
 - id: SW-Q1
   to: main
@@ -9225,3 +9389,44 @@ needs_open_ledger:
   evidence_level: '[实测]'
   board: Y
   iss: ISS-411
+- key: iss416_silent_skip_guard_ledger
+  cls: ④
+  cls_detail: ④c
+  sub: c
+  owner: main (PM 域派单)
+  oneline: '★ISS-416 台账登记 (一条·★不代拍★): 「板那一趟」SW 侧 3 道闸的【真·静默跳过】这件事本身已经被做成机器可判的兜底闸 (SW/tools/check_sw_silent_skip_guard.py·零挂链)
+    ⇒ ★要不要用兜底闸兜住 / 兜底闸挂不挂 state/gate_check.py / 挂进去会不会把门禁链从绿变成恒红★ 三条全部交 main 拍. sw-lead 侧的读数: 静默跳过此刻正在发生
+    (闸1 探针位号计数槽退化为 0: D_CHG_LED 0 次; 闸2 把 10 个 token 判成形状豁免 ⇒ 不进 FAIL_CLASSES ⇒ 没判, 而闸3 把同一个 token 判成真隐患
+    ⇒ 链上那道闸的绿在这 10 个 token 上是假的) ⇒ 闸3 已经报红 ⇒ 按口径只有真·静默跳过才需要兜底 ⇒ 兜底闸裸跑 rc=1 (红 = T2/T3) ⇒ 挂链会立刻变恒红. 逐条见真相页
+    §1/§3/§4 与交卷页 §B1/§B5. ★机器块 decision_taken_here = not_decided_here★'
+  why: ★挂不挂兜底闸 / 挂链次序 / 改法 / 基线重锚时机 = main 的地界★ ⇒ sw-lead 只登记不自改 ⇒ 本单零改那 3 道闸 + 零挂链 (grep -c check_sw_silent_skip_guard
+    state/gate_check.py = 0).
+  evidence: '[实测] SW/tools/check_sw_silent_skip_guard.py (新闸 · 裸跑 rc=1 · --selftest rc=0 末行 ALL TESTS
+    PASS) + [实测] SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md §1/§1.4/§2/§3/§4 (三道闸逐条源码实读 + 两个副本反向自证: 15 条
+    / 3 条) + [实测] state/gate_check.py rc=0 (Q1 18/18 · Q7 10/10) + [实测] 板/三表指纹四项与基线逐字相同 + [实测] 3 道闸真源
+    md5 开工前后逐字相同'
+  evidence_level: '[实测]'
+  board: Y
+  iss: ISS-416
+- key: iss419_rename_detect_coverage_ledger
+  cls: ④
+  cls_detail: ④c
+  sub: c
+  owner: main (PM 域派单)
+  oneline: '★ISS-419 台账登记 (一条·★不代拍★): 「板那一趟」S1 改名那天 SW 侧那道【改名漂移检测闸】(check_sw_ref_reachability.py) 【能不能抓到全部
+    186 个改名 / 它是不是已经过期】这件事本身已经被做成机器可判的闸 (SW/tools/check_sw_rename_detect_coverage.py·零挂链) ⇒ ★要不要用它兜住 /
+    挂不挂 state/gate_check.py / 挂进去会不会让门禁链变成恒红 / 冻结表什么时候重建 / 重建前还是重建后 / C3 网名规则要不要收窄 / SOP 那条判据怎么改 / 改名清单的仓内真源放哪★
+    八条全部交 main 拍. sw-lead 侧的读数: ① 【已经过期】源表 74 vs 现跑重建 126 ⇒ 差 52 条 · 零闸覆盖 ② 【抓不到全部 186】186 里 58 个在源表 ⇒
+    抓不到 128; 但只有 106 个被文档引用 ⇒ 真缺口 48 条 (P1 静默放过 48 · P2 落成 MISSING 46 + 永久落空 2) ③ 机制在 read_net_names 的
+    NET_COLUMNS 含位号列 ⇒ 182/186 被 C3 静默放过 ④ 重建只纠正标签 (DRIFT 58→106 · MISSING 50→4) 不增覆盖面 ⑤ SOP 那条恒等式今天仍成立
+    (126==126) · 坏的是「源文件那张表没人管」 ⑥ 新闸裸跑 rc=1 (红=T1/T2/T3) · --selftest rc=0 11/11 ALL TESTS PASS · 零挂链.
+    逐条见真相页 §1/§2/§3/§4 与交卷页 §B1/§B3/§B7. ★机器块 decision_taken_here = not_decided_here★'
+  why: ★重建冻结表 / 改既有闸判据 / 挂链 / 改 SOP 那条判据 = main 的地界★ ⇒ sw-lead 只登记不自改 ⇒ 本单零改那 3 道既有闸 (源闸 md5 1c4e74aa…
+    前后逐字相同) + 零挂链 (grep -c check_sw_rename_detect_coverage state/gate_check.py = 0).
+  evidence: '[实测] SW/tools/check_sw_rename_detect_coverage.py (新闸 · 裸跑 rc=1 · --selftest rc=0 末行 ALL TESTS
+    PASS) + [实测] SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md §1/§2/§3/§4/§5 (源闸逐条源码实读 + 现跑 --freeze-registry
+    + classify() 两场景实跑 + 186 行矩阵) + [实测] state/gate_check.py rc=0 (Q1 18/18 · Q7 10/10) + [实测] 板/三表指纹四项与基线逐字相同
+    + [实测] 源闸 md5 开工前后逐字相同'
+  evidence_level: '[实测]'
+  board: Y
+  iss: ISS-419

@@ -1,0 +1,40 @@
+### ④ ISS-412 闸 --selftest
+================================================================================================
+★ISS-412 新闸 --selftest (★临时副本全在 tmp/iss412/_selftest/ · 不写系统 /tmp★)
+================================================================================================
+[PASS] P1 全部自洽的副本 (否决项已登记 + 基线对齐) ⇒ 全绿
+        判据位 T1..T5 = [True, True, True, True, True]
+[PASS] R1 预检页删掉否决项标题 ⇒ T1 判红 (fail-closed)
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R2 注册表多一条预检页没有的否决项 ⇒ T1 判红 (注册表过期/手抄)
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R3 注册表少一条否决项 ⇒ T1 判红 (漏登记)
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R4 非板侧项没有理由 ⇒ T1 判红
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R5 板侧动作没进「板侧项全集」⇒ T2 判红 (★命门★)
+        判据位 T1..T5 = [True, False, True, False, True]
+[PASS] R6 差集项的 step 不在 S1~S13 ⇒ T3 判红
+        判据位 T1..T5 = [True, False, False, False, True]
+[PASS] R7 差集项的判据脚本在盘上不存在 ⇒ T3 判红
+        判据位 T1..T5 = [True, False, False, False, True]
+[PASS] R8 声明会改板 md5 却落在 S13 (台账步) ⇒ T3 判红 (自相矛盾)
+        判据位 T1..T5 = [True, False, False, False, True]
+[PASS] R9 差集项不带位号 (丝印类) ⇒ T4 点名『位号标记法盲区』
+        判据位 T1..T5 = [True, False, True, False, True]
+[PASS] R10 差集项带新位号但不在 26 MARKERS 里 ⇒ T4 点名
+        判据位 T1..T5 = [True, False, True, False, True]
+[PASS] R11 本闸名出现在 state/gate_check.py 里 ⇒ T5 判红 (挂链了)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R12 板文件内容被改 ⇒ T5 判红 (板指纹变了)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R13 state/outbox/ 多了一个文件 ⇒ T5 判红 (outbox 被动过)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R14 真相页机器块读不出来 ⇒ T1 判红 (无注册表)
+        判据位 T1..T5 = [False, False, False, False, False]
+[PASS] R15 覆盖度闸源码读不出 MARKERS ⇒ T2 判红 (判据来源缺失)
+        判据位 T1..T5 = [False, False, False, False, False]
+------------------------------------------------------------------------------------------------
+用例: 共 16 条 (正向 1 + 反向 15) · 通过 16 · 失败 0
+ALL TESTS PASS
+RC=0

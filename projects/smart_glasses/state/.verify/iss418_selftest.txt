@@ -1,0 +1,259 @@
+==============================================================================
+[ISS-418] --selftest · 反向用例
+==============================================================================
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss418/r1_lib_bad_token.pretty
+★真相页: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.81      现读=None      差=None     n/a
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=None      差=None     n/a
+      C03  official[J_UART].copper.x                      写死=2.27      现读=None      差=None     n/a
+      C04  official[J_UART].copper.y                      写死=1.0       现读=None      差=None     n/a
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=None      差=None     n/a
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=None      差=None     n/a
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=None      差=None     n/a
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=None      差=None     n/a
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=None      差=None     n/a
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=None      差=None     n/a
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=None      差=None     n/a
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=None      差=None     n/a
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=None      差=None     n/a
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=None      差=None     n/a
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=None      差=None     n/a
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=None      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   FAIL
+  T3   FAIL
+  T4   PASS
+  T5   PASS
+  T6   PASS
+判据组 6 条 · 失败组 3 条
+FAIL
+  ok    R1 pad token 写成 through_hole ⇒ T2 判红                 ⇒ 实得 rc=1 (符合期望)
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss418/__NO_LIB_AT_ALL__
+★真相页: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.81      现读=None      差=None     n/a
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=None      差=None     n/a
+      C03  official[J_UART].copper.x                      写死=2.27      现读=None      差=None     n/a
+      C04  official[J_UART].copper.y                      写死=1.0       现读=None      差=None     n/a
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=None      差=None     n/a
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=None      差=None     n/a
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=None      差=None     n/a
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=None      差=None     n/a
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=None      差=None     n/a
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=None      差=None     n/a
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=None      差=None     n/a
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=None      差=None     n/a
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=None      差=None     n/a
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=None      差=None     n/a
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=None      差=None     n/a
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=None      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   FAIL
+  T3   FAIL
+  T4   PASS
+  T5   FAIL
+  T6   PASS
+判据组 6 条 · 失败组 4 条
+FAIL
+  ok    R2 库目录不存在 ⇒ T5 fail-closed 判红                        ⇒ 实得 rc=1 (符合期望)
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/kicad/AppDir/share/kicad/footprints/Connector_PinHeader_1.27mm.pretty
+★真相页: tmp/iss418/r3_broken_page.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      J_DEBUG  npads=4 span_local_y=3.81 pad=1.0x1.0 ⇒ copper_x=4.81 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 4.81 / 1.0)
+      J_UART   npads=2 span_local_y=1.27 pad=1.0x1.0 ⇒ copper_x=2.27 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 2.27 / 1.0)
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.81      现读=4.81      差=0.0      =0
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=1.0       差=0.0      =0
+      C03  official[J_UART].copper.x                      写死=2.27      现读=2.27      差=0.0      =0
+      C04  official[J_UART].copper.y                      写死=1.0       现读=1.0       差=0.0      =0
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=4.81      差=0.0      =0
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=4.81      差=0.0      =0
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=4.81      差=0.0      =0
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=4.81      差=0.0      =0
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=4.81      差=0.0      =0
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=1.0       差=0.0      =0
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=2.27      差=0.0      =0
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=4.81      差=0.0      =0
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=6.61      差=0.0      =0
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=1.0       差=0.0      =0
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=2.27      差=0.0      =0
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=4.81      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   PASS
+  T3   FAIL
+  T4   PASS
+  T5   FAIL
+  T6   PASS
+判据组 6 条 · 失败组 3 条
+FAIL
+  ok    R3 真相页机器块解析失败 ⇒ T5 判红                                ⇒ 实得 rc=1 (符合期望)
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/kicad/AppDir/share/kicad/footprints/Connector_PinHeader_1.27mm.pretty
+★真相页: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      J_DEBUG  npads=4 span_local_y=3.81 pad=1.0x1.0 ⇒ copper_x=4.81 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 4.81 / 1.0)
+      J_UART   npads=2 span_local_y=1.27 pad=1.0x1.0 ⇒ copper_x=2.27 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 2.27 / 1.0)
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.82      现读=4.81      差=0.01     ≠0
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=1.0       差=0.0      =0
+      C03  official[J_UART].copper.x                      写死=2.27      现读=2.27      差=0.0      =0
+      C04  official[J_UART].copper.y                      写死=1.0       现读=1.0       差=0.0      =0
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=4.81      差=0.0      =0
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=4.81      差=0.0      =0
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=4.81      差=0.0      =0
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=4.81      差=0.0      =0
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=4.81      差=0.0      =0
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=1.0       差=0.0      =0
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=2.27      差=0.0      =0
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=4.81      差=0.0      =0
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=6.61      差=0.0      =0
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=1.0       差=0.0      =0
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=2.27      差=0.0      =0
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=4.81      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   PASS
+  T3   FAIL
+  T4   PASS
+  T5   PASS
+  T6   PASS
+判据组 6 条 · 失败组 2 条
+FAIL
+  ok    R4 闸写死值 4.81⇒4.82 ⇒ T3 对拍判红                          ⇒ 实得 rc=1 (符合期望)
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/kicad/AppDir/share/kicad/footprints/Connector_PinHeader_1.27mm.pretty
+★真相页: tmp/iss418/r5_missing_cell.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      J_DEBUG  npads=4 span_local_y=3.81 pad=1.0x1.0 ⇒ copper_x=4.81 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 4.81 / 1.0)
+      J_UART   npads=2 span_local_y=1.27 pad=1.0x1.0 ⇒ copper_x=2.27 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 2.27 / 1.0)
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.81      现读=4.81      差=0.0      =0
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=1.0       差=0.0      =0
+      C03  official[J_UART].copper.x                      写死=2.27      现读=2.27      差=0.0      =0
+      C04  official[J_UART].copper.y                      写死=1.0       现读=1.0       差=0.0      =0
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=4.81      差=0.0      =0
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=4.81      差=0.0      =0
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=4.81      差=0.0      =0
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=4.81      差=0.0      =0
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=4.81      差=0.0      =0
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=1.0       差=0.0      =0
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=2.27      差=0.0      =0
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=4.81      差=0.0      =0
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=6.61      差=0.0      =0
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=1.0       差=0.0      =0
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=2.27      差=0.0      =0
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=4.81      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   PASS
+  T3   FAIL
+  T4   PASS
+  T5   PASS
+  T6   PASS
+判据组 6 条 · 失败组 2 条
+FAIL
+  ok    R5 真相页 §3 少登记一格 ⇒ T3 覆盖判红                            ⇒ 实得 rc=1 (符合期望)
+==============================================================================
+[ISS-418] 「现读能力」可用性体检闸 · mech-lead
+==============================================================================
+★官方 KiCad 真库 (只在盘上, 不在仓内): /home/yuewuya/kicad/AppDir/share/kicad/footprints/Connector_PinHeader_1.27mm.pretty
+★真相页: tmp/iss418/r6_self_signed.md
+------------------------------------------------------------------------------
+[T1] 现读入口 70 处 (其中读取/解析口 27 处) · 零调用点的死入口 1 处
+      ★死入口: MECH/check_debug_seat_3d_fit.py L187 parse_footprint_copper()
+[T2] pad 类型 token 实跑: 12 个入口
+      J_DEBUG  npads=4 span_local_y=3.81 pad=1.0x1.0 ⇒ copper_x=4.81 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 4.81 / 1.0)
+      J_UART   npads=2 span_local_y=1.27 pad=1.0x1.0 ⇒ copper_x=2.27 copper_y=1.0 (交叉读 parse_footprint_copper ⇒ 2.27 / 1.0)
+      CRIT=0.6 TOL['fdm_part']=0.3 CRIT+TOL=0.9 (现读 MECH/service_port_check.py)
+[T3] 写死值 vs 现读值: 19 格
+      C01  official[J_DEBUG].copper.x                     写死=4.81      现读=4.81      差=0.0      =0
+      C02  official[J_DEBUG].copper.y                     写死=1.0       现读=1.0       差=0.0      =0
+      C03  official[J_UART].copper.x                      写死=2.27      现读=2.27      差=0.0      =0
+      C04  official[J_UART].copper.y                      写死=1.0       现读=1.0       差=0.0      =0
+      C05  want_cover = (value - 4.81) / 2                写死=4.81      现读=4.81      差=0.0      =0
+      C06  mc = (v - 4.81) / 2                            写死=4.81      现读=4.81      差=0.0      =0
+      C07  protrusion_per_side = (4.81 - v) / 2           写死=4.81      现读=4.81      差=0.0      =0
+      C08  DEBUG_CLEAR_X[2] (设计档位 · 与库值重合)                写死=4.81      现读=4.81      差=0.0      =0
+      C09  DEBUG_CLEAR_X[0] (设计档位 · 非库派生)                 写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C10  DEBUG_CLEAR_X[1] (设计档位 · 非库派生)                 写死=4.085     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C11  OFFICIAL_DEBUG_COPPER_X                        写死=4.81      现读=4.81      差=0.0      =0
+      C12  OFFICIAL_COPPER_Y                              写死=1.0       现读=1.0       差=0.0      =0
+      C13  copper = ... else 2.2700 (J_UART)              写死=2.27      现读=2.27      差=0.0      =0
+      C14  TIER_VALUES[2] (设计档位 · 与库值重合)                  写死=4.81      现读=4.81      差=0.0      =0
+      C15  TIER_VALUES[0]/[1] (设计档位 · 非库派生)               写死=1.775     现读=n/a_non_library_design_tier 差=n/a      n/a
+      C16  REQUIRED_CLEAR_X = 铜箔 + 2×(CRIT+TOL)           写死=6.61      现读=6.61      差=0.0      =0
+      C17  K4 交叉校验字面量 w0 期望 1.0                           写死=1.0       现读=1.0       差=0.0      =0
+      C18  K4 交叉校验字面量 w90 期望 2.27                         写死=2.27      现读=2.27      差=0.0      =0
+      C19  ★J_DEBUG 闸无「铜箔包络字面量交叉校验」⇒ 覆盖缺口行★               写死=None      现读=4.81      差=None     n/a
+[T4] (本次跳过)
+------------------------------------------------------------------------------
+  T1   FAIL
+  T2   PASS
+  T3   PASS
+  T4   PASS
+  T5   FAIL
+  T6   PASS
+判据组 6 条 · 失败组 2 条
+FAIL
+  ok    R6 机器块 decision_taken_here≠not_decided_here ⇒ 判红     ⇒ 实得 rc=1 (符合期望)
+------------------------------------------------------------------------------
+ALL TESTS PASS

@@ -1,0 +1,58 @@
+================================================================================
+ISS-415 · MECH · 板厚档 × 净空口径 10 组合矩阵 + 落表后果闸 · 留证
+日期: 2026-11-25 · 执行: mech-lead (结构总工) · 派活: 项目总工 (main/moli)
+================================================================================
+
+--- ① 新闸裸跑 (rc 预期 1) ---
+  既有闸 MECH/check_debug_seat_3d_fit.py            md5=667e6006280cc8c0533d8ce8fa39f8be
+  既有闸 MECH/check_debug_seat_rework_spec.py       md5=babadd6b073d691374051ea7409a6a1f
+  ⇒ T7 红项 0 条
+
+------------------------------------------------------------------------------
+红项合计 16 条
+★**红的根因 = 依赖图注册表那 4 格还没【真落地】(标量 + 有真源 + read_point)★
+★ ⇒ 【本单已备好真相页 + 10 格矩阵 + 落表清单 (精确到格)】, 但 **落表是 main 的地界**
+★ ⇒ 本闸比上游 `check_premise_0data_closure.py` 更严: **只挂降级方案不落值 ⇒ 照样打红**
+★**本闸不改任何既有页正文 ⇒ 落表后本闸自动转绿**
+RESULT: FAIL (16 条红项 · ★红的是现状, 不是闸故障★)
+==============================================================================
+rc=1
+
+--- ② 新闸 selftest (rc 预期 0) ---
+  [PASS] NEG-22 T7 既有闸被改了 ⇒ 红
+------------------------------------------------------------------------------
+正向 1 条 · 反向 22 条
+ALL TESTS PASS
+rc=0
+
+--- ③ 上游闸 (本单没碰它) ---
+裸跑 rc=1
+selftest rc=0
+
+--- ④ merge ---
+✅ STATE.yaml 已刷新 (2026-11-25T06:43:38+08:00)
+   产出 945 | 阻塞 43 (高危 33) | 未闭合需求 499 | 冲突 0 | 健康度 red
+rc=0
+
+--- ⑥ 板三证 ---
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+size=4940213 mtime=2026-11-06 07:07:17.362193413 +0800
+
+--- ⑦ 零挂链 ---
+grep -c check_premise_landing_gate state/gate_check.py = 0
+
+--- 既有闸 md5 (开工前 = 收工后) ---
+667e6006280cc8c0533d8ce8fa39f8be  MECH/check_debug_seat_3d_fit.py
+babadd6b073d691374051ea7409a6a1f  MECH/check_debug_seat_rework_spec.py
+68a31bf4b8fca8dec87d9d09c1324963  MECH/check_premise_0data_closure.py
+6d776fe7ed0ed1457231df0ac3dd5d08  MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md
+a57d614e95ec72a1577eeac1cd95ec24  MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md
+
+--- 本单落盘物 ---
+0605ade7329b2111a7b744d7b03f0b2a  MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md
+407e6931bbbd49ca48754a30cecc33e3  MECH/check_premise_landing_gate.py
+e33f1128a989e1d288c34e59c9b5d713  HANDOFF/2026-11-25_mech-lead_ISS415_板厚口径组合矩阵与落表闸.md
+f98aa74274abe7df38e23fd340239910  state/fragments/mech.yaml
+MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md 63884
+MECH/check_premise_landing_gate.py 34277
+HANDOFF/2026-11-25_mech-lead_ISS415_板厚口径组合矩阵与落表闸.md 31051

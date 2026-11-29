@@ -3,20 +3,13 @@ role: 硬件总工
 updated_at: '2026-11-24'
 updated_by: hw-lead
 status:
-  phase: iss409-交卷完成
+  phase: iss417-交卷完成
   progress_pct: 100
-  health: '真相页 HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md + 新闸 HW/check_onepass_release_chain_teeth.py;
-    实测: 全仓真调用点 7 个, 只有 state/verify_and_release.sh L53 一个带 --strict; 投产链准入闸 state/chain_gate.py L296 跑宽松档
-    => ③PCB 环对 unconnected 零敏感 (L299 注释自写 不阻塞准出 / L309 lay_txt 不进 x3 判定位); ③PCB 今天红靠的是 C1 (check_pcb_nets
-    rc=1: 多余2/同号异网3) 不是 DRC; check_pcb_drc 宽松档 rc=0 打「✅ 全过 —— 图纸可下单」/ 严格档 rc=1; 新闸裸跑 rc=1 (红的是现状: 4 处放行链跑宽松档),
-    --selftest 1 正向 + 20 反向 = 21 条 全 PASS 末行 ALL TESTS PASS rc=0; 板/网表/脚表/BOM/既有页/既有闸 md5 前后逐字未动; 零挂链;
-    零外发; 6 条 needs_from 全部 to=main 一条不代拍'
-  summary: 'ISS-409 投产/放行链牙齿清账: 真相页 + fail-closed 机器闸 (T1~T7); 核心发现: ①投产链准入闸 check_pcb_drc.py 跑宽松档 ⇒ 板侧同步一做完
-    ③PCB 变 (绿·绿) ⇒ unconnected=45 的板照样过投产链 ⇒ Gerber 可下单 ⇒ 板改第二次; ②假绿的物理传播口是 board_report.sh (不是 finish_line/auto_release
-    —— 那两个的上游是严格档 verify_and_release.sh); ③巡检失明 (daily_check 从没看见过 unconnected=45); ④「未布线⇒不可下单」只由 verify_and_release.sh
-    严格档 + stage_gate.py 两处兜着, 现状缺 6 处 (G1~G6); 6 条 needs_from 已登记 (投产准入加不加 --strict / 板报告+巡检加不加 / 候选验证口径
-    / 本闸挂不挂链 / 出投产包要不要闸 / 臂晋级要不要布线闸)'
-  updated_at: '2026-11-24'
+  health: 真相页+新闸+作业包
+  summary: 'ISS-417 S8 开臂前几何体检闸: 查明 S8 六个作业面里 SOM 承载区这条几何硬约束一处都没有 (SOM_AREA/承载区 命中全 0) 且开臂前无闸 ⇒ 已补真相页
+    + 新闸 HW/check_s8_arm_geometry_prescreen.py (裸跑 rc=1 红的是现状: 盘上 7 个配方全部撞 T4 x 红线 73.45 + J2/J3; 官方板自测
+    0 阻塞⇒判据没过紧) + 作业包 SOP (步0 先跑闸 rc≠0 不许开臂) + 交卷页 B1~B7; 零写板/零落表/零挂链/零开臂/零外发/不代拍/不自签'
+  updated_at: '2026-11-25'
 artifacts:
 - path: HW/HARDWARE_BREAKDOWN.md
   kind: breakdown
@@ -2427,6 +2420,81 @@ artifacts:
   updated_at: '2026-11-25'
   summary: 'ISS-409 交卷页 (B1~B7 全填): 结论摘要 / 验收标准自评 / 证据分级 / 接口取值声明 6 条 / 未决项与卡点 6 条 (全部 to=main 一条不代拍)
     / 自证复现命令 / 边界自证逐条 + 留证清单 logs/iss409/ 与沙盒 tmp/iss409/ (零硬链接, 不写系统 /tmp)'
+- path: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md
+  kind: audit
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-412 真相页 (纯分析·零写板): §0~§7 + §5 机器块台账 + 三张表 (a) 5 条否决项 × 5 个覆盖通道 / (b) 全部 33 条 §2 条目 × 来源单反查
+    (11 个来源单·ISS-354 零条目) / (c) 5 条差集 × 4 字段齐; 核心发现: 板侧项全集 (§2 33 条 + §0.2③ 7 子项) 漏了 5 条下料前一票否决项的板侧动作
+    —— 甲类真空洞 2 条 (4 座 pin-1 极性丝印 / U_EN_SW+U_PWR_SW 换 UQFN-4 land) + 乙类换域登记 3 条 (5-ref 换封装 / 6 同族 TPS7A20
+    封装几何 / Q1+Q2 pad→net 重排); §7.1 给 6 处精确到行补丁建议 P1~P6 (有依赖顺序) 交 main, 一行未落进既有文件'
+- path: HW/check_onepass_veto_to_boardside_gap.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-412 新闸 (零挂链·只读·fail-closed): T1 否决项集合按标题行实读 + 与注册表双向对拍 / T2 差集判红 (命门·现状必红) / T3 差集项 4
+    字段 + 判据脚本真实存在 + 改板声明与落步一致性 / T4 覆盖度闸盲区三类点名 (位号标记法盲区 / 新位号未进标记集 / 同位号·不同动作) + 注册表声明必须与实算逐字一致 / T5 零挂链
+    + 板指纹三证 + outbox 22 件 digest; 裸跑 rc=1 (红的是现状: T2 5 条 + T4 9 条) · --selftest rc=0 末行 ALL TESTS PASS
+    (正向 1 + 反向 15 = 16 条全抓到) · grep -c 在 state/gate_check.py = 0'
+- path: HANDOFF/2026-11-25_hw-lead_ISS412_板侧项全集漏项审计与闸.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-412 交卷页 (B1~B7 全填): 结论摘要 + 验收标准自评 + 证据分级 24 条 + 接口取值声明 6 条 + 未决项与卡点 6 条 (全部 to=main 一条不代拍)
+    + 自证复现命令 (原样贴输出) + 边界自证逐条 + 自曝节 (含开发中自己踩的两个坑与自抓的两个设计漏洞) + 留给 main 的 6 条问句; 留证 logs/iss412/ 5 个文件 +
+    沙盒 tmp/iss412/ (零硬链接·不写系统 /tmp)'
+- path: HW/PCB/BOARD_ONEPASS_PATCH_SANDBOX_PREFLIGHT.md
+  kind: truth
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-414 真相页 (新建): §0 口径 · §1 沙盒做法 + 14 个 env 入口 · §2 五张矩阵 (核心 4 行 + 顺序探测 9 行 + 内存态 8 行 + 加严块
+    8 格 + 解析口径 3 行, 每格带实测 rc 与红项原文) · §3 P1~P5 精确到行 diff 建议 (含 5 条新条目的 9 个字段逐字段拟稿, 一行都没落) · §4 顺序结论 (9
+    条问 + 两条通道 + 5 个落法分组) · §5 落地闸判据表 · §6 边界自证 · §7 七条问句 (一条都不代拍) · §8 机器块 decision_taken_here=not_decided_here'
+- path: HW/check_onepass_patch_landing_gate.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-414 落地闸 (零挂链·只读·fail-closed): T1 SOURCES 含 ISS-354 且 11->12 / T2 MARKERS 含 U_PWR_SW 且
+    26->27 / T3 §2 五条新条目 (前缀 B34_..B38_ 各恰好 1 条 + source_iss=ISS-354) 且总数 38 / T4 §0.2③ 12 项含 ⑧⑨⑩⑪⑫ +
+    WP02_BINDING 认识它们 + WP02_ORDINALS 扩到 ⑫ / T5 零挂链 + 板三证 + outbox 22 件 digest; 裸跑 rc=1 (红的是现状) · --selftest
+    rc=0 末行 ALL TESTS PASS (正向 1 + 反向 12 = 13 条全抓到) · grep -c 在 state/gate_check.py = 0'
+- path: HANDOFF/2026-11-25_hw-lead_ISS414_补丁沙盒预演与落地闸.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-414 交卷页 (B1~B7 全填): 结论摘要 + 验收标准自评 (8 条验收口径逐条 + 沙盒口径 + 落地闸判据) + 证据分级 18 条 + 接口取值声明 6 条
+    + 未决项与卡点 7 条 (全部 to=main 一条不代拍) + 自证复现命令 (原样贴输出) + 边界自证逐条 + 自曝节 (开发中自踩的三个坑 + 自抓到的两个设计漏洞) + 留给 main
+    的 7 条问句; 留证 logs/iss414/ 11 个文件 + 沙盒 tmp/iss414/ (零硬链接·不写系统 /tmp)'
+- path: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-417 真相页 (§0~§6): §0 口径与边界自证 + S8 六个作业面逐文件实数 (SOM_AREA/承载区 命中全 0) + §1 SoM 承载区几何硬约束两处独立来源交叉核对
+    (gen_pcb_netlist_board.py:97 与 LAYOUT_FIX_SPEC.md:63 逐字一致 + 锚点漂移 84→97 点名) + §2 官方板为什么躲得开 (20 个 lane
+    端子现读坐标 / 6 条长腿逐层 x 范围表复现 spec 逐格相同 / 铜密度 1.42x·4.67x·4.33x 复现 / DSI 扇出源排 x 18.40..23.60 现读) + §3 两条
+    REJECT 臂逐条归因 + §4 判定规则表 J1~J5+T4 (自定·不代拍) + §5 机器块 JSON (decision_taken_here=not_decided_here) + 5
+    条交 main 问句'
+- path: HW/check_s8_arm_geometry_prescreen.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-417 新闸 (S8 开臂前几何体检闸): T1 SOM 承载区真值一致 (AST 现读生成器 vs 真相页机器块, 不写死 8/6/68/50) + T2 扫盘找全部臂脚本并现读解析
+    PCB_PART_POS (70 个臂脚本·三种赋值形态全解析成功·去重 7 个配方) + T3 三条带几何冲突判定 (落位矩形现读官方板封装本体·J2 压 SoM 实体阻塞·J3 堵 DSI 扇出窗口阻塞·J1/J4/J5
+    登记) + T4 DSI 长腿 x 红线 73.45 (现读官方板铜重算) + T5 fail-closed + T6 AST 扫自己 import 零挂链 + 板/网表/脚表/BOM 四文件指纹前后逐字相同;
+    裸跑 rc=1 (红的是现状) + --selftest 21 项全过末行 ALL TESTS PASS'
+- path: HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md
+  kind: sop
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-417 作业包 (逐字可粘贴执行顺序): 步0 改布局前先跑几何闸 (rc≠0 不许开臂) → 步1 改布局 → 步2 改完再跑 → 步3 rc=0 才许开臂 → 步4 开臂后跑名单制闸
+    state/compare_arm_official.py (判据一个字不许改) → 步5 REJECT 不许拿 unc 变少当成功; 每步逐字期望读数 + 逐字失败分支 + 三档回滚点 (档①立刻停
+    / 档②改布局 / 档③报 main) + 零挂链声明'
+- path: HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-25'
+  summary: 'ISS-417 交卷页 (B1~B7 全填): B1 目标 + B2 交付物清单+md5 + B3 判据逐条与 rc 实跑输出 + B4 自证逐条 + B5 边界自证 + B6 证据分级表
+    ([官网]/[媒体] 零条·[实测]/[推算]/[0数据] 逐条标) + B7 留给 main 的 5 条问句 (一条不代拍)'
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5030,6 +5098,101 @@ needs_from:
     parity (check_pcb_nets), 臂板 unconnected 只打印不判 ⇒ 绝对闸只落在第 ⑨ 步 verify_and_release.sh ⇒ 一步没跑到就能把没布完的板推成官方板。★这是
     G6 缺口★
   since: '2026-11-25'
+- key: iss412_p1_sources_add_iss354
+  to: main
+  item: '真相页 §7.1 P1: 给覆盖度闸 HW/check_onepass_preflight_coverage.py 的 SOURCES 加 ISS-354 (11 -> 12, 只加成员不放宽判据)
+    批不批? ★不加 ⇒ 任何 source_iss=ISS-354 的条目被判『来源不明』直接红 ⇒ §7.1 P4 想加的 5 条差集条目永远进不了 §2 逐条表★'
+  since: '2026-11-25'
+- key: iss412_p2_markers_add_upwr_sw
+  to: main
+  item: '真相页 §7.1 P2: 给 26 个 MARKERS 加 U_PWR_SW (26 -> 27) 批不批? ★U_PWR_SW 是必装件 + land 要换 UQFN-4 封装, 标记集漏它
+    ⇒ 覆盖度闸块① 对这只件零敏感 ⇒ GAP-2 (甲类真空洞) 无标记保护★'
+  since: '2026-11-25'
+- key: iss412_p3_wp02_binding_add_8th
+  to: main
+  item: '真相页 §7.1 P3: 给 WP02_BINDING 加 ⑧ 键, 绑到 P4 新增的 5 条清单条目, 批不批? ★ISS-343 加严块只认作业包 §0.2③ 的 7 个子项; 5
+    条差集若不登记进 §0.2③, 加严块对它们零敏感 ⇒ 进了 §2 也没绑定约束★'
+  since: '2026-11-25'
+- key: iss412_p4_p5_add_items_5_gaps
+  to: main
+  item: '真相页 §7.1 P4/P5: §2 逐条表 + §7 JSON 块加 5 条 (建议 id B34_SOM_PIN1_SILK / B35_LOADSW_UQFN4_LAND / B36_FP_5REF_SWAP
+    / B37_FP_TPS7A20_FAMILY / B38_Q1Q2_PADNET, source_iss=ISS-354) + 作业包 §0.2③ 的 7 个子项扩到 12 项, 批不批? ★★不批
+    = 板那一趟照今天的清单做必然漏 5 条 ⇒ 板 md5 变第二次 (2-4 周 + 一批板的钱 + 一轮留证链作废)★★'
+  since: '2026-11-25'
+- key: iss412_p6_hook_new_gate
+  to: main
+  item: '真相页 §7.1 P6: 新闸 HW/check_onepass_veto_to_boardside_gap.py 要不要挂进 state/gate_check.py? ★本单零挂链 (grep
+    -c = 0) ⇒ 挂不挂是 main 的地界; 挂链后它就是『板只改一次』那一趟的开工前置闸 (现状裸跑 rc=1 ⇒ 修完 P1~P5 后转绿)★'
+  since: '2026-11-25'
+- key: iss412_v1_1_pin1_row_route
+  to: main
+  item: 'V-1-① (SoM 座 pin1 哪一排) 走哪条路: 样件通电对称性 / 1:1 打印治具 / 绕法 1 转接板摘出去? ★预检页原文推荐绕法 1 (代价最低·板本体不再被卡住) ⇒
+    hw-lead 照抄登记不代拍; 但排向定案归老板 ⇒ 需 main 转呈★。★这一条决定 §2 清单里 V-1 族要不要再加一条『排向定案后可能改本板』的条件项★'
+  since: '2026-11-25'
+- key: iss414_p1_approve
+  to: main
+  item: '§7.1 P1 (给覆盖度闸 SOURCES 加 ISS-354, 11->12) 批不批? ★实测 P1 单独落零影响 (覆盖度闸 rc=0/0, 与基线逐行相同)· 且它是 P4 的硬前置:
+    不先做 P1, P4 加的 5 条会被判『来源不明』直接红★'
+  since: '2026-11-25'
+- key: iss414_p2_approve
+  to: main
+  item: '§7.1 P2 (给 MARKERS 加 U_PWR_SW, 26->27) 批不批? ★实测 P2 单独落会把既有覆盖度闸打红 (rc=1/1, 红项: 板侧标记 U_PWR_SW 在清单里找不到
+    ⇒ 漏项) ⇒ 必须跟 P4 一起落★; 另外 P2 会让 ISS-412 闸 T4 冒出一条新红项 (GAP-2 的 blind_class 声明与实算不一致) ⇒ 真相页 §5 的 GAP-2
+    blind_class 也得跟着改'
+  since: '2026-11-25'
+- key: iss414_p3_scope_fix
+  to: main
+  item: '§7.1 P3 的写法要不要改成『WP02_BINDING 加 ⑧⑨⑩⑪⑫ 五键 + WP02_ORDINALS 扩到 ⑫』? ★实测: 按 §7.1 原写法 (只加 ⑧ 键) 落 ⇒
+    覆盖度闸 rc=1/1 (fail-closed: 作业包子项集合 7 vs 绑定表 8); 不扩 WP02_ORDINALS ⇒ 它自己只解析出 10 项 (⑪⑫ 被吞进 ⑩) ⇒ 仍判红★'
+  since: '2026-11-25'
+- key: iss414_p4_p5_approve
+  to: main
+  item: '§7.1 P4/P5 (§2 逐条表加 5 条 B34_..B38_ + §0.2③ 板侧改动清单 7 项 -> 12 项) 批不批? ★这是『板只改一次』纪律的核心: 全集必须真全·
+    不批 = 板 md5 变第二次★; 拟稿的 9 个固定字段逐字段见真相页 §3.2 (注意 B34 的文本里必须同时出现『极性』和『pin-1 丝印』两个串, 写成『pin-1 极性丝印』不含后者)'
+  since: '2026-11-25'
+- key: iss414_patch_order
+  to: main
+  item: '★补丁顺序怎么定? ★★ 本单只给读数不给顺序: P1 可单点 (实测零影响); P2 / P3 / P4 / P5 谁单独落都会让既有覆盖度闸假红 (实测 p1p2p3 = rc=1/1)
+    ⇒ 只能成组落 (组 A/B/C 见真相页 §4.4); 落成【组 A -> 组 B -> 组 C】还是【一次全落】、中间态要不要保持闸绿 = main 的地界, 本单不代拍★'
+  since: '2026-11-25'
+- key: iss414_veto_channel_choice
+  to: main
+  item: '★★ ISS-412 闸的登记走【通道①】还是【通道②】? ★★ 实测: 该闸 _action_covered 的『§2 逐条表』通道在现码下永远打不中 (t in it 里 it 是
+    dict ⇒ 判的是键名) ⇒ P1~P5 全落完它仍 rc=1 ⇒ 必须二选一: 通道① = 真相页 §5 机器块 5 条 action 的 covered_by_item 从 null 改成对应新
+    item id (改 ISS-412 已签收页) / 通道② = 作业包 §0.2③ 那一行含 16 个 probe token 串 (不改真相页) ⇒ 不选一条, main 会误判『补丁没落全』★'
+  since: '2026-11-25'
+- key: iss414_gate_hook
+  to: main
+  item: ISS-412 闸 HW/check_onepass_veto_to_boardside_gap.py 和本单落地闸 HW/check_onepass_patch_landing_gate.py
+    要不要挂进 state/gate_check.py (brief 的 P6)? ★本单零挂链 (grep -c = 0) ⇒ 挂不挂由 main 拍★; 挂了之后 ISS-412 闸就是『板只改一次』那一趟的开工前置闸
+    (现状裸跑 rc=1 ⇒ 补丁落全后转 rc=0)
+  since: '2026-11-25'
+- key: iss417_q1_arm_coords
+  to: main
+  since: '2026-11-25'
+  item: '★ISS-417 问句1: 盘上 7 个配方全部撞 T4 (DSI lane 端子 x < 73.45) ⇒ 新闸 HW/check_s8_arm_geometry_prescreen.py
+    裸跑 rc=1 ⇒ 新臂要钉哪一组坐标, 谁拍? 候选只有 LAYOUT_FIX_SPEC.md 的 方案A/B/C 三组 (本单不代拍, 只把代价与拍板人列在真相页 §4-3)'
+- key: iss417_q2_spec_anchor
+  to: main
+  since: '2026-11-25'
+  item: '★ISS-417 问句2: HW/PCB/LAYOUT_FIX_SPEC.md:63 把 SOM_AREA 真源锚成 state/gen_pcb_netlist_board.py:84,
+    本机实读在 :97 ⇒ 值逐字一致但锚点过期 ⇒ 只改锚点不改值, 能不能改? (本单边界: 零改既有页面正文 ⇒ 没改)'
+- key: iss417_q3_j1_caliber
+  to: main
+  since: '2026-11-25'
+  item: '★ISS-417 问句3: 新闸 J1 (落位矩形与名义 SoM 承载区 x 8..76 y 6..56 有重叠) 定成只记录不阻塞, 因为官方板自己的 TP_DSI_D3_P (75.70,
+    9.50) 本体 x 75.00..76.40 名义压线 0.30mm (LAYOUT_FIX_SPEC.md:64 逐字: 承载区外形只作装配参考不是铜) ⇒ 若定成阻塞闸会把官方板也判红 ⇒
+    阻塞改为 J2 (真实 SoM 实体 J_SOM_P1..P4) ⇒ 这条口径 boss 认不认?'
+- key: iss417_q4_lane_crossing
+  to: main
+  since: '2026-11-25'
+  item: '★ISS-417 问句4: lane 交叉数 = 45 这条硬约束 (LAYOUT_FIX_SPEC.md:149 逐字: 无论布线器多强都不可能) 本单【没】做成机器闸 (它不属于三条带
+    + x 红线, 越权了) ⇒ 要不要另开一单把 lane 交叉数也做成闸?'
+- key: iss417_q5_rsel_d3p
+  to: main
+  since: '2026-11-25'
+  item: '★ISS-417 问句5: 官方板自带的 R_SEL_D3_P 现读在 (78.90, 9.50), 而 LAYOUT_FIX_SPEC.md:183 方案 A 要它去 (122.30,
+    5.50) ⇒ 这次动板要不要一起搬? (本单不代拍)'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -5842,6 +6005,16 @@ answers:
     D3/D4/D5 依赖真相页登记块内容正确 ⇒ 建议 main 先裸跑一次确认全绿再挂进 state/gate_check.py / state/daily_check.py ⇒ 本单零挂链 (挂不挂是
     main 的地界)'
   ref: HW/check_hw_external_dep_closed.py
+- key: iss417_s8_geometry_constraint_answer
+  to: main
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+  value: '【答: S8 作业面里没有这条硬约束, 且开臂前没有闸拦它 —— 本单已补上】★① 硬约束进作业面了吗? 没进: S8 五个作业面文件逐文件实数, SOM_AREA 命中 0 次 /
+    承载区 命中 0 次; 唯一写了这条约束的 HW/PCB/LAYOUT_FIX_SPEC.md 不在 S8 作业面清单里 ★② 开臂前有闸吗? 没有: 名单制闸 state/compare_arm_official.py
+    是开臂后跑的, state/gate_check.py 的 18 道闸没有一道读 SOM_AREA/承载区几何, 生成器 :97 硬编码了这条约束但没有闸去查 ★③ 本单补了什么: 新建真相页 HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+    (两处独立来源交叉核对 + 官方板现读复现 spec 三张表) + 新闸 HW/check_s8_arm_geometry_prescreen.py (T1 真值一致 / T2 扫盘解析 70 个臂脚本
+    / T3 三条带几何判定 / T4 x 红线 73.45 / T5 fail-closed / T6 零挂链零写板) + 作业包 HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md
+    (步0 先跑闸 rc≠0 不许开臂) ★④ 现盘裸跑 rc=1: 盘上 7 个配方全部有阻塞冲突 (T4 违反 76 处 + J2 4 处 + J3 2 处) ⇒ 现盘不许开臂 ★⑤ 判据没过紧:
+    同一判据跑官方板自己的 20 个 lane 端子 ⇒ 0 阻塞 ⇒ 官方板自己不被判红 ★⑥ 零挂链 (grep -c = 0) + 零写板 (板/网表/脚表/BOM 四文件指纹前后逐字相同)'
 interface_claims:
 - key: pcb_outline
   value: 60x30mm
@@ -9163,6 +9336,120 @@ interface_claims:
     L80) ⇒ 本单三个交付物 (HW/PCB/ · HW/ · HANDOFF/) 一个都不在范围内 ⇒ 物理上不可能触发★; ★两次 Q1 都是 18/18, hw-lead 6/6 缺: 无,
     且交卷后「最新交接单」已切到 2026-11-25_hw-lead_ISS409_放行链牙齿清账与闸.md★; ★本单未动那个文件/那个闸/那个域任何东西★'
   ref: HANDOFF/2026-11-25_hw-lead_ISS409_放行链牙齿清账与闸.md §B8 (★A/B 实测全文在交卷页 §B8.2★)
+- key: iss412_boardside_universe_definition
+  value: 板侧项全集 = HW/PCB/BOARD_ONEPASS_PREFLIGHT.md §2 逐条表 (33 条) + HW/PCB/BOARD_ONEPASS_WORKPACKET.md
+    §0.2 ③ 的 7 个板侧改动子项
+  note: ★本单审计的【被查对象】口径 (派活单 §1.1 ①); 本单只逐条反查, 未改定义; 33 条的 source_iss 分布 = 11 个来源单全部被用到, ISS-354 零条目★
+  ref: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md §1.1 ① + §3 表 (b)
+- key: iss412_veto_item_set
+  value: V-1 / V-2 / V-3 / V-3b / V-3c (按预检页标题行实读 5 条; V-1-② 是 V-1 段内子项, 其板侧动作单列为差集项 GAP-1)
+  note: ★派活单 §2.1(a) 列的 5 条与本机实读一致★
+  ref: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md §5 veto_items
+- key: iss412_gap_set
+  value: '5 条: GAP-1 (4 座 pin-1 极性丝印 · 甲) / GAP-2 (U_EN_SW+U_PWR_SW land 换 UQFN-4 · 甲) / GAP-3 (5 个 ref
+    换最终 OPN 封装 · 乙) / GAP-4 (同族 6 只 TPS7A20 封装几何 · 乙) / GAP-5 (Q1+Q2 pad→net 重排 + 拆 BAT_GATE 共网 · 乙)'
+  note: '★甲 = 连另一道闸都看不见 (真空洞: §2 清单/§0.2③/26 MARKERS 三处皆无, 且全仓无闸查) · 乙 = 登记在作业包 §9-6 + HW/check_iss354_mfg_closure.py
+    视野内, 但没进 §2 逐条表 (换域登记)★'
+  ref: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md §4 表 (c)
+- key: iss412_patch_sequence
+  value: P1 (SOURCES 加 ISS-354) → P4 (§2 加 5 条 + §7 JSON 同步) → P2 (MARKERS 加 U_PWR_SW) → P3 (WP02_BINDING
+    加 ⑧ 键) → P5 (§0.2③ 7 项 → 12 项) → 复跑既有覆盖度闸 + 本闸 → P6 (挂链·main 拍)
+  note: '★★有依赖, 不许乱序: 不先做 P1, P4 加的条目会被既有覆盖度闸判『来源不明』直接红★; 每步验收口径 = 覆盖度闸 rc=0 + 本闸从 rc=1 转 rc=0'
+  ref: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md §7.1
+- key: iss412_new_gate
+  value: 'HW/check_onepass_veto_to_boardside_gap.py: 裸跑 rc=1 (现状必红·T2 5 条差集 + T4 9 条盲区) · --selftest rc=0
+    末行逐字 ALL TESTS PASS (正向 1 + 反向 15 = 16 条全抓到) · 零挂链 (state/gate_check.py 里出现 0 次) · 判据 T1~T5'
+  note: ★是否挂链由 main 拍 (真相页 §7.1 P6); 本单零挂链, 不代拍★
+  ref: HW/check_onepass_veto_to_boardside_gap.py
+- key: iss412_board_fingerprint
+  value: 611b869e13518c3c023fb178f91a0075 / 4940213 / 2026-11-06 07:07:17.362193413
+  note: ★本单开工前 + 收工时逐字相同 ⇒ 零写板自证 (19 天未动)★
+  ref: logs/iss412/gate_bare_run.txt + logs/iss412/untouched_md5.txt
+- key: iss414_patch_landing_groups
+  value: 组 A = P1 (可单点·实测零影响) · 组 B = P2+P4 (成组·P2 单独落会让覆盖度闸假红) · 组 C = P3+P5+P4 (三件齐·加严块才绿) · 组 D = 通道①
+    或 通道② · 组 E = P6 挂链 (main 拍)
+  note: ★这是【哪些能一起落】的机器读数 (沙盒 9 变体 × 4 命令实跑), 不是【顺序决策】⇒ 顺序是 main 的地界, 本单不代拍★
+  ref: HW/PCB/BOARD_ONEPASS_PATCH_SANDBOX_PREFLIGHT.md §4.4
+- key: iss414_veto_green_channels
+  value: 通道① = 真相页 §5 机器块 5 条 action 的 covered_by_item 从 null 改成对应新 item id (改 ISS-412 已签收页) · 通道② = 作业包
+    §0.2③ 那一行含 16 个 probe token 串 (不改真相页)
+  note: '★实测: ISS-412 闸 _action_covered 的 §2 逐条表通道打不中 (t in it 里 it 是 dict ⇒ 判键名) ⇒ P1~P5 全落完 ISS-412
+    闸仍 rc=1 ⇒ 不选一条 ⇒ main 会误判补丁没落全★'
+  ref: HW/PCB/BOARD_ONEPASS_PATCH_SANDBOX_PREFLIGHT.md §4.2
+- key: iss414_p3_actual_scope
+  value: WP02_BINDING 加 ⑧⑨⑩⑪⑫ 五键 (★不是 ISS-412 §7.1 写的『加 ⑧ 键』★) + WP02_ORDINALS 从 ①②③④⑤⑥⑦⑧⑨⑩ 扩到 ①②③④⑤⑥⑦⑧⑨⑩⑪⑫
+  note: '★实测: 不扩序数 ⇒ 覆盖度闸自己只解析出 10 项 (⑪⑫ 被吞进 ⑩) ⇒ 仍判红; 不加五键 ⇒ fail-closed 判红★'
+  ref: HW/check_onepass_preflight_coverage.py L251-L265
+- key: iss414_new_gate
+  value: 'HW/check_onepass_patch_landing_gate.py: 裸跑 rc=1 (现状必红·T1~T4 红 / T5 绿) · --selftest rc=0 末行逐字
+    ALL TESTS PASS (正向 1 + 反向 12 = 13 条全抓到) · 零挂链 (state/gate_check.py 里出现 0 次) · 判据 T1~T5'
+  note: ★是否挂链由 main 拍 (brief 的 P6 同款); 本单零挂链, 不代拍★
+  ref: HW/check_onepass_patch_landing_gate.py
+- key: iss414_new_item_ids
+  value: B34_SOM_PIN1_SILK / B35_LOADSW_UQFN4_LAND / B36_FP_5REF_SWAP / B37_FP_TPS7A20_FAMILY / B38_Q1Q2_PADNET
+    (source_iss 全部 = ISS-354; step = S7 / S6 / S6 / S6 / S6)
+  note: ★与 ISS-412 §7.1 / §5 注册表的建议名一字不差; 落进 §2 后条目总数 33 -> 38; 9 个固定字段的逐字段拟稿见真相页 §3.2★
+  ref: HW/PCB/BOARD_ONEPASS_PATCH_SANDBOX_PREFLIGHT.md §3.2
+- key: iss414_board_fingerprint
+  value: 611b869e13518c3c023fb178f91a0075 / 4940213 / 2026-11-06 07:07:17.362193413
+  note: ★本单开工前 + 收工时逐字相同 ⇒ 零写板自证 (19 天未动)★
+  ref: logs/iss414/board_fingerprint.txt + logs/iss414/untouched_md5_before.txt
+- key: iss417_som_area_truth
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+  value: SOM_AREA = (8.0, 6.0, 68.0, 50.0) @ state/gen_pcb_netlist_board.py:97 ⇒ 实占 x 8..76 y 6..56
+  note: ★[实测] 真相页 §1.1 + 新闸 T1 AST 现读比对; 第二独立来源 LAYOUT_FIX_SPEC.md:63 字面量逐字一致 (但锚点写 :84 过期)★
+- key: iss417_dsi_longleg_min_x
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+  value: '73.45'
+  note: ★[实测] 官方板 6 条 DSI 长腿铜的 x 全局下限 (来自 DSI_D0_CK_N 在 In2.Cu 的 73.45); 新闸 T4 每次现读官方板重算 ⇒ 官方板变了闸会红 ⇒
+    真相页机器块要跟着改★
+- key: iss417_board_fingerprint
+  ref: logs/iss417/02_gate_bare.txt
+  value: 611b869e13518c3c023fb178f91a0075 / 4940213 / 1793920037362193413
+  note: ★[实测] 本单开工前 + 收工时逐字相同 ⇒ 零写板自证 (新闸 T6b 跑前跑后各算一次 md5/size/mtime_ns)★
+- key: iss417_arm_scan_result
+  ref: logs/iss417/02_gate_bare.txt
+  value: 扫到含 PCB_PART_POS 字面量的 *.sh = 70 个 ⇒ 解析成功 66 (另 4 个显式不钉器件 NO_PINS) ⇒ 去重后 7 个不同配方 ⇒ 7 个配方全部有阻塞冲突
+  note: ★[实测] 新闸 T2 内容驱动扫盘 (不许假设臂脚本名); 三种赋值形态 (内联字面量 / 变量间接 / 文件间接) 实测全部解析成功★
+- key: iss417_copper_density
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+  value: F.Cu 1.42x / In2.Cu 4.67x / In4.Cu 4.33x (右侧走廊 x 76..120 对 SoM 承载区 x 8..76, 同 y 6..56)
+  note: ★[实测] 本次按『任一端点落入区域即计入, 长度算整段』口径重算, 与 HW/PCB/LAYOUT_FIX_SPEC.md:132-137 的表逐格逐字相同 (换『段中点』口径则变 1.45x/4.95x/4.89x)
+    ⇒ 口径已对齐★
+- key: iss417_prescreen_gate_path
+  value: HW/check_s8_arm_geometry_prescreen.py (md5 c2c38f7339d63c26178cfd6fca729f92 · 45744 B)
+  note: ★[实测] 新闸落盘路径 + 指纹; 与交卷页 B2-1 / B2A-3 是同一份★
+  ref: HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md
+- key: iss417_prescreen_gate_bare_rc
+  value: '1'
+  note: '★[实测] 红的是现状: 盘上 7 个配方全部撞 T4 ⇒ 现盘不许开臂; 判据校准官方板自测 0 阻塞 ⇒ 判据不过紧★'
+  ref: logs/iss417/07b_gate_bare.txt
+- key: iss417_prescreen_gate_selftest_rc
+  value: 0 (末行逐字 ALL TESTS PASS · 21 项全过)
+  note: ★[实测] 含 6 条反向用例 A~F + T6a 零挂链 + T6b 零写板; 判据被改松会立刻打红★
+  ref: logs/iss417/07c_gate_selftest.txt
+- key: iss417_blocking_conflict_ledger
+  value: 'T3: J2(压 SoM 实体)=4 · J3(堵 DSI 扇出窗口)=2 · T5(输入问题)=0 ; T4: 违反的被钉端子数 = 76'
+  note: ★[实测] 7 个配方逐条判定; 这是【现状台账】不是判据阈值, 改布局后会变★
+  ref: logs/iss417/07b_gate_bare.txt
+- key: iss417_official_lane_min_x
+  value: '75.70'
+  note: ★[实测] 官方板 20 个 lane 端子的 x 最小 ⇒ 与 T4 红线 73.45 之间有余量 ⇒ 判据不过紧的校准值★
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+- key: iss417_som_solid_entities
+  value: 真实 SoM 实体 = J_SOM_P1/P2 本体 x 47.70..70.30 + J_SOM_P3/P4 本体 x 13.70..36.30 (4 个 BTB 座矩形并集); 名义承载区
+    x 8..76 y 6..56 只作装配参考不是铜
+  note: ★[实测] 真相页 §1/§4-1; 闸的 J2 按这个矩形并集判阻塞, 名义区只记不阻塞 (J1)★
+  ref: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+- key: iss417_recipe_count
+  value: 7 个配方 (臂数 60/1/1/1/1/1/1); 扫到 70 个含 PCB_PART_POS 的 *.sh · 解析成功 66 · NO_PINS 4 · UNRESOLVED 0
+  note: ★[实测] T2 内容驱动扫盘读数; 对外口径是【配方数 7】不是【臂脚本数 70】★
+  ref: logs/iss417/01_gate_run.json
+- key: iss417_open_arm_gate_order
+  value: ① 改布局前先跑本闸 (rc≠0 ⇒ 不许开臂) ② 改完再跑一遍 ③ rc=0 才许开臂 ④ 开臂后跑 state/compare_arm_official.py (判据一个字不许改)
+    ⑤ 名单制闸 REJECT ⇒ 不许拿 unc 变少当成功
+  note: ★[实测] 作业包逐字执行顺序; 这是本闸对外的使用契约 (别的总工按这个顺序用)★
+  ref: HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md
 open_questions:
 - id: HW-Q1
   to: main

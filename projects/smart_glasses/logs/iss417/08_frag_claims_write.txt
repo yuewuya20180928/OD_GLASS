@@ -1,0 +1,29 @@
+★ 写前: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/state/fragments/hw.yaml
+  interface_claims 条数 = 563
+  计划新增 8 条: ['iss417_prescreen_gate_path', 'iss417_prescreen_gate_bare_rc', 'iss417_prescreen_gate_selftest_rc', 'iss417_blocking_conflict_ledger', 'iss417_official_lane_min_x', 'iss417_som_solid_entities', 'iss417_recipe_count', 'iss417_open_arm_gate_order']
+★ 写后: interface_claims 条数 = 571
+① 条数只增: PASS
+     artifacts         376 ->  376
+     needs_from        358 ->  358
+     answers            90 ->   90
+     interface_claims  563 ->  571
+     open_questions      2 ->    2
+     risks               4 ->    4
+     blockers            7 ->    7
+② 零丢 key: PASS (老 563 条 key 全在: True)
+③ 零计划外 key: PASS (实测新增 8 条 = 计划 8 条: ['iss417_blocking_conflict_ledger', 'iss417_official_lane_min_x', 'iss417_open_arm_gate_order', 'iss417_prescreen_gate_bare_rc', 'iss417_prescreen_gate_path', 'iss417_prescreen_gate_selftest_rc', 'iss417_recipe_count', 'iss417_som_solid_entities'])
+④ 老条目逐条 md5 未变: PASS (563 条逐条复核, 变化 0 条)
+★ 老条目抽样 (前 2 条, 逐字):
+   {"key": "pcb_outline", "value": "60x30mm", "note": "★2026-11-01 订正: 旧值 60x15mm → 新值 60x30mm。依据 老板 10-29 19:16 拍板『板宽可以放到 30mm 以内』 (PROJECT_TRACKER §0 板宽行, 11-01 20:5x 台账订正) ⇒ 60x30=1800mm²。★ISS-118 机械判定: RK3588 在 60x30 下缺 497.3mm² 装不下, RK3576 余 122.3mm² 装得下。★板长 60mm 不变; 骨架/石墨上限仍 = PCB 段后缘 X=60.00。", "ref": "HW/PCB_FIXING_PINSET2.md#1 + PROJECT_TRACKER.md#0"}
+   {"key": "board_layer_count", "value": "4-6层", "note": "锁死; 与 main 同 key 同值 -> 值一变即报冲突; pitch<=0.3mm 须 HDI = 违反锁死", "ref": "HW/HARDWARE_BREAKDOWN.md#1.6(HW-23)"}
+★ 新增条目逐条 (逐字):
+   {"key": "iss417_prescreen_gate_path", "value": "HW/check_s8_arm_geometry_prescreen.py (md5 c2c38f7339d63c26178cfd6fca729f92 · 45744 B)", "note": "★[实测] 新闸落盘路径 + 指纹; 与交卷页 B2-1 / B2A-3 是同一份★", "ref": "HANDOFF/2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md"}
+   {"key": "iss417_prescreen_gate_bare_rc", "value": "1", "note": "★[实测] 红的是现状: 盘上 7 个配方全部撞 T4 ⇒ 现盘不许开臂; 判据校准官方板自测 0 阻塞 ⇒ 判据不过紧★", "ref": "logs/iss417/07b_gate_bare.txt"}
+   {"key": "iss417_prescreen_gate_selftest_rc", "value": "0 (末行逐字 ALL TESTS PASS · 21 项全过)", "note": "★[实测] 含 6 条反向用例 A~F + T6a 零挂链 + T6b 零写板; 判据被改松会立刻打红★", "ref": "logs/iss417/07c_gate_selftest.txt"}
+   {"key": "iss417_blocking_conflict_ledger", "value": "T3: J2(压 SoM 实体)=4 · J3(堵 DSI 扇出窗口)=2 · T5(输入问题)=0 ; T4: 违反的被钉端子数 = 76", "note": "★[实测] 7 个配方逐条判定; 这是【现状台账】不是判据阈值, 改布局后会变★", "ref": "logs/iss417/07b_gate_bare.txt"}
+   {"key": "iss417_official_lane_min_x", "value": "75.70", "note": "★[实测] 官方板 20 个 lane 端子的 x 最小 ⇒ 与 T4 红线 73.45 之间有余量 ⇒ 判据不过紧的校准值★", "ref": "HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md"}
+   {"key": "iss417_som_solid_entities", "value": "真实 SoM 实体 = J_SOM_P1/P2 本体 x 47.70..70.30 + J_SOM_P3/P4 本体 x 13.70..36.30 (4 个 BTB 座矩形并集); 名义承载区 x 8..76 y 6..56 只作装配参考不是铜", "note": "★[实测] 真相页 §1/§4-1; 闸的 J2 按这个矩形并集判阻塞, 名义区只记不阻塞 (J1)★", "ref": "HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md"}
+   {"key": "iss417_recipe_count", "value": "7 个配方 (臂数 60/1/1/1/1/1/1); 扫到 70 个含 PCB_PART_POS 的 *.sh · 解析成功 66 · NO_PINS 4 · UNRESOLVED 0", "note": "★[实测] T2 内容驱动扫盘读数; 对外口径是【配方数 7】不是【臂脚本数 70】★", "ref": "logs/iss417/01_gate_run.json"}
+   {"key": "iss417_open_arm_gate_order", "value": "① 改布局前先跑本闸 (rc≠0 ⇒ 不许开臂) ② 改完再跑一遍 ③ rc=0 才许开臂 ④ 开臂后跑 state/compare_arm_official.py (判据一个字不许改) ⑤ 名单制闸 REJECT ⇒ 不许拿 unc 变少当成功", "note": "★[实测] 作业包逐字执行顺序; 这是本闸对外的使用契约 (别的总工按这个顺序用)★", "ref": "HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md"}
+★ 分片文件 md5/size: 6f543e0b49a64fc4a3b974493d7e67c4 / 859132
+★ 四项自检总判定: ALL PASS

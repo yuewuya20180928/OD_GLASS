@@ -228,16 +228,16 @@
   "SW/tools/check_sw_ref_reachability.py(55)"
  ],
  "counts": {
-  "board_face_gate_count": 18,
+  "board_face_gate_count": 19,
   "chain_gate_count": 6,
   "combo_chain_hard_ref_count": 2,
   "doc_only_gate_count": 10,
-  "gate_total_on_disk": 32,
-  "gate_total_pre_existing": 31,
+  "gate_total_on_disk": 33,
+  "gate_total_pre_existing": 32,
   "hard_ref_gate_count": 8,
-  "pinned_baseline_gate_count": 12,
+  "pinned_baseline_gate_count": 13,
   "rename_face_affected_count": 18,
-  "route_face_affected_count": 11
+  "route_face_affected_count": 12
  },
  "date": "2026-11-25",
  "decision_taken_here": "not_decided_here",
@@ -885,9 +885,33 @@
    "rename": "不受影响",
    "route": "不受影响",
    "truth_faces": []
+  },
+  "SW/tools/check_sw_silent_skip_guard.py": {
+   "a": 0,
+   "b": 0,
+   "doc": "随真相页/台账改即漂",
+   "doc_only": false,
+   "drift_src": "无",
+   "faces": [
+    "board",
+    "bom",
+    "doc",
+    "ledger",
+    "table"
+   ],
+   "hard_ref": false,
+   "pin_board": true,
+   "pin_table": true,
+   "rename": "不受影响",
+   "route": "基线漂移-须重锚",
+   "truth_faces": [
+    "board",
+    "bom",
+    "table"
+   ]
   }
  },
- "registry_sha256": "5084c0115ff62aa7e7c8e706007706a35e1bf0116f50106744b891e65a176d32",
+ "registry_sha256": "fa0a902f96e1474740a1dda154a0b6886f2a8cd0123a3ebdb6879a9aad47caf3",
  "table_baseline_md5": {
   "HW/BOM_v1.csv": "5b9993992405904a60ac96a020b375d8",
   "HW/netlist_v1.csv": "6aee500e60ba0732f83a9cf557ba90ab",

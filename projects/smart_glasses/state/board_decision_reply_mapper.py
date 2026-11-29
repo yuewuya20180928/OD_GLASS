@@ -84,15 +84,49 @@ COLLIDE = {
 }
 
 
+# ★★2026-11-25 07:4x (main): 分片读取加【mtime+size 感知的缓存】★★
+#   ★**为什么必须有 (★本机实测·不是推算★)**: 四个分片加起来 **2.9 MB YAML**
+#     (hw.yaml 848 KB · mech.yaml 858 KB · sw.yaml 824 KB · pm.yaml 360 KB)
+#     ⇒ ★**单次 yaml.safe_load 实测 0.52 s (hw.yaml)** ⇒ ★**`locate()` 每调一次要重解析 4 个分片★
+#     ⇒ ★**新闸 `check_boss_decision_onepager_closure.py` 对 39 个 key 跑两遍 locate (T3 + T0b)
+#        = 78 次 locate ⇒ ≈ 160 次 YAML 全量解析 ⇒ ★**裸跑实测 83 s** (★门禁链本体只要 22 s★)
+#   ★**修法 = 缓存【按 (mtime_ns, size) 失效】**: ★**不是无条件缓存** ⇒
+#     ★**文件一被改 ⇒ 缓存条目自动失效 ⇒ 下次重新解析 ⇒ 读数永远新鲜** ★
+#     ⇒ ★**既拿到 30 倍加速, 又不引入「读到旧快照」的新病灶** ★
+#   ★**为什么不能用裸 mtime 当锚 (★ISS-255/ISS-273 同款坑★)**: ★**mtime 会被闸脚本无条件重写**
+#     ⇒ ★**必须 mtime + size 双键** ⇒ ★**内容变而 size 不变且 mtime 不变 = 不可能 (★原子写必换 inode+mtime★)**
+#   ★**口径不变**: 缓存命中时返回的仍然是【那个文件当时的内容】⇒ ★**locate() 的语义一字未改★**
+# ★★2026-11-25 08:5x (main): 签名再加第三个键 `st_ino` ★★
+#   ★**为什么 (★本机实测·不是推算★)**: 本仓的正式写入口 `state/frag_write.py` 走【原子写】(tmp + os.replace)
+#     ⇒ ★**每次写都换 inode** ⇒ ★**ino 是【内容换过】的第三个独立证据 (mtime 可被 os.utime 还原, size 可被凑巧相等)** ★
+#   ★**实测的那个洞 (★真能打红旧的 (mtime,size) 双键缓存★)**: ★**原子替换 + 把 mtime 还原成旧值 + 内容长度不变**
+#     ⇒ ★**(mtime_ns, size) 两个键【逐字相同】⇒ 旧缓存会返回【旧内容】⇒ 老板回函跟旧文本对拍 ⇒ 落表落错项** ★
+#     ⇒ ★**加 ino 之后 ⇒ 原子替换必换 inode ⇒ 签名必变 ⇒ 缓存必失效 ⇒ 读到新内容** ★
+#   ★**残余边界 (★诚实写清·不许把口径写得比实际强★)**: ★**原地改写 (不换 inode) + os.utime 还原 mtime + 长度不变
+#     ⇒ 三键全同 ⇒ 缓存仍会返回旧内容** ★ ⇒ ★**但本仓唯一写入口是原子写 (frag_write.py) ⇒ 该路径不可达** ★
+#     ⇒ ★**若将来引入【原地写 + 还原 mtime】的写入口 ⇒ 必须改这一行** ★
+_FRAG_CACHE = {}
+
+
 def load_frag(agent):
     import yaml
     p = os.path.join(PROJ, "state/fragments", FRAGS[agent])
     if not os.path.isfile(p):
         return {}
     try:
-        return yaml.safe_load(open(p, encoding="utf-8")) or {}
+        st = os.stat(p)
+        sig = (st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        return {}
+    hit = _FRAG_CACHE.get(p)
+    if hit is not None and hit[0] == sig:
+        return hit[1]
+    try:
+        d = yaml.safe_load(open(p, encoding="utf-8")) or {}
     except Exception:
         return {}
+    _FRAG_CACHE[p] = (sig, d)
+    return d
 
 
 def locate(key):
@@ -185,6 +219,88 @@ def cmd_reply(text):
     return 0 if ok else 2
 
 
+def _cache_invalidation_case():
+    """★反向用例6 (★2026-11-25 08:5x main): 分片读取缓存必须能自证失效 ★
+
+    ★**为什么必须有这条 (★真因·不是预防性编程★)**: 2026-11-25 07:4x 给 `load_frag()` 加了
+      【mtime+size 感知缓存】(★为了把闭环闸从 83 s 压到 6.8 s★) ⇒ ★**缓存一坏 ⇒ 老板回函会被拿去跟
+      【旧的分片文本】对拍 ⇒ 落表落错项 ⇒ 板那一趟重做 (★2-4 周 + ¥4-8K 的代价账逐字在仓里★)** ★
+      ⇒ ★**而 07:4x 那次改动【没有任何用例覆盖缓存失效】** ⇒ ★**改了产生点, 必须补一条真能把它打红的用例** ★
+
+    ★**判据 (★三条·逐条都是反向的·每条都有牙齿★)**:
+      ⑥a 同尺寸【原地改写】⇒ 必须读到【新】内容 (★无条件缓存 ⇒ 读到旧的 ⇒ 红★)
+      ⑥b 同尺寸【原子替换】+ 【把 mtime 还原成缓存里那个旧值】⇒ 必须读到【新】内容
+         (★只用 (mtime,size) 双键 ⇒ 两个键逐字相同 ⇒ 读到旧的 ⇒ 红★)
+      ⑥c 用例本身要有牙齿 ⇒ 先算一遍【不含 ino 的签名】⇒ 必须与旧签名【相等】
+         (★否则 ⑥b 只是一句空话·没有真正制造出“能骗过双键缓存”的场景★)
+
+    ★**零写盘**: 只在项目内 `tmp/` 建沙盒 ⇒ 用完即删 ⇒ ★**真分片一个字节没被碰** ★
+    """
+    import shutil
+    global PROJ, FRAGS
+    sbx = os.path.join(PROJ, "tmp", "board_decision_reply_mapper_sbx_%d" % os.getpid())
+    fd_dir = os.path.join(sbx, "state", "fragments")
+    probe = os.path.join(fd_dir, "probe.yaml")
+    A = "needs_from:\n  - key: K1\n    value: AAA\n"
+    B = "needs_from:\n  - key: K1\n    value: BBB\n"
+    C = "needs_from:\n  - key: K1\n    value: CCC\n"
+    if not (len(A) == len(B) == len(C)):
+        return False, "★用例自身缺陷: 三段内容长度不等 ⇒ 比不了“同尺寸”★"
+    old_proj, old_frags = PROJ, FRAGS
+    try:
+        if os.path.isdir(sbx):
+            shutil.rmtree(sbx, ignore_errors=True)
+        os.makedirs(fd_dir, exist_ok=True)
+        with open(probe, "w", encoding="utf-8") as f:
+            f.write(A)
+        PROJ, FRAGS = sbx, {"main": "probe.yaml"}
+        _FRAG_CACHE.clear()
+        # ---- 冷启动: 读一次 ⇒ 缓存里记下 (mtime, size, ino) ----
+        d = load_frag("main")
+        v0 = str(((d.get("needs_from") or [{}])[0]).get("value"))
+        st0 = os.stat(probe)
+        m_cached = st0.st_mtime_ns
+        if v0 != "AAA":
+            return False, "★冷启动读到的不是 AAA ⇒ 夹具本身不对: %r★" % v0
+        # ---- ⑥a 同尺寸原地改写 (mtime 变) ⇒ 必须读到新内容 ----
+        with open(probe, "w", encoding="utf-8") as f:
+            f.write(B)
+        d = load_frag("main")
+        v1 = str(((d.get("needs_from") or [{}])[0]).get("value"))
+        if v1 != "BBB":
+            return False, "★⑥a 红: 同尺寸改写后读到的是 %r (应为 BBB) ⇒ 缓存没失效★" % v1
+        st1 = os.stat(probe)
+        m_cached = st1.st_mtime_ns
+        # ---- ⑥b 同尺寸原子替换 + 把 mtime 还原成缓存里那个旧值 ⇒ 必须读到新内容 ----
+        tmp = probe + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(C)
+        os.replace(tmp, probe)                      # ★原子替换 ⇒ 必换 inode★
+        os.utime(probe, ns=(m_cached, m_cached))    # ★把 mtime 还原成旧值 (★mtime 可被还原 ⇒ 不能只信它★)
+        d = load_frag("main")
+        v2 = str(((d.get("needs_from") or [{}])[0]).get("value"))
+        if v2 != "CCC":
+            return False, ("★⑥b 红: 原子替换+mtime 还原后读到的是 %r (应为 CCC) ⇒ "
+                           "签名缺 ino ⇒ 缓存返回了旧内容★" % v2)
+        # ---- ⑥c 用例要有牙齿: 不含 ino 的签名必须与旧签名【逐字相等】⇒ 证明 ⑥b 真能骗过双键缓存 ----
+        st2 = os.stat(probe)
+        sig_noino_old = (m_cached, st1.st_size)
+        sig_noino_new = (st2.st_mtime_ns, st2.st_size)
+        if sig_noino_old != sig_noino_new:
+            return False, ("★⑥c 红: 不含 ino 的签名其实变了 %r → %r ⇒ ⑥b 不是对抗场景·用例没牙齿★"
+                           % (sig_noino_old, sig_noino_new))
+        if st2.st_ino == st1.st_ino:
+            return False, "★⑥c 红: 原子替换后 inode 没变 ⇒ 环境不对·用例无效★"
+        return True, ("⑥a 同尺寸改写读到新内容 ✔ · ⑥b 原子替换+mtime 还原读到新内容 ✔ "
+                      "· ⑥c 双键签名确实相等 (本例真能骗过 (mtime,size) 缓存) ✔")
+    except Exception as e:  # noqa: BLE001
+        return False, "★用例抛异常: %s★" % e
+    finally:
+        PROJ, FRAGS = old_proj, old_frags
+        _FRAG_CACHE.clear()
+        shutil.rmtree(sbx, ignore_errors=True)
+
+
 def self_test():
     print("=" * 88)
     print("★ board_decision_reply_mapper · 自测 (★反向用例★)")
@@ -217,10 +333,18 @@ def self_test():
     # ⑤ need key 必须都真实存在 (在四个分片里查得到)
     miss = [it["key"] for it in board_trip_items() if locate(it["key"])[0] is None]
     r.append(("反向用例5 · 9+1 个 need key 都在分片里查得到", not miss))
+    # ⑥ 分片读取缓存必须能自证失效 (★2026-11-25 08:5x 补上 07:4x 那个性能改动的覆盖缺口★)
+    c_ok, c_msg = _cache_invalidation_case()
+    r.append(("反向用例6 · 分片缓存失效 (★同尺寸改写 / 原子替换+mtime 还原★)", c_ok))
     allok = True
     for name, ok in r:
         allok = allok and bool(ok)
         print("  %s %s" % ("✅" if ok else "❌", name))
+        if not ok:
+            # ★[FAIL] 行 ⇒ 门禁链的 run_external_gate 能逐字点名 (★r99 立的规矩★)
+            print("  [FAIL] board_decision_reply_mapper 自测红 · %s" % name)
+    if not c_ok:
+        print("  ★反向用例6 详情: %s" % c_msg)
     print("  ⇒ %s" % ("★ALL TESTS PASS★" if allok else "★★自测红★★"))
     return 0 if allok else 1
 

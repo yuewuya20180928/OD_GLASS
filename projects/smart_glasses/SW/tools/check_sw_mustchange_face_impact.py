@@ -138,7 +138,7 @@ FORBIDDEN_IMPORTS = ("smtplib", "requests", "urllib", "urllib.request", "http",
 # ★★建册日: 2026-11-25 · sw-lead · ISS-411 · 本机实读 31 道闸源码生成★★
 #   ★它的唯一用途 = 算 `FROZEN_REGISTRY_SHA256` ⇒ 与真相页机器块的 `registry_sha256` 对拍 (T8)★
 #   ★**它不是判据来源** —— 判据来源永远是【源码实读】★★
-FROZEN_REGISTRY_SHA256 = "5084c0115ff62aa7e7c8e706007706a35e1bf0116f50106744b891e65a176d32"
+FROZEN_REGISTRY_SHA256 = "fa0a902f96e1474740a1dda154a0b6886f2a8cd0123a3ebdb6879a9aad47caf3"
 
 
 # ===================================================================== 小工具

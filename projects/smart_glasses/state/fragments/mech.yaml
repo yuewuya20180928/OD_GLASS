@@ -1,16 +1,15 @@
 agent: mech-lead
 role: 结构总工(带散热)
 updated_at: '2026-11-25'
-updated_by: mech-lead (ISS-410)
+updated_by: mech-lead (ISS-415)
 status:
-  phase: P1
-  progress_pct: 76
-  health: yellow
-  summary: 'ISS-410 交卷: MECH 焊盘前提量【四档选档 ⇒ 下游作废传播】机器可判决策表 + 闸 —— 新建真相页 (三张表: 四档×七数 28 格全对拍 / 四来源「记没记·记哪一档」逐源实读
-    / 板厂工艺能力自己查+降级方案 + 每档「必须重算10数·必须重跑9闸·必须重签7页」清单) + 新闸 MECH/check_premise_tier_decision.py (裸跑 rc=1
-    红的是现状: T1 四来源只有 1/4 记着 + T2 板面是 SMD 占位判定不出档位; --selftest rc=0 末行 ALL TESTS PASS 正向1+反向19); 6 条问句交
-    main (一条都不代拍 · 机器块 decision_taken_here=not_decided_here); 零写板 零落表(除自有分片) 零改既有闸 零改既有页正文 零挂链 零外发 不代拍
-    不自签'
+  phase: iss418_delivered
+  progress_pct: 100
+  health: green
+  summary: 'ISS-418 交卷: 真相页+新闸+交卷页+自有分片 4 件落盘; 核心读数 4.81/2.27 差=0 (现读实算), 现读入口可用不是坏的, 真正缺陷是死代码+2 道假绿;
+    新闸裸跑 rc=1 (红的是现状), selftest rc=0 ALL TESTS PASS (反向 6 条), 零挂链零写板零落表'
+  updated_at: '2026-11-25'
+  updated_by: mech-lead (ISS-413 cont1)
 artifacts:
 - path: MECH/MECH_BUDGET.md
   kind: budget
@@ -2013,6 +2012,69 @@ artifacts:
   updated_at: '2026-11-25'
   summary: 'ISS-410 交卷页: B1~B7 全填 (Q1 六块齐全) + 6 条问句交 main (一条都不代拍) + 边界自证逐条实测读数 + 自检命令 rc 逐条 + 「roster
     要登记本闸 / 本闸挂不挂链」这两条本单无权代做的点名'
+- path: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md
+  kind: spec
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-413 cont1 新建真相页 (★零写板/零落表/零改既有闸/零改既有页正文/零挂链/零外发/不代拍★): §0 口径 (取数命令/证据分级/边界自证) + §1 四格逐格
+    (PQ13/PQ14/PQ15/PQ16 值+证据级+本地快照+图上标注出处+取数命令+三类降级) + §1.5 「罩住座体本体」口径需求 vs 现状 (X 缺 0.2700 两座同值 / Y 缺
+    1.1600) + 库件 F.Fab/F.CrtYd 对照物 + §2 影响面重算表 (E01~E05 五条有闸边 × 消费闸 × 要重算什么 + E13/E15 两条无闸边 × 要新落什么数)
+    + §3 板厚五档代价表 (0.41/0.80/1.00/1.22/1.60 × 净空/重量/刚度/探针可达/柱顶余量/H链需求/可制造性 · 不代拍) + §4 降级方案总表 (4 格 × 3
+    类 = 12 条 · 零外部阻塞) + §5 证据分级汇总 + §6 边界自证 + §7 机器块. ★座体三量已从 Samtec 官网机械图原件逐字取出 (宽X 5.0800/2.5400 · 深Y
+    2.1600 · 绝缘体高Z 0.8600 · 柱高 3.0500 另计) ★'
+- path: MECH/check_premise_0data_closure.py
+  kind: check
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-413 cont1 新建机器闸 (★裸跑 rc=1 红的是现状: 依赖图注册表那 4 格仍 [0数据]/无真源; --selftest rc=0 末行逐字 ALL TESTS
+    PASS · 正向1+反向19★; 零挂链): T1 四格覆盖 fail-closed (T1a 依赖图注册表层 + T1b 本单真相页层) / T2 fail-closed (读不到 ⇒ 立刻
+    FAIL rc=1) / T3 证据分级齐全 (五级白名单 + 本地快照路径或取数命令) / T4 降级方案必填 (非空 + 三类全覆盖 + 零外部阻塞词) / T5 影响面已重算 (E01~E05
+    有闸边须有 gates+numbers+recompute; E13/E15 无闸边须有 new_numbers 且 gates 必须为空; 并回查依赖图该边实存) / T6 板厚档不代拍 (decision_taken_here
+    必须 = not_decided_here + 逐档扫 selected/chosen/decided/picked 标记 + 正文关键词扫描) / T7 零挂链 + 板三证 (md5+size+纳秒级
+    mtime) + outbox 树摘要. ★不改既有闸判据 · 不改既有页正文 · 不写板 · 不写 issue_log ★'
+- path: HANDOFF/2026-11-25_mech-lead_ISS413_前提量4格收口与降级.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: '★ISS-413 cont1 交卷页: B1~B7 全填 (Q1 六块齐全 · gate_check Q1 18/18) + B8 未完成段 (6 条: 全部是 main 地界或本来就查不到
+    ⇒ 零外部阻塞项) + B9 留给 main 的 6 条问句 (一条都不代拍). 板三证零改动 · 零挂链 · 零外发 · 不代拍 · 不自签'
+- path: MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md
+  kind: truth_page
+  version: v1.0
+  updated_at: '2026-10-25'
+  summary: 'ISS-415 真相页: 板厚 5 档 × 必须清空区 2 套口径 = 10 组合矩阵 (7 条边逐条 数字/阈值/余量/判定) + 两道既有闸 10 组合 rc 表 + 4 格落表后果清单
+    + 连带作废清单; decision_taken_here=not_decided_here'
+- path: MECH/check_premise_landing_gate.py
+  kind: gate
+  version: v1.0
+  updated_at: '2026-10-25'
+  summary: 'ISS-415 落表后果闸: 判 依赖图注册表 PQ13/PQ14/PQ15/PQ16 是否真落地 (标量+有真源+证据级+read_point) + 板厚档已登记 + 口径已统一;
+    裸跑 rc=1 (红的是现状 16 条) · --selftest rc=0 (正向1+反向22) · 零挂链'
+- path: HANDOFF/2026-11-25_mech-lead_ISS415_板厚口径组合矩阵与落表闸.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-10-25'
+  summary: 'ISS-415 交卷页: B1~B10 全填 (结论摘要/验收自评/证据分级/接口声明/未决项/复现命令/边界自证/未完成段/8 条问句/落表后果闸判据表)'
+- path: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
+  kind: truth_page
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: 'ISS-418 真相页: §0 口径与边界自证 (含派活前提更正) · §1 27 处 .kicad_mod 读取/解析入口逐个登记 (pad token / 是否被调用 / 实跑返回)
+    · §2 坏在哪一行 (L195 逐字 thru_hole, 实跑三个 footprint 全返回真值非 None) · §3 19 格写死值 vs 现读值对拍表 (12 格库派生全部差=0) ·
+    §4 17 处绝对库路径 + 4 道闸缺库实跑表 (2 道假绿) · §5 机器块 (decision_taken_here=not_decided_here) + 6 条问句'
+- path: MECH/check_live_read_capability_closed.py
+  kind: gate
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: 'ISS-418 新闸: 现读能力体检 (只判现读能力本身可不可信, 不判座体合不合规). T1 入口点名 (AST 扫, 抓死代码) / T2 pad token 实跑 (None
+    判红) / T3 19 格写死vs现读对拍 (缺一格判红) / T4 缺库逐闸实跑 (判绿=假绿点名) / T5 fail-closed (输入问题不是判据问题) / T6 零挂链+零写板零落表
+    (AST 扫 import). 裸跑 rc=1 (红的是现状) · --selftest rc=0 末行 ALL TESTS PASS (反向 6 条) · 零挂链'
+- path: HANDOFF/2026-11-25_mech-lead_ISS418_现读能力可用性体检闸.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-11-25'
+  summary: 'ISS-418 交卷页: B1~B7 全填 (目标与答案 / 交付物+md5 / 判据逐条+rc 实跑输出 / 自证逐条 / 边界自证 / 证据分级表 / 6 条留给 main 的问句
+    + 复现命令 + 分片四项自检)'
 blockers:
 - id: MECH-B1
   desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -3998,6 +4060,110 @@ needs_from:
     道挂在 PQ01/PQ02 上但【没做过 A/B】⇒ 它们的敏感性至今未实测 ⇒ 本单只登记「它们在依赖图上挂着 PQ01/PQ02」, 不谎称它们盲或不盲. 建议默认值: 补 —— 理由: 9
     道才等于判决链全量, 7 道漏 2 道仍是盲区. 不答的后果: 登记册留两个「未实测」的空 ⇒ T4 的漂移检测对这两道只剩静态腿. 归属: main (要不要做 + 谁做). ★本单不代拍★'
   since: '2026-11-25'
+- key: iss413_pq16_board_thickness_tier
+  to: main
+  item: ★板厚最终投哪一档 (0.4100/0.8000/1.0000/1.2200/1.6000)? 建议 1.0000 (现行产品板口径 service_port_check.py BASE['pcb_thk']
+    · 净空 4.7000 过 4.5000 余 +0.2000 · 刚度基准 rel 1.0000 · F30A 板重 3.3300 g · H链需求 4.4000) ⇒ ★本单只出五档代价表, 不代拍
+    (机器块 decision_taken_here = not_decided_here)★ ⇒ 不拍 ⇒ E13/E15 两条【无闸直接消费】的边永远算不出 Z 向装配净空 ⇒ 结构件按旧数出件
+    ⇒ 装配干涉 ⇒ 板改第二次★
+  since: '2026-11-25'
+- key: iss413_registry_land_4cells
+  to: main
+  item: ★依赖图注册表 MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 里 PQ13/PQ14/PQ15/PQ16 四格要不要按本单真相页落表 (current_value
+    + read_point + evidence)? ★本单已把值/出处/证据级/取数命令全部备好 (真相页 §1.1~§1.4) ⇒ ★落表 = 改既有页正文 = main 的地界 ⇒ 本单只交精确到行的落表建议★
+    ⇒ 不落 ⇒ 本单新闸 T1a 的 4 条红永远在 ⇒ 板那一趟开工前没人能回答「座体三量/板厚到底多少」★
+  since: '2026-11-25'
+- key: iss413_clear_zone_caliber
+  to: main
+  item: '★「必须清空区 X/Y」用哪个口径? (罩住铜箔 6.6100/4.0700 vs 依赖页 PQ09/PQ11 登记的 2.5400) ⇒ 建议统一到【罩住座体本体】口径 6.8800/4.3400/3.9600
+    (因为座体本体的量才是结构件要避让的对象) ⇒ ★口径变更方向纪律: 只许加严不许放宽 ⇒ 本单只登记差异, 不代裁★ ⇒ 两套口径并存 ⇒ 下游继续抄错的那套 ⇒ 清空区可能开小了 ⇒ 装不进
+    ⇒ 板改第二次★'
+  since: '2026-11-25'
+- key: iss413_t122_margin_0020
+  to: main
+  item: ★T122 档只破 0.0200 (净空 4.4800 vs 硬要求 4.5000) 接不接受? 接受的话 h_outer_out 7.3000→7.3200 (+0.0200) 是否同批改?
+    (净空 = h_outer_out − 1.6000 − t ⇒ 抬 0.0200 即恰好 4.5000; 刚度 rel 1.8158 = 1.0000 档的 1.8 倍 ⇒ 镜脚侧刚度收益实在)
+    ⇒ ★硬要求松紧是 boss 的地界, 本单不代裁★ ⇒ 不接受 ⇒ 要么选 1.0000 (放弃刚度收益) 要么违反 cavity_req 硬要求★
+  since: '2026-11-25'
+- key: iss413_ledger_oq5_hook_this_gate
+  to: main
+  item: ★本单新闸挂不挂 state/gate_check.py + 登记进 MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md 的 roster (class=E_self_pending_main_hook)?
+    ★★本机实跑 grep -c check_premise_0data_closure state/gate_check.py = 0 ⇒ 本闸和它点名的 5 道盲闸一样没人跑没人知道 ⇒ 自指悖论★
+    ⇒ ★挂链是 main 的地界 ⇒ 本单零挂链★ ⇒ 不挂 ⇒ 本单的全部价值落不了地★
+  since: '2026-11-25'
+- key: iss413_ledger_oq6_hardcoded_to_live_read
+  to: main
+  item: '★E01/E02 点名的两道闸 (check_debug_seat_3d_fit.py / check_debug_seat_rework_spec.py) 里那批写死常量 (4.8100/2.2700/6.6100/4.0700/0.7700
+    等) 要不要改成现读? ★本单已把新值 (罩住座体本体口径 6.8800/4.3400/3.9600) 算好放在真相页 §1.5+§2.1 ⇒ ★现读之后那 4 道闸【第一次】对座体三量与板厚敏感
+    ⇒ 方向纪律: 只许加严不许放宽★ ⇒ ★既有闸判据是 main 的地界 ⇒ 本单一个字节都没动, 只交精确到行的补丁建议★ ⇒ 不改 ⇒ 前提改了没人知道 ⇒ 判决链瞎 ⇒ 板改第二次★'
+  since: '2026-11-25'
+- key: iss415_q1_thickness_tier_decision
+  to: main
+  item: '★ISS-415 问句①: 板厚最终投哪一档 (0.4100/0.8000/1.0000/1.2200/1.6000)? 本单分析指向 1.0000 (T100: 现行产品板口径 6 层
+    + 刚度基准 1.0000 + 净空 4.7000 余 0.2000 + 零外部依赖; T122 破 E13 0.0200 / T160 破 0.4000 直接出局) => 不答则 PQ16 落不了表,
+    T1a 少绿一条, 且 Z 向无人负责'
+  since: '2026-10-25'
+- key: iss415_q2_caliber_direction_decision
+  to: main
+  item: '★ISS-415 问句②: 必须清空区 X/Y 统一到哪个口径 (罩住铜箔 6.6100/4.0700/2.8000 vs 罩住座体本体 6.8800/4.3400/3.9600)? 口径
+    A 的 2 条破阈 (E03 0.0200 缺 0.5800 / E15 1.5300 缺 0.2700) 在口径 A 内无解; 口径 B 的 2 条破阈 (E01 0.0200 开口 Y 卡死
+    / E02 -0.2700) 各有确定改量 => 不答则结构件按哪个数出件说不清, 装配干涉, 板改第二次'
+  since: '2026-10-25'
+- key: iss415_q3_open_y_to_5p76
+  to: main
+  item: '★ISS-415 问句③: 口径 B 的话 开口 Y 从 4.6000 放大到 5.7600 (+1.1600) 接受吗? 接受的话候选落点 C1/C2/C3 必须同批重排 (沙盒实测
+    3 条开口判决反转: 页内 True ≠ 实算 False) => 不答则 E01 破阈 0.0200 卡在结构件上'
+  since: '2026-10-25'
+- key: iss415_q4_landing_batch_split
+  to: main
+  item: '★ISS-415 问句④: PQ13/PQ14/PQ15 先落 + PQ16 等板厚档拍完再落, 还是 4 格一批落? PQ16 的 current_value 就是板厚档 (耦合) ⇒
+    落表姿态必须是 标量 + read_status=有真源 + read_error 空 + 五级白名单 evidence + 有 read_point, 落成 map 上游 T1a 不转绿, 只挂
+    degradation 上游闸会假绿'
+  since: '2026-10-25'
+- key: iss415_q6_hc020_live_read_decision
+  to: main
+  item: '★ISS-415 问句⑥: HC-001~HC-020 这 20 处写死常量 (check_debug_seat_3d_fit.py 17 处 + check_debug_seat_rework_spec.py
+    3 处) 要不要改成现读板面/现读依赖页? 口径 B 下不改就必红 (沙盒实测 3d_fit 26 条红 + rework 35 条红) ⇒ 属判据口径变更 (OI-407-3), 是 main
+    的地界'
+  since: '2026-10-25'
+- key: iss415_q7_new_gate_hook_decision
+  to: main
+  item: '★ISS-415 问句⑦: 本单新闸 MECH/check_premise_landing_gate.py 挂不挂 state/gate_check.py + 登记进 MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md
+    的 roster? 本单零挂链 (grep=0) ⇒ 挂链是 main 的地界'
+  since: '2026-10-25'
+- key: iss418_q1_hardcoded_to_live_read
+  to: main
+  item: '★ISS-418 问句①: 4.81 / 2.27 要不要改成现读? 本单只给读数: 现读值 = 4.81 / 2.27 差 = 0 ⇒ 写死值是对的 (但对的原因是没人核对过). 改不改/什么时候改/改成什么形态
+    (每次现读 / 现读+落表 / 保留写死但加一条对拍闸) 请 main 拍'
+  since: '2026-11-25'
+- key: iss418_q2_dead_live_read_function
+  to: main
+  item: '★ISS-418 问句②: parse_footprint_copper() 这个零调用点的死函数怎么办? 本单只报: 它能用且读数准 (4.81/2.27/49.26), 但零调用点.
+    接上去 / 删掉 / 留着当库件读入函数 请 main 拍. ★注意: 它所在的 MECH/check_debug_seat_3d_fit.py 是已签收件 ⇒ 要动就得重签+留痕 ⇒ 那是 main
+    的地界, 本单只报不落'
+  since: '2026-11-25'
+- key: iss418_q3_false_green_gates_failclosed
+  to: main
+  item: '★ISS-418 问句③: 那 2 道假绿闸 (MECH/check_debug_seat_3d_fit.py + MECH/check_debug_seat_rework_spec.py,
+    缺库仍 rc=0 末行 PASS) 要不要现在就改成 fail-closed? 本单只报机制与后果 (前者 KICAD_LIB 常量在但从未被引用, 后者源码里连一个库路径常量都没有), 不给方案.
+    改不改/怎么改 (显式 fail-closed / 接上现读后自然 fail-closed / 先登记成 known 限制) 请 main 拍'
+  since: '2026-11-25'
+- key: iss418_q4_absolute_lib_path_governance
+  to: main
+  item: '★ISS-418 问句④: 17 处硬写的绝对库路径 (/home/yuewuya/kicad/AppDir/share/kicad/footprints/...) 要不要治理? 本单只报路径清单
+    (真相页 §4.1) + 只报后果 (§4.3: 换机器 ⇒ 全部指空 ⇒ MECH 侧 2 道闸照绿, HW 侧 2 道闸变红), 不给方案. 收成一条可覆盖常量 / 改环境变量 / 改相对仓根
+    / 就这样 请 main 拍'
+  since: '2026-11-25'
+- key: iss418_q5_new_gate_hook_decision
+  to: main
+  item: '★ISS-418 问句⑤: 本单新闸 MECH/check_live_read_capability_closed.py 挂不挂 state/gate_check.py + 登记进 MECH/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md
+    的 roster? 本单零挂链 (grep -c = 0) ⇒ 挂链是 main 的地界'
+  since: '2026-11-25'
+- key: iss418_q6_issue_log_premise_correction
+  to: main
+  item: '★ISS-418 问句⑥: 派活单与 state/issue_log.yaml ISS-418 条目里那条前提 (过滤条件 through_hole ⇒ 三个 footprint 全 None)
+    本机实测不成立 (实为 thru_hole ⇒ 全返回真值), 要不要同步订正 issue_log 的 ISS-418 条目? 本单【不自签】, 未写 issue_log'
+  since: '2026-11-25'
 answers:
 - key: pcb_outline_confirm
   to: hw-lead
@@ -4708,6 +4874,28 @@ answers:
     07:07:17.362193413 / size 4940213 三项与基线逐字相同.'
   ref: MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md §0~§9 + MECH/check_premise_tier_decision.py +
     HANDOFF/2026-11-25_mech-lead_ISS410_前提量选档决策表与闸.md
+- key: iss415_thickness_caliber_matrix_and_landing_gate
+  to: main
+  value: 'ISS-415 交卷 (2026-11-25): 板厚 5 档 × 必须清空区 2 套口径 = 10 格全算完. 核心读数: ① 两个决定【正交】: 口径只驱动 E01/E02/E03/E15
+    四条边, 板厚档只驱动 E13 一条边, E04/E05 两个决定都不驱动 (根因=用通用库件 F.Fab 当座体); ② T1a 的 4 条红 10 格全部能消 (落表动作与两决定无关), 唯一耦合点是
+    PQ16 落什么值=板厚档; ③ 严格满足 0 条从过阈变破阈的格 = 口径 A × {T041,T080,T100}, 其中最好一格 = 口径 A × T100 (现行 6 层口径/刚度基准/净空
+    4.7000 余 0.2000/零外部依赖), T122 破 E13 0.0200 与 T160 破 0.4000 直接出局; ④ 工程最优格 = 口径 B × T100 + 开口 Y 4.6000→5.7600
+    (+1.1600) + 结构件按厂件 FTS 出件 => 7 条边破阈可清零 (口径 A 那 2 条破阈 E03/E15 在口径 A 内无解); ⑤ 两道既有闸对板厚档完全盲 (同口径 5 档 stdout
+    md5 逐字相同, 6/6 组 distinct=1) 口径 A 下 10 组 rc=0 / 口径 B 下 10 组 rc=1 (3d_fit 6 或 26 条红, rework 35 条红);
+    ⑥ 连带作废: 7/7 条边要重算, 口径 A 2 页无条件作废, 口径 B 9 页 + 2 闸 20 处写死常量; ⑦ 落表陷阱实测: 只挂 degradation 不落值 => 上游闸假绿 rc=0
+    而本单新闸仍 rc=1 (20 条红)'
+  ref: MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md
+- key: iss418_live_read_capability_bodycheck
+  to: main
+  value: 'ISS-418 交卷 (2026-11-25): 「把 MECH 判决链写死常量改成现读」这条路【走得通】, 且现读入口【不是】坏的 —— 本机实读推翻派活单前提: MECH/check_debug_seat_3d_fit.py
+    L195 逐字是 thru_hole (不是 through_hole), 实跑 PinHeader_1x04/1x02/1x39 三个官方真 footprint 全部返回真值 (copper_x
+    4.81 / 2.27 / 49.26), 零个 None. 【4.81 与 2.27 的现读实算值 = 4.81 与 2.27, 差 = 0.0 一位不差 ⇒ 写死值就是库真值, 不是手抄错值】.
+    真正坏的是三条: B1 能用的 parse_footprint_copper() 是死代码零调用点 (AST 全仓扫证实); B2 该闸 L98 KICAD_LIB / L99 FOOTPRINT_FILE
+    定义了从未被引用; B3 check_debug_seat_rework_spec.py L119 注释承诺现读但代码零现读 (B5: 该闸源码里连一个库路径常量都没有). B4 缺库实跑: 4
+    道闸里 2 道判绿 (3d_fit rc=0 末行 PASS / rework_spec rc=0 末行 PASS) = 假绿; 2 道 HW 侧 rc=1 fail-closed. 仓源码区 .kicad_mod
+    = 0 (616 个全在 tmp/ 沙盒), 官方库在 /home/yuewuya/kicad/AppDir/... (278 个), 17 个 live .py 硬写绝对路径. 新闸 MECH/check_live_read_capability_closed.py:
+    裸跑 rc=1 (红的是现状), --selftest rc=0 末行 ALL TESTS PASS (反向 6 条全真红), 零挂链. 6 条问句全交 main, 一条未代拍.'
+  ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md
 interface_claims:
 - key: battery_capacity_tier
   value: 315mAh无桥/387mAh有桥
@@ -7343,6 +7531,69 @@ interface_claims:
   note: ★ISS-403 的 A/B 只覆盖 7 道, ISS-407 依赖图覆盖 9 道 ⇒ check_fts_seat_sample_plan.py 与 check_pad_size_coupling_closed.py
     没做过 A/B ⇒ 本单只登记「它们挂着 PQ01/PQ02」, 不谎称它们盲或不盲★
   ref: MECH/BOARD_ONEPASS_PREMISE_TIER_DECISION_TABLE.md §5
+- key: iss413_pq13_seat_body_width_x
+  value: 5.0800 (FTS-104-01-F-S) / 2.5400 (FTS-102-01-F-S) mm
+  note: '[官网] Samtec 官方机械图 FTS-1XX-XX-X-SX-MKT (REVISION AE) FIG 1 总长 (NO OF POS x .0500 [1.27]) ⇒ N ×
+    1.27; 本地快照 tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf md5 69d9415867cd642d6a6e07c6b755516b'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1.1
+- key: iss413_pq14_seat_body_depth_y
+  value: 2.1600 mm (两件同值)
+  note: '[官网] 同图 FIG 1 .085 2.16 REF (REF 值 ⇒ 换位数不改深 Y)'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1.2
+- key: iss413_pq15_insulator_height_z
+  value: 0.8600 mm (两件同值)
+  note: '[官网] 同图 FIG 1 端视图 .034 0.86 REF; 交叉印证 DigiKey 属性页 Insulation Height 0.86 mm [媒体]; ★不含端子柱高 3.0500
+    (同图 -01: .120 [3.05] POST) —— 混用即错★'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1.3
+- key: iss413_pq16_board_thickness
+  value: '★不占单值★ ⇒ 两个并存口径: 1.6000 (台架板 HW/PCB/demo_mainboard.kicad_pcb general thickness) / 1.0000 (现行产品板口径
+    service_port_check.py BASE[''pcb_thk''])'
+  note: '[实测] 两个读点都现读; ★★拍板厚档是 main/boss 的地界, 本单只出五档代价表, 不代拍★★'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1.4 + §3
+- key: iss413_pq16_cost_table
+  value: 0.4100/0.8000/1.0000/1.2200/1.6000 × {净空 5.2900/4.9000/4.7000/4.4800/4.1000, 与 4.5000 的关系 +0.7900/+0.4000/+0.2000/-0.0200/-0.4000,
+    重量, 刚度, 探针可达, 柱顶余量, H链需求, 可制造性}
+  note: '[推算] 净空 = 5.7000 − t; 刚度 = (t/1.00)³; 重量 = 60×30×t×ρ1.85; ★代价表不是选定值★'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §3
+- key: iss413_body_req_gap
+  value: X 缺口 0.2700 (J_DEBUG/J_UART 同值) · Y 缺口 1.1600 · 现状每边余量 X 0.7650
+  note: '[推算] 需求 = 座体本体 + 2 × (CRIT 0.60 + TOL 0.30) = 座体 + 1.8000; 常量现读自 service_port_check.py BASE ⇒
+    ★座体侧向总余量只剩 0.2700 ⇒ 这是 E01/E02/E15 三条边必须重算的那个数★'
+  ref: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1.5
+- key: iss415_ten_combination_matrix
+  value: 10 格 = 5 档 (0.4100/0.8000/1.0000/1.2200/1.6000) × 2 口径 (A 罩住铜箔 6.6100/4.0700/2.8000 · B 罩住座体本体
+    6.8800/4.3400/3.9600); 每格 7 条边 (E01/E02/E03/E04/E05/E13/E15) 逐条给 判据数/阈值/余量/过阈·破阈·逼近阈
+  note: '[推算] 本单 §0.3 公式 + §0.4 常量现算 (tmp/iss415/gen_matrix.py ⇒ tmp/iss415/matrix.json); 判定规则: 破阈=metric<threshold,
+    逼近阈=threshold≤metric≤threshold+0.1000, 过阈=metric>threshold+0.1000'
+  ref: ''
+- key: iss415_landing_trap_degradation_only
+  value: 只挂 degradation 不落值 ⇒ 上游 check_premise_0data_closure.py 会假绿 (rc=0), 但本单新闸 check_premise_landing_gate.py
+    仍 rc=1 (20 条红)
+  note: '[实测] tmp/iss415/landing_sim.py + tmp/iss415/verify_new_gate.py 三姿势实测 L0/L1/L2; ⇒ 落表必须落 标量 current_value
+    + read_status=有真源 + read_error 空 + 五级白名单 evidence + read_point'
+  ref: ''
+- key: iss415_two_existing_gates_tier_blind
+  value: 'check_debug_seat_3d_fit.py 与 check_debug_seat_rework_spec.py 对板厚档完全盲: 同一口径下 5 档 stdout md5 逐字相同
+    (3 变体 × 2 闸 = 6/6 组 distinct=1)'
+  note: '[实测] tmp/iss415/run_combos.py ⇒ tmp/iss415/combo_rc.json; ⇒ E13 的 Z 向真的没有任何机器闸会响, 只能靠人工登记'
+  ref: ''
+- key: iss418_premise_through_hole_vs_thru_hole
+  value: 'ISS-418 实测更正: parse_footprint_copper() 的 pad 过滤条件逐字是 thru_hole 不是 through_hole ⇒ 现读入口可用, 三个官方真
+    footprint 实跑全部返回真值 (4.81/2.27/49.26), 零个 None'
+  note: '[实测] MECH/check_debug_seat_3d_fit.py L195 逐字 + 官方真库 PinHeader_1x04_P1.27mm_Vertical.kicad_mod
+    L177/L184/L191/L198 逐字 pad 行 + 本机实跑三行输出; ⇒ 派活单与 state/issue_log.yaml ISS-418 条目里那条「三个 footprint 全部返回
+    None」的前提不成立 (本单不自签, 未改 issue_log)'
+  ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md §2.1/§2.2
+- key: iss418_hardcoded_copper_matches_live_exactly
+  value: 4.81 与 2.27 的现读实算值 = 4.81 与 2.27, 差 = 0.0 ⇒ 19 格对拍表里 12 格库派生全部差 = 0
+  note: '[实测] 写死值从 4 道闸源码 AST 现读 (不是抄), 现读值从官方真库 .kicad_mod 实算 (两个独立读源交叉复核一致); ⇒ 「写死值是错值」这个担心不成立; 但「对」是因为「没人核对过」,
+    不是因为「核对过且一致」'
+  ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md §3
+- key: iss418_two_mech_gates_false_green_on_missing_lib
+  value: 库路径指向不存在目录时, MECH/check_debug_seat_3d_fit.py 与 MECH/check_debug_seat_rework_spec.py 仍 rc=0 末行
+    PASS (假绿 2/4); HW/check_juart_land_fit.py 与 HW/check_jdebug_land_fit.py rc=1 fail-closed
+  note: '[实测] 4 道闸逐道实跑, 只改内存里的源码副本 (磁盘既有闸一字未动), 记录 rc 与末行原文; ⇒ 在没装 KiCad 的机器上, 那 2 道 MECH 闸的绿灯不携带任何库信息'
+  ref: MECH/BOARD_ONEPASS_LIVE_READ_CAPABILITY.md §4.2
 open_questions:
 - id: MECH-Q1
   to: main

@@ -1,0 +1,236 @@
+===== ISS-419 cont1 终跑记录 · 2026-11-25 10:06:45 +0800 =====
+$ python3 state/check_brief_commands.py --brief-file state/dispatch_briefs/ISS-419_sw_rename_detect_coverage_cont1.md
+rc=0
+
+$ python3 SW/tools/check_sw_rename_detect_coverage.py
+============================================================================================
+ISS-419 · SW 侧「改名漂移检测面覆盖度闸」 · check_sw_rename_detect_coverage.py
+============================================================================================
+项目根        : /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+SW/*.md       : 62 份 · ★token 宇宙 265 个·live 位号 293 个·网名索引 654 个★
+冻结表        : ★源文件 74 条★ · ★现跑 --freeze-registry 206 条★ (★stdout 自报 206★)
+待改名        : ★186 条★ (★其中 58 条在源文件冻结表里·186 条被 SW 文档引用★)
+
+【★那道闸当天会报什么 (★全量 token 宇宙口径·实测★)★】
+   今天 (盘面未改名·源表现状)                              {"DESIGNATOR_MISSING": 3, "DESIGNATOR_OK": 206, "DOC_INTERNAL": 43, "NET_NAME": 13}
+   P1 板改名·网表未改名·源表现状                            {"DESIGNATOR_DRIFT": 58, "DESIGNATOR_MISSING": 4, "DESIGNATOR_OK": 20, "DOC_INTERNAL": 42, "NET_NAME": 141}
+   P2 板+网表都改名·源表现状 = ★真·S1 那天★                  {"DESIGNATOR_DRIFT": 58, "DESIGNATOR_MISSING": 128, "DESIGNATOR_OK": 20, "DOC_INTERNAL": 45, "NET_NAME": 14}
+   P1 + 重建后的表                                   {"DESIGNATOR_DRIFT": 186, "DESIGNATOR_MISSING": 4, "DESIGNATOR_OK": 20, "DOC_INTERNAL": 42, "NET_NAME": 13}
+   P2 + 重建后的表                                   {"DESIGNATOR_DRIFT": 186, "DESIGNATOR_MISSING": 4, "DESIGNATOR_OK": 20, "DOC_INTERNAL": 42, "NET_NAME": 13}
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T1 冻结表新鲜度 (★源文件表 == 现跑重建表★)  ⇒ ✘ 红
+   ★★源文件冻结表 ≠ 现跑重建表: 源表 74 条 · 重建表 206 条 · 差 132 条 ⇒ ★C2 改名漂移检测面已失守 ⇒ 判红
+   ★【盘面 live·表里没有】132 条 (★C2 抓不到它们·逐条列出★): CHG_GND_STAR, C_AC_CSI_D0_CK_N, C_AC_CSI_D0_CK_
+   P, C_AC_CSI_D0_D0_N, C_AC_CSI_D0_D0_P, C_AC_CSI_D0_D1_N, C_AC_CSI_D0_D1_P, C_AC_CSI_D0_
+   D2_N, C_AC_CSI_D0_D2_P, C_AC_CSI_D0_D3_N, C_AC_CSI_D0_D3_P, C_BAT, C_BST, C_BULK_SENSOR
+   _AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_VDD_1V8_IO, C_BULK_VDD_3V3_IO, 
+   C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO,
+    C_HF_VDD_1V8_IO, C_HF_VDD_3V3_IO, C_HF_V_CORE, C_HF_V_SOC_IO, C_KEY_CAM, C_KEY_PWR, C_
+   KEY_VM, C_KEY_VP, C_PMID, C_SUPV, C_SYS, C_TEMP, C_VBUS_IC, C_VBUS_IN, C_XTAL_IN, C_XTA
+   L_OUT, D_ESD_CAM, D_ESD_LIGHT, D_ESD_TC, D_TVS_VBUS, FB_VBUS, J_BOOT1, J_DEBUG, J_SOM_P
+   4, J_UART, L_CHG, R_CC1, R_CC1_D, R_CC2, R_CC2_D, R_CHG_LED, R_JTAG_TCK, R_JTAG_TDI, R_
+   JTAG_TDO, R_JTAG_TMS, R_KEY_CAM, R_KEY_PWR, R_KEY_VM, R_KEY_VP, R_LED_B, R_LED_G, R_LED
+   _R, R_NTC_BAT, R_OTG, R_PSEL, R_PU_I2CA_SDA, R_PU_I2CB_SDA, R_PU_INT, R_PU_SCL, R_PU_SD
+   A, R_SEL_CK_N, R_SEL_CK_P, R_SEL_D0_N, R_SEL_D0_P, R_SEL_D1_N, R_SEL_D1_P, R_SEL_D2_N, 
+   R_SEL_D2_P, R_SEL_D3_N, R_SEL_D3_P, R_SER_CSI_MCLK, R_SER_FSIN, R_SER_SPI_CSn, R_SER_SP
+   I_MISO, R_SER_SPI_MOSI, R_SER_SPI_SCLK, R_SER_USB_D_N, R_STAR_PGND, R_TS_PULL, R_TS_TOP
+   , SW_KEY_CAM, TP_BAT, TP_BAT_CHG, TP_CHG_STAT, TP_CSI_CK_N, TP_CSI_CK_P, TP_CSI_D0_N, T
+   P_CSI_D0_P, TP_DSI_CK_N, TP_DSI_CK_P, TP_DSI_D0_N, TP_DSI_D0_P, TP_DSI_D1_N, TP_DSI_D1_
+   P, TP_DSI_D2_N, TP_DSI_D2_P, TP_DSI_D3_N, TP_DSI_D3_P, TP_FSIN, TP_I2CA_SCL, TP_I2CA_SD
+   A, TP_I2CB_SCL, TP_I2CB_SDA, TP_ID, TP_JTAG, TP_KEY_VM, TP_KEY_VP, TP_LED_B, TP_LED_G, 
+   TP_LED_R, TP_MCLK, TP_PG, TP_SYS, TP_TS, TP_UART, TP_USB_D_P, TP_VBUS, TP_VCORE, TP_VIO
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T2 改名清单覆盖度 (★逐个 ref 查冻结表★)  ⇒ ✘ 红
+   ★★128 个【被 SW 文档引用 且 在待改名名单里】的位号【不在源文件冻结表里】⇒ ★C2 抓不到它们 ⇒ 判红 (★逐条列出★)
+   ★缺口清单: CHG_GND_STAR, C_AC_CSI_D0_CK_N, C_AC_CSI_D0_CK_P, C_AC_CSI_D0_D0_N, C_AC_CSI_D0_
+   D0_P, C_AC_CSI_D0_D1_N, C_AC_CSI_D0_D1_P, C_AC_CSI_D0_D2_N, C_AC_CSI_D0_D2_P, C_AC_CSI_
+   D0_D3_N, C_AC_CSI_D0_D3_P, C_BAT, C_BST, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK
+   _SENSOR_VDD_IO, C_BULK_VDD_1V8_IO, C_BULK_VDD_3V3_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C
+   _HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_VDD_1V8_IO, C_HF_VDD_3V3_IO
+   , C_HF_V_CORE, C_HF_V_SOC_IO, C_KEY_CAM, C_KEY_PWR, C_KEY_VM, C_KEY_VP, C_PMID, C_SUPV,
+    C_SYS, C_TEMP, C_VBUS_IC, C_VBUS_IN, C_XTAL_IN, C_XTAL_OUT, D_ESD_CAM, D_ESD_LIGHT, D_
+   ESD_TC, D_TVS_VBUS, FB_VBUS, J_DEBUG, J_UART, L_CHG, R_CC1_D, R_CC2_D, R_CHG_LED, R_JTA
+   G_TCK, R_JTAG_TDI, R_JTAG_TDO, R_JTAG_TMS, R_KEY_CAM, R_KEY_PWR, R_KEY_VM, R_KEY_VP, R_
+   LED_B, R_LED_G, R_LED_R, R_NTC_BAT, R_OTG, R_PSEL, R_PU_I2CA_SDA, R_PU_I2CB_SDA, R_PU_I
+   NT, R_PU_SCL, R_PU_SDA, R_SEL_CK_N, R_SEL_CK_P, R_SEL_D0_N, R_SEL_D0_P, R_SEL_D1_N, R_S
+   EL_D1_P, R_SEL_D2_N, R_SEL_D2_P, R_SEL_D3_N, R_SEL_D3_P, R_SER_CSI_MCLK, R_SER_FSIN, R_
+   SER_SPI_CSn, R_SER_SPI_MISO, R_SER_SPI_MOSI, R_SER_SPI_SCLK, R_SER_USB_D_N, R_STAR_PGND
+   , R_TS_PULL, R_TS_TOP, SW_KEY_CAM, TP_BAT, TP_BAT_CHG, TP_CHG_STAT, TP_CSI_CK_N, TP_CSI
+   _CK_P, TP_CSI_D0_N, TP_CSI_D0_P, TP_DSI_CK_N, TP_DSI_CK_P, TP_DSI_D0_N, TP_DSI_D0_P, TP
+   _DSI_D1_N, TP_DSI_D1_P, TP_DSI_D2_N, TP_DSI_D2_P, TP_DSI_D3_N, TP_DSI_D3_P, TP_FSIN, TP
+   _I2CA_SCL, TP_I2CA_SDA, TP_I2CB_SCL, TP_I2CB_SDA, TP_ID, TP_JTAG, TP_KEY_VM, TP_KEY_VP,
+    TP_LED_B, TP_LED_G, TP_LED_R, TP_MCLK, TP_PG, TP_SYS, TP_TS, TP_UART, TP_USB_D_P, TP_V
+   BUS, TP_VCORE, TP_VIO
+   ★[读数·不单独判红] 128/186 个待改名 ref 不在源文件冻结表里 (★其中 0 条根本没被任何 `SW/*.md` 引用 ⇒ `--freeze-registry
+   ` 按构造收不到 ⇒ 不构成检测面缺口★)
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T3 C2 桶可判性实跑 (★用闸自己的 classify()★)  ⇒ ✘ 红
+   ★★场景 P1: 128 个【被文档引用·所以闸看得见】的旧名改名后【落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING
+   )】⇒ ★改了名没人抓 ⇒ 判红
+   ★场景 P1 落空清单: CHG_GND_STAR, C_AC_CSI_D0_CK_N, C_AC_CSI_D0_CK_P, C_AC_CSI_D0_D0_N, C_AC_C
+   SI_D0_D0_P, C_AC_CSI_D0_D1_N, C_AC_CSI_D0_D1_P, C_AC_CSI_D0_D2_N, C_AC_CSI_D0_D2_P, C_A
+   C_CSI_D0_D3_N, C_AC_CSI_D0_D3_P, C_BAT, C_BST, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, 
+   C_BULK_SENSOR_VDD_IO, C_BULK_VDD_1V8_IO, C_BULK_VDD_3V3_IO, C_BULK_V_CORE, C_BULK_V_SOC
+   _IO, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_VDD_1V8_IO, C_HF_VDD_
+   3V3_IO, C_HF_V_CORE, C_HF_V_SOC_IO, C_KEY_CAM, C_KEY_PWR, C_KEY_VM, C_KEY_VP, C_PMID, C
+   _SUPV, C_SYS, C_TEMP, C_VBUS_IC, C_VBUS_IN, C_XTAL_IN, C_XTAL_OUT, D_ESD_CAM, D_ESD_LIG
+   HT, D_ESD_TC, D_TVS_VBUS, FB_VBUS, J_DEBUG, J_UART, L_CHG, R_CC1_D, R_CC2_D, R_CHG_LED,
+    R_JTAG_TCK, R_JTAG_TDI, R_JTAG_TDO, R_JTAG_TMS, R_KEY_CAM, R_KEY_PWR, R_KEY_VM, R_KEY_
+   VP, R_LED_B, R_LED_G, R_LED_R, R_NTC_BAT, R_OTG, R_PSEL, R_PU_I2CA_SDA, R_PU_I2CB_SDA, 
+   R_PU_INT, R_PU_SCL, R_PU_SDA, R_SEL_CK_N, R_SEL_CK_P, R_SEL_D0_N, R_SEL_D0_P, R_SEL_D1_
+   N, R_SEL_D1_P, R_SEL_D2_N, R_SEL_D2_P, R_SEL_D3_N, R_SEL_D3_P, R_SER_CSI_MCLK, R_SER_FS
+   IN, R_SER_SPI_CSn, R_SER_SPI_MISO, R_SER_SPI_MOSI, R_SER_SPI_SCLK, R_SER_USB_D_N, R_STA
+   R_PGND, R_TS_PULL, R_TS_TOP, SW_KEY_CAM, TP_BAT, TP_BAT_CHG, TP_CHG_STAT, TP_CSI_CK_N, 
+   TP_CSI_CK_P, TP_CSI_D0_N, TP_CSI_D0_P, TP_DSI_CK_N, TP_DSI_CK_P, TP_DSI_D0_N, TP_DSI_D0
+   _P, TP_DSI_D1_N, TP_DSI_D1_P, TP_DSI_D2_N, TP_DSI_D2_P, TP_DSI_D3_N, TP_DSI_D3_P, TP_FS
+   IN, TP_I2CA_SCL, TP_I2CA_SDA, TP_I2CB_SCL, TP_I2CB_SDA, TP_ID, TP_JTAG, TP_KEY_VM, TP_K
+   EY_VP, TP_LED_B, TP_LED_G, TP_LED_R, TP_MCLK, TP_PG, TP_SYS, TP_TS, TP_UART, TP_USB_D_P
+   , TP_VBUS, TP_VCORE, TP_VIO
+   ★★场景 P2: 4 个【被文档引用·所以闸看得见】的旧名改名后【落不进 FAIL_CLASSES(DESIGNATOR_DRIFT/DESIGNATOR_MISSING)】
+   ⇒ ★改了名没人抓 ⇒ 判红
+   ★场景 P2 落空清单: CHG_GND_STAR, L_CHG, R_SER_SPI_CSn, SW_KEY_CAM
+   ★[读数·不判红] 另有 0 个待改名 ref 闸【看不见】(★今天没被任何 `SW/*.md` 引用·不在 token 宇宙里·改名当天没有旧名可漂·`--freeze-r
+   egistry` 按构造也收不到★)
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T4 覆盖闸自证 (★不许自己漏自己★)  ⇒ ✔ 绿
+   ★[自证通过] 沙盒源表 75 条 (现状 74 + 1 条假 token) ≠ 重建表 206 条 ⇒ 沙盒里的 T1 必红 ⇒ 证明 T1 的红来自「源表 ≠ 现跑结果」
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T5 fail-closed (★是输入问题不是判据问题★)  ⇒ ✔ 绿
+
+────────────────────────────────────────────────────────────────────────────────────────────
+T6 零挂链 + 零写板/零落表 + 源闸 md5 前后逐字相同  ⇒ ✔ 绿
+
+============================================================================================
+【判决】 ✘ 红 (rc=1)
+   ★rc=1 = 现状真缺口 (★设计意图: 今天就该红·红的是现状不是判据★)
+============================================================================================
+rc=1
+
+$ python3 SW/tools/check_sw_rename_detect_coverage.py --selftest
+============================================================================================
+ISS-419 · 反向用例自检 (★每条必须自证: 红的集合 == 预期那几条★)
+============================================================================================
+  (取证: 真盘裸跑 ⇒ 红的是 T1, T2, T3)
+  [PASS] 用例  1 · ★正向★ 真盘 ⇒ T1/T2/T3 红 (★现状真缺口: 冻结表过期 + 改名清单有缺口 + 改名后落不进 FAIL 桶★)
+         ★红的集合 = ['T1', 'T2', 'T3'] · 预期 = ['T1', 'T2', 'T3'] ⇒ 一致
+  [PASS] 用例  2 · ★造一份【条数与重建表相同(206 条)·但内容不同】的假表 ⇒ T1 必红★
+         ★红的集合 = ['T1'] · 预期 = ['T1'] ⇒ 一致
+  [PASS] 用例  3 · 把源表换成【现跑重建表】⇒ T1 应当【转绿】(★证明 T1 的红来自表与现跑结果不一致★)
+         ★红的集合 = (绿) · 预期 = (绿) ⇒ 一致
+  [PASS] 用例  4 · 把源表里的 `CONN_CAM` (★真·被引用且待改名★) 删掉 ⇒ T2 缺口应当 +1 ⇒ T2 必红
+         ★红的集合 = ['T2'] · 预期 = ['T2'] ⇒ 一致
+  [PASS] 用例  5 · 把源表换成【现跑重建表】⇒ T2 缺口应当【转绿】(★证明 T2 的红来自「不在冻结表」而不是别的★)
+         ★红的集合 = (绿) · 预期 = (绿) ⇒ 一致
+  [PASS] 用例  6 · 把源表换成【现跑重建表】⇒ T3 的 P1 落空数应当从 128 降到 0 ⇒ 证明 T3 真在读源表
+         ★红的集合 = (绿) · 预期 = (绿) ⇒ 一致
+  [PASS] 用例  7 · 把「开工前指纹」里的源闸 md5 改成假值 ⇒ T6 (前后逐字相同) 应当红
+         ★红的集合 = ['T6'] · 预期 = ['T6'] ⇒ 一致
+  [PASS] 用例  8 · 把「开工前指纹」里的板 md5 改成假值 ⇒ T6 (零写板) 应当红
+         ★红的集合 = ['T6'] · 预期 = ['T6'] ⇒ 一致
+  [PASS] 用例  9 · 给源表加一条【盘面已没有】的陈旧项 ⇒ T1 必红 (★证明 T1 是集合比较不是只比条数★)
+         ★红的集合 = ['T1'] · 预期 = ['T1'] ⇒ 一致
+  [PASS] 用例 10 · ★把输入根指向一个不存在的目录 (★改名清单/源闸/板/三表全都读不到★) ⇒ T5/fail-closed 必红 (★是输入问题不是判据问题★)
+         ★红的集合 = ['T5'] · 预期 = ['T5'] ⇒ 一致
+  [PASS] 用例 11 · 真盘 ⇒ T6 的零挂链 + 零外发 + 前后指纹应当全绿
+         ★红的集合 = (绿) · 预期 = (绿) ⇒ 一致
+
+反向用例: 11/11 通过 (★每条都自证「红的集合 == 预期那几条」★)
+ALL TESTS PASS
+rc=0
+
+$ python3 state/merge.py
+✅ STATE.yaml 已刷新 (2026-11-25T10:06:55+08:00)
+   产出 958 | 阻塞 43 (高危 33) | 未闭合需求 511 | 冲突 0 | 健康度 red
+rc=0
+
+$ python3 state/gate_check.py
+==========================================================================
+项目总工质量门 · 3 个子模块总工交付看板
+==========================================================================
+
+【Q1 交付齐备率】 17/18 个必填验收块齐全
+   hw-lead    6/6  缺: 无   交接单: 2026-11-25_hw-lead_ISS417_S8开臂前几何体检闸.md
+   sw-lead    5/6  缺: ['B2']   交接单: 2026-11-25_sw-lead_ISS419_改名漂移检测覆盖度闸.md
+   mech-lead  6/6  缺: 无   交接单: 2026-11-25_mech-lead_ISS418_现读能力可用性体检闸.md
+
+【Q2 证据分级率】 3/3 个总工的交付做了证据分级
+   hw-lead    标签: ['实测', '官方', '推算', '0数据']
+   sw-lead    标签: ['实测', '推算', '0数据']
+   mech-lead  标签: ['实测', '官方', '推算', '0数据', '0 数据']
+
+【Q3 接口声明率】 全员 interface_claims 共 1404 条 (目标 ≥3 条/总工 → 冲突才能自动检出)
+   hw-lead    571 条
+   sw-lead    384 条
+   mech-lead  449 条
+
+【Q4 需求闭环率】
+   问方视角 (我的需求被别人答了): 173/730  ← 与 merge.py 口径一致
+   答方视角 (我登记的答复): 254 条, 其中 59 条真对上了别人的需求 key
+   hw-lead    被答 65/358 | 我答 90 条(有效 31) | 产出 376 | 阻塞 7
+   sw-lead    被答 46/121 | 我答 75 条(有效 6) | 产出 316 | 阻塞 15
+   mech-lead  被答 62/251 | 我答 89 条(有效 22) | 产出 251 | 阻塞 12
+   ├─ ⚠️ **疑似漏登记 (答案在对方文档正文里, 但没进 answers)**: 0 条  ← 需人工判定, 也有可能是 waiting_on 标错
+   └─ ⏳ 等外部 (老板/原厂/JBD, 不算谁的锅): 子总工 44 条 | **全局 25 条** (含 main)
+   └─ 🔵 等另一个总工 (真·内部未闭合): **全局 511 条**
+   ✅ 与 merge.py 自对账一致 (等外部 25 / 等总工 511)
+   ⚠️ 自闭合 (自己答自己 = to 写错): 0 条
+   ⚠️ key 双向重用 (配对靠 to 字段区分, 写错就闭错): 10 个
+      q4_battery_scope: 发起方 ['main', 'hw-lead', 'mech-lead']
+      q16_aspect_ratio: 发起方 ['main', 'hw-lead', 'mech-lead']
+      iss105_jchg_rfq_release: 发起方 ['main', 'hw-lead']
+      iss206_mech_claim_mainboard_len_carrier_direct_scheme_choice: 发起方 ['main', 'mech-lead']
+      iss236_boss_v_decision: 发起方 ['main', 'hw-lead']
+
+【Q5 硬指标覆盖】 0/3 个总工报出了 ≥3 类硬指标数字
+   hw-lead    1/5 类: ['镜腿/镜脚厚度(mm)']
+   sw-lead    0/5 类: []
+   mech-lead  2/5 类: ['镜腿/镜脚厚度(mm)', 'FCCSP 球间距(pitch)']
+
+【Q6 硬件真源闸】 HW pinout 真源闸: ✅ 通过 (rc=0)
+   全部检查项通过
+
+【Q7 钉板 md5 闸链】 10/10 道绿 (★9 道全部 fail-closed 挂在门禁链里★)
+   ✅ 钉板闸① FSIN 根因闸: rc=0
+   ✅ 钉板闸② G1a-7 选型落表闸: rc=0
+   ✅ 钉板闸③ 改板提交顺序闸: rc=0
+   ✅ 钉板闸④ 作业包覆盖度闸: rc=0
+   ✅ 钉板闸⑤ 脚表功能标签闸: rc=0
+   ✅ 钉板闸⑥ 作业包现状值闸: rc=0
+   ✅ 钉板闸⑦ 板框坐标闸: rc=0
+   ✅ 钉板闸⑧ 结构真值闸: rc=0
+   ✅ 钉板闸⑨ SW 侧合法改板通道闸: rc=0
+   ✅ 钉板闸⑩ 板侧项全集重跑幂等闸: rc=0
+
+【缺口清单】(可直接转成下一轮派活项) —— 4 条
+   · hw-lead: 280 条需求确实还没人答 (等另一个总工)
+   · sw-lead: 交接单缺 [B2] 验收标准自评 (逐条 通过/不通过/未验)
+   · sw-lead: 61 条需求确实还没人答 (等另一个总工)
+   · mech-lead: 172 条需求确实还没人答 (等另一个总工)
+
+==========================================================================
+rc=0
+
+$ md5sum HW/PCB/demo_mainboard.kicad_pcb HW/netlist_v1.csv HW/netlist_v1_pins.csv HW/BOM_v1.csv SW/tools/check_sw_ref_reachability.py SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md SW/tools/check_sw_rename_detect_coverage.py
+__MD5__ 611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+__MD5__ 6aee500e60ba0732f83a9cf557ba90ab  HW/netlist_v1.csv
+__MD5__ 9174309df1ec9411ac8e8d9e80ee386a  HW/netlist_v1_pins.csv
+__MD5__ 5b9993992405904a60ac96a020b375d8  HW/BOM_v1.csv
+__MD5__ 1c4e74aafd772e84c7908f7e199d7208  SW/tools/check_sw_ref_reachability.py
+__MD5__ dc68078b837a5fce72acadd1e0a70a91  SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md
+__MD5__ 7cd6d9bc3f1fea613a9eb58d78e622c4  SW/tools/check_sw_rename_detect_coverage.py
+rc=0
+
+$ grep -c check_sw_rename_detect_coverage state/gate_check.py
+0
+rc=1 (★grep 无命中时 rc=1 是 grep 的正常语义★)
+
+$ stat -c '%n size=%s mtime=%y' HW/PCB/demo_mainboard.kicad_pcb
+HW/PCB/demo_mainboard.kicad_pcb size=4940213 mtime=2026-11-06 07:07:17.362193413 +0800
+rc=0
+
+===== 终跑结束 =====

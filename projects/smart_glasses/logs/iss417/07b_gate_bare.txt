@@ -1,0 +1,219 @@
+══ ISS-417 · S8 开臂前几何体检闸 ══
+板   : HW/PCB/demo_mainboard.kicad_pcb
+       md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime_ns=1793920037362193413
+真源 : state/gen_pcb_netlist_board.py
+真相页: HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md
+
+── T6a · 零挂链 (AST 扫自己的 import, 不用 grep) ──
+   import 集合 = ast, hashlib, json, math, os, re, sys
+   白名单外    = (无)  ⇒ PASS
+
+── T5a · 真相页机器块 (fail-closed) ──
+   OK
+── T1 · SOM 承载区真值一致 (生成器现读 vs 真相页登记) ──
+   生成器现读=(8.0, 6.0, 68.0, 50.0) @L97 · 机器块登记=(8.0, 6.0, 68.0, 50.0)
+   交叉核对 HW/PCB/LAYOUT_FIX_SPEC.md:63 · 字面量 SOM_AREA = (8.0, 6.0, 68.0, 50.0) ⇒ 命中
+   ⚠ 锚点漂移: spec 锚=84 · 实际=97 ⇒ 值一致, 锚过期 (不改既有页)
+
+── 读官方板 (纯 python s-expr, 不依赖 pcbnew) ──
+   footprint=186 · segment=18092 · Edge.Cuts x 0.00..160.00 y 0.00..100.00
+
+── T4 预备 · 长腿 x 下限现读 (官方板铜走线) ──
+   注册 long_leg_nets = 6 条
+     DSI_D0_CK_N      minx=  73.450 maxx= 100.700 segs=297  [F.Cu 74.20..100.70 · In2.Cu 73.45..100.70 · In4.Cu 77.45..99.45]
+     DSI_D0_CK_P      minx=  82.450 maxx= 104.500 segs=299  [F.Cu 83.20..104.50 · In2.Cu 82.45..101.20 · In4.Cu 82.45..83.20]
+     DSI_D0_D0_N      minx=  75.900 maxx=  80.500 segs=18  [F.Cu 75.90..80.50 · In2.Cu 77.70..79.95]
+     DSI_D0_D1_N      minx=  90.100 maxx=  95.200 segs=300  [F.Cu 90.10..92.20 · In2.Cu 92.20..95.20 · In4.Cu 90.45..95.20]
+     DSI_D0_D1_P      minx=  94.900 maxx=  98.450 segs=311  [F.Cu 94.90..96.95 · In2.Cu 96.20..98.45 · In4.Cu 96.45..97.20]
+     DSI_D0_D2_N      minx= 100.900 maxx= 113.700 segs=608  [F.Cu 100.90..111.20 · In2.Cu 100.95..113.70 · In4.Cu 105.70..113.70]
+   现读下限 = 73.45 · 机器块登记 = 73.45 ⇒ 一致
+
+── T2 · 候选臂配方可解析 (扫盘找所有臂脚本, 不许假设臂脚本名) ──
+   扫到含 PCB_PART_POS 字面量的 *.sh = 70 个
+   解析成功 = 66 个 ⇒ 去重后 7 个不同配方
+   解析失败 (UNRESOLVED) = 0 个
+   显式不钉器件 (NO_PINS) = 4 个
+
+── T3/T4 · 几何冲突判定 + DSI 长腿 x 红线 (逐配方) ──
+   配方 #1 · 60 个臂 · 10 个被钉 ref · 阻塞冲突 10 · 命中规则 T4
+      臂: state/iss325_s8_control_v76mz_arms.sh, state/v39_arms.sh, state/v40_arms.sh, state/v42_arms.sh, state/v44_arms.sh, state/v45_arms.sh, state/v46_arms.sh, state/v47_arms.sh ... (+52)
+      [CONFLICT] R_SEL_CK_N       T4       DSI lane 端子落位 x=23.150 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_CK_P       T4       DSI lane 端子落位 x=20.700 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=38.350 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_P       T4       DSI lane 端子落位 x=35.900 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=30.750 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_P       T4       DSI lane 端子落位 x=28.300 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=15.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_P       T4       DSI lane 端子落位 x=13.100 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=7.950 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_P       T4       DSI lane 端子落位 x=5.500 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+   配方 #2 · 1 个臂 · 20 个被钉 ref · 阻塞冲突 22 · 命中规则 T4,J3
+      臂: state/iss325_s8_leftupper_arms.sh
+      [CONFLICT] R_SEL_CK_N       T4       DSI lane 端子落位 x=23.150 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_CK_P       T4       DSI lane 端子落位 x=20.700 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=38.350 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_P       T4       DSI lane 端子落位 x=35.900 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=30.750 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_P       T4       DSI lane 端子落位 x=28.300 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=15.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_P       T4       DSI lane 端子落位 x=13.100 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=7.950 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_P       T4       DSI lane 端子落位 x=5.500 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_CK_N      J1       落位矩形 x 22.450..23.850 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_CK_N      J3       落位矩形 x 22.450..23.850 堵住 DSI 扇出源排 x 18.40..23.60 (重叠 1.150mm), 且 y 5.500..6.900 落在源排 y 7.96..11.04 的 ±3.50mm 窗口内 (重叠 1.400mm)
+      [CONFLICT] TP_DSI_CK_N      T4       DSI lane 端子落位 x=23.150 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_CK_P      J1       落位矩形 x 20.000..21.400 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_CK_P      J3       落位矩形 x 20.000..21.400 堵住 DSI 扇出源排 x 18.40..23.60 (重叠 1.400mm), 且 y 5.500..6.900 落在源排 y 7.96..11.04 的 ±3.50mm 窗口内 (重叠 1.400mm)
+      [CONFLICT] TP_DSI_CK_P      T4       DSI lane 端子落位 x=20.700 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] TP_DSI_D0_N      T4       DSI lane 端子落位 x=41.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D0_P      J1       落位矩形 x 35.200..36.600 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D0_P      T4       DSI lane 端子落位 x=35.900 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D1_N      J1       落位矩形 x 30.050..31.450 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D1_N      T4       DSI lane 端子落位 x=30.750 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D1_P      J1       落位矩形 x 27.600..29.000 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D1_P      T4       DSI lane 端子落位 x=28.300 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D2_N      J1       落位矩形 x 14.850..16.250 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D2_N      T4       DSI lane 端子落位 x=15.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D2_P      J1       落位矩形 x 12.400..13.800 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.260 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D2_P      T4       DSI lane 端子落位 x=13.100 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D3_N      J1       落位矩形 x 7.250..8.650 y 5.500..6.900 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.585 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D3_N      T4       DSI lane 端子落位 x=7.950 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] TP_DSI_D3_P      T4       DSI lane 端子落位 x=5.500 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+   配方 #3 · 1 个臂 · 24 个被钉 ref · 阻塞冲突 10 · 命中规则 T4
+      臂: state/v43_arms.sh
+      [OCCUPIED] C_AC_CSI_D0_CK_N J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_CK_P J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D0_N J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D0_P J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D1_N J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D1_P J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D2_N J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D2_P J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D3_N J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] C_AC_CSI_D0_D3_P J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [CONFLICT] R_SEL_CK_N       T4       DSI lane 端子落位 x=23.150 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_CK_P       T4       DSI lane 端子落位 x=20.700 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=38.350 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_P       T4       DSI lane 端子落位 x=35.900 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=30.750 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_P       T4       DSI lane 端子落位 x=28.300 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=15.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_P       T4       DSI lane 端子落位 x=13.100 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=7.950 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_P       T4       DSI lane 端子落位 x=5.500 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_CSI_CK_N      J1       落位矩形 x 37.600..39.000 y 54.600..56.000 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [OCCUPIED] TP_CSI_CK_P      J1       落位矩形 x 38.800..40.200 y 54.600..56.000 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [OCCUPIED] TP_CSI_D0_N      J1       落位矩形 x 56.600..58.000 y 54.600..56.000 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [OCCUPIED] TP_CSI_D0_P      J1       落位矩形 x 58.000..59.400 y 54.600..56.000 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+   配方 #4 · 1 个臂 · 12 个被钉 ref · 阻塞冲突 14 · 命中规则 T4,J2
+      臂: state/v58_arms.sh
+      [OCCUPIED] R_SEL_D0_N       J1       落位矩形 x 34.700..36.500 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=35.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D1_N       J1       落位矩形 x 37.100..38.900 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=38.000 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D2_N       J1       落位矩形 x 39.500..41.300 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=40.400 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D2_P       J1       落位矩形 x 41.900..43.700 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D2_P       T4       DSI lane 端子落位 x=42.800 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D3_N       J1       落位矩形 x 44.300..46.100 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=45.200 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D3_P       J1       落位矩形 x 46.700..48.500 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D3_P       T4       DSI lane 端子落位 x=47.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D0_N      J1       落位矩形 x 34.900..36.300 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D0_N      J2       落位矩形 x 34.900..36.300 y 8.100..9.500 压住 SoM 实体 (J_SOM_P1..P4) 1.960 mm²
+      [CONFLICT] TP_DSI_D0_N      T4       DSI lane 端子落位 x=35.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D1_N      J1       落位矩形 x 37.300..38.700 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D1_N      T4       DSI lane 端子落位 x=38.000 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D2_N      J1       落位矩形 x 39.700..41.100 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D2_N      T4       DSI lane 端子落位 x=40.400 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D2_P      J1       落位矩形 x 42.100..43.500 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D2_P      T4       DSI lane 端子落位 x=42.800 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D3_N      J1       落位矩形 x 44.500..45.900 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D3_N      T4       DSI lane 端子落位 x=45.200 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D3_P      J1       落位矩形 x 46.900..48.300 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D3_P      J2       落位矩形 x 46.900..48.300 y 8.100..9.500 压住 SoM 实体 (J_SOM_P1..P4) 0.840 mm²
+      [CONFLICT] TP_DSI_D3_P      T4       DSI lane 端子落位 x=47.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+   配方 #5 · 1 个臂 · 2 个被钉 ref · 阻塞冲突 2 · 命中规则 T4
+      臂: state/v61_arms.sh
+      [OCCUPIED] R_SEL_CK_N       J1       落位矩形 x 34.700..36.500 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_CK_N       T4       DSI lane 端子落位 x=35.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_CK_P       J1       落位矩形 x 37.100..38.900 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_CK_P       T4       DSI lane 端子落位 x=38.000 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+   配方 #6 · 1 个臂 · 12 个被钉 ref · 阻塞冲突 14 · 命中规则 T4,J2
+      臂: state/v69_arms.sh
+      [OCCUPIED] R_SEL_D0_N       J1       落位矩形 x 34.700..36.500 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=35.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D0_P       J1       落位矩形 x 46.700..48.500 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D0_P       T4       DSI lane 端子落位 x=47.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D1_N       J1       落位矩形 x 37.100..38.900 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=38.000 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D1_P       J1       落位矩形 x 41.900..43.700 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D1_P       T4       DSI lane 端子落位 x=42.800 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D2_N       J1       落位矩形 x 39.500..41.300 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=40.400 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] R_SEL_D3_N       J1       落位矩形 x 44.300..46.100 y 5.100..6.100 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.180 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=45.200 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D0_N      J1       落位矩形 x 34.900..36.300 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D0_N      J2       落位矩形 x 34.900..36.300 y 8.100..9.500 压住 SoM 实体 (J_SOM_P1..P4) 1.960 mm²
+      [CONFLICT] TP_DSI_D0_N      T4       DSI lane 端子落位 x=35.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D0_P      J1       落位矩形 x 46.900..48.300 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D0_P      J2       落位矩形 x 46.900..48.300 y 8.100..9.500 压住 SoM 实体 (J_SOM_P1..P4) 0.840 mm²
+      [CONFLICT] TP_DSI_D0_P      T4       DSI lane 端子落位 x=47.600 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D1_N      J1       落位矩形 x 37.300..38.700 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D1_N      T4       DSI lane 端子落位 x=38.000 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D1_P      J1       落位矩形 x 42.100..43.500 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D1_P      T4       DSI lane 端子落位 x=42.800 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D2_N      J1       落位矩形 x 39.700..41.100 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D2_N      T4       DSI lane 端子落位 x=40.400 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] TP_DSI_D3_N      J1       落位矩形 x 44.500..45.900 y 8.100..9.500 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.960 mm² (名义区, 只记录不阻塞)
+      [CONFLICT] TP_DSI_D3_N      T4       DSI lane 端子落位 x=45.200 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+   配方 #7 · 1 个臂 · 22 个被钉 ref · 阻塞冲突 10 · 命中规则 T4
+      臂: state/v76m1_arms.sh
+      [OCCUPIED] C_AC_CSI_D0_D0_N J1       落位矩形 x 61.477..63.277 y 54.486..55.486 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 1.800 mm² (名义区, 只记录不阻塞)
+      [OCCUPIED] C_KEY_CAM        J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] D_ESD_LIGHT      J4       落位矩形与板底带 (y 56.00..80.00) 重叠 4.320 mm² (登记, 不阻塞)
+      [OCCUPIED] R_JTAG_TDI       J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] R_LED_B          J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] R_PG_PULL        J1       落位矩形 x 75.020..76.820 y 45.501..46.501 与 SoM 承载区 (x 8.00..76.00 y 6.00..56.00) 重叠 0.980 mm² (名义区, 只记录不阻塞)
+      [OCCUPIED] R_PG_PULL        J5       落位矩形与右侧走廊 (x 76.00..120.00) 重叠 0.820 mm² (登记, 不阻塞)
+      [OCCUPIED] R_PU_I2CB_SCL    J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [OCCUPIED] R_PU_I2CB_SDA    J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.800 mm² (登记, 不阻塞)
+      [CONFLICT] R_SEL_CK_N       T4       DSI lane 端子落位 x=23.150 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_CK_P       T4       DSI lane 端子落位 x=20.700 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_N       T4       DSI lane 端子落位 x=38.350 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D0_P       T4       DSI lane 端子落位 x=35.900 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_N       T4       DSI lane 端子落位 x=30.750 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D1_P       T4       DSI lane 端子落位 x=28.300 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_N       T4       DSI lane 端子落位 x=15.550 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D2_P       T4       DSI lane 端子落位 x=13.100 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_N       T4       DSI lane 端子落位 x=7.950 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [CONFLICT] R_SEL_D3_P       T4       DSI lane 端子落位 x=5.500 < 长腿铜下限 73.45 ⇒ 长腿要进 SoM 承载区 ⇒ 板 md5 要变第二次
+      [OCCUPIED] SW_KEY_CAM       J4       落位矩形与板底带 (y 56.00..80.00) 重叠 9.000 mm² (登记, 不阻塞)
+      [OCCUPIED] TP_FSIN          J5       落位矩形与右侧走廊 (x 76.00..120.00) 重叠 1.960 mm² (登记, 不阻塞)
+      [OCCUPIED] TP_I2CA_SCL      J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.960 mm² (登记, 不阻塞)
+      [OCCUPIED] TP_I2CB_SDA      J4       落位矩形与板底带 (y 56.00..80.00) 重叠 1.960 mm² (登记, 不阻塞)
+
+── 判据校准自证 · 把同一判据跑在官方板自己的 lane 端子上 ──
+   官方板 DSI lane 端子 = 20 个 · x 最小 = 75.7 · 阻塞冲突 = 0
+   ⇒ 判据不过紧 (官方板自己不被判红)
+
+── T6b · 零写板 / 零落板 (前后指纹逐字比较) ──
+   OK  board                              md5 611b869e13518c3c023fb178f91a0075 → 611b869e13518c3c023fb178f91a0075 · size 4940213 → 4940213 · mtime_ns 1793920037362193413 → 1793920037362193413
+   OK  HW/netlist_v1.csv                  md5 6aee500e60ba0732f83a9cf557ba90ab → 6aee500e60ba0732f83a9cf557ba90ab · size 143198 → 143198 · mtime_ns 1794932468701116490 → 1794932468701116490
+   OK  HW/netlist_v1_pins.csv             md5 9174309df1ec9411ac8e8d9e80ee386a → 9174309df1ec9411ac8e8d9e80ee386a · size 146055 → 146055 · mtime_ns 1795432755443437584 → 1795432755443437584
+   OK  HW/BOM_v1.csv                      md5 5b9993992405904a60ac96a020b375d8 → 5b9993992405904a60ac96a020b375d8 · size 44881 → 44881 · mtime_ns 1794932468953119601 → 1794932468953119601
+
+════ 判定 ════
+  T6a 零挂链 (AST 扫自己的 import)                      PASS  (import=['ast', 'hashlib', 'json', 'math', 'os', 're', 'sys'] · 白名单外=无)
+  T5a 真相页机器块可读                                   PASS  (OK)
+  T1 SOM 承载区真值一致                                 PASS  (生成器现读=(8.0, 6.0, 68.0, 50.0) @L97 · 机器块登记=(8.0, 6.0, 68.0, 50.0))
+  T1b LAYOUT_FIX_SPEC 字面量交叉核对                    PASS  (HW/PCB/LAYOUT_FIX_SPEC.md 字面量在 spec 中 命中)
+  T4 预备 长腿 x 下限现读 == 机器块登记                       PASS  (现读=73.45 · 登记=73.45)
+  T2 候选臂配方可解析                                    PASS  (扫到 70 个臂脚本 · 解析成功 66 · 配方 7 · UNRESOLVED 0 · NO_PINS 4)
+  T3 几何冲突判定 (三条带)                                FAIL  (J2(压 SoM 实体)=4 · J3(堵 DSI 扇出窗口)=2 · T5(输入问题)=0)
+  T4 DSI 长腿 x 红线 (73.45)                         FAIL  (违反 T4 的被钉端子数 = 76)
+  判据校准 · 官方板自测 (同一判据 0 阻塞)                       PASS  (官方板 20 个 lane 端子 · 阻塞冲突 0)
+  T6b 零写板 + 零落表 (前后指纹逐字相同)                       PASS  (板 + 网表/脚表/BOM 共 4 个文件指纹前后一致)
+  ⇒ 裸跑 rc = 1
+  ⇒ 红的是现状 (★盘上 7 个配方全部有阻塞冲突·官方板自测 0 阻塞⇒判据没过紧★), 不是判据坏了
+gate_bare rc=1
