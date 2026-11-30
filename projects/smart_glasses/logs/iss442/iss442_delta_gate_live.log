@@ -1,0 +1,35 @@
+============================================================================================
+ISS-442 · 跨域差集闸 (板侧动作清单 ⇄ 结构侧判据) — mech-lead 2026-11-30
+============================================================================================
+  板侧动作清单页 : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/HW/PCB/BOARD_ONEPASS_PREFLIGHT.md
+  上游真源(生成器): /home/yuewuya/.openclaw/workspace/projects/smart_glasses/state/_iss277_build_preflight.py
+  结构侧登记册    : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json
+
+[FAIL] T1 ★板侧动作 `B35_LIGHT_5V_SOURCE` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B36_LED_G_ESCAPE` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B37_TP_CSI_RELOC` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B38_SOM_PIN1_SILK` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B39_LOADSW_UQFN4_LAND` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B40_FP_5REF_SWAP` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+[FAIL] T1 ★板侧动作 `B41_FP_TPS7A20_FAMILY` 结构侧【尚未裁定】(登记 status=pending) ⇒ 跨域差集命中 ⇒ 判红★
+  · T5 零挂链自证: grep 'check_onepass_boardside_mech_delta' state/gate_check.py = 0 ✔
+
+  板侧动作条数 = 42 · 结构侧 claimed 18 / exempt 17 / pending 7
+
+  ★★跨域差集 (结构侧一条判据都没覆盖的板侧动作) = 7 条★★
+    · B35_LIGHT_5V_SOURCE      source_iss=ISS-427  title=LIGHT_5V 相机 VCC5V 板面无源: 整网只有 3 个焊盘 + 1 段铜 ⇒ 补一颗真 5V 源器件 + 走线重画 + D_ESD
+        登记理由: ★补一颗真 5V 源器件 (封装数 +1) + D_ESD_LIGHT 选型 (板面 Value 现为『ESD 阵列 [待选型]』) ⇒ ① 铜箔外框变 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页三个机器块过期; ② ★D_ESD_LIGHT 不在 S10 90 件集合 ⇒ 结构侧从未算过它★; ③ D_ESD_LIGHT 在结构侧 LED 行坐标表里 (BOARD_PORT_O
+    · B36_LED_G_ESCAPE         source_iss=ISS-427  title=LED_G 逃逸策略: J_SOM_P4 0.40mm 针距把 LED_G 掐到 0.2000mm 边缘净距 (零裕量) ⇒ 换层 / 换过
+        登记理由: ★LED_G 逃逸三选一 ⇒ 可能改 J_SOM_P4 的层分配/过孔 + R_LED_G/D_LED_G/R_LED_B/D_LED_B 的落位 + LED_G_D 93.492727mm 段长重算 ⇒ ① 结构侧 LED 落位规格 (led_space) 的数变; ② `MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md` 的 93.492727mm 与 R_L
+    · B37_TP_CSI_RELOC         source_iss=ISS-430  title=TP_CSI_* 四只测试点落位挪出 SOM_AREA 承载区 (框外, 净空 ≥ CRIT 0.60mm) + 3 个已布铜网重布 (CS
+        登记理由: ★4 只 TP_CSI_* 挪出 SOM_AREA (框外净空 ≥ CRIT 0.60) ⇒ ① C2 页 §6.1 的『真源框下沿 vs 焊盘带 1.25mm 重叠』冲突消失 (沙盒实测 overlap 1.25 → -0.60 ⇒ C2 闸 T8 判红); ② C3 页的第一断点 (承载区下沿 ↔ TP_CSI_D0_N 净空 0.36 < CRIT 0.60 ⇒ 可用下移量 0.00) 整个
+    · B38_SOM_PIN1_SILK        source_iss=ISS-354  title=4 个 SoM 座 (J_SOM_P1..P4) 加 pin-1 极性丝印/缺口标注 (F.SilkS) —— 母座无防呆, 装反 = 10
+        登记理由: ★4 个 SoM 座加 pin-1 极性丝印 (母座无防呆, 装反 = 101 处硬短) ⇒ 结构侧 C-SEAT-5 / C-SEAT-6 认领句里【没有 pin-1 极性】⇒ 认领句要补 (已签收页 ⇒ 改法归 main); 且『丝印到位后的人工核验步骤』结构侧没有任何件承载 ⇒ 未裁
+    · B39_LOADSW_UQFN4_LAND    source_iss=ISS-354  title=两只【必装】负载开关 U_EN_SW / U_PWR_SW 的 land 还是通用模板 (4 pad 0.6x0.9mm 双排 1.27mm
+        登记理由: ★U_EN_SW / U_PWR_SW land 4.10×5.10 → 0.85×0.75 (UQFN-4 RAA) ⇒ 铜箔外框从 3.40×4.90 缩到 0.85×0.75 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★两只 ref 不在 S10 90 件集合 ⇒ 结构侧从未算过它们★; 结构侧对这两个位号 0 命中 ⇒ 无专属
+    · B40_FP_5REF_SWAP         source_iss=ISS-354  title=5 个 ref 换最终 OPN 的真封装: Q1/Q2 → VSON-8 3.3x3.3 · U_BATPROT → WSON-6 1.5x
+        登记理由: ★5 个 ref 换真封装 (Q1/Q2 → VSON-8 3.3×3.3 · U_BATPROT → WSON-6 1.5×1.5 · U_LDO_S28 → X2SON 1.0×1.0 · U_SUPV → SOT-23-6) ⇒ 铜箔外框变 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★5 只都不在 S10 90 件集合 ⇒ 结构
+    · B41_FP_TPS7A20_FAMILY    source_iss=ISS-354  title=同族 6 只 TPS7A20 LDO (U_LDO_IO18/U_LDO_L18/U_LDO_S12/U_LDO_IO33/U_LDO_S1
+        登记理由: ★同族 6 只 TPS7A20 LDO 换 X2SON/DQN 1.0×1.0 ⇒ 铜箔外框从 4.34×4.90 缩到 1.00×1.00 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★6 只都不在 S10 90 件集合 ⇒ 结构侧从未算过★; ★结构侧 cross_review_check.py:555 已按 U_LDO* 前缀读这
+
+  ★★红的是【现状】, 不是闸坏了 ★★ — 结构侧把 pending 条裁成 claimed/exempt ⇒ 本闸自己转绿★★

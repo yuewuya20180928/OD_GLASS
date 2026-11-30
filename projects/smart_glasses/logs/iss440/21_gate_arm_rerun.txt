@@ -1,0 +1,51 @@
+═══ S8 基线感知闸 (★ISS-440·hw-lead·零写板★) ═══
+  候选板: tmp/iss420/chain/final_chain.kicad_pcb
+  参照板: HW/PCB/demo_mainboard.kicad_pcb (★只读·不改★)
+  ★分级口径: ★逐字沿用 ISS-339 的已裁口径 (23 必需 = 15 差分腿 + 8 单端脚 / 1 可悬空 FSIN_OUT / 0 待定)★
+  ★**本闸不判「计数变好」, 只判【逐网集合差】+【分级相对参照板的差集】**★
+  候选板统计: 段数 4947 · 过孔 659 · 焊盘网 135 · 有铜网 102
+  候选板 DRC: unc 29 项 / 28 网名 · DRC 违规 15 (json drc_final_chain.kicad_pcb_a45d9766.json)
+  参照板统计: 段数 18092 · 过孔 433 · 焊盘网 136 · 有铜网 90
+  参照板 DRC: unc 45 项 / 43 网名 · DRC 违规 0 (json drc_demo_mainboard.kicad_pcb_c09f25e3.json)
+
+── T1 · 逐网集合差 (★一律集合差·不许用计数差★) ──
+  ★退铜名单 (参照有铜⇒候选零铜): 1 条 · CSI_MCLK_SRC
+  ★新坏名单 (参照不 unc⇒候选 unc): 7 条 · BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D
+  ★救回名单 (参照零铜⇒候选有铜): 13 条 · CSI_D0_D0_N, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, FSIN_OUT, JTAG_TDI, LED_G_D, SPI_SCLK_BOOT, USB_CC2
+  ★修好名单 (参照 unc⇒候选不 unc): 22 条 · BAT_DET, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_CK_P, DSI_D0_D0_P, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P, DSI_D0_D1_P_SRC, DSI_D0_D2_N, DSI_D0_D2_N_SRC, FSIN_OUT, I2C_A_SDA, I2C_B_SDA, ID_DETECT_0, JTAG_TDI, LED_G_D, LIGHT_3V3, LIGHT_5V, SPI_SCLK_BOOT, USB_CC2
+  ★**计数参考 (★只报不算·★「靶更小」≠「板子更好」★)**: 参照 unc 45 项 / 43 网名 ⇒ 候选 unc 29 项 / 28 网名
+
+── T2 · 分级口径的【基线感知】自检 (★相对参照板·★替代绝对读数常量★) ──
+  ★目标名单 (pad≥2 零铜口径): 参照 24 条 / 候选 12 条
+  ★★候选板【多出】参照板上没有的零铜网: 1 条 · CSI_MCLK_SRC
+  ★候选板【少掉】参照板有的零铜网: 13 条 · CSI_D0_D0_N, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, FSIN_OUT, JTAG_TDI, LED_G_D, SPI_SCLK_BOOT, USB_CC2
+  [必需]       参照 23 条 / 候选 11 条 | 【候选独有·倒退侧】0 (空) | 【参照独有·改善侧】12 (CSI_D0_D0_N, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, JTAG_TDI, LED_G_D, SPI_SCLK_BOOT, USB_CC2)
+  [可悬空]      参照  1 条 / 候选  0 条 | 【候选独有·倒退侧】0 (空) | 【参照独有·改善侧】1 (FSIN_OUT)
+  [待定]       参照  0 条 / 候选  1 条 | 【候选独有·倒退侧】1 (CSI_MCLK_SRC) | 【参照独有·改善侧】0 (空)
+  ★**判据: 【候选独有】侧必须全空 (倒退) ⇒ 「换板仍成立」的不变量 = 相对参照板逐条相等, 不是绝对读数**★
+  ★★【参照独有】侧 = 候选板把那些网布通了 ⇒ 改善侧 ⇒ 只报不算 (★「靶更小」≠「板子更好」★)
+
+── T4 · 零写板 / 零落表 自证 ──
+  ★候选板三证 前: md5 65adcc134d9d35d5450c0bd25929303b · size 3652065 · mtime_ns 1795966894390457876
+  ★候选板三证 后: md5 65adcc134d9d35d5450c0bd25929303b · size 3652065 · mtime_ns 1795966894390457876
+  ⇒ 板三证逐字未变: ✔ 是
+  ★参照板三证 前: md5 611b869e13518c3c023fb178f91a0075 · size 4940213 · mtime_ns 1793920037362193413
+  ★参照板三证 后: md5 611b869e13518c3c023fb178f91a0075 · size 4940213 · mtime_ns 1793920037362193413
+  ★真源表 BOM_v1.csv             md5 5b9993992405904a60ac96a020b375d8 ⇒ 未变 ✔
+  ★真源表 netlist_v1.csv         md5 6aee500e60ba0732f83a9cf557ba90ab ⇒ 未变 ✔
+  ★真源表 netlist_v1_pins.csv    md5 9174309df1ec9411ac8e8d9e80ee386a ⇒ 未变 ✔
+
+── T5 · 零挂链 自证 ──
+  ★`state/gate_check.py` 里 grep 本闸名 = 0 ⇒ ✔ 零挂链 (★挂不挂归 main★)
+
+── 判决 ──
+  判定: RED
+     · ★**退铜名单 1 条 (参照板有铜⇒候选板零铜): CSI_MCLK_SRC**
+     · ★**新坏名单 7 条 (参照板不 unc⇒候选板 unc): BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D**
+     · ★**候选板多出参照板上没有的零铜网 1 条: CSI_MCLK_SRC**
+     · ★分级差集 [[必需]] 【参照独有】12 条 (★候选板把它布通了 ⇒ 改善侧·只报不算★): CSI_D0_D0_N, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, JTAG_TDI, LED_G_D, SPI_SCLK_BOOT, USB_CC2
+     · ★分级差集 [[可悬空]] 【参照独有】1 条 (★候选板把它布通了 ⇒ 改善侧·只报不算★): FSIN_OUT
+     · ★**分级差集 [[待定]] 【候选独有】1 条 (★倒退侧·一票否决★): CSI_MCLK_SRC**
+  ★**铁律**: 「靶更小」≠「板子更好」 (★unc 45→29 的净差里藏着 7 条倒退★)
+  ★**判据顺序**: 先【可比性】(`HW/check_board_comparable_gate.py`) → 再【本闸逐网集合差】→ 最后才看计数
+  ★本闸只出尺子 + 判决, 不许改板 / 不许落表 / 不许改既有闸判据 / 不许代拍

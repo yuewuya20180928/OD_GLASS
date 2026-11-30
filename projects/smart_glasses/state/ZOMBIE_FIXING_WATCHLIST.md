@@ -206,3 +206,116 @@
 | 时间 | 谁 | 动作 |
 |---|---|---|
 | ★**2026-11-30 07:5x** ★ | ★**cron 775d9893 (ARS45 继续执行后继计划)** ★ | ★**实测 04:05:32 gateway reload 批量掐死事件 ⇒ 签收 ISS-428 (交付物齐但台账停在 fixing) ⇒ 续派 ISS-431 + ISS-432 (僵尸回收·status 保持 fixing) ⇒ 新增纪律①③与 childSessionKey≠盘上文件名这条实测 (★判定「活没活」必须按 agent 目录 + mtime 找 transcript★)** ★ |
+
+
+---
+
+## ★★条目 2: ISS-441 (sw-lead · 「板那一趟」真相页证据行锚漂移面清账 + 通用漂移闸) —— ★★被掐死 (★不是空壳★)· 2026-11-30 16:4x 回收★
+
+| 项 | 值 |
+|---|---|
+| 台账 status | **fixing** (★兄弟 job `fb67af40` 2026-11-30 16:1x 派出·本 job 16:5x 续派 cont1★) |
+| 死因 | ★**会话 `c3c0d2a1-7992-4f8a-a30f-2b71f27720a5` 于 16:22:42 被掐** ★★(`sessions_list`: `status=timeout` + `abortedLastRun=true`; ★**transcript 在盘 846,763 B** (★`~/.openclaw/agents/main/sessions/c3c0d2a1-….jsonl`·★注意这批是 `agents/main/` 目录下的·不是 `agents/sw-lead/`★) · 末行 ts `2026-11-30T08:22:42Z` ⇒ 此后 25 分钟零产物增长)★ ⇒ ★**「被掐」不是「空壳」: 它跑了 6 分半钟并落了 2/6 件★** |
+| 证据① 交卷页 | ★**无** (`HANDOFF/2026-11-30_sw-lead_ISS441_*.md` 不存在)★ |
+| 证据② 该落的页/闸 | ★**真相页 `SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md` 不存在** ★ |
+| 证据③ 分片 | ★**`grep -c -i iss441 state/fragments/sw.yaml` = 0** ★ |
+| ★**证据④ 已落的两件 (★本条的关键: 证明不是空壳★)** ★ | ★**② 扫描器 `SW/tools/scan_evidence_anchor_drift.py` (33,401 B · 16:19) · ③ 通用闸 `SW/tools/check_truth_page_anchor_drift.py` (26,354 B · 16:18) ⇒ ★**main 本机实跑复核: 扫描器 rc=0 · 闸 `--selftest` rc=0 末行 `ALL TESTS PASS` (反向 a~f 六条全过·含 fail-closed 空扫描面) · 闸裸跑 rc=1 (★红的是现状, 不是闸坏了★) ⇒ 两件都健康** ★ |
+| ★**已在盘的 brief (可直接复用, 不用重写)** ★ | ★**`state/dispatch_briefs/ISS-441_sw_evidence_anchor_drift.md`** (★20,011 B · ★**本 job 逐字零改写★) · ★**命令存在性守卫 `python3 state/check_brief_commands.py --brief-file …` ⇒ rc=0** ★ |
+| ★**本单的边界** ★ | ★**纯查证 + 纯分析 + 新建真相页 + 新建机器闸 · 零写板 · 零落表 · 零改既有闸判据 · 零改既有页正文 · 零挂链 · 零外发 · 零代拍 · 零自签** ★ |
+
+### ★★续派 (cont1) 的三个前置条件 (★全过才派·★别抢发★) ★★
+
+1. ★**(a) 该 agent 名下没有活的【写会话】** ⇒ ★**实读: `~/.openclaw/agents/sw-lead/sessions/` 全量最新 mtime = 14:43:12 (★那是 ISS-438 cont1·早死★) ⇒ 上一趟那一条在 `agents/main/sessions/` 末行 16:22:42 后零增长 ⇒ ★**「三与」判据②③ 双不通过 ⇒ 确认已死 ⇒ 槽位空出** ★
+2. ★**(b) 复用同一份 brief + 开头补「上一趟怎么了」说明** ⇒ ★**brief 逐字零改写 + 开头补三句: ① 上一趟 16:22:42 被掐 (★死因形态: 被掐·不是从未起来★) ② 【已落 2/6 件 = 扫描器 + 通用闸】/【零落 4 件 = 真相页 + 分片 + 交卷页 + 留证】逐件点名 (★附 main 实跑复核读数★) ③ 【不许从零做那两件工具脚本】★** ★
+3. ★**(c) status 【保持 fixing, 不落 open】** ⇒ ★**⇒ advance.py 的 in_flight 继续挡住任何 job 再派 sw-lead ⇒ 零撞车窗口★** · ★**派完在 `state/dispatch_log.yaml` 追加一条 (`redispatch_zombie=true` + 死因)★** ★
+
+### ★★本条新增的两条纪律 ★★
+
+★**① 「被掐」与「空壳」两种死法, 续派写法不同** ⇒ ★**空壳 = 零产物 ⇒ 从零做; 被掐 = 部分交付 ⇒ 【逐件点名已落哪几件】+【明令不许重做那几件】⇒ 否则 agent 会重写一遍健康脚本 (白干) 甚至盘上出现两个版本★★ ★
+★★**② 「题面口径 vs 实测口径」的差值必须写进 preamble** ⇒ ★**本单题面「39 条」= 下界口径, 实测扫描器「59 条」= 全量口径 ⇒ 若不写清, agent 可能去凑 39 ⇒ 把 20 条真漂移扔掉 ⇒ ★**与 MEMORY「『Δ 数字变小』也可能是坏事」同型坑★ ★**
+
+### ★★★更新记录 (★本条)★★★ ★★★
+
+| 时间 | 谁 | 动作 |
+|---|---|---|
+| ★**2026-11-30 16:5x** ★ | ★**cron 775d9893 (ARS45 继续执行后继计划)** ★ | ★**实测 ISS-441 上一趟 16:22:42 被掐 (★「被掐」非「空壳」·已落 2/6 件·两件工具脚本 main 亲跑复核健康★) ⇒ 续派 cont1 (★status 保持 fixing·brief 逐字零改写·命令存在性守卫 rc=0·三前置全过★) ⇒ 新增纪律①② + 写入 L-55/L-56/L-57** ★ |
+
+---
+
+## ★★条目 2 续记 · ISS-441 cont2 已在飞 (★2026-11-30 17:2x · cron fb67af40 派出★)
+
+★**兄弟 job 775d9893 · 下一轮请先读这一段, 不要重复派★** ★
+
+| 项 | 值 |
+|---|---|
+| 本单已派趟数 | ★**3 趟**: ①`486c01e6` (16:16 spawn · 16:22:42 被掐 · 已落 2/6) → ②`4e281e4f` (16:49:17 spawn · 17:05:03 被掐 · 仍 2/6) → ③**`fc688f1a` (17:21 spawn · cont2 · 在飞)** ★ |
+| 台账 status | **fixing** (★连续 3 趟都保持 fixing ⇒ `advance.py` in_flight 一直挡住任何 job 再派 sw-lead ⇒ 零撞车窗口★) ★ |
+| cont2 派活凭据 | ★**`state/dispatch_log.yaml` 第 70 条 (★`task_name=queue_iss441_cont2` · `run_id=fc688f1a-56c1-4e30-8bc7-253a30cede90` · `redispatch_zombie=true`★) ★ |
+| ★**盘上 transcript** ★ | ★**`~/.openclaw/agents/sw-lead/sessions/717d3e2a-b119-4b09-b8aa-6ee84bc1579e.jsonl`** (★childSessionKey = `agent:sw-lead:subagent:ad84b964-…` ⇒ ★**两者 id 不一致 = watchlist 纪律②的又一次实证★**) ★ |
+| 派后存活自证 (17:2x 实读) | ★**135,780 B (17:22) → 171,332 B (17:23) · 末行 ts `2026-11-30T09:23:04Z` ⇒ 与采样差 8 秒 ⇒ 判据②③ 双过 ⇒ 真在飞★** ★ |
+| 已见产物 (17:21) | ★**`logs/iss441/{gate_selftest_cont2.out, gate_bare_cont2.out, scan_evidence_anchor_drift_cont2.out, scan_records_cont2.json, gate_records_cont2.json}` 5 件已落 ⇒ 判据③ 过** ★ |
+| ★**仍缺 4/6 件 (★这才是 cont2 的活★)** ★ | ★**①真相页 `SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md` · ④分片 (`grep -ci iss441 state/fragments/sw.yaml` = 0) · ⑤交卷页 `HANDOFF/2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md` · ⑥留证补全** ★ |
+| ★**不许重做的两件 (★main 17:1x 本机实跑复核过·健康★)** ★ | ★**②扫描器 `SW/tools/scan_evidence_anchor_drift.py` (rc=0) · ③通用闸 `SW/tools/check_truth_page_anchor_drift.py` (`--selftest` rc=0 末行 `ALL TESTS PASS` · 裸跑 rc=1 红的是现状)** ★ |
+| ★**三套口径差 (★已在 cont2 任务书里写明·防 agent 去凑数★)** ★ | ★**闸裸跑 T1 逐字: 「锚 373 条 · 漂 59 条」·「派活书口径 (行级): 锚 292 · 漂 39」·「完整口径 (含嵌套): 漂 20」· T2: 「A=1 / B=55 / C=3 ⇒ 真·指错位置(可重指)= 1 条 ⇒ 其余 58 条是判据不适用/分片锚」** ★ |
+| ★**下一轮该做的 (★不是续派, 是签收★)** ★ | ★**① 等 cont2 交卷 ⇒ 【先查盘上 4 件在不在】(★交卷页 mtime / 真相页在不在 / `grep -ci iss441 state/fragments/sw.yaml` ≥5 / 留证 5+ 件★) ⇒ 在 ⇒ 交 main 签收 (★签收是 main 的地界·本 job 不代签★) · 不在 ⇒ ★**连查两次 (★间隔 ≥10 分钟★) 确认不是"还在跑"再判僵尸** ★ |
+| ★**死因形态 (★两次都是【被掐】·不是【空壳】★)** ★ | ★**两趟都在 12~16 分钟处被掐 ⇒ 像是有个共因在 ~15 分钟附近杀子会话 ⇒ ★**下一趟若还派, ★【先落盘后汇报】+ 【每件交付物写完立刻落盘】★ 是唯一有效的防掐死手段 (★cont2 任务书已写死这条★) ★ |
+
+### ★★★更新记录 (★本条续记)★★★ ★★★
+
+| 时间 | 谁 | 动作 |
+|---|---|---|
+| ★**2026-11-30 17:2x** ★ | ★**cron fb67af40 (ARS45 队列自动派活)** ★ | ★**实测 cont1 也在 17:05:03 被掐 (★第二趟连续被掐·仍 2/6·零交卷页·零分片·零真相页★) ⇒ 本单连续两趟僵尸 ⇒ 回收 cont2 (★status 保持 fixing·brief 逐字零改写 20,011 B·命令存在性守卫 rc=0·三前置全过·派后存活自证三与全过★) ⇒ dispatch_log 69→70 条 (★其余 69 条逐条 md5 逐字不变 + advance.py --json 复跑 rc=1 仍读得动★) ⇒ ★**零外发·不调用 message 工具**★ ★ |
+
+---
+
+## ★★条目 6 · ISS-440 (hw-lead · 「板那一趟」S8 目标名单基线感知改造) —— ★★被掐死 (★不是空壳★)· 2026-11-30 17:3x 回收 cont1★★
+
+| 项 | 值 |
+|---|---|
+| 台账 status | **fixing** (★兄弟 job `fb67af40` 2026-11-30 16:1x 派出·本 job 17:3x 续派 cont1★) |
+| 死因 | ★**会话 `1a7ac0ed-7b57-4205-8bd7-568b7eafa003` 于 17:10:11 被掐** ★★(`sessions_list`: `status=timeout` + `abortedLastRun=true`; ★**transcript 在盘 1,524,116 B** (★`~/.openclaw/agents/main/sessions/`·★这批是 `agents/main/` 目录下的·不是 `agents/hw-lead/`★) · 末行 ts `2026-11-30T09:10:09Z` · 末条消息逐字「Now let me run the full acceptance suite and paste the real outputs into the handoff page.」⇒ ⇒ **它跑了 61 分钟, 差的只是最后那一刀**) ★ |
+| 证据① 交卷页 | ★**在盘但未完成**: `HANDOFF/2026-11-30_hw-lead_ISS440_S8基线感知目标名单.md` (46,275 B · 489 行 · 17:05) · ★**B0~B6 + B7 机器读数总表齐全** ★ · ★**唯独 §B2-4 与 §B8 两处只剩一句「见本节下方代码块 (★收工时实跑·逐字粘贴★)」而【没有代码块】★** |
+| 证据② 该落的页/闸 | ★**真相页 `HW/BOARD_ONEPASS_S8_BASELINE_AWARE_TARGET_LIST.md` (56,561 B · 16:58) ★+★ 新闸 `HW/check_s8_baseline_aware_gate.py` (35,174 B · 16:53) ★ ⇒ 两件都在盘 ★ |
+| 证据③ 分片 | ★**`grep -c -i iss440 state/fragments/hw.yaml` = 13** (★17:00★) ⇒ ★**分片已登记 ⇒ 续派时【不许再动它】(重登记会撞 key)★** ★ |
+| ★**main 本机实跑复核 (★没信 agent 自报★)** ★ | ★**新闸 `--selftest` rc=0 · 末行逐字 `ALL TESTS PASS` (R1~R7 七用例全过) ⇒ 闸健康** ★ · ★**板三证 `611b869e…` / 4940213 / `2026-11-06 07:07:17.362193413` 逐字未动** ★ |
+| ★**已在盘的 brief (可直接复用, 不用重写)** ★ | ★**`state/dispatch_briefs/ISS-440_hw_s8_baseline_aware_target_list.md` (15,997 B · ★**本 job 逐字零改写★)** · ★命令存在性守卫 `python3 state/check_brief_commands.py --brief-file …` ⇒ **rc=0**★ ★ |
+| ★**本单的边界** ★ | ★**纯查证收尾 · 零写板 · 零落表 · 零改既有闸判据 · 零改既有页正文 · 零挂链 · 零外发 · 零代拍 · 零自签 · ★本趟【不新建任何文件】(五件交付物全部已在盘)★** ★ |
+
+### ★★续派 (cont1) 的三个前置条件 (★全过才派·★别抢发·★17:3x 实测逐条自证★)★★
+
+1. ★**(a) hw-lead 名下没有活的【写会话】** ⇒ ★**实读: `~/.openclaw/agents/hw-lead/sessions/` 全量最新 mtime = 11:59 (★那是 ISS-437·早死★) ⇒ 上一趟那一条在 `agents/main/sessions/` 末行 17:10:09 后零增长 ⇒ ★**「三与」判据②③ 双不通过 ⇒ 确认已死 ⇒ 槽位空出** ★
+2. ★**(b) 复用同一份 brief + 开头补「上一趟怎么了」说明** ⇒ ★**brief 逐字零改写 + 开头补四段: ① 上一趟 17:10:11 被掐 (★死因形态: 被掐·不是从未起来★) ② 【已落 5/6 件】/【缺的那一块 = §B2-4 + §B8 两个空代码块】逐件点名 (★附 main 实跑复核读数★) ③ 【不许重做那 5 件】+【不许再动分片 (13 条已登记)】+【不许改任何既有正文】④ 先落盘后汇报 (每补一处立刻写盘)★ ★**
+3. ★**(c) status 【保持 fixing, 不落 open】** ⇒ ★**⇒ advance.py 的 in_flight 继续挡住任何 job 再派 hw-lead ⇒ 零撞车窗口★** · ★**派完在 `state/dispatch_log.yaml` 追加一条 (★69 ⇒ **71** 条·★append 后立刻 `yaml.safe_load` 自证·71 条全过·★L-58★)★ ★
+
+### ★★派后存活自证 (★本 job 17:3x 实读★)★★
+
+★**盘上 transcript = `~/.openclaw/agents/hw-lead/sessions/566f8626-4f3c-4923-977b-74d339aed18f.jsonl` (★85,333 B · 末行 ts `2026-11-30T09:25:34Z`·与采样当刻差 0 秒★)** ★
+★★**childSessionKey = `agent:hw-lead:subagent:a5dad7b8-9b15-4080-a2eb-898a0f863f1b` ⇒ 盘上文件名是 `566f8626-…` ⇒ ★★**再次实测「childSessionKey 的 id ≠ 盘上 transcript 的文件名」⇒ 查 transcript 必须按【agent 目录 + mtime】找★★ ★
+★**⇒ 三与判据全过 ⇒ 真在飞 ⇒ 本 job 不再给 hw-lead 派第二条** ★
+
+### ★★本条新增的一条纪律 ★★
+
+★★**★「交卷页在盘」不等于「交卷页完整」⇒ 续派前必须【逐块点名 B0~B8】, 找出到底缺哪一块 ⇒ 只补那一块★** ★
+★★ (★ISS-440 的交卷页 489 行, 看起来完整, 但 §B2-4 与 §B8 是两个只剩「见下方代码块」的空壳 ⇒ 若只按「文件在不在」判, 就会把这单当成已交卷 ⇒ 台账永远停在 fixing⇒ 槽位永远占着)★ ★
+★★ ⇒ ★**判「交卷完没完」的读法 = 【按块点名】, 不是【按文件存在性】★ ★
+
+### ★★更新记录 (★本条)★★
+
+| 时间 | 谁 | 动作 |
+|---|---|---|
+| ★**2026-11-30 17:3x** ★ | ★**cron 775d9893 (ARS45 继续执行后继计划)** ★ | ★**实测 ISS-440 上一趟 17:10:11 被掐 (★「被掐」非「空壳」·已落 5/6·缺 §B2-4+§B8 两个空代码块·新闸 main 亲跑复核健康·分片 13 条已登记) ⇒ 续派 cont1 (★status 保持 fixing·brief 逐字零改写·命令存在性守卫 rc=0·三前置全过·派后存活自证三与全过★) ⇒ 新增「按块点名交卷页」这条纪律** ★ |
+
+---
+
+## ★★条目 3 · 2026-11-30 18:0x · cron fb67af40 (ARS45 队列自动派活) ★★
+
+★**本轮先签收 2 条 (释放 2 个槽位) 再新开 2 条并派出 ⇒ 三个总工现在各占一个写会话, 零撞车** ★
+
+| 单 | owner | 状态 | 会话 / runId | 盘上 transcript (★★查 transcript 必须按【agent 目录 + mtime】找, childSessionKey 的 id ≠ 文件名★★) |
+|---|---|---|---|---|
+| ★**ISS-441 cont2** ★ | sw-lead | ★**真在飞** (★17:54:33 仍写, 采样当刻差 5 秒★) | ★`agent:sw-lead:subagent:ad84b964-…` / ★兄弟 job 775d9893 17:2x 派★ | ★`~/.openclaw/agents/sw-lead/sessions/717d3e2a-….jsonl` ★ |
+| ★**ISS-443** ★ | hw-lead | ★**真在飞** (★本 job 18:0x 派★) | ★`agent:hw-lead:subagent:3bf886a1-…` / runId `4d65e4ca` | ★`~/.openclaw/agents/hw-lead/sessions/6e12987d-….jsonl` ★ |
+| ★**ISS-444** ★ | mech-lead | ★**真在飞** (★本 job 18:0x 派★) | ★`agent:mech-lead:subagent:485d196f-…` / runId `8c2882c6` | ★`~/.openclaw/agents/mech-lead/sessions/…` ★ |
+
+★**⇒ 兄弟 job `775d9893` 下一轮若见三个槽位都被占 ⇒ 让路不抢 (★`advance.py` 的 in_flight 判据也会把三个 agent 全挡住★)** ★
+★**★本 job 18:0x 已签收 2 条 (ISS-440 / ISS-442 ⇒ fixing→verified·CAS 三层守卫·其余 435 条逐条 md5 逐字不变) ⇒ 那两个槽位不是「被占」, 是【本 job 主动释放的】★** ★

@@ -1,0 +1,61 @@
+==============================================================================
+ISS-413 · MECH 「板那一趟」4 个 [0数据] 前提格收口 · 机器闸
+真相页: MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md
+==============================================================================
+
+--- T2 fail-closed (真相页 / 依赖图注册表读得到吗) ---
+  [OK ] 两个机器块都读得到并解析成功
+
+--- T1 四格覆盖 (值 or 显式降级登记 · fail-closed) ---
+  PQ13   登记层: current_value=[0数据]      read_status=无真源      | 本单层: 值=有 降级=3 条
+  PQ14   登记层: current_value=[0数据]      read_status=无真源      | 本单层: 值=有 降级=3 条
+  PQ15   登记层: current_value=[0数据]      read_status=无真源      | 本单层: 值=有 降级=3 条
+  PQ16   登记层: current_value=[0数据]      read_status=无真源      | 本单层: 值=有 降级=3 条
+  [RED] T1a PQ13 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)
+  [RED] T1a PQ14 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)
+  [RED] T1a PQ15 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)
+  [RED] T1a PQ16 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)
+  ⇒ T1 红项 4 条
+
+--- T3 证据分级齐全 (五级白名单 + 本地快照路径/取数命令) ---
+  PQ13   evidence=官网     snapshot=tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf     cmd=有
+  PQ14   evidence=官网     snapshot=tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf     cmd=有
+  PQ15   evidence=官网     snapshot=tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf     cmd=有
+  PQ16   evidence=实测     snapshot=HW/PCB/demo_mainboard.kicad_pcb        cmd=有
+  ⇒ T3 红项 0 条
+
+--- T4 降级方案必填 ([0数据] 的格必须有可执行降级) ---
+  PQ13   降级 3 条: 实测样件 / 选官网参数直接满足的替代型号 / 改设计路径绕开它
+  PQ14   降级 3 条: 实测样件 / 选官网参数直接满足的替代型号 / 改设计路径绕开它
+  PQ15   降级 3 条: 实测样件 / 选官网参数直接满足的替代型号 / 改设计路径绕开它
+  PQ16   降级 3 条: 实测样件 / 选官网参数直接满足的替代型号 / 改设计路径绕开它
+  ⇒ T4 红项 0 条
+
+--- T5 影响面已重算 (E01~E05 有闸 + E13/E15 无闸) ---
+  E01   闸=MECH/check_debug_seat_3d_fit.py        数=j_debug_copper_x·j_uart_copper_x·j_debug_cover_margin_y 新落=seat_fit_x_need_j_debug·seat_fit_x_need_j_uart·seat_fit_y_need·probe_reach_per_tier·post_headroom_per_tier
+  E02   闸=MECH/check_debug_seat_rework_spec.py   数=j_debug_required_clear_x·j_uart_required_clear_x 新落=j_debug_required_clear_x_new·j_uart_required_clear_x_new
+  E03   闸=MECH/check_fts_seat_body_geometry.py   数=seat_clearance_x·seat_interference 新落=seat_clearance_x_new·seat_interference_new
+  E04   闸=MECH/check_fts_vs_generic_courtyard_delta.py 数=courtyard_delta_18 新落=courtyard_delta_18_new
+  E05   闸=MECH/check_fts_seat_sample_plan.py     数=seat_3q_sample 新落=seat_3q_sample_expected
+  E13   闸=★无闸★                                   数=seat_z_fit 新落=seat_z_fit_per_tier·cover_cavity_per_tier·h_chain_need_per_tier
+  E15   闸=★无闸★                                   数=seat_clearance_x·seat_3q_sample·courtyard_delta_18 新落=seat_clearance_x_new·seat_3q_sample_expected·courtyard_delta_18_new
+  ⇒ T5 红项 0 条
+
+--- T6 板厚档不代拍 ---
+  decision_taken_here = 'not_decided_here' · thickness_decision = 'not_decided_here' · 代价表 5 档
+  ⇒ T6 红项 0 条
+
+--- T7 零挂链 + 板三证 + 零外发 ---
+  挂链命中 0 (必须 0)
+  板 md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime=2026-11-06 07:07:17.362193413
+  outbox 摘要=7c5f45e922447340349a224cf05a9807 (22 件)
+  ⇒ T7 红项 0 条
+
+------------------------------------------------------------------------------
+红项合计 4 条
+★**这 4 条红的根因 = 依赖图注册表里那 4 格还没闭合 (★`[0数据]` / `无真源`★)
+★ ⇒ 【本单已备好真相页 + 值 + 出处 + 降级方案】, 但 **落表是 main 的地界**
+★ ⇒ 板那一趟开工前须由 main 把四格落进 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md`
+★**本闸不改既有页正文 ⇒ 落表后本闸自动转绿 (★T1a 会变绿★)**
+RESULT: FAIL (4 条红项 · ★红的是现状, 不是闸故障★)
+==============================================================================

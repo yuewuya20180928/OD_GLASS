@@ -1,0 +1,43 @@
+★§2 逐条表行数 = 42
+
+════ 7 条新坏网 · 42 条清单覆盖 ════
+  BAT            => B40_FP_5REF_SWAP
+  CSI_D0_CK_N    => B37_TP_CSI_RELOC
+  CSI_MCLK       => ★★ 清单里【无任何条目】提到这个网名 ★★
+  CSI_MCLK_SRC   => ★★ 清单里【无任何条目】提到这个网名 ★★
+  KEY_VOL_P      => ★★ 清单里【无任何条目】提到这个网名 ★★
+  LED_B          => B36_LED_G_ESCAPE
+  VBUS_DET_D     => ★★ 清单里【无任何条目】提到这个网名 ★★
+
+════ 22 条修好网 · 42 条清单覆盖 ════
+  BAT_DET          => —  清单里无条目 —
+  CSI_D0_D1_P      => —  清单里无条目 —
+  CSI_D0_D3_N      => —  清单里无条目 —
+  CSI_D0_D3_N_SRC  => —  清单里无条目 —
+  DSI_D0_CK_P      => —  清单里无条目 —
+  DSI_D0_D0_P      => —  清单里无条目 —
+  DSI_D0_D0_P_SRC  => —  清单里无条目 —
+  DSI_D0_D1_N_SRC  => —  清单里无条目 —
+  DSI_D0_D1_P      => —  清单里无条目 —
+  DSI_D0_D1_P_SRC  => —  清单里无条目 —
+  DSI_D0_D2_N      => —  清单里无条目 —
+  DSI_D0_D2_N_SRC  => —  清单里无条目 —
+  FSIN_OUT         => —  清单里无条目 —
+  I2C_A_SDA        => —  清单里无条目 —
+  I2C_B_SDA        => —  清单里无条目 —
+  ID_DETECT_0      => B34_ID_DETECT_ENC
+  JTAG_TDI         => —  清单里无条目 —
+  LED_G_D          => B16_LED_G_OPTO, B36_LED_G_ESCAPE
+  LIGHT_3V3        => —  清单里无条目 —
+  LIGHT_5V         => B35_LIGHT_5V_SOURCE
+  SPI_SCLK_BOOT    => —  清单里无条目 —
+  USB_CC2          => —  清单里无条目 —
+
+════ 42 条里与 S8/布线/unc 直接相关的条目 ════
+  B03_ULDO_S28_PAD3          | ★**`B03_ULDO_S28_PAD3`** ★ | ★ISS-239 ★ | U_LDO_S28 缺 pin3(EN) ⇒ 若走 A 案板须补 pad3 | ★**S2** ★ | 老板/PM 拍 A/B 案 (ISS-239 §4.2) | [实测] 脚表 15 条缺陷 = 15 条脚表
+  B25_UNCONNECTED            | ★**`B25_UNCONNECTED`** ★ | ★ISS-266 ★ | unconnected 归零 (45 → 0) | ★**S8** ★ | W-1/W-2/W-4 + A1 | [实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线
+  B31_P7_TARGET              | ★**`B31_P7_TARGET`** ★ | ★ISS-266 ★ | P7: 画哪一块板 (160×100 台架板 vs 产品板) | ★**S6** ★ | 老板 (P7) | [实测] 现役板 = 160×100 台架板 (8 铜层 / 186 封装 / 160.10×100.10);
+  B33_PIN_LAND_1P27          | ★**`B33_PIN_LAND_1P27`** ★ | ★ISS-290 ★ | `J_DEBUG`/`J_UART` 排针 land pitch 0.50→1.27mm + 钻孔 Ø0.65→Ø0.71mm (★ISS-391·落 FTS 官方 Ø0.71 TYP·库件默认 0.65·不可只
+  B35_LIGHT_5V_SOURCE        | ★**`B35_LIGHT_5V_SOURCE`** ★ | ★ISS-427 ★ | LIGHT_5V 相机 VCC5V 板面无源: 整网只有 3 个焊盘 + 1 段铜 ⇒ 补一颗真 5V 源器件 + 走线重画 + D_ESD_LIGHT 选型 | ★**S6** ★ | 5V 源器件选型 (
+  B36_LED_G_ESCAPE           | ★**`B36_LED_G_ESCAPE`** ★ | ★ISS-427 ★ | LED_G 逃逸策略: J_SOM_P4 0.40mm 针距把 LED_G 掐到 0.2000mm 边缘净距 (零裕量) ⇒ 换层 / 换过孔 / 让 LED_B 改道; 连带 LED_G_D 铜段数 = 0 | 
+  B37_TP_CSI_RELOC           | ★**`B37_TP_CSI_RELOC`** ★ | ★ISS-430 ★ | TP_CSI_* 四只测试点落位挪出 SOM_AREA 承载区 (框外, 净空 ≥ CRIT 0.60mm) + 3 个已布铜网重布 (CSI_D0_D0_N 自身网 0 铜 ⇒ 零额外代价) | ★**S6** 

@@ -1,17 +1,12 @@
 agent: mech-lead
 role: 结构总工(带散热)
 updated_at: '2026-11-30'
-updated_by: mech-lead (ISS-410 cont2 复核补记)
+updated_by: mech-lead · ISS-444 · 2026-11-30
 status:
-  phase: iss439_delivered
+  phase: iss444_delivered
   progress_pct: 100
   health: yellow
-  summary: 'ISS-439 交卷完成 (2026-11-30): 真相页 MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md (52693 B,
-    md5 1de8da1149a2a17922473c97696ec8cf, 387 行) + 交卷页 HANDOFF/2026-11-30_mech-lead_ISS439_座体口径八连问.md
-    (34563 B, md5 9112aa17066e866aa2e7929d7eb26dba, 323 行) + 留证 logs/iss439/ 34 件; 机器读数: 复算闸 --selftest
-    rc=0 末行 ALL TESTS PASS (反向 RT-1..RT-11 十一条全抓到) + 裸跑 rc=0 ⇒ 判决 【待拍 (8 条中 8 条待拍)】 ⇒ 结构侧尚未放行; 8 条问句全部登记成
-    needs_from (to=main, waiting_on=agent) 等 main 裁; 零写板 611b869e13518c3c023fb178f91a0075 / 零落表 / 零改 4
-    既有脚本 / 零挂链 / 不代拍 / 零自签'
+  summary: ★ISS-444
 artifacts:
 - path: MECH/MECH_BUDGET.md
   kind: budget
@@ -2235,6 +2230,81 @@ artifacts:
   summary: 'ISS-439 机器读数留证位 (沙盒 tmp/iss439/ 不算留证位): 34 件 = base_* 9 (上一趟基线·一字未改) + cont1_* 13 (本趟: --selftest
     末行 ALL TESTS PASS 与反向 RT-1..RT-11 十一条全抓到 / 裸跑判决 待拍 8 条 ⇒ 结构侧尚未放行 / 7 道既有结构闸 rc / merge / gate_check
     / 板三证与三表 md5) + gate_* 11 + pre_manifest_mech_md5_py.txt 1'
+- path: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md
+  kind: truth_page
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: 'ISS-442 真相页 (纯查证+纯分析): §0 题面基线 (板侧清单 11:42:52 从 33 条长到 42 条 · 上游真源 = state/_iss277_build_preflight.py
+    的 ITEMS_RAW · 盘面载体 = HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 items JSON) · §1 九条 (B34~B42) 逐条映射表 (每条给出现读读数
+    + file:line + 过期成什么样) · §2 结构侧 18/25 件增减建议 (逐条判 + 建议新增 4 件/扩件 1 件/作废 0 件) · §3 三份判据页过期审计 (α 牙齿页/β
+    前提量表/γ 补牙齿闸三条红) · §4 跨域差集闸用法 · §5 给 main 的决策输入 · §6 证据分级 · §7 未决项 (含 4 条未完成段)。★关键数: 9 条 id 在 MECH/
+    命中数 = 0/0/0/0/0/0/0/0/0 (SW 侧同) ⇒ 差集 7 条 (B35/B36/B37/B38/B39/B40/B41); B37 沙盒实测 C2 闸 T8 红 (overlap
+    1.25→-0.60) + C3 闸 T4/T5 红 (bot_gap 0.36→2.21, A 轴基档 RED→GREEN); B39/B40/B41 沙盒 led_space 1992/2016/2031/2075→1946/1967/1995/2051;
+    13 只 ref + D_ESD_LIGHT 均不在 S10 90 件集合 ⇒ 结构侧从没算过。★零写板 611b869e… / 零落表 / 零改既有闸 / 零改既有页正文 / 零挂链 / 不代拍板框与座体口径
+    / 零外发。'
+- path: MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json
+  kind: registry
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: 'ISS-442 结构侧「板侧动作认领登记册」 (豁免的口子·登记制·可审计): 42 条板侧动作逐条登记, status ∈ {claimed 18 / exempt 17 / pending
+    7}; 每条带 reason (非空) + source_iss (非空) + evidence (file:line 指针·非空) + bound_sha1 = sha1(id|source_iss|title)
+    ⇒ 板侧改标题/来源单 ⇒ 那条登记自动过期 ⇒ 跨域差集闸判红 (强制复审)。★owner = mech-lead ⇒ 板侧加一条, 结构侧要么认领要么显式豁免, 否则它一直是 pending,
+    闸就一直红。'
+- path: MECH/check_onepass_boardside_mech_delta.py
+  kind: check
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: 'ISS-442 跨域差集机器闸 (T1~T6): T1 读板侧清单 (载体页 + 生成器 id 集合逐条对拍) ⇄ 结构侧登记册求差集, 未认领/漏登记/过期登记 ⇒ 判红并逐条点名;
+    T2 反向用例 (沙盒加一条 ⇒ 当场打红); T3 fail-closed (清单页/登记册/生成器/板/门禁链读不到 ⇒ 判红); T4 零写板自证 (板三证 + 三张真源表 md5); T5
+    零挂链自证 (grep state/gate_check.py = 0); T6 登记册自守 (理由/来源单/证据指针非空 + bound_sha1 不许过期 + 不许「全都豁免」空壳)。★--selftest
+    9 条反向用例全抓到, 末行 ALL TESTS PASS (rc=0); ★裸跑 rc=1 = 现状 7 条 pending ⇒ 红的是现状不是闸坏了。★零挂链 (挂不挂归 main 裁·本单只给建议)。'
+- path: HANDOFF/2026-11-30_mech-lead_ISS442_板侧42条⇄结构侧差集.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-11-30'
+  summary: ISS-442 交卷页 (B0~B6 块齐全·占位符 0·贴了 §4 五条命令的逐字输出)。
+- path: logs/iss442/
+  kind: evidence
+  version: iss442
+  updated_at: '2026-11-30'
+  summary: 'ISS-442 机器读数留证位 (沙盒 tmp/iss442/ 不算留证位): iss442_delta_gate_live.log (裸跑 rc=1·逐条点名 7 条) · iss442_sbx_b37_c2_gate.log
+    (沙盒 C2 闸 T8 红: overlap 1.25→-0.60) · iss442_sbx_b37_c3_gate.log (沙盒 C3 闸 T4/T5 红: bot_gap 0.36→2.21
+    · A 轴基档 RED→GREEN) · iss442_led_space_delta_probe.log (B39/B40/B41 的 13 只 ref 铜箔外框前后 + 四个 sweep 前后)
+    · iss442_b37_tp_csi_probe.log (B37 挪位前后 led_space 1992→1981) · check_onepass_acceptance_teeth_fix_rc.log
+    (γ 的三条红逐字) · check_optionc_c3_som_shift_struct_cost_rc.log · iss442_c2_gate_rc.log · check_som_area_overlap_rc.log
+    · check_fts_vs_generic_courtyard_delta_rc.log · check_pad_size_coupling_closed_rc.log · check_board_frame_coords_rc.log
+    · check_onepass_s10_led_spec_sync_rc.log · check_onepass_s10_fp_swap_impact_rc.log · check_onepass_struct_crosscheck_rc.log
+    · check_onepass_mech_sync_rc.log · check_demo_struct_truth_rc.log (7 道既有结构闸现状全绿)。'
+- path: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_CLOSURE.md
+  kind: truth_page
+  version: iss444
+  updated_at: '2026-11-30'
+  summary: '★ISS-444 真相页★ §0 依据 (本机实跑6道闸的rc + 25件清单真源 + 42条板侧动作id/25件清单两个对齐口径) · §1 21条红逐条登记 (T1c 8件逐件一行
+    + T1d 4个分类 + T2 4件恒真 + T3 M-16 + 0data 4格) · §2 四分类归因 (①1/②8/③4/④8 + 归到④不等于挂成阻塞项 + 恒真四件必须自己解) · §3
+    归零作业包 (按能不能做分5堆 + 板那一趟之前必须归零的15条口径 vs 可以后置的6条 + 本单已经做完的部分) · §4 降级方案 (三路径固定口径 + ④类8条逐条降级 + 外发纪律 +
+    五级证据分级) · §5 自证 (边界10条 + 新闸T1~T5设计 + 留给main的10条问句, 一条都不代拍)★。★关键口径: align_ids 是期限锚点不是改动来源; ④类8条一条都不许写成等实测三个字;
+    恒真四件的红 现在就是真的, 是25件里唯一一类现在红且红得对的项★。'
+- path: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json
+  kind: ledger
+  version: iss444
+  updated_at: '2026-11-30'
+  summary: ★ISS-444 逐件台账 (21条)★ schema=iss444.mech_acceptance_red_ledger.v1。★每条含 id/verdict/root_cause_class/root_cause_class_name/root_cause/evidence(五级白名单)/expire_or_due/fix_owner/fix_owner_can_be_mech/fix_proposal/degradation/zero_condition/zero_condition_text/status_now/source_iss/source_gate/source_reading★。★零条件全部是10种机器可判条件类型之一
+    (不是自由文本) ⇒ 新闸逐条实跑求值 ⇒ 归零了但台账没更新 ⇒ 判红★。
+- path: MECH/check_onepass_acceptance_red_ledger.py
+  kind: gate
+  version: iss444
+  updated_at: '2026-11-30'
+  summary: ★ISS-444 台账闸 (只读)★ T1 红项登记完整性 (与上游闸实跑stdout逐条对拍 + 逐组条数不许归并 + verdict只许RED + 全非RED判红) · T2 四分类归因
+    (每条恰好一类 + 件号到允许的类唯一 + ③类必须给有牙的修法 + ④类必须带三类降级路径) · T3 归零条件可机判 (10种类型白名单 + 机器锚点 + 逐条实跑求值 + 台账过期/自相矛盾判红)
+    · T4 过期与到期 (align_ids 必须在42条板侧动作id内 + align_items 必须在25件清单内 + due_when/expires_when 必填) · T5 边界自证
+    (板三证 + 三表md5 + 10个既有闸md5 + 零挂链grep + 不许出现已拍板/代拍字样)。★--selftest rc=0 末行 ALL TESTS PASS, 12条反向用例全抓到;
+    裸跑 rc=1 并把 现状 与 闸坏 逐条分开打 (今天 21条现状红 / 0条闸坏红)★。
+- path: HANDOFF/2026-11-30_mech-lead_ISS444_结构侧验收链红项归零.md
+  kind: handoff
+  version: iss444
+  updated_at: '2026-11-30'
+  summary: ★ISS-444 交卷页 (B0~B6)★ B0 交付清单 · B1 结论摘要 · B2 验收标准自评逐条 · B3 证据分级 · B4 interface_claims 7条 (iss444_
+    前缀) + needs_from 6条 (waiting_on=agent) · B5 未决项与卡点 · B6 五条交卷命令的逐字输出 + 边界自证逐字输出★。
 blockers:
 - id: MECH-B1
   desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -4492,6 +4562,96 @@ needs_from:
     / 5.8000 (Y 向内缩 1.6000 比要求 1.8000 差 0.2000); 条件式 CR-4: OI-11 (老板) 选 lock_4.0000 ⇒ OI-13 同解; OI-5 与
     OI-11 与 OI-13 同一解组 ⇒ 三档口径必须同批。老板侧同批件 (拍板权不在 main): OI-11『座体真实高 h (0数据) 走三档参数化 0.90/2.54/4.00 还是定版一个值锁死?』。答复窗口:
     与板框上位问题同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)。★本单不代拍 (决策记录 8 条 selected 全空)。'
+  waiting_on: agent
+- key: iss442_pending7_adjudication
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: 'ISS-442 跨域差集 7 条 pending 的裁定 (★归 main 裁·结构侧只给建议·一件不代拍★)。逐条问句: (a) B35_LIGHT_5V_SOURCE 『补一颗真 5V
+    源器件 + D_ESD_LIGHT 选型』⇒ 结构侧要不要新增 1 件『5V 源器件落位 + D_ESD_LIGHT 铜箔外框登记』(D_ESD_LIGHT 不在 S10 90 件集合 ⇒ 结构侧从没算过它)?
+    (b) B36_LED_G_ESCAPE 『LED_G 逃逸三选一』落地后 R_LED_G/D_LED_G 落位 + LED_G_D 93.492727mm 段长要不要重出 1 件? (c) B37_TP_CSI_RELOC
+    ⇒ C2 §6.1/§6.2 + C3 第一断点与 Δy 表 + 三处 led_space 机器块 随板同批重出 —— 并进 M-25 还是单开一件? (★沙盒已证 C3 的 A 轴基档判决会从
+    RED 翻成 GREEN★); (d) B38_SOM_PIN1_SILK ⇒ C-SEAT-5/6 认领句补 pin-1 极性 + 新增 1 件『装配标识核验步骤』(与 B17_DNP_43 合并)?
+    (e) B39/B40/B41 ⇒ S10 换件清单 25 → 36 件 (加 13 只) 的扩件批不批 + 『U_EN_SW/U_PWR_SW 换 UQFN-4 后的结构侧占位/装配判据』要不要单开
+    1 件? ★候选: main 裁完 ⇒ 结构侧把登记册 status 从 pending 改成 claimed/exempt ⇒ python3 MECH/check_onepass_boardside_mech_delta.py
+    立刻自己转绿★。'
+- key: iss442_mech_items_add_drop
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: 'ISS-442 结构侧 18/25 件清单的增删 (★建议不是拍板★)。建议: 18/25 → 25 + 4 = 29 件 —— 新增 M-25 (C2/C3/S10 LED 规格/S10
+    换件影响 四份几何页随板同批重出) · M-27 (装配标识核验步骤) · M-28 (U_EN_SW/U_PWR_SW 占位判据) · M-29 (LED_G 逃逸后落位与段长重出) + 扩件
+    S10 换件清单 25 → 36 件 + 作废 0 件。★另请 main 裁: ★那 18/25 件清单【早就漏了】四份结构侧真源级页 (mtime 比清单页还新) —— 这四份页的机器块都是『页内写死
+    + 实算对拍』型 ⇒ 板一改就红 ⇒ 收尾清单里没有 ⇒ ⇒ 板那一趟做完结构侧仍然红 ⇒ 『板改第二次』的路重新打开 —— 这四份要不要并进 M-25 一件, 还是四件分开? (★那四份页是已签收件
+    ⇒ 本单零改其正文★)'
+- key: iss442_delta_gate_hook_decision
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: 'ISS-442 新建的跨域差集闸 `MECH/check_onepass_boardside_mech_delta.py` 挂不挂进 state/gate_check.py (★机制地界
+    = main★ · ★本单零挂链·T5 自证 = 0★)。★本单的建议: ★【先裁完那 7 条 pending, 闸自己转绿了再挂】★ —— 理由: 现在挂上去门禁链会当场红 (7 条 pending),
+    把真红淹没 ⇒ 这正是 ISS-388 教训『零挂链的闸 = 没人跑的闸』的反面: 『挂了就红的闸 = 没人看的闸』。★闸的形态: --selftest rc=0 末行 ALL TESTS PASS
+    (9 条反向用例) + 裸跑 rc=1 并逐条点名 ⇒ ★它挂上后是一条【持续报警器】, 板侧每加一条动作就要求结构侧认领一次。'
+- key: iss442_som_pin1_polarity_authority
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: 'ISS-442 B38 引出的一条新问: 『4 个 SoM 座 (J_SOM_P1..P4) 的 pin-1 极性以谁为准 —— 板面 F.SilkS 丝印 / 结构侧 C-SEAT-5·C-SEAT-6
+    认领句 / 原厂件图?’。★事实: 板面 4 个座的 F.SilkS 图元数各 = 0 (零极性标注); 结构侧 C-SEAT-5/C-SEAT-6 认领句里【没有 pin-1 极性这一项】; Hirose
+    原图 Note 4 写 This connector is NOT polarized (⇒ 母座无防呆)。★问 main: 要不要在【座体口径八连问】里加这一问 (第八+一问)? 加了归谁答 (老板/原厂)?
+    ★本单不代拍, 也不改已签收的座体八连问页。'
+- key: iss444_m02_m22_command_lines
+  to: main
+  item: '★ISS-444 · 要不要在 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1 M-02 行 与 §3-2 M-22 行 各补一条 python3
+    机器命令?★ ★事实: M-02 的表头承诺了 验收判据 (命令 + 期望值) 但那行给的是条件句 (若选 F30A ⇒ 零改动; 若选 B160x100 ⇒ 整表作废) ⇒ 判据内容随板框三选一变
+    ⇒ 但条件式机判可以先不拍板就写出来 (若框=F30A ⇒ 机器查 BOARD_GEOM_30MM.md §1/§3 与 service_port_check.py 的 BASE 逐位一致; 若框=B160x100
+    ⇒ 机器判 M-02 移出清单); M-22 的数字期望 (余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8) 写在产物列, 只差一句命令 (候选 = python3
+    MECH/print/verify_pack_revb.py, 实跑 stdout 里就有 合计: 7/7 条对拍通过)。★不补 ⇒ T1c 8 件缺口降不下来, T1d:A 也降不下来★。★本单不代拍,
+    只交判据草案 (台账 T1c:M-02 / T1c:M-22 的 zero_condition)。'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss444_measurements_slots
+  to: main
+  item: '★ISS-444 · 要不要在 state/measurements.yaml 建 3 个回填槽 + 补 1 个条目?★ ★事实: 三个槽今天不存在 ⇒ 5 件的 L2 缺位 —— M-SKEL
+    (骨架/石墨裁切实测, 服务 M-19) · M-JIG (治具实测, 服务 M-20) · M-THK (石墨/隔热垫/导热垫厚度实测, 服务 M-24); 另 M-WEIGHT 只在 needed
+    段有定义 (deferred: true), measurements 段没有条目 (服务 M-23)。★建槽后: M-19/M-20/M-24/M-23 的归零条件立刻能机判 (kind 先写推算,
+    实物到手后升实测) ⇒ ⇒ 不必等任何实物就能先把洞堵上★。★本单不落表 (零落表是硬边界), 只交机器判据 (台账 T1c:M-19/M-20/M-23/M-24 的 zero_condition)。'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss444_checklist_j_machine_mark
+  to: main
+  item: '★ISS-444 · 要不要在 MECH/print/MEASURE_CHECKLIST.md 的 §J 段加机器标记 (实测列写数字, 判定列写 OK/NG)?★ ★事实: §J 段
+    (L285 起, PCB 定位组 J1~J7) 在, 但七行的 实测 列与 判定 列全空 ⇒ 人看得见空着, 机器看不见填没填 ⇒ L2 判不了。★这一步是 ④ 到 ② 的那一步: 标记补上后,
+    还没填机器一眼看得见 ⇒ 归零不再依赖实物 ⇒ ⇒ 这是结构侧自己能做的那一半 (另一半 填数 要实物)★。★新闸 T3 的 md_table_cells_filled 判据已经写好 (台账 T1c:M-21
+    / T1d:C)。★该文件正文改动属已签收页, 本单零改 ⇒ 只交建议。★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss444_dependency_pq13_16_landing
+  to: main
+  item: '★ISS-444 · 依赖图注册表 MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的 PQ13/PQ14/PQ15/PQ16 什么时候落表?★
+    ★事实: 四格今天仍是 current_value=[0数据] / read_status=无真源 / read_point.kind=missing ⇒ MECH/check_premise_0data_closure.py
+    (4 条红) 与 MECH/check_premise_landing_gate.py (16 条红) 都判红。★关键: 这四格【不是外部依赖】—— 座体三量的官网真值已经在盘 (Samtec 官方机械图原件
+    tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf, MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1 已备齐值+出处+降级方案),
+    板厚的 5 档代价表也已经在盘 (MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md) ⇒ ⇒ 落表当天两道闸就转绿。★不落的后果: 板厚/座体三量一改,
+    判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次。★落表是 main 的地界, 本单只交机器判据 (台账 0data:PQ13~PQ16 的 zero_condition)。'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss444_m16_expected_value_owner
+  to: main
+  item: '★ISS-444 · §3-1 的 M-16 行期望值谁改? 改成什么?★ ★事实: 清单 L251 逐字写 41/41 逐项一致; 实跑 python3 MECH/print/verify_pack_revb.py
+    现值 = 合计: 52/52 点一致 (fit_coupon 15/15 + temple_cage 18/18 + frame_typec 5/5 + frame_typec_tier3 14/14)。★本单的建议:
+    改成 合计: N/N 点一致 (N 现读) 而不是硬写 52/52 —— 因为打印包几何一改 (开口坐标/板框/板厚) 合计数立刻变 ⇒ 写死 52/52 下一趟又漂 ⇒ ⇒ 归零条件必须绑住 相等
+    这个关系 (台账 T3:M-16 的 zero_condition = cmd_value_in_file_line, 取实跑 stdout 的 N/N 去 M-16 行里找同一个 N/N)。★改清单正文是
+    main 的地界, 本单零改已签收页正文 ⇒ 只交建议。★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss444_red_ledger_gate_hook_decision
+  to: main
+  item: '★ISS-444 · 新建的台账闸 MECH/check_onepass_acceptance_red_ledger.py 挂不挂进 state/gate_check.py?★ ★机制地界
+    = main; 本单零挂链 (T5 自证 grep 计数 = 0)。★本单的建议: 先不挂 —— 理由: ① 它开局就是红的 (21 条现状红) ⇒ 挂上去门禁链立刻红, 而这个红是现状问题不是新闸坏了
+    ⇒ 挂了会淹没真信号; ② 挂链是 main 的地界; ③ 建议先由 main 看完真相页 §5-3 的 Q-1~Q-7 裁断, 把 21 条逐条落到清单与注册表上, 再挂。★挂上去大概要多久:
+    改 1 行 EXTRA_GATES + 跑一次门禁 = 5~10 分钟 (不含 main 裁断的时间)。★不挂的风险: 板那一趟期间没人自动盯这 21 条 ⇒ 但本单零挂链是硬边界 ⇒ 只能交建议。★'
+  since: '2026-11-30'
   waiting_on: agent
 answers:
 - key: pcb_outline_confirm
@@ -8156,6 +8316,101 @@ interface_claims:
     5b9993992405904a60ac96a020b375d8 三表 md5 逐字未变; grep -c check_onepass_seat_caliber_decision state/gate_check.py
     = 0 ⇒ 零挂链 ⇒ Q1~Q7 读数不受本单影响。'
   ref: logs/iss439/cont1_proof.txt · logs/iss439/cont1_gates_rc.txt
+- key: iss442_crossdomain_delta_n
+  value: '7'
+  note: '板侧 42 条动作里, 结构侧【一条判据都没覆盖】的 = 7 条: B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE / B37_TP_CSI_RELOC /
+    B38_SOM_PIN1_SILK / B39_LOADSW_UQFN4_LAND / B40_FP_5REF_SWAP / B41_FP_TPS7A20_FAMILY。来源: MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json
+    (status=pending) + python3 MECH/check_onepass_boardside_mech_delta.py ⇒ rc=1 逐条点名 (logs/iss442/iss442_delta_gate_live.log)。★条件式:
+    这 7 条的最终裁定 (claimed / exempt / 新增件) 归 main ⇒ 裁完闸自己转绿。'
+  ref: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md §1
+- key: iss442_new_boardside_actions_n
+  value: '9'
+  note: '板侧清单 2026-11-30 11:42:52 从 33 条长到 42 条, 新增 B34~B42 共 9 条 (ISS-427×3 / ISS-430×1 / ISS-354×5)。★这
+    9 条的 id 在整个 MECH/ 目录命中数 = 0/0/0/0/0/0/0/0/0, 在 SW/ 侧同样 9 行全 0 ⇒ ⇒ 板那一趟当天这 9 条【没有任何一侧的判据覆盖它们】。来源: HW/PCB/BOARD_ONEPASS_PREFLIGHT.md
+    items JSON (schema board-onepass-preflight/v1, 42 条) + state/_iss277_build_preflight.py ITEMS_RAW
+    (上游真源)。'
+  ref: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md §0
+- key: iss442_mech_items_recommend
+  value: add4_expand1_void0
+  note: '结构侧 18/25 件清单的建议 (★建议不是拍板★): 建议新增 4 件 (M-25 四份几何/落位页随板同批重出 / M-27 装配标识核验步骤 + C-SEAT-5/6 补 pin-1
+    极性 / M-28 U_EN_SW+U_PWR_SW 换 UQFN-4 后的结构侧占位判据 / M-29 LED_G 逃逸后 R_LED_G+D_LED_G 落位与 LED_G_D 段长重出) +
+    建议扩件 1 件 (S10 换件清单 25 → 36 件) + ★建议作废 0 件★。★另发现: 18/25 件清单本身【早就漏了】四份结构侧真源级页 (C2 / C3 / S10 LED 规格
+    / S10 换件影响), 它们的机器块都是【页内写死 + 实算对拍】型 ⇒ 板一改就红 ⇒ 收尾清单里没有 ⇒ 板改第二次的路重新打开。来源: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md
+    §2。'
+  ref: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md §2.4
+- key: iss442_b37_machine_proof
+  value: C2_T8_red+C3_T4_T5_red+ledspace_1992to1981
+  note: 'B37 (TP_CSI 挪出 SOM_AREA) 的沙盒机器证明: 4 只 TP_CSI_* 沿 Y +1.85mm (焊盘带 54.75..55.65 → 56.60..57.50)
+    ⇒ ① MECH/check_optionc_c2_layer_cost.py T8 红: cal:SOM_AREA_CONFLICT.overlap_truth_vs_tp 真相页 1.25 vs
+    实算 -0.60; ② MECH/check_optionc_c3_som_shift_struct_cost.py T4/T5 红: bot_gap 0.36 → 2.21, bind_b 承载区邻近器件净空
+    → 空, A 轴基档判决 RED → GREEN; ③ led_space 可落位块数 1992 → 1981 (clr 0.0)。★沙盒在项目盘 tmp/iss442/sbx_b37{,_c2},
+    真板 md5 前后逐字未变。来源: logs/iss442/iss442_sbx_b37_c2_gate.log / iss442_sbx_b37_c3_gate.log / iss442_b37_tp_csi_probe.log。'
+  ref: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md §1-4
+- key: iss442_fp_swap_uncovered_refs_n
+  value: 13+1
+  note: 'B39/B40/B41 的 13 只 ref (U_EN_SW/U_PWR_SW/Q1/Q2/U_BATPROT/U_LDO_S28/U_SUPV + 6 只 TPS7A20) 与 B35
+    的 D_ESD_LIGHT 【全部不在】结构侧的 S10 90 件换件集合 ⇒ 结构侧从来没算过它们的铜箔外框 ⇒ ⇒ 沙盒模拟 (按题面给的真封装尺寸替换铜箔外框) ⇒ led_space 1992/2016/2031/2075
+    → 1946/1967/1995/2051 ⇒ ⇒ MECH/BOARD_ONEPASS_S10_LED_SPEC_SYNC.md + MECH/BOARD_ONEPASS_MECH_SYNC.md
+    + MECH/BOARD_PORT_OPENING_S6_FRAME_CALIBER.md 三处机器块全部过期。★数值标 [推算] (模拟用的是封装体尺寸, 真 land 的 pad 分布不同 ⇒
+    绝对值会变, 方向与量级不变); 机制标 [实测]。来源: logs/iss442/iss442_led_space_delta_probe.log + MECH/check_board_frame_coords.py:1003-1009。'
+  ref: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md §1-6/§1-7/§1-8
+- key: iss442_zero_write_proof
+  value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+zero_hook
+  note: '零写板 + 零落表 + 零挂链自证: 板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime_ns 1793920037362193413
+    (前后逐字未变); HW/netlist_v1.csv 6aee500e60ba0732f83a9cf557ba90ab / HW/netlist_v1_pins.csv 9174309df1ec9411ac8e8d9e80ee386a
+    / HW/BOM_v1.csv 5b9993992405904a60ac96a020b375d8 三表 md5 未变; grep -c check_onepass_boardside_mech_delta
+    state/gate_check.py = 0 ⇒ 零挂链。★本单只新建 4 个文件 (真相页 + 登记册 + 闸 + 交卷页) + logs/iss442/ 留证 + tmp/iss442/ 沙盒
+    (项目盘内, 不写 /tmp); 零改既有闸 (含 MECH/check_onepass_acceptance_teeth_fix.py 保持 rc=1 按设计红) · 零改既有页正文 · 不代拍
+    · 零自签。'
+  ref: logs/iss442/
+- key: iss444_acceptance_red_total
+  value: '21'
+  note: '★结构侧验收链今天的红项总数=21条★ (T1c 8件不可机判 + T1d 4个L2分类 + T2 4件恒真 + T3 1件期望值过期 + 0data 4格未闭合)。★全部逐条登记在 MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json★
+    (★不许用归并成一条的方式绕过★)。★新闸 MECH/check_onepass_acceptance_red_ledger.py 的 T1 会自己实跑上游闸 (MECH/check_onepass_acceptance_teeth_fix.py
+    rc=1 + MECH/check_premise_0data_closure.py rc=1) 解析 stdout, 与台账逐条对拍 ⇒ 漏登记一条当场判红★。来源: logs/iss444/teeth_fix.out
+    + logs/iss444/check_premise_0data_closure.out。'
+  ref: ''
+- key: iss444_acceptance_red_by_class
+  value: '1_8_4_8'
+  note: '★四分类分布★: ①现状值过期=1 (T3:M-16) · ②结构侧自身账没平=8 (T1c:M-21 + T1c:M-23 + T1d:C + T1d:D + 0data:PQ13/PQ14/PQ15/PQ16)
+    · ③恒真断言/假绿=4 (T2:M-03/M-04/M-09/M-15) · ④实测或外部依赖=8 (T1c:M-02/M-18/M-19/M-20/M-22/M-24 + T1d:A + T1d:B)。★每条恰好归一类;
+    件号到允许的类是唯一的 (恒真四件只许③ / M-16只许① / PQ13~16只许② / M-21·M-23只许② / 其余6件只许④) ⇒ 归错类判红★。★④类的8条一条都不许写成等实测三个字
+    ⇒ 每条都带三选一降级方案 (实测样件 / 官网参数替代 / 改设计路径绕开) ⇒ 没有一条被挂成阻塞项★。'
+  ref: ''
+- key: iss444_acceptance_red_ledger
+  value: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json
+  note: ★逐件台账真源★ (schema=iss444.mech_acceptance_red_ledger.v1, 21条)。★每条含 id / verdict / root_cause_class
+    / evidence (五级白名单) / expire_or_due (align_ids 对齐42条板侧动作id + align_items 对齐25件清单 + due_when + expires_when)
+    / fix_owner / fix_proposal / source_iss / zero_condition (10种机器可判条件类型之一) / zero_condition_text★。★归零条件全部落成可机判表达式
+    (file_line_contains / file_regex / cmd_stdout_regex / cmd_value_in_file_line / yaml_measurement_kind
+    / measurements_has / md_table_cells_filled / dependency_pq_closed / all / any) ⇒ 不是写等实测三个字★。
+  ref: ''
+- key: iss444_acceptance_red_gate
+  value: MECH/check_onepass_acceptance_red_ledger.py
+  note: '★新机器闸 (只读)★。★rc 口径: rc=0 ⇒ 绿 = 台账合规 (T1~T5 全绿) 且 21 条红全部已归零; rc=1 ⇒ 红 = ①现状(那条红还没归零) ②闸坏(台账本身有洞)
+    ⇒ stdout 把两种红逐条分开打 (前缀 [现状] / [闸坏])★。★本闸开局就是红的: 今天 21 条红一条都没归零 ⇒ 红的是现状, 不是闸坏了★。★--selftest rc=0 末行逐字
+    ALL TESTS PASS, 12 条反向用例 (含 把红项标成已豁免 / 把8件归并成一条 / 归零条件只写等实测 / 上游闸多报一条而台账没跟上) 全抓到★。'
+  ref: ''
+- key: iss444_acceptance_red_zeroed_n
+  value: 0/21
+  note: ★当前归零进度 0/21★。★新闸的 B 部分逐条实跑求值 (真跑 skeleton_section_check / board_port_opening_s6_check / jd_y0_feasibility
+    / verify_pack_revb + 读 measurements.yaml + MEASURE_CHECKLIST.md §J + 依赖图机器块) ⇒ 21 条的归零条件【全部未达成】⇒ 全部仍红。★归零条件一旦达成而台账还标
+    RED ⇒ 台账过期 ⇒ 判红 (⇒ 这道闸能盯归零, 不是一张死表)★。
+  ref: ''
+- key: iss444_mech_release_green_vs_red_chain
+  value: 6/6_green_but_21_red_uncovered
+  note: ★结构侧出图的那 6 道闸 (MECH/check_onepass_mech_release.py rc=0, 6/6 绿)【不覆盖】这 21 条红★ ⇒ ⇒ 【红的那条链】与【绿的那条链】不是同一条
+    ⇒ 落板那天不会有人被它们拦住 ⇒ ⇒ 本单的病根就在这里 (★零抄, 本单 2026-11-30 本机实跑★)。
+  ref: ''
+- key: iss444_zero_write_proof
+  value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+10gates_unchanged+zero_hook
+  note: '★零写板 + 零落表 + 零改既有闸判据 + 零挂链自证★: 板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime_ns
+    1793920037362193413 (前后逐字未变); HW/netlist_v1.csv 6aee500e60ba0732f83a9cf557ba90ab / HW/netlist_v1_pins.csv
+    9174309df1ec9411ac8e8d9e80ee386a / HW/BOM_v1.csv 5b9993992405904a60ac96a020b375d8 三表 md5 未变; 10 个既有闸/既有脚本
+    md5 未变 (含任务书点名的6个 + ISS-436钉的4个); grep -c check_onepass_acceptance_red_ledger state/gate_check.py
+    = 0 ⇒ 零挂链。★本单只新建 4 个文件 (真相页 + 台账 + 闸 + 交卷页) + logs/iss444/ 留证 + tmp/iss444/ 沙盒 (项目盘内, 不写 /tmp); 零改已签收页正文
+    · 零外发 · 不代拍 · 零自签。★新闸的 T5 每次跑都重查一遍这些基线⇒ 越界当场判红★。'
+  ref: ''
 open_questions:
 - id: MECH-Q1
   to: main
@@ -8166,6 +8421,34 @@ open_questions:
     §B4-2 记的 6 步顺序 (OI-5 可并行 → OI-12 → OI-14+OI-1 同拍 → OI-11 → OI-13 → OI-2 → OI-3 最后) 一次拍完? 条件式: 甲/乙
     未拍 ⇒ 板那一趟真正要用的那一版几何不存在 ⇒ 8 问的余量算在错误的板几何上 (含 OI-11 定 h 与 OI-3 落点 C2 的 0.2000 死结是否同解) ⇒ 拍完 8 问仍要按板框结果重算一次。★本单不代拍
     (决策记录 8 条 selected 全空)。'
+- id: MECH-Q3
+  to: main
+  text: 'ISS-442 · 那 7 条 pending (B35/B36/B37/B38/B39/B40/B41) 结构侧最终裁成 claimed / exempt / 新增件? ★这 7 条不裁,
+    `MECH/check_onepass_boardside_mech_delta.py` 就一直 rc=1 ⇒ 跨域差集闸挂不了链。★本单只给了建议 (§2.4: 新增 4 件 + 扩件 1 件
+    + 作废 0 件), 裁不裁、裁成什么样是 main 的地界。'
+- id: MECH-Q4
+  to: main
+  text: 'ISS-442 · §3-γ 正面回答了任务书那一问: `MECH/check_onepass_acceptance_teeth_fix.py` 的三条红 (T1c 8 件无 L1 判据
+    / T1d L2 回填位补不上 / T3 M-16 期望值 41/41 vs 52/52) 【没有一条】的根因是『板侧动作变了』⇒ 三条全是结构侧自己的账没平 ⇒ 本单不动那道闸 (它按设计红)。★要
+    main 确认: 这个答复是否够, 还是要结构侧另开一单把 T1c/T1d/T3 的回填槽补上? ★另注: 若 B37/B39/B40/B41 落地, 结构侧要重出的三份 led_space 页会打红的是【另一道闸】(`check_onepass_s10_led_spec_sync.py`
+    的 L1/L3), 不在那三条红里 ⇒ 归 M-25/M-26 管。'
+- id: MECH-Q5
+  to: main
+  text: '★ISS-444 · 结构侧验收链今天带 21 条红 (T1c 8件不可机判 + T1d 4个L2分类 + T2 4件恒真 + T3 M-16期望值过期 + 0data 4格未闭合),
+    本单已把它变成逐条台账 (MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json) + 一道盯归零的机器闸 (MECH/check_onepass_acceptance_red_ledger.py)。★要
+    main 回答的是: §5-3 的 Q-1~Q-7 (M-02/M-22 补不补命令 · 3 个回填槽建不建 · §J 机器标记加不加 · PQ13~16 什么时候落表 · M-16 期望值谁改成什么
+    · M-09/M-15 口径要不要收窄 · 方案 B 的 --strict 要不要上)。★本单【没有代拍任何一条】: 板框三选一 / 8 条座体口径 / 18-25 件增删 / 3 个槽 / 4
+    格落表 / M-16 期望值 / M-09·M-15 收窄 / 新闸挂不挂 —— 一件都没拍。★★另注: 结构侧出图的那 6 道闸 (MECH/check_onepass_mech_release.py)
+    今天 6/6 绿, 但【不覆盖】这 21 条 ⇒ ⇒ 【红的那条链】与【绿的那条链】不是同一条 ⇒ 落板那天不会有人被它们拦住 ⇒ ⇒ 本单这道台账闸就是补这个洞的 (但本单零挂链, 挂不挂是 main
+    的机制地界)。★'
+- id: MECH-Q6
+  to: main
+  text: '★ISS-444 · 一条【跨到结构侧准出链之外】的提醒 (零抄, 本单 2026-11-30 本机实跑): MECH/check_onepass_mech_release.py (结构侧出
+    Gerber 的 6 道闸) 今天 6/6 绿, 而 MECH/check_onepass_acceptance_teeth_fix.py (rc=1, 4 件恒真 + M-16 过期 + 8 件不可机判)
+    + MECH/check_premise_0data_closure.py (rc=1, 4 条) + MECH/check_premise_landing_gate.py (rc=1, 16 条)
+    + MECH/check_premise_tier_decision.py (rc=1, 5 条) 全红。★⇒ 同一个 MECH 域里, 【出图链全绿】而【验收链全红】⇒ ⇒ 两者没挂在一起 ⇒
+    ⇒ 「板那一趟落板之后结构侧准出链能不能回绿」这件事, 今天【没有任何一道闸会自动拦】。★本单只把 21 条红变成可盯的台账 (零挂链); 要不要把准出链与验收链绑在一起 (或把本单这道台账闸挂进门禁链),
+    是 main 的机制地界, 本单不代拍。★'
 risks:
 - id: R-mech-heat
   text: 持续满载 1.22W 与'眼镜贴皮肤佩戴'热学上不相容 (差 6-8 倍)。出路是降功耗不是加散热片

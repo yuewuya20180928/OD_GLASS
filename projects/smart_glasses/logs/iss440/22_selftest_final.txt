@@ -1,0 +1,9 @@
+═══ check_s8_baseline_aware_gate.py --selftest ═══
+✔ R1 纯函数: 逐网集合差抓得住「总数持平但名单变了」(★B 从有铜变零铜+unc★)
+✔ R2 纯函数: 分级差集抓到「同一条网在两块板上分级不同」(([], ['Y']))
+✔ R3 纯函数: 判定函数 · 空差集绿 / 退铜非空红 / ★改善侧(参照独有)不致红★
+✔ R4 端到端: 官方板自跑 ⇒ 绿 (★逐网集合差全空 + 三级分级差集全空★)
+✔ R5 端到端: 臂板 ⇒ 红 (★新坏 7 条 BAT, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, KEY_VOL_P, LED_B, VBUS_DET_D·退铜 1 条 CSI_MCLK_SRC·待定差集 ['CSI_MCLK_SRC']★)
+✔ R6 端到端反向用例: 官方板删掉 LED_B 的 167 段铜 ⇒ 退铜名单含 LED_B ⇒ 判红
+✔ R7 端到端: fail-closed 三条 (★候选板缺 / 参照板缺 / 无参照板★) ⇒ 全判红
+ALL TESTS PASS

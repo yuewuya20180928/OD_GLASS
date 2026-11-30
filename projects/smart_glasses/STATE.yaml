@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-11-30T15:35:56+08:00'
+  generated_at: '2026-11-30T20:59:21+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -9,14 +9,14 @@ meta:
   fragments:
     hw-lead:
       file: hw.yaml
-      size: 909561
-      sha1: 02f0e4aa27a7
-      mtime_ns: 1796010805320962358
+      size: 938065
+      sha1: d9ff1b568d07
+      mtime_ns: 1796034091885305832
     mech-lead:
       file: mech.yaml
-      size: 927041
-      sha1: 92f43cc9ba5c
-      mtime_ns: 1796014839551416876
+      size: 955881
+      sha1: 2829cab0b412
+      mtime_ns: 1796033424703416204
     main:
       file: pm.yaml
       size: 384884
@@ -24,9 +24,9 @@ meta:
       mtime_ns: 1795977013296064486
     sw-lead:
       file: sw.yaml
-      size: 900783
-      sha1: 357574b33868
-      mtime_ns: 1796020575659561885
+      size: 913809
+      sha1: 70d1fa29b33d
+      mtime_ns: 1796032418113485649
   incomplete_fragments: []
 project:
   name: ARS45 智能眼镜
@@ -4014,14 +4014,20 @@ domains:
   hw-lead:
     agent: hw-lead
     role: 硬件总工
-    updated_at: '2026-11-24'
-    updated_by: hw-lead
+    updated_at: '2026-11-30'
+    updated_by: hw-lead · ISS-443 · 2026-11-30
     status:
-      phase: iss437_boardside_universe_closed
+      phase: iss443_delivered
       progress_pct: 100
-      health: green
-      summary: '板侧项全集收口完成: 清单页 42 条 (B34~B42) · 四个闸 + 落地闸全 rc=0 · 五个 selftest 全 rc=0 · 零写板/零落表/零挂链 · 13
-        条待拍项已登记给 main'
+      health: yellow
+      summary: 'ISS-443 交卷完成 (2026-11-30): 真相页 HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER_CLOSURE.md + 登记册 HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER.json
+        (34 页一条不少) + 新闸 HW/check_onepass_hw_gate_page_ledger.py (--selftest rc=0 末行 ALL TESTS PASS, 正向
+        1 条 + 反向 13 条; 裸跑 rc=1 ⇒ T2 红 25 份判据页没人跑 ⇒ 红的是现状不是闸坏了) + 交卷页 HANDOFF/2026-11-30_hw-lead_ISS443_闸页台账三方闭环.md
+        + 留证 logs/iss443/ + 沙盒 tmp/iss443/。★机器读数: HW 域 34 页 = 判据页 29 / 台账页 1 / 过程页 1 / SOP 3; 只有 4/34
+        份页有在跑的闸读它 (兜底覆盖率); 26/29 份判据页没人跑 (A 层 5 + B 层 21); 人工签核台账不存在 ⇒ T2 的 (b) 路是空的; G1 的 14 条缺口闸里 4
+        条其实在被链上闸 subprocess 调用 ⇒ G1 真缺口 10 条; G3 红 2 条 (差 35 道闸 + 真漏挂名单差 1 条); 过期条件对齐 42 条 id = 12 甲档
+        / 17 乙档 [0数据]+理由。★零写板 611b869e… / 零落表 / 零改既有闸 (4 道既有红闸保持 rc=1 按设计红) / 零挂链 (grep = 0) / 不代拍板框与座体口径与
+        18-25 件增删 / 零自签 / 零外发。'
     artifacts:
     - path: HW/HARDWARE_BREAKDOWN.md
       kind: breakdown
@@ -6708,6 +6714,72 @@ domains:
       updated_at: '2026-10-25'
       summary: 'ISS-437 交卷页 (B0~B7: 结论摘要 + 交付物清单 + 自曝四处偏差 + 11 条验收判据逐条机器读数 + 证据分级 + interface_claims +
         13 条待拍项 + 自证复现命令)'
+    - path: HW/BOARD_ONEPASS_S8_BASELINE_AWARE_TARGET_LIST.md
+      kind: truth-page
+      version: v1.0
+      updated_at: '2026-10-25'
+      summary: 'ISS-440 真相页: 「板那一趟」S8 目标名单的【基线感知】改造。§0 一句话(会红, 但红的是尺子刻度不是板子) · §1 题面基线七项本机复核(EXPECT_*
+        = 官方板读数 / 臂板唯一退铜网 CSI_MCLK_SRC / unc 差集 7+22+21 / 臂板过不了可比性闸 / ISS-339 不得推翻) · §2 Q1 三候选逐个算读数+判决(甲恒真零牙齿
+        / 乙有牙齿是答案 / 丙单独用不治病) + 7 条反向用例设计 · §3 Q2 七条逐条六字段表(官方臂铜长 / 差分腿 / 分级 / 死因 / 处方) + 三类死因 + 42 条清单覆盖(4
+        条零覆盖) · §4 Q3 四问逐条答(含 CSI_MCLK_SRC 官方板走线 25.5mm、63% 在 SOM_AREA 内、臂板被 MIPI 抢走廊) · §5 给 main 的改法建议四步(既有闸一个字节不改)
+        · §6 证据分级 27 条 · §7 未决 7 条 to=main。零写板/零落表/零挂链/零外发/零代拍'
+    - path: HW/check_s8_baseline_aware_gate.py
+      kind: gate
+      version: v1.0
+      updated_at: '2026-10-25'
+      summary: 'ISS-440 新建机器闸【S8 基线感知闸】: T1 逐网集合差(退铜/新坏/救回/修好四个名单) + T2 分级口径相对参照板的三级差集(只判【候选独有】倒退侧, 【参照独有】改善侧只报不算)
+        + T3 fail-closed(候选板缺/参照板缺/无参照板 全判红) + T4 零写板零落表三证自证 + T5 零挂链自证。selftest 7 用例(3 纯函数 + 3 端到端真板
+        + 1 端到端反向用例: 官方板删掉 LED_B 的 167 段铜 ⇒ 当场判红) 末行 ALL TESTS PASS。裸跑: 官方板 rc=0 绿 / 臂板 rc=1 红(点名 7 条新坏
+        + 1 条退铜 + 待定候选独有 CSI_MCLK_SRC)。零挂链(gate_check.py grep=0)'
+    - path: HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER_CLOSURE.md
+      kind: truth_page
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-443 真相页 (纯查证+纯分析): §0 题面基线 (33 页实算 + 门禁链 19 道 + 传递闭包 24 道 + 人工签核台账不存在) + §1 页级定性 (33
+        页逐条登记 + kind 判定规则披露) + §2 三方闭环缺口 (25 份判据页缺口清单 + G1 14 条 / G3 2 条红项逐条登记 + G1↔T2 对账) + §3 过期条件 (对齐
+        42 条板侧动作 id: 11 份对齐 / 17 份 [0数据]+理由) + §4 修法建议 5 条 (交 main, 一件不代拍) + §5 自证。★关键数: 33 页 = 判据页 28
+        / 台账页 1 / 过程页 1 / SOP 3; 只有 4 份页有在跑的闸读它; 25/28 份判据页没人跑; G1 的 14 条缺口闸里有 4 条其实在被链上闸 subprocess 调用
+        ⇒ G1 真缺口 10 条; G3 差 33 道闸 (HW 11 / MECH 13 / SW 9) + 真漏挂名单差 1 条。'
+    - path: HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER.json
+      kind: registry
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-443 HW 域页级登记册 (33 页一条不少): 每页一条 path/mtime/md5/kind/kind_reason/runner/hook_state/expire_condition/evidence/source_iss
+        + readers_running/readers_any_source/board_action_ids/gap_gates/partial_coverage/manual_claimed;
+        外加 hook_coverage 段 (G1 缺口 14 条逐条 + G3 红项 2 条 + G3 子项计数) + chain 段 (链上 19 / 在跑 24 / 本闸自身 hook_status=待
+        main 挂链) + boundary_baseline 段 (板三证 + 三表 md5 + 5 道既有闸 md5) + open_decisions 段 (板框三选一 / optionC
+        四杠杆 / 8 条座体口径 / 18-25 件增删 四条全部『待 main 拍』)。★kind 分布: 判据页 28 / 台账页 1 / 过程页 1 / SOP 3 (每条带 kind_reason
+        可被 main 逐条复核)。'
+    - path: HW/check_onepass_hw_gate_page_ledger.py
+      kind: check
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-443 新机器闸 (T1~T5): T1 页清单完整性 (33 页 100% 在册 + 9 个必填字段不许空壳 + kind 合法 + 证据分级 + 逐条列出非判据页
+        + 兜底覆盖率对 kind 改名免疫) + T2 双向闭环 (★主判据★: 每份判据页要么有【在跑的闸】读它【链上 或 被链上闸 subprocess 调用】, 要么有人工签核台账认领它
+        ⇒ 都没有判红) + T3 闸侧闭环 (实跑 ISS-404 那道已签收闸 ⇒ G1 缺口 14 条 / G3 红项 2 条逐字对账 + 逐页 gap_gates 对账 + partial_coverage
+        口径对账) + T4 过期条件 (对齐 42 条 id; 引用不存在的 id / 该对齐没对齐 / [0数据] 没理由 全判红) + T5 边界自证 (零写板三证 + 零落表三表 + 零挂链
+        grep + 零改既有闸 md5 + 未代拍四条待拍项)。★--selftest rc=0 末行 ALL TESTS PASS (正向 1 条 + 反向 13 条, 含『只登记不判』与『全都豁免的空壳登记』两条);
+        ★裸跑 rc=1 = T2 红 25 份判据页没人跑 ⇒ 红的是现状不是闸坏了。★零挂链 (挂不挂归 main 裁·本单只给建议)。'
+    - path: HANDOFF/2026-11-30_hw-lead_ISS443_闸页台账三方闭环.md
+      kind: handoff
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: ISS-443 交卷页 (B0~B6 七块齐全·占位符 0·贴了 §4 五条命令的逐字输出)。
+    - path: logs/iss443/
+      kind: evidence
+      version: iss443
+      updated_at: '2026-11-30'
+      summary: 'ISS-443 机器读数留证位 (沙盒 tmp/iss443/ 不算留证位): before_baseline.txt (开工前板三证+三表+5 道既有闸 md5+零挂链)
+        · baseline_hook_coverage.txt (ISS-404 已签收闸裸跑逐字) · gate_bare_run.txt (本闸裸跑 rc=1·T2 红 25 条) · gate_bare_rc.txt
+        · gate_selftest.txt (末行 ALL TESTS PASS) · gate_selftest_rc.txt · existing_gates_rc.txt (4 道既有红闸
+        rc·本单没调绿也没调得更红) · after_baseline.txt (收工前复核) · merge_and_gate_check.txt (merge.py + gate_check.py
+        逐字)。'
+    - path: tmp/iss443/
+      kind: sandbox
+      version: iss443
+      updated_at: '2026-11-30'
+      summary: 'ISS-443 沙盒 (项目盘内·不写 /tmp·真件一个字节没碰): gen_ledger.py (登记册生成器·口径全部写在里面·可复核) + 新闸 --selftest
+        的 5 份页沙盒树 (selftest_<pid>/·跑完自动清)。'
     blockers:
     - id: HW-B1
       desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -13693,6 +13765,162 @@ domains:
       decided_at: null
       answers: []
       foreign_answers: []
+    - key: iss440_reanchor_s8_grade_selfcheck
+      to: main
+      item: 'ISS-440 请求拍板: ★【S8 目标名单重读器的分级自检要不要重锚到【相对参照板】】★。★现状★: HW/check_s8_target_list.py L63-65 的
+        EXPECT_REQUIRED=23/EXPECT_FLOAT=1/EXPECT_TBD=0 = 官方板那一次的 pad>=2 零铜网读数 ⇒ ★换任何一块板跑都必红 (臂板实跑 11/0/1)。★本单的建议
+        = 改三步★: ① 期望值改成【参照板自己跑一遍同一套 classify() 得到的数】(--baseline 缺省=官方板 ⇒ 官方板自跑读数与今天完全一致, 零行为变化) ② 打印从三行计数改成【三行计数
+        + 逐级差集名单】(光看计数会被掩盖: 臂板「必需 11 vs 期望 23」看着像少了 12 条, 实则那 12 条是【布通了】= 改善) ③ 判定方向改成【只判候选独有侧】(候选多出参照板上没有的零铜网
+        ⇒ 红; 候选少掉 ⇒ 只报不算)。★★不是放松判据★: 改完之后官方板 vs 官方板照样绿、臂板 vs 官方板照样红 ⇒ 闸依然有牙齿。★既有闸是 ISS-339 已签收交付物 ⇒ 本单一个字节都没改
+        ⇒ 落地是 main 的动作 (与 ISS-411 §Q4「重锚 = 改基线 = 落台账 ⇒ main 的动作」一致)。真相页 HW/BOARD_ONEPASS_S8_BASELINE_AWARE_TARGET_LIST.md
+        §5-1'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss440_s8_grading_source_true_source
+      to: main
+      item: 'ISS-440 请求拍板: ★【分级口径的真源文件放哪 + 要不要进生成器】★。★本单实测的病根★: 已裁口径 (23 必需 + 1 可悬空) 是按【官方板那 24 条零铜网】列的
+        ⇒ 天然只认得官方板那 24 条 ⇒ 【任何别的板】上多出来的零铜网一律落进 [待定] ⇒ CSI_MCLK_SRC 就是活标本 (官方板有 25.5mm 铜 ⇒ 不在官方板那 24 条里
+        ⇒ 不在口径里 ⇒ 臂板零铜后落进 [待定])。★建议★: 口径真源 (网名清单) 从代码常量搬到一份【可生成】的文件 (如 HW/PCB/S8_GRADING_SOURCE.yaml),
+        且【清单本身按基线板现读生成】⇒ 换基线板 ⇒ 重新生成一次 ⇒ 口径自动跟着换。★只搬文件不按基线板重生成 = 病不治 (读数与现在完全一致)★。★真源落在哪/要不要挂链/什么时候切 =
+        main 的地界 ⇒ 本单零落盘任何真源文件★。真相页 §5-2'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss440_s8_add_4_zero_coverage_nets
+      to: main
+      item: 'ISS-440 请求拍板: ★【42 条板侧动作清单要不要补 4 条布线层条目】★。★实测: 七条臂新坏的网里, CSI_MCLK / CSI_MCLK_SRC / KEY_VOL_P
+        / VBUS_DET_D 这 4 条在 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md §2 逐条表里【一个字都没提到】(另 3 条 BAT=>B40_FP_5REF_SWAP
+        / CSI_D0_CK_N=>B37_TP_CSI_RELOC / LED_B=>B36_LED_G_ESCAPE 是间接命中) ⇒ 照现有 42 条做「板那一趟」, 这 4 条不会被任何人碰
+        ⇒ 必然重蹈覆辙。★本单的建议 = 补 4 条 (id 怎么排归 main)★。★注意清单页是生成器产物 (state/_iss277_build_preflight.py) ⇒ 手改会被
+        HW/check_preflight_regen_idempotent.py 的 C2 打红 ⇒ 改动必须长在生成器里 ⇒ 排期归 main (与 iss437_gen_pcb_true_source_changes
+        同类)。真相页 §3-3 + §5-3'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss440_mount_new_s8_gate
+      to: main
+      item: 'ISS-440 请求拍板: ★【新闸 HW/check_s8_baseline_aware_gate.py 挂不挂 state/gate_check.py】★。★本单零挂链 (grep
+        -c check_s8_baseline_aware_gate state/gate_check.py = 0)★。★本单的建议 = 挂, 但只挂在【板那一趟】的开工前置位 (与 HW/check_onepass_boardside_action_spec.py
+        同类位), 不挂日常 cron 位 —— 理由: ① 新闸今天裸跑官方板是绿的 (rc=0) ⇒ 挂日常位不会天天红 ② 但它判的是【相对参照板】的集合差 ⇒ 只有在【有候选板】的时候才有意义
+        ⇒ 挂开工前置位最合适。★挂链前必须先确认两处 (归 main)★: ① 它的 --baseline 缺省值在链上是不是官方板 ② EXTRA_GATES 三元组怎么写。真相页 §5-4'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss440_s8_routing_target_list_layer
+      to: main
+      item: 'ISS-440 请求拍板: ★【「板那一趟」要不要把【布线层的目标名单】单独立一条, 而不是寄生在 42 条板侧动作里】★。★实测依据★: 42 条清单是【位号/land/网表同步】维度的,
+        天然不覆盖布线层 ⇒ 七条新坏网里 4 条零覆盖; 反向也成立: 臂板修好的 22 条里只有 3 条命中清单, 其余 19 条零覆盖 ⇒ ★「臂板修好」与「清单里有没有条目」无关, 那是布线顺序/优先名单的功劳
+        (11 条在 PCB_PRIORITY_NETS 名单内走 PRIO 阶段 + 11 条是差分腿走 PAIR 阶段)★。★另一条依据★: 臂板这 7 条的路由阶段是 PAIR(CSI_D0_CK_N)
+        / PWR(BAT) / TIME(VBUS_DET_D) / REST(其余 4 条), 且 REST 阶段那 4 条【全部不在优先名单里】⇒ 走廊早被占完 ⇒ 布不动。★建议 = 板那一趟同趟加两件:
+        ① 布线层目标名单 (本单新闸的输出就是它) ② 走廊占位清单 (把官方板那几条穿 SOM 区的 In4.Cu 长线占住, 机制是现成的 PCB_ROUTE_RESERVE, state/gen_pcb_routing.py
+        L725-745 已有实现) ⇒ 这正是「板只改一次」纪律的实操含义。真相页 §4-4 + §5-3'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss443_manual_signoff_ledger_decision
+      to: main
+      item: 'ISS-443 请求拍板: ★【要不要新建 `HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md` (人工签核台账)】★。★本单零代建 (谁签是
+        main 的地界)★。★为什么这一件性价比最高★: 该路径【不是我编的】—— ISS-404 那道已签收闸的 G1 早就在找这个文件, 它当前不存在 ⇒ G1 现在打『人工签核台账不存在
+        ⇒ 那一路为空』⇒ ★建它 = 本单 T2 的 (b) 路打开 + ISS-404 闸的 G1 同时受益, 两道闸一起救★。★要 main 裁的点★: (a) 签核台账的粒度 = 按【页】签还是按【闸】签
+        (★建议按页签·本单的判据是页级★) (b) 签核人是谁 (★hw-lead / main / 老板★) (c) 签核台账的格式 (★建议: 一行一条 = 页路径 + 谁签 + 读数 +
+        日期★)。★裁完的效果★: 26 份缺口页里, 被签核的那些从缺口变成『有人认领』 ⇒ 本闸 T2 立刻少红几条。真相页 §4-1'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss443_hook_batch_decision
+      to: main
+      item: 'ISS-443 请求拍板: ★【B 层 22 份判据页对应的闸, 挂哪几道进 state/gate_check.py】★。★本单的建议挂链顺序 (按投板前后命门分档·建议不是结论)★:
+        投板前命门 = HW/check_board_frame_caliber.py + HW/check_iss354_mfg_closure.py + HW/check_som_area_overlap.py;
+        落表前命门 = HW/check_part_selection_matrix.py + HW/check_step1_parts_spec.py; 投板后命门 = HW/check_onepass_s10_manifest.py;
+        其余 15 道 B 层闸逐道实跑看 rc 再定。★红线★: 挂一条红的进链 ⇒ 门禁链当场红 ⇒ 真红被淹没 ⇒ 这是 ISS-388 教训的反面 (『零挂链的闸 = 没人跑的闸』的反面是『挂了就一直红的闸
+        = 没人看的闸』)。★顺带★: HW/check_som_area_overlap.py 同时解 ISS-404 台账 G3-2 的那 1 条真漏挂差。真相页 §4-2'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss443_hook_coverage_caliber_fix_decision
+      to: main
+      item: 'ISS-443 请求拍板: ★【ISS-404 已签收闸 G1 的口径差怎么处理】★。★事实 (本机实跑实读·不是猜)★: G1 判 14 道页面点名的闸『没人跑』, 其中 ★4
+        条其实在被链上闸 subprocess 调用 ⇒ 其实在跑 (check_netlist_contradiction_r3 / check_netlist_selfconsistency
+        / check_pcb_drc / check_pcb_nets) ⇒ G1 的真缺口是 10 条。★两条修法 (本单不代拍·也不改那道已签收闸的判据·硬边界③)★: (a) ★推荐·零改判据★
+        在 ISS-404 的分类台账里把这 4 条登记成『已挂链』或从真漏挂名单里挪走 (它自己的 G5 语义天然支持这种翻面); (b) 动判据 —— 在 G1 口径里加一条『被链上闸以 subprocess
+        调用 ⇒ 算在跑』⇒ ★这要 main 批★。真相页 §4-4'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss443_new_gate_hook_decision
+      to: main
+      item: 'ISS-443 请求拍板: ★【新闸 HW/check_onepass_hw_gate_page_ledger.py 挂不挂进 state/gate_check.py】★(★机制地界
+        = main★ · ★本单零挂链·T5 自证 grep = 0★)。★本单的建议 = 先裁上面三条 (建签核台账 + 挂命门闸 + 修 G1 口径差), 把 26 条缺口削到能看, 再挂★。★新闸形态★:
+        --selftest rc=0 末行 ALL TESTS PASS (正向 1 条 + 反向 13 条, 含『只登记不判』与『全都豁免的空壳登记』); 裸跑 rc=1 并逐条点名 26 份缺口页
+        ⇒ ★它挂上后是一条【持续报警器】★。★★若 main 决定挂·只需两处·闸脚本一个字节都不用改★★: ① 把登记册 `chain.self.hook_status` 从『待 main 挂链』改成『已挂链』;
+        ② 把本闸加进 state/gate_check.py ⇒ 本闸的 T5 会自动从『期望 grep=0』翻成『期望 grep≥1』。真相页 §4-5'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
     answers:
     - key: pcb_outline_confirm
       to: mech-lead
@@ -14590,6 +14818,44 @@ domains:
       text: '★ISS-435 Q8: 老账3 (5 个 ref 换真封装) 与老账4 (同族 6 只 TPS7A20 封装几何) 是不是必须同一趟做? ★本单登记的倾向 = 必须 (ISS-354
         V-3-② 逐字: 只改 5 个 ref 会留下 100+ 个占位封装 ⇒ 板 md5 变第二次) ⇒ 建议把这两条绑成清单页里的同一个 step (S6) 并在作业包 §0.2 ③ 里写成同一子项。★另:
         ISS-412 真相页机器块里 probe_tokens 的假阳性 (GAP-1 被 B32_V2_NET_RENAME 误命中) 要不要修 = 既有页正文 = main 地界'
+    - id: HW-Q11
+      to: main
+      text: '★ISS-440 Q1: 【S8 目标名单重读器的分级自检要不要重锚到相对参照板】谁拍? ★现状: EXPECT_REQUIRED=23/EXPECT_FLOAT=1/EXPECT_TBD=0
+        = 官方板那一次的读数 ⇒ 换板必红 (臂板实跑 11/0/1)。★本单建议 = 改成【相对参照板的逐网集合差】三步 (期望值从参照板现读 + 打印逐级差集名单 + 只判候选独有侧)。★既有闸是
+        ISS-339 已签收 ⇒ 本单零改 ⇒ 落地归 main。★真相页 §5-1'
+    - id: HW-Q12
+      to: main
+      text: '★ISS-440 Q2: 【分级口径的真源文件放哪 + 要不要进生成器】谁拍? ★CSI_MCLK_SRC 的 [待定] 是【口径按官方板那 24 条零铜网列】的活标本 ⇒ 口径不跟着基线板重生成,
+        换板就还会产生新 [待定]。★建议 = 真源可生成 (网名清单按基线板现读) ⇒ 换基线板重生成一次。★只搬文件不重生成 = 病不治。真相页 §5-2'
+    - id: HW-Q13
+      to: main
+      text: '★ISS-440 Q3: 【42 条板侧动作清单要不要补 4 条布线层条目】谁拍? ★实测: 七条新坏网里 CSI_MCLK / CSI_MCLK_SRC / KEY_VOL_P
+        / VBUS_DET_D 在清单里零覆盖 ⇒ 照现有 42 条做板那一趟, 这 4 条不会被碰。★清单页是生成器产物 ⇒ 手改会被 regen 闸打红 ⇒ 改动必须长在生成器里 ⇒ 排期归
+        main。真相页 §3-3 + §5-3'
+    - id: HW-Q14
+      to: main
+      text: '★ISS-440 Q4: 【新闸 HW/check_s8_baseline_aware_gate.py 挂不挂 state/gate_check.py, 挂在哪一位】谁拍? ★本单零挂链
+        (grep=0) ⇒ 挂不挂是 main 的地界。★本单建议 = 挂【板那一趟】开工前置位, 不挂日常 cron 位 (裸跑官方板是绿的 ⇒ 挂日常位不会天天红; 但它判的是相对量 ⇒ 要有候选板才有意义)。真相页
+        §5-4'
+    - id: HW-Q15
+      to: main
+      text: '★ISS-440 Q5: 【臂板那块过不了可比性前置闸的板, 要不要继续当板那一趟的候选】谁拍? ★实测: 该板 norm=3929 ∉ [2300,3200] / cu=7046.8mm
+        ∉ [4600,5900] / via=659 ∉ [380,520] ⇒ 可比性闸 rc=2 ⇒ 按既有判据顺序【可比性→名单→计数】, 它【连名单都不该给它出】⇒ 但 check_s8_target_list.py
+        没有这道前置 ⇒ 它照样出了名单且自检红。★本单出名单是因为既有闸缺这道前置 ⇒ 这个取舍归 main。★真相页 §1-5 + §7 Q7'
+    - id: HW-Q443-1
+      to: main
+      text: '★ISS-443 Q1: 【HW 域那 25 份没人跑的判据页, 走「挂链」还是走「人工签核」还是走「并页」? 逐条裁还是批量裁?】★本单只给了分层建议, 一条没代裁★。★A 层
+        5 份判据页 (仓内没有任何闸读它) 最急★: SOM_AREA_OVERLAP_AUDIT (绑 B37·建议挂现成的 check_som_area_overlap.py) · S8_ROUTING_WORKPACKET
+        (绑 unc 归零·建议配闸或并进已在跑的 WORKPACKET) · S8_BASELINE_AWARE_TARGET_LIST (建议让 check_s8_baseline_aware_gate.py
+        显式引用这份页) · NETLIST_ROW_FIX (建议找一道网表闸引用它) · BOARDSIDE_UNIVERSE_CLOSURE (建议让 check_onepass_boardside_universe_delta.py
+        引用它) · 另 GATE10_CONCURRENCY_SAFETY 建议走人工签核 (它讲的是『并发假红』这件事本身, 不是板面判据)。★真相页 §4-3 逐条给了建议, 裁不裁归 main★。'
+    - id: HW-Q443-2
+      to: main
+      text: '★ISS-443 Q2: 【ISS-404 已签收闸的分类台账 (HW/PCB/BOARD_ONEPASS_GATE_HOOK_LEDGER.json) 已经过期 33 道闸 ——
+        谁来补?】★★G3-1: 仓内 140 道闸 vs 台账 107 道, 差 33 条 (HW 11 / MECH 13 / SW 9)★; ★G3-2: 真漏挂名单台账 13 条 vs 盘面派生
+        14 条, 差 HW/check_som_area_overlap.py★。★本单零改那份台账 (它属 ISS-404 已签收件的台账·本单硬边界③)★ ⇒ 只登记 + 给修法。★建议的修法:
+        按它自己的 A>B>C>D>E 优先级【派生】补登 33 条 (不许手填), 顺带把 check_som_area_overlap.py 补进真漏挂名单 ⇒ 那道闸的 G3 两条红同时转绿。★谁补归
+        main (是 main 自己补, 还是派 HW 侧补, 都要 main 定)★。真相页 §2-2-2'
     risks:
     - id: R-hw-display-chain
       text: 若既无 DSI TX 也无 DP TX, 则不是加颗桥芯片的事, 而是显示链不成立
@@ -17086,6 +17352,37 @@ domains:
       updated_at: '2026-11-30'
       summary: ★ISS-438 沙盒 + 真相页生成器 gen_closure_page.py + 三个机器自证脚本 (cont1_diff_selfproof.py / cont1_freeze_verify.py
         / cont1_rc_attribution.py) · 项目盘内★
+    - path: SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md
+      kind: truth_page
+      version: '1.0'
+      updated_at: '2026-11-30'
+      summary: ★ISS-441 真相页 (新建·本单主交付物) · §0 题面基线+本机复现读数+三个口径逐条说明 · §1 表一 39 条漂锚逐条台账(含嵌套层 20 条附表) · §2
+        表二 A/B/C 三类机制修法 · §3 通用闸用法与判据 · §4 表三 板那一趟当天会不会再漂+当天怎么防 · §5 证据分级 · §6 未决项 7 条·一件不代拍★
+    - path: SW/tools/scan_evidence_anchor_drift.py
+      kind: tool
+      version: '1.0'
+      updated_at: '2026-11-30'
+      summary: ★ISS-441 扫描器 (新建·只读·零挂链·可复现) · 全仓 SW/HW/MECH 真相页 json 机器块 → 任意层级 evidence_lines[] → 按 文件:行号
+        读那一行 → 必须含该行 net/designators 之一 ⇒ 否则漂 · ★行号语义 = 真行号 (只认 \n)·与 sed/grep 一致★ · rc 恒 0 (是扫描器不是闸)
+        · --json-out 供闸与真相页生成器复用★
+    - path: SW/tools/check_truth_page_anchor_drift.py
+      kind: tool
+      version: '1.0'
+      updated_at: '2026-11-30'
+      summary: ★ISS-441 通用漂移闸 (新建·零挂链·不改任何既有闸) · T1 全仓扫描+逐条点名(有漂即红) · T2 A/B/C 分级+真·指错位置计数 · T2b 行号语义自检
+        · T3 fail-closed · T4 反向用例 6 条(--selftest 末行逐字 ALL TESTS PASS) · T5 零写板零落表三证 · T6 零挂链自证 · ★裸跑
+        rc=1 是现状(红的是现状不是闸坏了)★
+    - path: HANDOFF/2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md
+      kind: handoff
+      version: '1.0'
+      updated_at: '2026-11-30'
+      summary: ★ISS-441 交卷页 (新建·B0~B6 块齐全·占位符 0) · 含本单每条命令的逐字输出 + 三张表 + 未决项 + 纪律自评★
+    - path: logs/iss441/
+      kind: logs
+      version: '1.0'
+      updated_at: '2026-11-30'
+      summary: ★ISS-441 留证目录 (项目盘内·零系统 /tmp 写入) · 扫描器输出+JSON · 闸 selftest 输出 · 闸裸跑输出 · 既有闸 unc45_fw_usage
+        输出 · 39 条台账表 + 嵌套 20 条台账表 · 板三证前后对拍·零挂链 grep 输出★
     blockers:
     - id: SW-B1
       desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
@@ -20126,6 +20423,80 @@ domains:
       decided_at: null
       answers: []
       foreign_answers: []
+    - key: iss441_fix_three_no_candidate_anchors
+      to: main
+      item: '★ISS-441 · 请 main 拍【那 3 条 N 类(无候选)锚怎么修】 (★sw-lead 一件不代拍·★)★: ★现状 (本单本机实读)★ 3 条锚的【目标串在被引文件里
+        0 命中】且【锚行连该行的次级身份串都没有】 ⇒ 机器无法区分【锚写错了行】/【目标串改名了】/【指错了文件】三种可能 ⇒ ① `SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md`
+        [iss428-c4-bucket-table] idx7 · net=ID_DETECT_1 · `HW/PCB/FET3572C_PIN_TABLE.csv:37` · ★现在那行 =
+        `P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4`★ ② 同页 idx11 · net=ID_DETECT_0 · `HW/PCB/FET3572C_PIN_TABLE.csv:33`
+        · ★现在那行 = `P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID`★ ③ 同页 idx11 ·
+        net=ID_DETECT_0 · `HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864` · ★现在那行 = `Anglog Input
+        Range  AIN  AVSS18  NA  AVDD18  V`★ (★另有嵌套层 1 条同类: `SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md`
+        [iss427-unc45-unjudgeable-table] idx6 · axis_polarity · `rk3572_datasheet_V1.1.txt:2864`★) ★三个候选判法
+        (★本单只交依据, 不拍★)★: (a) 锚写错了行 ⇒ 改指到脚表里真正含 `SARADC_VIN4`/`SARADC_VIN2_HW_ID` 的那一行; (b) 目标串改名了 ⇒ 改期望串
+        (ID_DETECT_0/1 是【网名】, 脚表里用的是【信号名 SARADC_VIN2_HW_ID / SARADC_VIN4】⇒ 本质是【名字体系不同】); (c) 指错了文件 ⇒ 该证据本该引
+        `HW/netlist_v1.csv` 而非脚表 ⇒ ★**改哪一条都是改【已签收真相页正文】⇒ main 的地界**★ ★逐条的机器依据 (那行的全部身份串 / 该文件里含该串的所有行)
+        见真相页 §1 台账 #2/#3/#4 + 嵌套表对应行★ ⇒ ★本单一个字节都没改★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss441_anchor_mechanism_decision
+      to: main
+      item: '★ISS-441 · 请 main 拍【真相页证据行锚的【机制修法】(★这是本单最有价值的交付物·★不是清 39 条账★)★】 (★sw-lead 一件不代拍·★)★: ★根因
+        (一句话)★: 【真相页把【会变的文件】的【行号】当成了【永久证据】】 ⇒ ★本单实测 (本机实跑)★ ① 行级 292 锚漂 39 (13.4%) · 全量 373 锚漂 59 (15.8%)
+        · ② 但【真·指错位置且可重指】只有 1 条 ⇒ 32 条是【判据不适用】(锚行含该行的次级身份串 ⇒ 那一行就是该证据, 只是脚表/BOM 用球位或信号名标识对象) + 3 条【无候选】
+        + 3 条【分片锚】 ⇒ ③ 三个漂因每一个都在下一轮继续漂 ⇒ ★三个候选机制修法 (★建议, 判据归 main★)★: ★(A)【行号 → 内容锚+期望串】★ ⇒ 锚写成 `文件#定位串=期望串`
+        (★例: `HW/PCB/FET3572C_PIN_TABLE.csv#ball=1AD17` / `HW/netlist_v1.csv#net=ID_DETECT_1`★) ⇒ 行号重排不致命,
+        期望串才致命 ⇒ ★**闸侧已实现 `evidence_specs` 显式期望串分支, main 侧只需在真相页给那 32 条补上【这一行该含什么】** ⇒ ★**一次改完, 以后不漂**★;
+        ★(B)【分片锚 → `文件#key+字段路径`】★ ⇒ `state/fragments/*.yaml` 由 `frag_write.py` 原子写 = 整份重排 ⇒ ★**行号锚结构上就不可能稳**★
+        ⇒ ★**铁证: 同一个行号 `state/fragments/hw.yaml:7860`, 题面抽验时是 `  ref: ''''`, 本单 20 分钟后读已是 `- key: iss260_selftest_11_cases`
+        ⇒ 连内容都不稳定**★ ⇒ 3 条必改; ★(C)【板那一趟当天怎么防】★ ⇒ ★**268/373 锚 (71.8%) 挂在当天会被整份重出的文件上** (netlist 155 /
+        netlist_v1_pins 62 / FET3572C 脚表 20 / BOM 12 / MECH 校准页 13 / STORAGE 矩阵 6) ⇒ ★**当天必然再漂一遍**★ ⇒
+        建议【顺序 = 先把锚改成内容锚 ⇒ 再动板那一刀】(★否则当天要同时改 268 个行号锚, 而它们当天写完立刻又会被别的改动推走 ⇒ 这正是 ISS-438 的教训复刻: main 亲手修了自己眼前那
+        3 道闸, 其余 39 条没人管★) ⇒ 且把新闸挂进【板那一趟的收尾验收清单】(★不是门禁链·零挂链纪律★), 当场现算逐条点名; ★另请 main 拍: 新闸【要不要挂 state/gate_check.py】★
+        ⇒ ★**本单零挂链 (T6 自证 grep=0) ⇒ 现状挂上去会立刻变恒红 ⇒ 必须先拍上面三条再谈挂链**★ ⇒ ★逐条建议 + 判据依据见真相页 §1 表一 / §2 表二 / §4
+        表三 · 机器读数见交卷页 §B2-2★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss441_sibling_gate_t5_red_register
+      to: main
+      item: '★ISS-441 · 请 main 处理【兄弟闸 `SW/tools/check_sw_unc45_unjudgeable_closure.py` 的 T5 被本单真相页打成假红】
+        (★owner 是本单·★本单没修它·★硬边界④零改既有闸★)★: ★**实测 (本单亲手对照实验·★可复现★)★ 移走本单真相页 ⇒ rc=0 / T5 ✅ (阳性对照 BAT_DET
+        163 行 · 声明零引用者实测全 0) · 放回 ⇒ rc=1 / T5 ❌ (阳性对照 170 行 · C4-3 命中 10 / FW-1 命中 17 / FW-2 命中 12 / FW-6
+        命中 10) ⇒ ★**owner 明确是本单**★ ⇒ ★**精确修法 (main 改一行·★本单只交底稿不代拍★)★**: 在该闸 `SELF_PRODUCED` 集合里加 `"BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md"`
+        (★本单两件工具脚本源码里那 10 个网名【全部 0 命中】⇒ 只需登记真相页这一件·不必像 ISS-433/434 那样连新闸一起登记★) ⇒ ★**机制级建议 (★别再手工加名单·★这才是治本★)★**:
+        ① 从 `state/fragments/*.yaml` 的 `artifacts` 现读【分析产物】自动排除 ② 真相页内带机器可读的 `artifact_class: analysis`
+        标记自动排除 ③ 兜底: T5 阳性对照从【命中 > 0】改成【命中数落在【上次值 ± 已知增量】】⇒ 漏登记也只是计数漂移不再红 ⇒ ★**★这个坑是第三次复发 (★该闸源码 L88-L93
+        逐字记着 main 11-30 10:45 为 ISS-433/434 登记过一次★) ⇒ 手工名单治标不治本 ⇒ 每出一张逐条讨论这些网名的新真相页就会再红一次**★ ★ ★**影响面
+        (本单逐个核过)★: 兄弟闸零挂链 ⇒ 不影响门禁链 (`state/gate_check.py` rc=0 · Q1 18/18) · `check_sw_unc45_fw_usage.py`
+        判绿结论没变 (★它 T2 那条红是既有的·与本单无关★) · `check_sw_ref_reachability.py` rc=0 没影响 · 本单新闸也没影响 (★我的真相页无 json
+        机器块 ⇒ 锚数仍 373·漂仍 59★)★ ★留证: logs/iss441/existing_gate_unc45_unjudgeable_cont2.out + logs/iss441/_probe_without_newpage.out
+        (★移走我的页时的对照读数★) + 交卷页 §B2-4★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
     answers:
     - key: debug_port_form
       to: hw-lead
@@ -21018,6 +21389,13 @@ domains:
         它在【重建后的完整表】上恒为 0 ⇒ 必红 ⇒ 与 `T3` (源表新鲜度) 结构性互斥★ ★★两条改法都能解: (a) 拿开工前的那张旧表量 (★开工前源表条数由现跑算出来·★别写死·★);
         (b) 把 `C2` 从 `T1` 的测量口径里摘掉, 让它只量「收窄这一行有没有用」★ ★★sw-lead 只交了读数与改法 (真相页 §4-1 / §4-3 的建议 ①)·★判据归 main
         拍★'
+    - id: SW-Q-ISS441-1
+      to: main
+      text: '★ISS-441 · 【只有 main 能答】(★sw-lead 不代拍·★)★: 真相页的【证据行锚】今后【统一改成内容锚 (`文件#key+字段路径` / `文件#定位串=期望串`)】还是【保留行号
+        + 只补显式期望串 (`evidence_specs`)】? ★★现状读数 (本机实跑)★: 行级 292 锚漂 39 · 全量 373 锚漂 59 · 但真·指错位置只有 1 条 · 32
+        条是判据不适用 (锚行含次级身份串 ⇒ 那行就是该证据) · 3 条是分片锚 (结构上不可能稳) · 闸的 `evidence_specs` 分支【已经实现并被反向用例 (d) 覆盖】⇒
+        两条路机器侧都支持 ⇒ ★★差在【真相页正文要改多少 + 要不要连【定位串】也写出来】★★ ⇒ ★**sw-lead 只交了两种形态的逐条建议与各自验证方式 (真相页 §1/§2/§4),
+        判据归 main 拍**★'
     risks:
     - id: R-sw-step
       text: 'NPU 延迟台阶效应: 纯 NPU 跨过 16.67ms 边界 → age 从 2 跳 3 → 端到端直接多一整个帧周期 (67→83.7ms)。差 2ms 可能等于差 17ms'
@@ -21029,17 +21407,12 @@ domains:
     agent: mech-lead
     role: 结构总工(带散热)
     updated_at: '2026-11-30'
-    updated_by: mech-lead (ISS-410 cont2 复核补记)
+    updated_by: mech-lead · ISS-444 · 2026-11-30
     status:
-      phase: iss439_delivered
+      phase: iss444_delivered
       progress_pct: 100
       health: yellow
-      summary: 'ISS-439 交卷完成 (2026-11-30): 真相页 MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md (52693
-        B, md5 1de8da1149a2a17922473c97696ec8cf, 387 行) + 交卷页 HANDOFF/2026-11-30_mech-lead_ISS439_座体口径八连问.md
-        (34563 B, md5 9112aa17066e866aa2e7929d7eb26dba, 323 行) + 留证 logs/iss439/ 34 件; 机器读数: 复算闸 --selftest
-        rc=0 末行 ALL TESTS PASS (反向 RT-1..RT-11 十一条全抓到) + 裸跑 rc=0 ⇒ 判决 【待拍 (8 条中 8 条待拍)】 ⇒ 结构侧尚未放行; 8 条问句全部登记成
-        needs_from (to=main, waiting_on=agent) 等 main 裁; 零写板 611b869e13518c3c023fb178f91a0075 / 零落表 /
-        零改 4 既有脚本 / 零挂链 / 不代拍 / 零自签'
+      summary: ★ISS-444
     artifacts:
     - path: MECH/MECH_BUDGET.md
       kind: budget
@@ -23302,6 +23675,82 @@ domains:
       summary: 'ISS-439 机器读数留证位 (沙盒 tmp/iss439/ 不算留证位): 34 件 = base_* 9 (上一趟基线·一字未改) + cont1_* 13 (本趟:
         --selftest 末行 ALL TESTS PASS 与反向 RT-1..RT-11 十一条全抓到 / 裸跑判决 待拍 8 条 ⇒ 结构侧尚未放行 / 7 道既有结构闸 rc / merge
         / gate_check / 板三证与三表 md5) + gate_* 11 + pre_manifest_mech_md5_py.txt 1'
+    - path: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md
+      kind: truth_page
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-442 真相页 (纯查证+纯分析): §0 题面基线 (板侧清单 11:42:52 从 33 条长到 42 条 · 上游真源 = state/_iss277_build_preflight.py
+        的 ITEMS_RAW · 盘面载体 = HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 items JSON) · §1 九条 (B34~B42) 逐条映射表 (每条给出现读读数
+        + file:line + 过期成什么样) · §2 结构侧 18/25 件增减建议 (逐条判 + 建议新增 4 件/扩件 1 件/作废 0 件) · §3 三份判据页过期审计 (α 牙齿页/β
+        前提量表/γ 补牙齿闸三条红) · §4 跨域差集闸用法 · §5 给 main 的决策输入 · §6 证据分级 · §7 未决项 (含 4 条未完成段)。★关键数: 9 条 id 在 MECH/
+        命中数 = 0/0/0/0/0/0/0/0/0 (SW 侧同) ⇒ 差集 7 条 (B35/B36/B37/B38/B39/B40/B41); B37 沙盒实测 C2 闸 T8 红 (overlap
+        1.25→-0.60) + C3 闸 T4/T5 红 (bot_gap 0.36→2.21, A 轴基档 RED→GREEN); B39/B40/B41 沙盒 led_space 1992/2016/2031/2075→1946/1967/1995/2051;
+        13 只 ref + D_ESD_LIGHT 均不在 S10 90 件集合 ⇒ 结构侧从没算过。★零写板 611b869e… / 零落表 / 零改既有闸 / 零改既有页正文 / 零挂链 /
+        不代拍板框与座体口径 / 零外发。'
+    - path: MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json
+      kind: registry
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-442 结构侧「板侧动作认领登记册」 (豁免的口子·登记制·可审计): 42 条板侧动作逐条登记, status ∈ {claimed 18 / exempt 17
+        / pending 7}; 每条带 reason (非空) + source_iss (非空) + evidence (file:line 指针·非空) + bound_sha1 = sha1(id|source_iss|title)
+        ⇒ 板侧改标题/来源单 ⇒ 那条登记自动过期 ⇒ 跨域差集闸判红 (强制复审)。★owner = mech-lead ⇒ 板侧加一条, 结构侧要么认领要么显式豁免, 否则它一直是 pending,
+        闸就一直红。'
+    - path: MECH/check_onepass_boardside_mech_delta.py
+      kind: check
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: 'ISS-442 跨域差集机器闸 (T1~T6): T1 读板侧清单 (载体页 + 生成器 id 集合逐条对拍) ⇄ 结构侧登记册求差集, 未认领/漏登记/过期登记 ⇒ 判红并逐条点名;
+        T2 反向用例 (沙盒加一条 ⇒ 当场打红); T3 fail-closed (清单页/登记册/生成器/板/门禁链读不到 ⇒ 判红); T4 零写板自证 (板三证 + 三张真源表 md5);
+        T5 零挂链自证 (grep state/gate_check.py = 0); T6 登记册自守 (理由/来源单/证据指针非空 + bound_sha1 不许过期 + 不许「全都豁免」空壳)。★--selftest
+        9 条反向用例全抓到, 末行 ALL TESTS PASS (rc=0); ★裸跑 rc=1 = 现状 7 条 pending ⇒ 红的是现状不是闸坏了。★零挂链 (挂不挂归 main 裁·本单只给建议)。'
+    - path: HANDOFF/2026-11-30_mech-lead_ISS442_板侧42条⇄结构侧差集.md
+      kind: handoff
+      version: v1.0
+      updated_at: '2026-11-30'
+      summary: ISS-442 交卷页 (B0~B6 块齐全·占位符 0·贴了 §4 五条命令的逐字输出)。
+    - path: logs/iss442/
+      kind: evidence
+      version: iss442
+      updated_at: '2026-11-30'
+      summary: 'ISS-442 机器读数留证位 (沙盒 tmp/iss442/ 不算留证位): iss442_delta_gate_live.log (裸跑 rc=1·逐条点名 7 条)
+        · iss442_sbx_b37_c2_gate.log (沙盒 C2 闸 T8 红: overlap 1.25→-0.60) · iss442_sbx_b37_c3_gate.log (沙盒
+        C3 闸 T4/T5 红: bot_gap 0.36→2.21 · A 轴基档 RED→GREEN) · iss442_led_space_delta_probe.log (B39/B40/B41
+        的 13 只 ref 铜箔外框前后 + 四个 sweep 前后) · iss442_b37_tp_csi_probe.log (B37 挪位前后 led_space 1992→1981)
+        · check_onepass_acceptance_teeth_fix_rc.log (γ 的三条红逐字) · check_optionc_c3_som_shift_struct_cost_rc.log
+        · iss442_c2_gate_rc.log · check_som_area_overlap_rc.log · check_fts_vs_generic_courtyard_delta_rc.log
+        · check_pad_size_coupling_closed_rc.log · check_board_frame_coords_rc.log · check_onepass_s10_led_spec_sync_rc.log
+        · check_onepass_s10_fp_swap_impact_rc.log · check_onepass_struct_crosscheck_rc.log · check_onepass_mech_sync_rc.log
+        · check_demo_struct_truth_rc.log (7 道既有结构闸现状全绿)。'
+    - path: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_CLOSURE.md
+      kind: truth_page
+      version: iss444
+      updated_at: '2026-11-30'
+      summary: '★ISS-444 真相页★ §0 依据 (本机实跑6道闸的rc + 25件清单真源 + 42条板侧动作id/25件清单两个对齐口径) · §1 21条红逐条登记 (T1c
+        8件逐件一行 + T1d 4个分类 + T2 4件恒真 + T3 M-16 + 0data 4格) · §2 四分类归因 (①1/②8/③4/④8 + 归到④不等于挂成阻塞项 + 恒真四件必须自己解)
+        · §3 归零作业包 (按能不能做分5堆 + 板那一趟之前必须归零的15条口径 vs 可以后置的6条 + 本单已经做完的部分) · §4 降级方案 (三路径固定口径 + ④类8条逐条降级
+        + 外发纪律 + 五级证据分级) · §5 自证 (边界10条 + 新闸T1~T5设计 + 留给main的10条问句, 一条都不代拍)★。★关键口径: align_ids 是期限锚点不是改动来源;
+        ④类8条一条都不许写成等实测三个字; 恒真四件的红 现在就是真的, 是25件里唯一一类现在红且红得对的项★。'
+    - path: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json
+      kind: ledger
+      version: iss444
+      updated_at: '2026-11-30'
+      summary: ★ISS-444 逐件台账 (21条)★ schema=iss444.mech_acceptance_red_ledger.v1。★每条含 id/verdict/root_cause_class/root_cause_class_name/root_cause/evidence(五级白名单)/expire_or_due/fix_owner/fix_owner_can_be_mech/fix_proposal/degradation/zero_condition/zero_condition_text/status_now/source_iss/source_gate/source_reading★。★零条件全部是10种机器可判条件类型之一
+        (不是自由文本) ⇒ 新闸逐条实跑求值 ⇒ 归零了但台账没更新 ⇒ 判红★。
+    - path: MECH/check_onepass_acceptance_red_ledger.py
+      kind: gate
+      version: iss444
+      updated_at: '2026-11-30'
+      summary: ★ISS-444 台账闸 (只读)★ T1 红项登记完整性 (与上游闸实跑stdout逐条对拍 + 逐组条数不许归并 + verdict只许RED + 全非RED判红) ·
+        T2 四分类归因 (每条恰好一类 + 件号到允许的类唯一 + ③类必须给有牙的修法 + ④类必须带三类降级路径) · T3 归零条件可机判 (10种类型白名单 + 机器锚点 + 逐条实跑求值
+        + 台账过期/自相矛盾判红) · T4 过期与到期 (align_ids 必须在42条板侧动作id内 + align_items 必须在25件清单内 + due_when/expires_when
+        必填) · T5 边界自证 (板三证 + 三表md5 + 10个既有闸md5 + 零挂链grep + 不许出现已拍板/代拍字样)。★--selftest rc=0 末行 ALL TESTS
+        PASS, 12条反向用例全抓到; 裸跑 rc=1 并把 现状 与 闸坏 逐条分开打 (今天 21条现状红 / 0条闸坏红)★。
+    - path: HANDOFF/2026-11-30_mech-lead_ISS444_结构侧验收链红项归零.md
+      kind: handoff
+      version: iss444
+      updated_at: '2026-11-30'
+      summary: ★ISS-444 交卷页 (B0~B6)★ B0 交付清单 · B1 结论摘要 · B2 验收标准自评逐条 · B3 证据分级 · B4 interface_claims 7条
+        (iss444_ 前缀) + needs_from 6条 (waiting_on=agent) · B5 未决项与卡点 · B6 五条交卷命令的逐字输出 + 边界自证逐字输出★。
     blockers:
     - id: MECH-B1
       desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -28560,6 +29009,178 @@ domains:
       decided_at: null
       answers: []
       foreign_answers: []
+    - key: iss442_pending7_adjudication
+      to: main
+      item: 'ISS-442 跨域差集 7 条 pending 的裁定 (★归 main 裁·结构侧只给建议·一件不代拍★)。逐条问句: (a) B35_LIGHT_5V_SOURCE 『补一颗真
+        5V 源器件 + D_ESD_LIGHT 选型』⇒ 结构侧要不要新增 1 件『5V 源器件落位 + D_ESD_LIGHT 铜箔外框登记』(D_ESD_LIGHT 不在 S10 90 件集合
+        ⇒ 结构侧从没算过它)? (b) B36_LED_G_ESCAPE 『LED_G 逃逸三选一』落地后 R_LED_G/D_LED_G 落位 + LED_G_D 93.492727mm 段长要不要重出
+        1 件? (c) B37_TP_CSI_RELOC ⇒ C2 §6.1/§6.2 + C3 第一断点与 Δy 表 + 三处 led_space 机器块 随板同批重出 —— 并进 M-25
+        还是单开一件? (★沙盒已证 C3 的 A 轴基档判决会从 RED 翻成 GREEN★); (d) B38_SOM_PIN1_SILK ⇒ C-SEAT-5/6 认领句补 pin-1 极性
+        + 新增 1 件『装配标识核验步骤』(与 B17_DNP_43 合并)? (e) B39/B40/B41 ⇒ S10 换件清单 25 → 36 件 (加 13 只) 的扩件批不批 + 『U_EN_SW/U_PWR_SW
+        换 UQFN-4 后的结构侧占位/装配判据』要不要单开 1 件? ★候选: main 裁完 ⇒ 结构侧把登记册 status 从 pending 改成 claimed/exempt ⇒ python3
+        MECH/check_onepass_boardside_mech_delta.py 立刻自己转绿★。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss442_mech_items_add_drop
+      to: main
+      item: 'ISS-442 结构侧 18/25 件清单的增删 (★建议不是拍板★)。建议: 18/25 → 25 + 4 = 29 件 —— 新增 M-25 (C2/C3/S10 LED 规格/S10
+        换件影响 四份几何页随板同批重出) · M-27 (装配标识核验步骤) · M-28 (U_EN_SW/U_PWR_SW 占位判据) · M-29 (LED_G 逃逸后落位与段长重出) +
+        扩件 S10 换件清单 25 → 36 件 + 作废 0 件。★另请 main 裁: ★那 18/25 件清单【早就漏了】四份结构侧真源级页 (mtime 比清单页还新) —— 这四份页的机器块都是『页内写死
+        + 实算对拍』型 ⇒ 板一改就红 ⇒ 收尾清单里没有 ⇒ ⇒ 板那一趟做完结构侧仍然红 ⇒ 『板改第二次』的路重新打开 —— 这四份要不要并进 M-25 一件, 还是四件分开? (★那四份页是已签收件
+        ⇒ 本单零改其正文★)'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss442_delta_gate_hook_decision
+      to: main
+      item: 'ISS-442 新建的跨域差集闸 `MECH/check_onepass_boardside_mech_delta.py` 挂不挂进 state/gate_check.py (★机制地界
+        = main★ · ★本单零挂链·T5 自证 = 0★)。★本单的建议: ★【先裁完那 7 条 pending, 闸自己转绿了再挂】★ —— 理由: 现在挂上去门禁链会当场红 (7 条 pending),
+        把真红淹没 ⇒ 这正是 ISS-388 教训『零挂链的闸 = 没人跑的闸』的反面: 『挂了就红的闸 = 没人看的闸』。★闸的形态: --selftest rc=0 末行 ALL TESTS
+        PASS (9 条反向用例) + 裸跑 rc=1 并逐条点名 ⇒ ★它挂上后是一条【持续报警器】, 板侧每加一条动作就要求结构侧认领一次。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss442_som_pin1_polarity_authority
+      to: main
+      item: 'ISS-442 B38 引出的一条新问: 『4 个 SoM 座 (J_SOM_P1..P4) 的 pin-1 极性以谁为准 —— 板面 F.SilkS 丝印 / 结构侧 C-SEAT-5·C-SEAT-6
+        认领句 / 原厂件图?’。★事实: 板面 4 个座的 F.SilkS 图元数各 = 0 (零极性标注); 结构侧 C-SEAT-5/C-SEAT-6 认领句里【没有 pin-1 极性这一项】;
+        Hirose 原图 Note 4 写 This connector is NOT polarized (⇒ 母座无防呆)。★问 main: 要不要在【座体口径八连问】里加这一问 (第八+一问)?
+        加了归谁答 (老板/原厂)? ★本单不代拍, 也不改已签收的座体八连问页。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_m02_m22_command_lines
+      to: main
+      item: '★ISS-444 · 要不要在 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1 M-02 行 与 §3-2 M-22 行 各补一条
+        python3 机器命令?★ ★事实: M-02 的表头承诺了 验收判据 (命令 + 期望值) 但那行给的是条件句 (若选 F30A ⇒ 零改动; 若选 B160x100 ⇒ 整表作废)
+        ⇒ 判据内容随板框三选一变 ⇒ 但条件式机判可以先不拍板就写出来 (若框=F30A ⇒ 机器查 BOARD_GEOM_30MM.md §1/§3 与 service_port_check.py
+        的 BASE 逐位一致; 若框=B160x100 ⇒ 机器判 M-02 移出清单); M-22 的数字期望 (余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8)
+        写在产物列, 只差一句命令 (候选 = python3 MECH/print/verify_pack_revb.py, 实跑 stdout 里就有 合计: 7/7 条对拍通过)。★不补 ⇒
+        T1c 8 件缺口降不下来, T1d:A 也降不下来★。★本单不代拍, 只交判据草案 (台账 T1c:M-02 / T1c:M-22 的 zero_condition)。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_measurements_slots
+      to: main
+      item: '★ISS-444 · 要不要在 state/measurements.yaml 建 3 个回填槽 + 补 1 个条目?★ ★事实: 三个槽今天不存在 ⇒ 5 件的 L2 缺位 ——
+        M-SKEL (骨架/石墨裁切实测, 服务 M-19) · M-JIG (治具实测, 服务 M-20) · M-THK (石墨/隔热垫/导热垫厚度实测, 服务 M-24); 另 M-WEIGHT
+        只在 needed 段有定义 (deferred: true), measurements 段没有条目 (服务 M-23)。★建槽后: M-19/M-20/M-24/M-23 的归零条件立刻能机判
+        (kind 先写推算, 实物到手后升实测) ⇒ ⇒ 不必等任何实物就能先把洞堵上★。★本单不落表 (零落表是硬边界), 只交机器判据 (台账 T1c:M-19/M-20/M-23/M-24
+        的 zero_condition)。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_checklist_j_machine_mark
+      to: main
+      item: '★ISS-444 · 要不要在 MECH/print/MEASURE_CHECKLIST.md 的 §J 段加机器标记 (实测列写数字, 判定列写 OK/NG)?★ ★事实: §J
+        段 (L285 起, PCB 定位组 J1~J7) 在, 但七行的 实测 列与 判定 列全空 ⇒ 人看得见空着, 机器看不见填没填 ⇒ L2 判不了。★这一步是 ④ 到 ② 的那一步: 标记补上后,
+        还没填机器一眼看得见 ⇒ 归零不再依赖实物 ⇒ ⇒ 这是结构侧自己能做的那一半 (另一半 填数 要实物)★。★新闸 T3 的 md_table_cells_filled 判据已经写好 (台账
+        T1c:M-21 / T1d:C)。★该文件正文改动属已签收页, 本单零改 ⇒ 只交建议。★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_dependency_pq13_16_landing
+      to: main
+      item: '★ISS-444 · 依赖图注册表 MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的 PQ13/PQ14/PQ15/PQ16
+        什么时候落表?★ ★事实: 四格今天仍是 current_value=[0数据] / read_status=无真源 / read_point.kind=missing ⇒ MECH/check_premise_0data_closure.py
+        (4 条红) 与 MECH/check_premise_landing_gate.py (16 条红) 都判红。★关键: 这四格【不是外部依赖】—— 座体三量的官网真值已经在盘 (Samtec
+        官方机械图原件 tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf, MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1 已备齐值+出处+降级方案),
+        板厚的 5 档代价表也已经在盘 (MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md) ⇒ ⇒ 落表当天两道闸就转绿。★不落的后果: 板厚/座体三量一改,
+        判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次。★落表是 main 的地界, 本单只交机器判据 (台账 0data:PQ13~PQ16 的
+        zero_condition)。'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_m16_expected_value_owner
+      to: main
+      item: '★ISS-444 · §3-1 的 M-16 行期望值谁改? 改成什么?★ ★事实: 清单 L251 逐字写 41/41 逐项一致; 实跑 python3 MECH/print/verify_pack_revb.py
+        现值 = 合计: 52/52 点一致 (fit_coupon 15/15 + temple_cage 18/18 + frame_typec 5/5 + frame_typec_tier3
+        14/14)。★本单的建议: 改成 合计: N/N 点一致 (N 现读) 而不是硬写 52/52 —— 因为打印包几何一改 (开口坐标/板框/板厚) 合计数立刻变 ⇒ 写死 52/52 下一趟又漂
+        ⇒ ⇒ 归零条件必须绑住 相等 这个关系 (台账 T3:M-16 的 zero_condition = cmd_value_in_file_line, 取实跑 stdout 的 N/N 去
+        M-16 行里找同一个 N/N)。★改清单正文是 main 的地界, 本单零改已签收页正文 ⇒ 只交建议。★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
+    - key: iss444_red_ledger_gate_hook_decision
+      to: main
+      item: '★ISS-444 · 新建的台账闸 MECH/check_onepass_acceptance_red_ledger.py 挂不挂进 state/gate_check.py?★
+        ★机制地界 = main; 本单零挂链 (T5 自证 grep 计数 = 0)。★本单的建议: 先不挂 —— 理由: ① 它开局就是红的 (21 条现状红) ⇒ 挂上去门禁链立刻红, 而这个红是现状问题不是新闸坏了
+        ⇒ 挂了会淹没真信号; ② 挂链是 main 的地界; ③ 建议先由 main 看完真相页 §5-3 的 Q-1~Q-7 裁断, 把 21 条逐条落到清单与注册表上, 再挂。★挂上去大概要多久:
+        改 1 行 EXTRA_GATES + 跑一次门禁 = 5~10 分钟 (不含 main 裁断的时间)。★不挂的风险: 板那一趟期间没人自动盯这 21 条 ⇒ 但本单零挂链是硬边界 ⇒ 只能交建议。★'
+      since: '2026-11-30'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
     answers:
     - key: pcb_outline_confirm
       to: hw-lead
@@ -29326,6 +29947,34 @@ domains:
         要不要照交卷页 §B4-2 记的 6 步顺序 (OI-5 可并行 → OI-12 → OI-14+OI-1 同拍 → OI-11 → OI-13 → OI-2 → OI-3 最后) 一次拍完?
         条件式: 甲/乙 未拍 ⇒ 板那一趟真正要用的那一版几何不存在 ⇒ 8 问的余量算在错误的板几何上 (含 OI-11 定 h 与 OI-3 落点 C2 的 0.2000 死结是否同解) ⇒
         拍完 8 问仍要按板框结果重算一次。★本单不代拍 (决策记录 8 条 selected 全空)。'
+    - id: MECH-Q3
+      to: main
+      text: 'ISS-442 · 那 7 条 pending (B35/B36/B37/B38/B39/B40/B41) 结构侧最终裁成 claimed / exempt / 新增件? ★这
+        7 条不裁, `MECH/check_onepass_boardside_mech_delta.py` 就一直 rc=1 ⇒ 跨域差集闸挂不了链。★本单只给了建议 (§2.4: 新增 4
+        件 + 扩件 1 件 + 作废 0 件), 裁不裁、裁成什么样是 main 的地界。'
+    - id: MECH-Q4
+      to: main
+      text: 'ISS-442 · §3-γ 正面回答了任务书那一问: `MECH/check_onepass_acceptance_teeth_fix.py` 的三条红 (T1c 8 件无 L1
+        判据 / T1d L2 回填位补不上 / T3 M-16 期望值 41/41 vs 52/52) 【没有一条】的根因是『板侧动作变了』⇒ 三条全是结构侧自己的账没平 ⇒ 本单不动那道闸 (它按设计红)。★要
+        main 确认: 这个答复是否够, 还是要结构侧另开一单把 T1c/T1d/T3 的回填槽补上? ★另注: 若 B37/B39/B40/B41 落地, 结构侧要重出的三份 led_space
+        页会打红的是【另一道闸】(`check_onepass_s10_led_spec_sync.py` 的 L1/L3), 不在那三条红里 ⇒ 归 M-25/M-26 管。'
+    - id: MECH-Q5
+      to: main
+      text: '★ISS-444 · 结构侧验收链今天带 21 条红 (T1c 8件不可机判 + T1d 4个L2分类 + T2 4件恒真 + T3 M-16期望值过期 + 0data 4格未闭合),
+        本单已把它变成逐条台账 (MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json) + 一道盯归零的机器闸 (MECH/check_onepass_acceptance_red_ledger.py)。★要
+        main 回答的是: §5-3 的 Q-1~Q-7 (M-02/M-22 补不补命令 · 3 个回填槽建不建 · §J 机器标记加不加 · PQ13~16 什么时候落表 · M-16 期望值谁改成什么
+        · M-09/M-15 口径要不要收窄 · 方案 B 的 --strict 要不要上)。★本单【没有代拍任何一条】: 板框三选一 / 8 条座体口径 / 18-25 件增删 / 3 个槽
+        / 4 格落表 / M-16 期望值 / M-09·M-15 收窄 / 新闸挂不挂 —— 一件都没拍。★★另注: 结构侧出图的那 6 道闸 (MECH/check_onepass_mech_release.py)
+        今天 6/6 绿, 但【不覆盖】这 21 条 ⇒ ⇒ 【红的那条链】与【绿的那条链】不是同一条 ⇒ 落板那天不会有人被它们拦住 ⇒ ⇒ 本单这道台账闸就是补这个洞的 (但本单零挂链, 挂不挂是
+        main 的机制地界)。★'
+    - id: MECH-Q6
+      to: main
+      text: '★ISS-444 · 一条【跨到结构侧准出链之外】的提醒 (零抄, 本单 2026-11-30 本机实跑): MECH/check_onepass_mech_release.py
+        (结构侧出 Gerber 的 6 道闸) 今天 6/6 绿, 而 MECH/check_onepass_acceptance_teeth_fix.py (rc=1, 4 件恒真 + M-16
+        过期 + 8 件不可机判) + MECH/check_premise_0data_closure.py (rc=1, 4 条) + MECH/check_premise_landing_gate.py
+        (rc=1, 16 条) + MECH/check_premise_tier_decision.py (rc=1, 5 条) 全红。★⇒ 同一个 MECH 域里, 【出图链全绿】而【验收链全红】⇒
+        ⇒ 两者没挂在一起 ⇒ ⇒ 「板那一趟落板之后结构侧准出链能不能回绿」这件事, 今天【没有任何一道闸会自动拦】。★本单只把 21 条红变成可盯的台账 (零挂链); 要不要把准出链与验收链绑在一起
+        (或把本单这道台账闸挂进门禁链), 是 main 的机制地界, 本单不代拍。★'
     risks:
     - id: R-mech-heat
       text: 持续满载 1.22W 与'眼镜贴皮肤佩戴'热学上不相容 (差 6-8 倍)。出路是降功耗不是加散热片
@@ -36581,6 +37230,158 @@ interface_claims:
     - hw-lead
     noncanonical_by: []
     conflict: false
+  iss440_s8_grade_selfcheck_expect_is_official_reading:
+    values:
+      hw-lead: 23/1/0
+    notes:
+      hw-lead: check_s8_target_list.py 的 EXPECT_REQUIRED/EXPECT_FLOAT/EXPECT_TBD 三个常量 = 官方板那一次的 pad>=2
+        零铜网读数, 不是任何板的不变量 ⇒ 换板必红 (臂板实跑 11/0/1)。本单未改该文件一个字节
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss440_arm_7_newbroken_nets:
+    values:
+      hw-lead: '7'
+    notes:
+      hw-lead: '臂板相对官方板逐网集合差的新坏网名数 (官方 unc 43 网名/45 条 ⇒ 臂 28 网名/29 条): BAT CSI_D0_CK_N CSI_MCLK CSI_MCLK_SRC
+        KEY_VOL_P LED_B VBUS_DET_D。计数 45→29 本身是对的但掩盖了这 7 条倒退 ⇒ 一律用逐网集合差不用计数差'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss440_arm_retreat_list:
+    values:
+      hw-lead: '1'
+    notes:
+      hw-lead: 臂板相对官方板的退铜名单条数, 内容 CSI_MCLK_SRC (官方 75 段/25.50mm ⇒ 臂 0 段/0.00mm)。它同时是臂板唯一那条落进 [待定] 的网 ⇒
+        口径盲区的活标本
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss440_new_gate_bare_rc:
+    values:
+      hw-lead: official=0 arm=1
+    notes:
+      hw-lead: '新闸 HW/check_s8_baseline_aware_gate.py 裸跑读数: 官方板自跑 rc=0 绿 (逐网集合差全空+三级候选独有差集全空) / 臂板 vs
+        官方板 rc=1 红 (退铜 1 条 + 新坏 7 条 + 待定候选独有 CSI_MCLK_SRC)。selftest 7 用例末行 ALL TESTS PASS'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss440_s8_42_list_zero_coverage_4nets:
+    values:
+      hw-lead: '4'
+    notes:
+      hw-lead: '七条新坏网里 4 条在 42 条板侧动作清单里零覆盖: CSI_MCLK / CSI_MCLK_SRC / KEY_VOL_P / VBUS_DET_D ⇒ 照现有 42
+        条做板那一趟, 这 4 条不会被任何人碰 ⇒ 建议补布线层条目 (清单页是生成器产物, 手改会被 regen 闸打红 ⇒ 改动归 main 的排期)'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss440_csi_mclk_src_official_path:
+    values:
+      hw-lead: 25.5mm/63%_in_SOM_AREA
+    notes:
+      hw-lead: 'CSI_MCLK_SRC 官方板走线: R_SER_CSI_MCLK.1 (41.900,62.600) => J_SOM_P2.45 (60.000,50.960), F.Cu
+        短跳 + 2 过孔 + In4.Cu 45 度对角长线, 总长 25.50mm, 其中 16.18mm (63%) 落在 SOM_AREA(8..76,6..56) 内。臂板同区域 In4.Cu
+        占用从官方 51.0mm/9 网 变成 129.4mm/10 网 (DSI_D0_D3_P 53.1 + DSI_D0_D3_N 32.0) ⇒ 走廊被 MIPI 抢走'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_hw_onepass_pages_total:
+    values:
+      hw-lead: '34'
+    notes:
+      hw-lead: 'HW 域 onepass 页总数 = 34 (★实算口径: HW/BOARD_ONEPASS_*.md = 2 ★含本单自己新建的真相页★ + HW/PCB/BOARD_ONEPASS_*.md
+        = 32★)。分类: 判据页 29 / 台账页 1 / 过程页 1 / SOP 3 (每条带 kind_reason)。来源: python3 HW/check_onepass_hw_gate_page_ledger.py
+        ⇒ T1 段。★全部 33 份都登记在册, 不许『只登记判据页』绕过 (T1 判红)。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_hw_criterion_pages_unrun_n:
+    values:
+      hw-lead: '26'
+    notes:
+      hw-lead: 'HW 域 29 份判据页里, 【既没有在跑的闸读它, 也没有人工签核台账认领它】的 = 26 份 (★含本单自己新建的真相页★)。★这是「没人跑的闸」这条病 (ISS-388
+        同款) 在 HW 域的覆盖面版。★★细分★: A 层 5 份判据页【仓内没有任何闸在源码里读它】+ B 层 21 份判据页【有闸在源码里读它, 但那道闸不在门禁链上 ⇒ 不算在跑】。★人工签核那一路是空的:
+        HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md 在本机不存在★。来源: python3 HW/check_onepass_hw_gate_page_ledger.py
+        ⇒ T2 段 (rc=1·逐条点名 25 份)。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_hw_page_running_coverage:
+    values:
+      hw-lead: 4/34
+    notes:
+      hw-lead: 'HW 域 34 份页里, 只有 4 份被【真的在跑的闸】读过: BOARD_ONEPASS_COMMIT_ORDER (check_onepass_commit_order)
+        · BOARD_ONEPASS_MD5_LEDGER (check_fsin_rootcause + check_g1a7_selection_landed + check_onepass_commit_order)
+        · BOARD_ONEPASS_PREFLIGHT (check_onepass_preflight_coverage + check_preflight_regen_idempotent
+        + check_workpack_state_values) · BOARD_ONEPASS_WORKPACKET (check_fsin_rootcause + check_onepass_commit_order
+        + check_onepass_preflight_coverage + check_workpack_state_values)。★『在跑』的口径 = 在 state/gate_check.py
+        链上 (19 道) 或被链上闸以 subprocess 调用 (传递闭包后共 24 道) ⇒ 只存在于源码里但没被链上 = 不算在跑★。★这个 4/33 是【对 kind 改名免疫】的兜底覆盖率
+        (改 kind 也改不了这个数)。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_hook_g1_gap_caliber:
+    values:
+      hw-lead: 14_declared/10_real/4_actually_running
+    notes:
+      hw-lead: 'ISS-404 已签收闸 (HW/check_onepass_gate_hook_coverage.py) 的 G1 判 14 道页面点名的闸『既不在挂链表也不在人工签核台账』⇒
+        但其中 4 条其实【真的在跑】(被链上闸 subprocess 调用): HW/check_netlist_contradiction_r3.py (check_onepass_preflight_coverage.py
+        L142) · HW/check_netlist_selfconsistency.py (SW/tools/check_onepass_sw_sync.py) · state/check_pcb_drc.py
+        (check_onepass_preflight_coverage.py L145) · state/check_pcb_nets.py (check_onepass_preflight_coverage.py
+        L139)。⇒ G1 的真缺口 = 10 条。★本单不改那道已签收闸的判据 (硬边界③) ⇒ 只登记 + 交 main 裁 (真相页 §4-4)。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_hook_g3_gap_n:
+    values:
+      hw-lead: '2'
+    notes:
+      hw-lead: 'ISS-404 已签收闸的 G3 红项 2 条 (逐字登记在登记册 hook_coverage.g3_gap_items): G3-1 『台账登记的闸集合 ≠ 仓内实际闸集合
+        (差 35 条)』—— 仓内 142 道闸 vs 台账 107 道, 差集 35 条 (HW 12 / MECH 14 / SW 9, ★其中 1 道是本单自己新建的闸★), 反向差集 0
+        条; G3-2 『台账的真漏挂名单 ≠ 盘面派生值』—— 台账 13 条 vs 盘面派生 14 条, 差 HW/check_som_area_overlap.py。★这两条红项本身就是『零挂链』纪律的代价:
+        台账不更新, 没有任何机器会提醒★。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_expire_alignment:
+    values:
+      hw-lead: 12_aligned/17_0data
+    notes:
+      hw-lead: '29 份判据页的过期条件对齐结果 (对齐口径 = HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条板侧动作 id): 12 份引用了页正文里真实出现的
+        B-id (甲档) · 17 份写 [0数据] + 实质理由 (乙档, 不许猜)。★乙档里最要紧的两条 (标 [推算])★: BOARD_ONEPASS_SOM_AREA_OVERLAP_AUDIT
+        ⇒ 绑 B37_TP_CSI_RELOC; BOARD_ONEPASS_S8_ROUTING_WORKPACKET ⇒ 绑 B25_UNCONNECTED 一族 ⇒ 这两条既是『过期了机器不会响』又是『连闸都没有』⇒
+        建议 main 优先裁。'
+    by:
+    - hw-lead
+    noncanonical_by: []
+    conflict: false
+  iss443_zero_write_proof:
+    values:
+      hw-lead: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+5gates_unchanged+zero_hook
+    notes:
+      hw-lead: '零写板 + 零落表 + 零改既有闸 + 零挂链自证: 板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime_ns
+        1793920037362193413 (开工前 / 收工前各测一次·逐字相同); HW/netlist_v1.csv 6aee500e60ba0732f83a9cf557ba90ab ·
+        HW/netlist_v1_pins.csv 9174309df1ec9411ac8e8d9e80ee386a · HW/BOM_v1.csv 5b9993992405904a60ac96a020b375d8
+        三表 md5 未变; 5 道既有闸 (check_onepass_gate_hook_coverage / check_onepass_gate_teeth / check_onepass_release_chain_teeth
+        / check_onepass_preflight_coverage / check_onepass_boardside_universe_delta) md5 未变; grep -c check_onepass_hw_gate_page_ledger
+        state/gate_check.py = 0 ⇒ 零挂链。★本单只新建 4 个文件 (真相页 + 登记册 + 闸 + 交卷页) + logs/iss443/ + tmp/iss443/;
+        零外发 · 零自签 · 未代拍 (4 条待拍项在 open_decisions 里全标『待 main 拍』, 新闸 T5 机器校验)。'
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
   temple_thickness:
     values:
       mech-lead: 7.30mm
@@ -42089,6 +42890,171 @@ interface_claims:
     noncanonical_by:
     - mech-lead
     conflict: false
+  iss442_crossdomain_delta_n:
+    values:
+      mech-lead: '7'
+    notes:
+      mech-lead: '板侧 42 条动作里, 结构侧【一条判据都没覆盖】的 = 7 条: B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE / B37_TP_CSI_RELOC
+        / B38_SOM_PIN1_SILK / B39_LOADSW_UQFN4_LAND / B40_FP_5REF_SWAP / B41_FP_TPS7A20_FAMILY。来源: MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json
+        (status=pending) + python3 MECH/check_onepass_boardside_mech_delta.py ⇒ rc=1 逐条点名 (logs/iss442/iss442_delta_gate_live.log)。★条件式:
+        这 7 条的最终裁定 (claimed / exempt / 新增件) 归 main ⇒ 裁完闸自己转绿。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss442_new_boardside_actions_n:
+    values:
+      mech-lead: '9'
+    notes:
+      mech-lead: '板侧清单 2026-11-30 11:42:52 从 33 条长到 42 条, 新增 B34~B42 共 9 条 (ISS-427×3 / ISS-430×1 / ISS-354×5)。★这
+        9 条的 id 在整个 MECH/ 目录命中数 = 0/0/0/0/0/0/0/0/0, 在 SW/ 侧同样 9 行全 0 ⇒ ⇒ 板那一趟当天这 9 条【没有任何一侧的判据覆盖它们】。来源:
+        HW/PCB/BOARD_ONEPASS_PREFLIGHT.md items JSON (schema board-onepass-preflight/v1, 42 条) + state/_iss277_build_preflight.py
+        ITEMS_RAW (上游真源)。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss442_mech_items_recommend:
+    values:
+      mech-lead: add4_expand1_void0
+    notes:
+      mech-lead: '结构侧 18/25 件清单的建议 (★建议不是拍板★): 建议新增 4 件 (M-25 四份几何/落位页随板同批重出 / M-27 装配标识核验步骤 + C-SEAT-5/6
+        补 pin-1 极性 / M-28 U_EN_SW+U_PWR_SW 换 UQFN-4 后的结构侧占位判据 / M-29 LED_G 逃逸后 R_LED_G+D_LED_G 落位与 LED_G_D
+        段长重出) + 建议扩件 1 件 (S10 换件清单 25 → 36 件) + ★建议作废 0 件★。★另发现: 18/25 件清单本身【早就漏了】四份结构侧真源级页 (C2 / C3 /
+        S10 LED 规格 / S10 换件影响), 它们的机器块都是【页内写死 + 实算对拍】型 ⇒ 板一改就红 ⇒ 收尾清单里没有 ⇒ 板改第二次的路重新打开。来源: MECH/BOARD_ONEPASS_BOARDSIDE_MECH_DELTA.md
+        §2。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss442_b37_machine_proof:
+    values:
+      mech-lead: C2_T8_red+C3_T4_T5_red+ledspace_1992to1981
+    notes:
+      mech-lead: 'B37 (TP_CSI 挪出 SOM_AREA) 的沙盒机器证明: 4 只 TP_CSI_* 沿 Y +1.85mm (焊盘带 54.75..55.65 → 56.60..57.50)
+        ⇒ ① MECH/check_optionc_c2_layer_cost.py T8 红: cal:SOM_AREA_CONFLICT.overlap_truth_vs_tp 真相页 1.25
+        vs 实算 -0.60; ② MECH/check_optionc_c3_som_shift_struct_cost.py T4/T5 红: bot_gap 0.36 → 2.21, bind_b
+        承载区邻近器件净空 → 空, A 轴基档判决 RED → GREEN; ③ led_space 可落位块数 1992 → 1981 (clr 0.0)。★沙盒在项目盘 tmp/iss442/sbx_b37{,_c2},
+        真板 md5 前后逐字未变。来源: logs/iss442/iss442_sbx_b37_c2_gate.log / iss442_sbx_b37_c3_gate.log / iss442_b37_tp_csi_probe.log。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss442_fp_swap_uncovered_refs_n:
+    values:
+      mech-lead: 13+1
+    notes:
+      mech-lead: 'B39/B40/B41 的 13 只 ref (U_EN_SW/U_PWR_SW/Q1/Q2/U_BATPROT/U_LDO_S28/U_SUPV + 6 只 TPS7A20)
+        与 B35 的 D_ESD_LIGHT 【全部不在】结构侧的 S10 90 件换件集合 ⇒ 结构侧从来没算过它们的铜箔外框 ⇒ ⇒ 沙盒模拟 (按题面给的真封装尺寸替换铜箔外框) ⇒ led_space
+        1992/2016/2031/2075 → 1946/1967/1995/2051 ⇒ ⇒ MECH/BOARD_ONEPASS_S10_LED_SPEC_SYNC.md + MECH/BOARD_ONEPASS_MECH_SYNC.md
+        + MECH/BOARD_PORT_OPENING_S6_FRAME_CALIBER.md 三处机器块全部过期。★数值标 [推算] (模拟用的是封装体尺寸, 真 land 的 pad 分布不同
+        ⇒ 绝对值会变, 方向与量级不变); 机制标 [实测]。来源: logs/iss442/iss442_led_space_delta_probe.log + MECH/check_board_frame_coords.py:1003-1009。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss442_zero_write_proof:
+    values:
+      mech-lead: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+zero_hook
+    notes:
+      mech-lead: '零写板 + 零落表 + 零挂链自证: 板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime_ns
+        1793920037362193413 (前后逐字未变); HW/netlist_v1.csv 6aee500e60ba0732f83a9cf557ba90ab / HW/netlist_v1_pins.csv
+        9174309df1ec9411ac8e8d9e80ee386a / HW/BOM_v1.csv 5b9993992405904a60ac96a020b375d8 三表 md5 未变; grep
+        -c check_onepass_boardside_mech_delta state/gate_check.py = 0 ⇒ 零挂链。★本单只新建 4 个文件 (真相页 + 登记册 +
+        闸 + 交卷页) + logs/iss442/ 留证 + tmp/iss442/ 沙盒 (项目盘内, 不写 /tmp); 零改既有闸 (含 MECH/check_onepass_acceptance_teeth_fix.py
+        保持 rc=1 按设计红) · 零改既有页正文 · 不代拍 · 零自签。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss444_acceptance_red_total:
+    values:
+      mech-lead: '21'
+    notes:
+      mech-lead: '★结构侧验收链今天的红项总数=21条★ (T1c 8件不可机判 + T1d 4个L2分类 + T2 4件恒真 + T3 1件期望值过期 + 0data 4格未闭合)。★全部逐条登记在
+        MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json★ (★不许用归并成一条的方式绕过★)。★新闸 MECH/check_onepass_acceptance_red_ledger.py
+        的 T1 会自己实跑上游闸 (MECH/check_onepass_acceptance_teeth_fix.py rc=1 + MECH/check_premise_0data_closure.py
+        rc=1) 解析 stdout, 与台账逐条对拍 ⇒ 漏登记一条当场判红★。来源: logs/iss444/teeth_fix.out + logs/iss444/check_premise_0data_closure.out。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss444_acceptance_red_by_class:
+    values:
+      mech-lead: '1_8_4_8'
+    notes:
+      mech-lead: '★四分类分布★: ①现状值过期=1 (T3:M-16) · ②结构侧自身账没平=8 (T1c:M-21 + T1c:M-23 + T1d:C + T1d:D + 0data:PQ13/PQ14/PQ15/PQ16)
+        · ③恒真断言/假绿=4 (T2:M-03/M-04/M-09/M-15) · ④实测或外部依赖=8 (T1c:M-02/M-18/M-19/M-20/M-22/M-24 + T1d:A
+        + T1d:B)。★每条恰好归一类; 件号到允许的类是唯一的 (恒真四件只许③ / M-16只许① / PQ13~16只许② / M-21·M-23只许② / 其余6件只许④) ⇒ 归错类判红★。★④类的8条一条都不许写成等实测三个字
+        ⇒ 每条都带三选一降级方案 (实测样件 / 官网参数替代 / 改设计路径绕开) ⇒ 没有一条被挂成阻塞项★。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss444_acceptance_red_ledger:
+    values:
+      mech-lead: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json
+    notes:
+      mech-lead: ★逐件台账真源★ (schema=iss444.mech_acceptance_red_ledger.v1, 21条)。★每条含 id / verdict / root_cause_class
+        / evidence (五级白名单) / expire_or_due (align_ids 对齐42条板侧动作id + align_items 对齐25件清单 + due_when + expires_when)
+        / fix_owner / fix_proposal / source_iss / zero_condition (10种机器可判条件类型之一) / zero_condition_text★。★归零条件全部落成可机判表达式
+        (file_line_contains / file_regex / cmd_stdout_regex / cmd_value_in_file_line / yaml_measurement_kind
+        / measurements_has / md_table_cells_filled / dependency_pq_closed / all / any) ⇒ 不是写等实测三个字★。
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss444_acceptance_red_gate:
+    values:
+      mech-lead: MECH/check_onepass_acceptance_red_ledger.py
+    notes:
+      mech-lead: '★新机器闸 (只读)★。★rc 口径: rc=0 ⇒ 绿 = 台账合规 (T1~T5 全绿) 且 21 条红全部已归零; rc=1 ⇒ 红 = ①现状(那条红还没归零)
+        ②闸坏(台账本身有洞) ⇒ stdout 把两种红逐条分开打 (前缀 [现状] / [闸坏])★。★本闸开局就是红的: 今天 21 条红一条都没归零 ⇒ 红的是现状, 不是闸坏了★。★--selftest
+        rc=0 末行逐字 ALL TESTS PASS, 12 条反向用例 (含 把红项标成已豁免 / 把8件归并成一条 / 归零条件只写等实测 / 上游闸多报一条而台账没跟上) 全抓到★。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss444_acceptance_red_zeroed_n:
+    values:
+      mech-lead: 0/21
+    notes:
+      mech-lead: ★当前归零进度 0/21★。★新闸的 B 部分逐条实跑求值 (真跑 skeleton_section_check / board_port_opening_s6_check
+        / jd_y0_feasibility / verify_pack_revb + 读 measurements.yaml + MEASURE_CHECKLIST.md §J + 依赖图机器块)
+        ⇒ 21 条的归零条件【全部未达成】⇒ 全部仍红。★归零条件一旦达成而台账还标 RED ⇒ 台账过期 ⇒ 判红 (⇒ 这道闸能盯归零, 不是一张死表)★。
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss444_mech_release_green_vs_red_chain:
+    values:
+      mech-lead: 6/6_green_but_21_red_uncovered
+    notes:
+      mech-lead: ★结构侧出图的那 6 道闸 (MECH/check_onepass_mech_release.py rc=0, 6/6 绿)【不覆盖】这 21 条红★ ⇒ ⇒ 【红的那条链】与【绿的那条链】不是同一条
+        ⇒ 落板那天不会有人被它们拦住 ⇒ ⇒ 本单的病根就在这里 (★零抄, 本单 2026-11-30 本机实跑★)。
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss444_zero_write_proof:
+    values:
+      mech-lead: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+10gates_unchanged+zero_hook
+    notes:
+      mech-lead: '★零写板 + 零落表 + 零改既有闸判据 + 零挂链自证★: 板 md5 611b869e13518c3c023fb178f91a0075 / size 4940213
+        / mtime_ns 1793920037362193413 (前后逐字未变); HW/netlist_v1.csv 6aee500e60ba0732f83a9cf557ba90ab /
+        HW/netlist_v1_pins.csv 9174309df1ec9411ac8e8d9e80ee386a / HW/BOM_v1.csv 5b9993992405904a60ac96a020b375d8
+        三表 md5 未变; 10 个既有闸/既有脚本 md5 未变 (含任务书点名的6个 + ISS-436钉的4个); grep -c check_onepass_acceptance_red_ledger
+        state/gate_check.py = 0 ⇒ 零挂链。★本单只新建 4 个文件 (真相页 + 台账 + 闸 + 交卷页) + logs/iss444/ 留证 + tmp/iss444/
+        沙盒 (项目盘内, 不写 /tmp); 零改已签收页正文 · 零外发 · 不代拍 · 零自签。★新闸的 T5 每次跑都重查一遍这些基线⇒ 越界当场判红★。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
   display_frame_rate:
     values:
       main: 60fps
@@ -47259,6 +48225,87 @@ interface_claims:
     - sw-lead
     noncanonical_by: []
     conflict: false
+  iss441_anchor_drift_top_tier:
+    values:
+      sw-lead: '39'
+    notes:
+      sw-lead: '★行级口径 (rows[].evidence_lines) 漂锚条数 = 39 / 292 锚 (13.4%) · 本单本机实跑扫描器复现题面逐字一致 · 留证 logs/iss441/scan_evidence_anchor_drift_cont2.out
+        + scan_records_cont2.json · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_anchor_drift_all_tier:
+    values:
+      sw-lead: '59'
+    notes:
+      sw-lead: '★全量口径 (行级 39 + 嵌套层 20 = 59) 漂锚条数 = 59 / 373 锚 (15.8%) · ★恒等式 39+20=59 ⇒ 三个数字是同一张表的三层切片不是互相打架★
+        · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_true_misanchored_count:
+    values:
+      sw-lead: '1'
+    notes:
+      sw-lead: '★39 条里【真正·指错位置且可重指】的只有 1 条 (check_sw_ref_reachability.py:178) · 其余 35 条 = 判据不适用(锚行含该行次级身份串·那一行就是该证据·只是不用网名标识)
+        + 3 条 = 无候选(需 main 逐条拍) + 3 条 C 类分片锚 ⇒ ★不许拿【漂】当【行号错】去改锚★ · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_new_gate_rc_bare:
+    values:
+      sw-lead: '1'
+    notes:
+      sw-lead: '★新闸 check_truth_page_anchor_drift.py 裸跑 rc=1 (T1 红·T2/T2b/T3/T5/T6 全绿·逐条点名 59 条) ⇒ ★红的是现状(39/59
+        条漂着)不是闸坏了★ · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_new_gate_rc_selftest:
+    values:
+      sw-lead: '0'
+    notes:
+      sw-lead: '★新闸 --selftest rc=0 且末行逐字 ALL TESTS PASS (反向用例 a~f 六条全过·含 fail-closed 空扫描面) · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_existing_gate_unc45_red:
+    values:
+      sw-lead: '1'
+    notes:
+      sw-lead: '★既有闸 check_sw_unc45_fw_usage.py 现在 rc=1 (T2 红 1 处: #37 LED_G_D → SW/tools/check_sw_ref_reachability.py:178)
+        ⇒ ★这条红是【今天才有的】(今天 07:44 那趟还是 T1~T6 全绿) ⇒ 因果链闭合: ISS-438 授权改动 ⇒ 行号后移 ⇒ 真相页锚失效 ⇒ 闸变红 · ★本单未修它(已签收闸=main
+        的地界)★ · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_board_unchanged:
+    values:
+      sw-lead: 611b869e13518c3c023fb178f91a0075
+    notes:
+      sw-lead: '★板三证 + 三张真源表 md5 交卷前后逐字未变 ⇒ 零写板 · 零落表 · 零挂链 (grep -c check_truth_page_anchor_drift state/gate_check.py
+        = 0) 的机器凭据 · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
+  iss441_sibling_gate_t5_red_owner:
+    values:
+      sw-lead: '1'
+    notes:
+      sw-lead: '★本单引入的红 = 1 处 (兄弟闸 check_sw_unc45_unjudgeable_closure.py 的 T5 零引用自证) ⇒ 实测对照: 移走本单真相页 ⇒
+        rc=0/T5 ✅ · 放回 ⇒ rc=1/T5 ❌ ⇒ owner 明确是本单 ⇒ ★本单未修它 (硬边界④零改既有闸判据) ⇒ 已交 need-3 给 main (精确修法 = SELF_PRODUCED
+        加一行 + 三条机制级建议) ⇒ ★它零挂链 ⇒ 不影响 gate_check rc=0/Q1 18/18 · 条件: 无条件★'
+    by:
+    - sw-lead
+    noncanonical_by: []
+    conflict: false
 needs_matrix:
   pending:
   - key: soc_cost_criterion
@@ -50071,6 +51118,106 @@ needs_matrix:
     since: '2026-10-25'
     _by: hw-lead
     state: pending
+  - key: iss440_reanchor_s8_grade_selfcheck
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-440 请求拍板: ★【S8 目标名单重读器的分级自检要不要重锚到【相对参照板】】★。★现状★: HW/check_s8_target_list.py L63-65 的 EXPECT_REQUIRED=23/EXPECT_FLOAT=1/EXPECT_TBD=0
+      = 官方板那一次的 pad>=2 零铜网读数 ⇒ ★换任何一块板跑都必红 (臂板实跑 11/0/1)。★本单的建议 = 改三步★: ① 期望值改成【参照板自己跑一遍同一套 classify()
+      得到的数】(--baseline 缺省=官方板 ⇒ 官方板自跑读数与今天完全一致, 零行为变化) ② 打印从三行计数改成【三行计数 + 逐级差集名单】(光看计数会被掩盖: 臂板「必需 11 vs
+      期望 23」看着像少了 12 条, 实则那 12 条是【布通了】= 改善) ③ 判定方向改成【只判候选独有侧】(候选多出参照板上没有的零铜网 ⇒ 红; 候选少掉 ⇒ 只报不算)。★★不是放松判据★:
+      改完之后官方板 vs 官方板照样绿、臂板 vs 官方板照样红 ⇒ 闸依然有牙齿。★既有闸是 ISS-339 已签收交付物 ⇒ 本单一个字节都没改 ⇒ 落地是 main 的动作 (与 ISS-411
+      §Q4「重锚 = 改基线 = 落台账 ⇒ main 的动作」一致)。真相页 HW/BOARD_ONEPASS_S8_BASELINE_AWARE_TARGET_LIST.md §5-1'
+    _by: hw-lead
+    state: pending
+  - key: iss440_s8_grading_source_true_source
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-440 请求拍板: ★【分级口径的真源文件放哪 + 要不要进生成器】★。★本单实测的病根★: 已裁口径 (23 必需 + 1 可悬空) 是按【官方板那 24 条零铜网】列的
+      ⇒ 天然只认得官方板那 24 条 ⇒ 【任何别的板】上多出来的零铜网一律落进 [待定] ⇒ CSI_MCLK_SRC 就是活标本 (官方板有 25.5mm 铜 ⇒ 不在官方板那 24 条里 ⇒
+      不在口径里 ⇒ 臂板零铜后落进 [待定])。★建议★: 口径真源 (网名清单) 从代码常量搬到一份【可生成】的文件 (如 HW/PCB/S8_GRADING_SOURCE.yaml), 且【清单本身按基线板现读生成】⇒
+      换基线板 ⇒ 重新生成一次 ⇒ 口径自动跟着换。★只搬文件不按基线板重生成 = 病不治 (读数与现在完全一致)★。★真源落在哪/要不要挂链/什么时候切 = main 的地界 ⇒ 本单零落盘任何真源文件★。真相页
+      §5-2'
+    _by: hw-lead
+    state: pending
+  - key: iss440_s8_add_4_zero_coverage_nets
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-440 请求拍板: ★【42 条板侧动作清单要不要补 4 条布线层条目】★。★实测: 七条臂新坏的网里, CSI_MCLK / CSI_MCLK_SRC / KEY_VOL_P
+      / VBUS_DET_D 这 4 条在 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md §2 逐条表里【一个字都没提到】(另 3 条 BAT=>B40_FP_5REF_SWAP
+      / CSI_D0_CK_N=>B37_TP_CSI_RELOC / LED_B=>B36_LED_G_ESCAPE 是间接命中) ⇒ 照现有 42 条做「板那一趟」, 这 4 条不会被任何人碰
+      ⇒ 必然重蹈覆辙。★本单的建议 = 补 4 条 (id 怎么排归 main)★。★注意清单页是生成器产物 (state/_iss277_build_preflight.py) ⇒ 手改会被 HW/check_preflight_regen_idempotent.py
+      的 C2 打红 ⇒ 改动必须长在生成器里 ⇒ 排期归 main (与 iss437_gen_pcb_true_source_changes 同类)。真相页 §3-3 + §5-3'
+    _by: hw-lead
+    state: pending
+  - key: iss440_mount_new_s8_gate
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-440 请求拍板: ★【新闸 HW/check_s8_baseline_aware_gate.py 挂不挂 state/gate_check.py】★。★本单零挂链 (grep
+      -c check_s8_baseline_aware_gate state/gate_check.py = 0)★。★本单的建议 = 挂, 但只挂在【板那一趟】的开工前置位 (与 HW/check_onepass_boardside_action_spec.py
+      同类位), 不挂日常 cron 位 —— 理由: ① 新闸今天裸跑官方板是绿的 (rc=0) ⇒ 挂日常位不会天天红 ② 但它判的是【相对参照板】的集合差 ⇒ 只有在【有候选板】的时候才有意义
+      ⇒ 挂开工前置位最合适。★挂链前必须先确认两处 (归 main)★: ① 它的 --baseline 缺省值在链上是不是官方板 ② EXTRA_GATES 三元组怎么写。真相页 §5-4'
+    _by: hw-lead
+    state: pending
+  - key: iss440_s8_routing_target_list_layer
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-440 请求拍板: ★【「板那一趟」要不要把【布线层的目标名单】单独立一条, 而不是寄生在 42 条板侧动作里】★。★实测依据★: 42 条清单是【位号/land/网表同步】维度的,
+      天然不覆盖布线层 ⇒ 七条新坏网里 4 条零覆盖; 反向也成立: 臂板修好的 22 条里只有 3 条命中清单, 其余 19 条零覆盖 ⇒ ★「臂板修好」与「清单里有没有条目」无关, 那是布线顺序/优先名单的功劳
+      (11 条在 PCB_PRIORITY_NETS 名单内走 PRIO 阶段 + 11 条是差分腿走 PAIR 阶段)★。★另一条依据★: 臂板这 7 条的路由阶段是 PAIR(CSI_D0_CK_N)
+      / PWR(BAT) / TIME(VBUS_DET_D) / REST(其余 4 条), 且 REST 阶段那 4 条【全部不在优先名单里】⇒ 走廊早被占完 ⇒ 布不动。★建议 = 板那一趟同趟加两件:
+      ① 布线层目标名单 (本单新闸的输出就是它) ② 走廊占位清单 (把官方板那几条穿 SOM 区的 In4.Cu 长线占住, 机制是现成的 PCB_ROUTE_RESERVE, state/gen_pcb_routing.py
+      L725-745 已有实现) ⇒ 这正是「板只改一次」纪律的实操含义。真相页 §4-4 + §5-3'
+    _by: hw-lead
+    state: pending
+  - key: iss443_manual_signoff_ledger_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-443 请求拍板: ★【要不要新建 `HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md` (人工签核台账)】★。★本单零代建 (谁签是
+      main 的地界)★。★为什么这一件性价比最高★: 该路径【不是我编的】—— ISS-404 那道已签收闸的 G1 早就在找这个文件, 它当前不存在 ⇒ G1 现在打『人工签核台账不存在 ⇒
+      那一路为空』⇒ ★建它 = 本单 T2 的 (b) 路打开 + ISS-404 闸的 G1 同时受益, 两道闸一起救★。★要 main 裁的点★: (a) 签核台账的粒度 = 按【页】签还是按【闸】签
+      (★建议按页签·本单的判据是页级★) (b) 签核人是谁 (★hw-lead / main / 老板★) (c) 签核台账的格式 (★建议: 一行一条 = 页路径 + 谁签 + 读数 + 日期★)。★裁完的效果★:
+      26 份缺口页里, 被签核的那些从缺口变成『有人认领』 ⇒ 本闸 T2 立刻少红几条。真相页 §4-1'
+    _by: hw-lead
+    state: pending
+  - key: iss443_hook_batch_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-443 请求拍板: ★【B 层 22 份判据页对应的闸, 挂哪几道进 state/gate_check.py】★。★本单的建议挂链顺序 (按投板前后命门分档·建议不是结论)★:
+      投板前命门 = HW/check_board_frame_caliber.py + HW/check_iss354_mfg_closure.py + HW/check_som_area_overlap.py;
+      落表前命门 = HW/check_part_selection_matrix.py + HW/check_step1_parts_spec.py; 投板后命门 = HW/check_onepass_s10_manifest.py;
+      其余 15 道 B 层闸逐道实跑看 rc 再定。★红线★: 挂一条红的进链 ⇒ 门禁链当场红 ⇒ 真红被淹没 ⇒ 这是 ISS-388 教训的反面 (『零挂链的闸 = 没人跑的闸』的反面是『挂了就一直红的闸
+      = 没人看的闸』)。★顺带★: HW/check_som_area_overlap.py 同时解 ISS-404 台账 G3-2 的那 1 条真漏挂差。真相页 §4-2'
+    _by: hw-lead
+    state: pending
+  - key: iss443_hook_coverage_caliber_fix_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-443 请求拍板: ★【ISS-404 已签收闸 G1 的口径差怎么处理】★。★事实 (本机实跑实读·不是猜)★: G1 判 14 道页面点名的闸『没人跑』, 其中 ★4 条其实在被链上闸
+      subprocess 调用 ⇒ 其实在跑 (check_netlist_contradiction_r3 / check_netlist_selfconsistency / check_pcb_drc
+      / check_pcb_nets) ⇒ G1 的真缺口是 10 条。★两条修法 (本单不代拍·也不改那道已签收闸的判据·硬边界③)★: (a) ★推荐·零改判据★ 在 ISS-404 的分类台账里把这
+      4 条登记成『已挂链』或从真漏挂名单里挪走 (它自己的 G5 语义天然支持这种翻面); (b) 动判据 —— 在 G1 口径里加一条『被链上闸以 subprocess 调用 ⇒ 算在跑』⇒ ★这要
+      main 批★。真相页 §4-4'
+    _by: hw-lead
+    state: pending
+  - key: iss443_new_gate_hook_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-443 请求拍板: ★【新闸 HW/check_onepass_hw_gate_page_ledger.py 挂不挂进 state/gate_check.py】★(★机制地界
+      = main★ · ★本单零挂链·T5 自证 grep = 0★)。★本单的建议 = 先裁上面三条 (建签核台账 + 挂命门闸 + 修 G1 口径差), 把 26 条缺口削到能看, 再挂★。★新闸形态★:
+      --selftest rc=0 末行 ALL TESTS PASS (正向 1 条 + 反向 13 条, 含『只登记不判』与『全都豁免的空壳登记』); 裸跑 rc=1 并逐条点名 26 份缺口页
+      ⇒ ★它挂上后是一条【持续报警器】★。★★若 main 决定挂·只需两处·闸脚本一个字节都不用改★★: ① 把登记册 `chain.self.hook_status` 从『待 main 挂链』改成『已挂链』;
+      ② 把本闸加进 state/gate_check.py ⇒ 本闸的 T5 会自动从『期望 grep=0』翻成『期望 grep≥1』。真相页 §4-5'
+    _by: hw-lead
+    state: pending
   - key: sw_poweroff_semantics
     to: main
     item: '★请项目总工裁决 3 项: ① ''关机'' 语义 = 软件深睡 (硬件无断电通路) 是否接受 —— 连带 FRAMEWORK/AFTERSALES.md 的 ''长按10s=关机''
@@ -50774,6 +51921,60 @@ needs_matrix:
       `--freeze-registry` **现跑** 解析 213 条 = stdout 自报 213 条 = 源文件块 213 条, ★集合完全相等 (缺 0 条 / 陈旧 0 条) ⇒ 「集合相等」这个判据现在是绿的
       (★条数现跑算出来·**不是写死的**·L-38★)★。 ★但【集合相等】不等于【以后都相等】: 每长一份新页/新真件, 现跑条数就会变 ⇒ `T3` 会再次判红 ⇒ 规格 §4-1 明写「重建时机
       = 那一趟 S1 之前, 且一次建到位」⇒ ★**时点 = main 拍** (★原派活书 §5-3: 本单交的是【机制可跑通 + 一次真重建 + T3 现在绿】, 不是【保证 S1 前不再红】★)★'
+    _by: sw-lead
+    state: pending
+  - key: iss441_fix_three_no_candidate_anchors
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: '★ISS-441 · 请 main 拍【那 3 条 N 类(无候选)锚怎么修】 (★sw-lead 一件不代拍·★)★: ★现状 (本单本机实读)★ 3 条锚的【目标串在被引文件里
+      0 命中】且【锚行连该行的次级身份串都没有】 ⇒ 机器无法区分【锚写错了行】/【目标串改名了】/【指错了文件】三种可能 ⇒ ① `SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md`
+      [iss428-c4-bucket-table] idx7 · net=ID_DETECT_1 · `HW/PCB/FET3572C_PIN_TABLE.csv:37` · ★现在那行 = `P1,36,1AD17,SARADC_VIN4,——,1.8V,General
+      ADC4,SARADC_VIN4`★ ② 同页 idx11 · net=ID_DETECT_0 · `HW/PCB/FET3572C_PIN_TABLE.csv:33` · ★现在那行 = `P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General
+      ADC2,SARADC_VIN2_HW_ID`★ ③ 同页 idx11 · net=ID_DETECT_0 · `HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864`
+      · ★现在那行 = `Anglog Input Range  AIN  AVSS18  NA  AVDD18  V`★ (★另有嵌套层 1 条同类: `SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md`
+      [iss427-unc45-unjudgeable-table] idx6 · axis_polarity · `rk3572_datasheet_V1.1.txt:2864`★) ★三个候选判法
+      (★本单只交依据, 不拍★)★: (a) 锚写错了行 ⇒ 改指到脚表里真正含 `SARADC_VIN4`/`SARADC_VIN2_HW_ID` 的那一行; (b) 目标串改名了 ⇒ 改期望串
+      (ID_DETECT_0/1 是【网名】, 脚表里用的是【信号名 SARADC_VIN2_HW_ID / SARADC_VIN4】⇒ 本质是【名字体系不同】); (c) 指错了文件 ⇒ 该证据本该引
+      `HW/netlist_v1.csv` 而非脚表 ⇒ ★**改哪一条都是改【已签收真相页正文】⇒ main 的地界**★ ★逐条的机器依据 (那行的全部身份串 / 该文件里含该串的所有行) 见真相页
+      §1 台账 #2/#3/#4 + 嵌套表对应行★ ⇒ ★本单一个字节都没改★'
+    _by: sw-lead
+    state: pending
+  - key: iss441_anchor_mechanism_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: '★ISS-441 · 请 main 拍【真相页证据行锚的【机制修法】(★这是本单最有价值的交付物·★不是清 39 条账★)★】 (★sw-lead 一件不代拍·★)★: ★根因 (一句话)★:
+      【真相页把【会变的文件】的【行号】当成了【永久证据】】 ⇒ ★本单实测 (本机实跑)★ ① 行级 292 锚漂 39 (13.4%) · 全量 373 锚漂 59 (15.8%) · ② 但【真·指错位置且可重指】只有
+      1 条 ⇒ 32 条是【判据不适用】(锚行含该行的次级身份串 ⇒ 那一行就是该证据, 只是脚表/BOM 用球位或信号名标识对象) + 3 条【无候选】 + 3 条【分片锚】 ⇒ ③ 三个漂因每一个都在下一轮继续漂
+      ⇒ ★三个候选机制修法 (★建议, 判据归 main★)★: ★(A)【行号 → 内容锚+期望串】★ ⇒ 锚写成 `文件#定位串=期望串` (★例: `HW/PCB/FET3572C_PIN_TABLE.csv#ball=1AD17`
+      / `HW/netlist_v1.csv#net=ID_DETECT_1`★) ⇒ 行号重排不致命, 期望串才致命 ⇒ ★**闸侧已实现 `evidence_specs` 显式期望串分支, main
+      侧只需在真相页给那 32 条补上【这一行该含什么】** ⇒ ★**一次改完, 以后不漂**★; ★(B)【分片锚 → `文件#key+字段路径`】★ ⇒ `state/fragments/*.yaml`
+      由 `frag_write.py` 原子写 = 整份重排 ⇒ ★**行号锚结构上就不可能稳**★ ⇒ ★**铁证: 同一个行号 `state/fragments/hw.yaml:7860`,
+      题面抽验时是 `  ref: ''''`, 本单 20 分钟后读已是 `- key: iss260_selftest_11_cases` ⇒ 连内容都不稳定**★ ⇒ 3 条必改; ★(C)【板那一趟当天怎么防】★
+      ⇒ ★**268/373 锚 (71.8%) 挂在当天会被整份重出的文件上** (netlist 155 / netlist_v1_pins 62 / FET3572C 脚表 20 / BOM
+      12 / MECH 校准页 13 / STORAGE 矩阵 6) ⇒ ★**当天必然再漂一遍**★ ⇒ 建议【顺序 = 先把锚改成内容锚 ⇒ 再动板那一刀】(★否则当天要同时改 268 个行号锚,
+      而它们当天写完立刻又会被别的改动推走 ⇒ 这正是 ISS-438 的教训复刻: main 亲手修了自己眼前那 3 道闸, 其余 39 条没人管★) ⇒ 且把新闸挂进【板那一趟的收尾验收清单】(★不是门禁链·零挂链纪律★),
+      当场现算逐条点名; ★另请 main 拍: 新闸【要不要挂 state/gate_check.py】★ ⇒ ★**本单零挂链 (T6 自证 grep=0) ⇒ 现状挂上去会立刻变恒红 ⇒ 必须先拍上面三条再谈挂链**★
+      ⇒ ★逐条建议 + 判据依据见真相页 §1 表一 / §2 表二 / §4 表三 · 机器读数见交卷页 §B2-2★'
+    _by: sw-lead
+    state: pending
+  - key: iss441_sibling_gate_t5_red_register
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: '★ISS-441 · 请 main 处理【兄弟闸 `SW/tools/check_sw_unc45_unjudgeable_closure.py` 的 T5 被本单真相页打成假红】
+      (★owner 是本单·★本单没修它·★硬边界④零改既有闸★)★: ★**实测 (本单亲手对照实验·★可复现★)★ 移走本单真相页 ⇒ rc=0 / T5 ✅ (阳性对照 BAT_DET 163
+      行 · 声明零引用者实测全 0) · 放回 ⇒ rc=1 / T5 ❌ (阳性对照 170 行 · C4-3 命中 10 / FW-1 命中 17 / FW-2 命中 12 / FW-6 命中
+      10) ⇒ ★**owner 明确是本单**★ ⇒ ★**精确修法 (main 改一行·★本单只交底稿不代拍★)★**: 在该闸 `SELF_PRODUCED` 集合里加 `"BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md"`
+      (★本单两件工具脚本源码里那 10 个网名【全部 0 命中】⇒ 只需登记真相页这一件·不必像 ISS-433/434 那样连新闸一起登记★) ⇒ ★**机制级建议 (★别再手工加名单·★这才是治本★)★**:
+      ① 从 `state/fragments/*.yaml` 的 `artifacts` 现读【分析产物】自动排除 ② 真相页内带机器可读的 `artifact_class: analysis`
+      标记自动排除 ③ 兜底: T5 阳性对照从【命中 > 0】改成【命中数落在【上次值 ± 已知增量】】⇒ 漏登记也只是计数漂移不再红 ⇒ ★**★这个坑是第三次复发 (★该闸源码 L88-L93
+      逐字记着 main 11-30 10:45 为 ISS-433/434 登记过一次★) ⇒ 手工名单治标不治本 ⇒ 每出一张逐条讨论这些网名的新真相页就会再红一次**★ ★ ★**影响面 (本单逐个核过)★:
+      兄弟闸零挂链 ⇒ 不影响门禁链 (`state/gate_check.py` rc=0 · Q1 18/18) · `check_sw_unc45_fw_usage.py` 判绿结论没变 (★它
+      T2 那条红是既有的·与本单无关★) · `check_sw_ref_reachability.py` rc=0 没影响 · 本单新闸也没影响 (★我的真相页无 json 机器块 ⇒ 锚数仍
+      373·漂仍 59★)★ ★留证: logs/iss441/existing_gate_unc45_unjudgeable_cont2.out + logs/iss441/_probe_without_newpage.out
+      (★移走我的页时的对照读数★) + 交卷页 §B2-4★'
     _by: sw-lead
     state: pending
   - key: soc_carrier_mainboard_site
@@ -52569,8 +53770,119 @@ needs_matrix:
     waiting_on: agent
     _by: mech-lead
     state: pending
+  - key: iss442_pending7_adjudication
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-442 跨域差集 7 条 pending 的裁定 (★归 main 裁·结构侧只给建议·一件不代拍★)。逐条问句: (a) B35_LIGHT_5V_SOURCE 『补一颗真
+      5V 源器件 + D_ESD_LIGHT 选型』⇒ 结构侧要不要新增 1 件『5V 源器件落位 + D_ESD_LIGHT 铜箔外框登记』(D_ESD_LIGHT 不在 S10 90 件集合
+      ⇒ 结构侧从没算过它)? (b) B36_LED_G_ESCAPE 『LED_G 逃逸三选一』落地后 R_LED_G/D_LED_G 落位 + LED_G_D 93.492727mm 段长要不要重出
+      1 件? (c) B37_TP_CSI_RELOC ⇒ C2 §6.1/§6.2 + C3 第一断点与 Δy 表 + 三处 led_space 机器块 随板同批重出 —— 并进 M-25 还是单开一件?
+      (★沙盒已证 C3 的 A 轴基档判决会从 RED 翻成 GREEN★); (d) B38_SOM_PIN1_SILK ⇒ C-SEAT-5/6 认领句补 pin-1 极性 + 新增 1 件『装配标识核验步骤』(与
+      B17_DNP_43 合并)? (e) B39/B40/B41 ⇒ S10 换件清单 25 → 36 件 (加 13 只) 的扩件批不批 + 『U_EN_SW/U_PWR_SW 换 UQFN-4
+      后的结构侧占位/装配判据』要不要单开 1 件? ★候选: main 裁完 ⇒ 结构侧把登记册 status 从 pending 改成 claimed/exempt ⇒ python3 MECH/check_onepass_boardside_mech_delta.py
+      立刻自己转绿★。'
+    _by: mech-lead
+    state: pending
+  - key: iss442_mech_items_add_drop
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-442 结构侧 18/25 件清单的增删 (★建议不是拍板★)。建议: 18/25 → 25 + 4 = 29 件 —— 新增 M-25 (C2/C3/S10 LED 规格/S10
+      换件影响 四份几何页随板同批重出) · M-27 (装配标识核验步骤) · M-28 (U_EN_SW/U_PWR_SW 占位判据) · M-29 (LED_G 逃逸后落位与段长重出) + 扩件
+      S10 换件清单 25 → 36 件 + 作废 0 件。★另请 main 裁: ★那 18/25 件清单【早就漏了】四份结构侧真源级页 (mtime 比清单页还新) —— 这四份页的机器块都是『页内写死
+      + 实算对拍』型 ⇒ 板一改就红 ⇒ 收尾清单里没有 ⇒ ⇒ 板那一趟做完结构侧仍然红 ⇒ 『板改第二次』的路重新打开 —— 这四份要不要并进 M-25 一件, 还是四件分开? (★那四份页是已签收件
+      ⇒ 本单零改其正文★)'
+    _by: mech-lead
+    state: pending
+  - key: iss442_delta_gate_hook_decision
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-442 新建的跨域差集闸 `MECH/check_onepass_boardside_mech_delta.py` 挂不挂进 state/gate_check.py (★机制地界
+      = main★ · ★本单零挂链·T5 自证 = 0★)。★本单的建议: ★【先裁完那 7 条 pending, 闸自己转绿了再挂】★ —— 理由: 现在挂上去门禁链会当场红 (7 条 pending),
+      把真红淹没 ⇒ 这正是 ISS-388 教训『零挂链的闸 = 没人跑的闸』的反面: 『挂了就红的闸 = 没人看的闸』。★闸的形态: --selftest rc=0 末行 ALL TESTS PASS
+      (9 条反向用例) + 裸跑 rc=1 并逐条点名 ⇒ ★它挂上后是一条【持续报警器】, 板侧每加一条动作就要求结构侧认领一次。'
+    _by: mech-lead
+    state: pending
+  - key: iss442_som_pin1_polarity_authority
+    to: main
+    since: '2026-11-30'
+    waiting_on: agent
+    item: 'ISS-442 B38 引出的一条新问: 『4 个 SoM 座 (J_SOM_P1..P4) 的 pin-1 极性以谁为准 —— 板面 F.SilkS 丝印 / 结构侧 C-SEAT-5·C-SEAT-6
+      认领句 / 原厂件图?’。★事实: 板面 4 个座的 F.SilkS 图元数各 = 0 (零极性标注); 结构侧 C-SEAT-5/C-SEAT-6 认领句里【没有 pin-1 极性这一项】;
+      Hirose 原图 Note 4 写 This connector is NOT polarized (⇒ 母座无防呆)。★问 main: 要不要在【座体口径八连问】里加这一问 (第八+一问)?
+      加了归谁答 (老板/原厂)? ★本单不代拍, 也不改已签收的座体八连问页。'
+    _by: mech-lead
+    state: pending
+  - key: iss444_m02_m22_command_lines
+    to: main
+    item: '★ISS-444 · 要不要在 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1 M-02 行 与 §3-2 M-22 行 各补一条 python3
+      机器命令?★ ★事实: M-02 的表头承诺了 验收判据 (命令 + 期望值) 但那行给的是条件句 (若选 F30A ⇒ 零改动; 若选 B160x100 ⇒ 整表作废) ⇒ 判据内容随板框三选一变
+      ⇒ 但条件式机判可以先不拍板就写出来 (若框=F30A ⇒ 机器查 BOARD_GEOM_30MM.md §1/§3 与 service_port_check.py 的 BASE 逐位一致;
+      若框=B160x100 ⇒ 机器判 M-02 移出清单); M-22 的数字期望 (余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8) 写在产物列, 只差一句命令
+      (候选 = python3 MECH/print/verify_pack_revb.py, 实跑 stdout 里就有 合计: 7/7 条对拍通过)。★不补 ⇒ T1c 8 件缺口降不下来,
+      T1d:A 也降不下来★。★本单不代拍, 只交判据草案 (台账 T1c:M-02 / T1c:M-22 的 zero_condition)。'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
+  - key: iss444_measurements_slots
+    to: main
+    item: '★ISS-444 · 要不要在 state/measurements.yaml 建 3 个回填槽 + 补 1 个条目?★ ★事实: 三个槽今天不存在 ⇒ 5 件的 L2 缺位 ——
+      M-SKEL (骨架/石墨裁切实测, 服务 M-19) · M-JIG (治具实测, 服务 M-20) · M-THK (石墨/隔热垫/导热垫厚度实测, 服务 M-24); 另 M-WEIGHT
+      只在 needed 段有定义 (deferred: true), measurements 段没有条目 (服务 M-23)。★建槽后: M-19/M-20/M-24/M-23 的归零条件立刻能机判
+      (kind 先写推算, 实物到手后升实测) ⇒ ⇒ 不必等任何实物就能先把洞堵上★。★本单不落表 (零落表是硬边界), 只交机器判据 (台账 T1c:M-19/M-20/M-23/M-24 的
+      zero_condition)。'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
+  - key: iss444_checklist_j_machine_mark
+    to: main
+    item: '★ISS-444 · 要不要在 MECH/print/MEASURE_CHECKLIST.md 的 §J 段加机器标记 (实测列写数字, 判定列写 OK/NG)?★ ★事实: §J
+      段 (L285 起, PCB 定位组 J1~J7) 在, 但七行的 实测 列与 判定 列全空 ⇒ 人看得见空着, 机器看不见填没填 ⇒ L2 判不了。★这一步是 ④ 到 ② 的那一步: 标记补上后,
+      还没填机器一眼看得见 ⇒ 归零不再依赖实物 ⇒ ⇒ 这是结构侧自己能做的那一半 (另一半 填数 要实物)★。★新闸 T3 的 md_table_cells_filled 判据已经写好 (台账
+      T1c:M-21 / T1d:C)。★该文件正文改动属已签收页, 本单零改 ⇒ 只交建议。★'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
+  - key: iss444_dependency_pq13_16_landing
+    to: main
+    item: '★ISS-444 · 依赖图注册表 MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的 PQ13/PQ14/PQ15/PQ16 什么时候落表?★
+      ★事实: 四格今天仍是 current_value=[0数据] / read_status=无真源 / read_point.kind=missing ⇒ MECH/check_premise_0data_closure.py
+      (4 条红) 与 MECH/check_premise_landing_gate.py (16 条红) 都判红。★关键: 这四格【不是外部依赖】—— 座体三量的官网真值已经在盘 (Samtec
+      官方机械图原件 tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf, MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md §1 已备齐值+出处+降级方案),
+      板厚的 5 档代价表也已经在盘 (MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md) ⇒ ⇒ 落表当天两道闸就转绿。★不落的后果: 板厚/座体三量一改,
+      判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次。★落表是 main 的地界, 本单只交机器判据 (台账 0data:PQ13~PQ16 的 zero_condition)。'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
+  - key: iss444_m16_expected_value_owner
+    to: main
+    item: '★ISS-444 · §3-1 的 M-16 行期望值谁改? 改成什么?★ ★事实: 清单 L251 逐字写 41/41 逐项一致; 实跑 python3 MECH/print/verify_pack_revb.py
+      现值 = 合计: 52/52 点一致 (fit_coupon 15/15 + temple_cage 18/18 + frame_typec 5/5 + frame_typec_tier3 14/14)。★本单的建议:
+      改成 合计: N/N 点一致 (N 现读) 而不是硬写 52/52 —— 因为打印包几何一改 (开口坐标/板框/板厚) 合计数立刻变 ⇒ 写死 52/52 下一趟又漂 ⇒ ⇒ 归零条件必须绑住
+      相等 这个关系 (台账 T3:M-16 的 zero_condition = cmd_value_in_file_line, 取实跑 stdout 的 N/N 去 M-16 行里找同一个 N/N)。★改清单正文是
+      main 的地界, 本单零改已签收页正文 ⇒ 只交建议。★'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
+  - key: iss444_red_ledger_gate_hook_decision
+    to: main
+    item: '★ISS-444 · 新建的台账闸 MECH/check_onepass_acceptance_red_ledger.py 挂不挂进 state/gate_check.py?★ ★机制地界
+      = main; 本单零挂链 (T5 自证 grep 计数 = 0)。★本单的建议: 先不挂 —— 理由: ① 它开局就是红的 (21 条现状红) ⇒ 挂上去门禁链立刻红, 而这个红是现状问题不是新闸坏了
+      ⇒ 挂了会淹没真信号; ② 挂链是 main 的地界; ③ 建议先由 main 看完真相页 §5-3 的 Q-1~Q-7 裁断, 把 21 条逐条落到清单与注册表上, 再挂。★挂上去大概要多久:
+      改 1 行 EXTRA_GATES + 跑一次门禁 = 5~10 分钟 (不含 main 裁断的时间)。★不挂的风险: 板那一趟期间没人自动盯这 21 条 ⇒ 但本单零挂链是硬边界 ⇒ 只能交建议。★'
+    since: '2026-11-30'
+    waiting_on: agent
+    _by: mech-lead
+    state: pending
   answered_count: 296
-  total: 842
+  total: 864
 blockers:
 - id: PM-B1
   desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -56797,6 +58109,10 @@ lint:
   value: ISS-412 真相页机器块的 probe_tokens 混了纯位号 token, 朴素命中会把【同位号 · 不同动作】的 item 误判成已覆盖 (实测 GAP-1 被 B32_V2_NET_RENAME
     误命中); 『老账 5 条一条未销』这个结论成立, 但判定方法必须用动作判别 token; 本单新闸 T4 用【动作判别 + 板面载体实存】双判据
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: iss443_zero_write_proof
+  value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+5gates_unchanged+zero_hook
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: mech-lead
   key: mech_reltest_cases
   value: 12类(8必选+盐雾/温循/插拔FPC/振动)
@@ -58016,6 +59332,26 @@ lint:
   key: iss439_zero_write_proof
   value: 零写板 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime 2026-11-06 07:07:17.362193413 + 零落表
     + 零挂链 + 不代拍
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss442_b37_machine_proof
+  value: C2_T8_red+C3_T4_T5_red+ledspace_1992to1981
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss442_zero_write_proof
+  value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+zero_hook
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss444_acceptance_red_ledger
+  value: MECH/BOARD_ONEPASS_ACCEPTANCE_RED_LEDGER.json
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss444_acceptance_red_gate
+  value: MECH/check_onepass_acceptance_red_ledger.py
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss444_zero_write_proof
+  value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+10gates_unchanged+zero_hook
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: main
   key: battery_location
@@ -59607,15 +60943,15 @@ risks:
   owner: main
 summary:
   health: red
-  artifacts: 1028
+  artifacts: 1050
   blockers: 43
   high_blockers: 33
-  open_needs: 546
+  open_needs: 568
   waiting_external_needs: 27
   overdue_needs: 0
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1029
+  lint: 1035
   agents_reporting: 4
   incomplete_fragments: 0

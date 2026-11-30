@@ -1,0 +1,98 @@
+=== ISS-441 反向用例逐条输出 (★由 --selftest 逐条打印·★每条都真能把它打红★) ===
+--- 闸源码 selftest() 的 6 条用例 (逐条源码实读) ---
+def selftest(a):
+    print("=" * 100)
+    print("  ISS-441 闸 · --selftest (★6 条反向用例·每条必须真能把它打红★)")
+    print("=" * 100)
+    fails = []
+
+    def check(name, cond, detail):
+        print("  %s %s — %s" % ("✅" if cond else "❌", name, detail))
+        if not cond:
+            fails.append(name)
+
+    base_board = board_stat()
+
+    # ── (a) 沙盒页锚行号改错 ⇒ 必须被抓 ─────────────────────────────────
+    def mut_line(blk):
+        for r in blk.get("rows", []):
+            ev = r.get("evidence_lines")
+            if isinstance(ev, list) and ev:
+                f, _, l = ev[0].rpartition(":")
+                ev[0] = "%s:%d" % (f, int(l) + 137)
+                return
+        raise AssertionError("没有可改的锚")
+    rel, _ = _make_sandbox_page(mutate_block=mut_line)
+    cp = _run_gate([rel])
+    check("(a) 沙盒真相页里把某条锚的行号改错 ⇒ 闸必须 rc≠0",
+          cp.returncode != 0, "rc=%d (期望非 0)" % cp.returncode)
+    check("(a) 且必须【逐条点名】那条锚",
+          "SANDBOX_TRUTH_PAGE.md" in cp.stdout and "DRIFT" not in cp.stdout.split("逐条点名")[0][-400:]
+          if "逐条点名" in cp.stdout else False,
+          "点名段出现 SANDBOX_TRUTH_PAGE.md = %s"
+          % ("SANDBOX_TRUTH_PAGE.md" in cp.stdout))
+
+    # ── (b) 删掉一条锚 ⇒ 必须被归到【该删】类 ──────────────────────────
+    rel, _ = _make_sandbox_page(drop_anchor=True)
+    cp = _run_gate([rel])
+    check("(b) 沙盒真相页里删掉一条锚 ⇒ 闸必须 rc≠0",
+          cp.returncode != 0, "rc=%d (期望非 0)" % cp.returncode)
+    check("(b) 且必须被归到【该删】类",
+          "该删" in cp.stdout and "DELETED_ANCHOR" not in cp.stdout,
+          "输出含『该删』= %s" % ("该删" in cp.stdout))
+
+    # ── (c) 删掉整个机器块 ⇒ 必须判红 (不许静默跳过) ───────────────────
+    rel, _ = _make_sandbox_page(drop_block=True)
+    man = _write_sandbox_manifest(rel, [BLOCK_TAG])
+    cp = _run_gate([rel], manifest=man)
+    check("(c) 沙盒真相页里删掉整个机器块 ⇒ 闸必须 rc≠0",
+          cp.returncode != 0, "rc=%d (期望非 0)" % cp.returncode)
+    check("(c) 且必须点名『机器块缺失』",
+          "机器块缺失" in cp.stdout,
+          "输出含『机器块缺失』= %s" % ("机器块缺失" in cp.stdout))
+
+    # ── (d) 显式期望串写错 ⇒ 判红 (★证明档 1 机制真的会判★) ─────────────
+    rel, _ = _make_sandbox_page(add_specs=True)
+    cp = _run_gate([rel])
+    check("(d) 显式期望串 (evidence_specs) 写错 ⇒ 闸必须 rc≠0",
+          cp.returncode != 0, "rc=%d (期望非 0)" % cp.returncode)
+    check("(d) 且必须点名『显式期望串不满足』",
+          "显式期望串不满足" in cp.stdout,
+          "输出含『显式期望串不满足』= %s" % ("显式期望串不满足" in cp.stdout))
+
+    # ── (e) 扫描面为空 ⇒ fail-closed 必须红 ────────────────────────────
+    empty_root = "tmp/iss441/selftest/EMPTY"
+    os.makedirs(os.path.join(PROJ, empty_root), exist_ok=True)
+    cp = _run_gate([], only_extra=False, roots=[empty_root])
+    check("(e) 扫描面为空 (★扫不到任何真相页★) ⇒ 必须 fail-closed 判红",
+          cp.returncode != 0, "rc=%d (期望非 0)" % cp.returncode)
+
+    # ── (f) 真板三证在 selftest 后逐字未变 ─────────────────────────────
+    after = board_stat()
+    check("(f) 真板三证在 selftest 后逐字未变",
+          after["md5"] == base_board["md5"] and after["size"] == base_board["size"]
+          and after["mtime_ns"] == base_board["mtime_ns"],
+          "md5=%s size=%s mtime_ns=%s" % (after["md5"], after["size"],
+                                           after["mtime_ns"]))
+
+    print("-" * 100)
+    if fails:
+        print("❌ selftest 失败 %d 项: %s" % (len(fails), ", ".join(fails)))
+        return 1
+
+--- 逐条跑出来的结果 (logs/iss441/gate_selftest_cont2.out) ---
+====================================================================================================
+  ISS-441 闸 · --selftest (★6 条反向用例·每条必须真能把它打红★)
+====================================================================================================
+  ✅ (a) 沙盒真相页里把某条锚的行号改错 ⇒ 闸必须 rc≠0 — rc=1 (期望非 0)
+  ✅ (a) 且必须【逐条点名】那条锚 — 点名段出现 SANDBOX_TRUTH_PAGE.md = True
+  ✅ (b) 沙盒真相页里删掉一条锚 ⇒ 闸必须 rc≠0 — rc=1 (期望非 0)
+  ✅ (b) 且必须被归到【该删】类 — 输出含『该删』= True
+  ✅ (c) 沙盒真相页里删掉整个机器块 ⇒ 闸必须 rc≠0 — rc=1 (期望非 0)
+  ✅ (c) 且必须点名『机器块缺失』 — 输出含『机器块缺失』= True
+  ✅ (d) 显式期望串 (evidence_specs) 写错 ⇒ 闸必须 rc≠0 — rc=1 (期望非 0)
+  ✅ (d) 且必须点名『显式期望串不满足』 — 输出含『显式期望串不满足』= True
+  ✅ (e) 扫描面为空 (★扫不到任何真相页★) ⇒ 必须 fail-closed 判红 — rc=1 (期望非 0)
+  ✅ (f) 真板三证在 selftest 后逐字未变 — md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime_ns=1793920037362193413
+----------------------------------------------------------------------------------------------------
+ALL TESTS PASS

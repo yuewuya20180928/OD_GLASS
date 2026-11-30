@@ -1,0 +1,32 @@
+=== J_SOM_P2 / J_SOM_P4 关键焊盘位置对比 (官方 vs 臂) ===
+  ('J_SOM_P2', '45')     net=CSI_MCLK_SRC   off=(  60.000,  50.960) arm=(  60.000,  50.960) 同位
+  ('J_SOM_P2', '13')     net=KEY_VOL_P      off=(  66.400,  50.960) arm=(  66.400,  50.960) 同位
+  ('J_SOM_P4', '21')     net=LED_B          off=(  30.800,  50.960) arm=(  30.800,  50.960) 同位
+  ('J_SOM_P4', '19')     net=LED_G          off=(  31.200,  50.960) arm=(  31.200,  50.960) 同位
+  ('R_SER_CSI_MCLK', '1') net=CSI_MCLK_SRC   off=(  41.900,  62.600) arm=(  41.900,  62.600) 同位
+  ('R_SER_CSI_MCLK', '2') net=CSI_MCLK       off=(  43.500,  62.600) arm=(  43.500,  62.600) 同位
+  ('CONN_CAM', '20')     net=CSI_MCLK       off=(  88.400,  51.400) arm=(  88.400,  51.400) 同位
+  ('CONN_CAM', '17')     net=CSI_D0_CK_N    off=(  86.900,  51.400) arm=(  86.900,  51.400) 同位
+  ('CONN_CAM', '18')     net=CSI_D0_CK_P    off=(  87.400,  51.400) arm=(  87.400,  51.400) 同位
+  ('R_BAT_DET_1', '2')   net=BAT            off=( 104.500,  17.600) arm=(  99.700,  16.600) ★臂板挪位★
+  ('R_VBUS_DET_D1', '2') net=VBUS_DET_D     off=(  90.100,   9.600) arm=(  85.300,   8.600) ★臂板挪位★
+  ('R_VBUS_DET_D2', '1') net=VBUS_DET_D     off=(  78.900,  56.600) arm=( 126.900,  46.600) ★臂板挪位★
+  ('TP_MCLK', '1')       net=CSI_MCLK       off=(  42.100,  65.600) arm=(  42.100,  65.600) 同位
+  ('TP_LED_B', '1')      net=LED_B          off=(  71.700,  58.400) arm=(  71.700,  58.400) 同位
+  ('R_LED_B', '1')       net=LED_B          off=(  68.300,  58.600) arm=(  68.300,  58.600) 同位
+  ('C_KEY_VP', '1')      net=KEY_VOL_P      off=(  56.300,  62.600) arm=(  56.300,  62.600) 同位
+  ('TP_KEY_VP', '1')     net=KEY_VOL_P      off=(  56.500,  65.600) arm=(  56.500,  65.600) 同位
+  ('R_KEY_VP', '1')      net=KEY_VOL_P      off=(  61.100,  62.600) arm=(  61.100,  62.600) 同位
+  ('SW_KEY_VP', '1')     net=KEY_VOL_P      off=(  65.900,  62.600) arm=(  65.900,  62.600) 同位
+
+=== 官方板 CSI_MCLK_SRC 走线 vs SOM_AREA(8..76, 6..56) ===
+  总长 25.50 mm · 落在 SOM_AREA 内 16.18 mm (63%) · 段数 75
+  分层: {'F.Cu': 4.69, 'In4.Cu': 20.81}
+  走线端点: R_SER_CSI_MCLK.1 (41.900,62.600) -> J_SOM_P2.45 (60.000,50.960)
+
+=== 7 条新坏网的终点在臂板上是否挪位 (布局差异) ===
+Traceback (most recent call last):
+  File "/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss440/analyze5.py", line 41, in <module>
+    key=(t[0],t[1]); o=PADS["official"].get(key); a=PADS["arm"].get(key)
+              ~^^^
+IndexError: string index out of range

@@ -2428,6 +2428,36 @@ artifacts:
   updated_at: '2026-11-30'
   summary: ★ISS-438 沙盒 + 真相页生成器 gen_closure_page.py + 三个机器自证脚本 (cont1_diff_selfproof.py / cont1_freeze_verify.py
     / cont1_rc_attribution.py) · 项目盘内★
+- path: SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-441 真相页 (新建·本单主交付物) · §0 题面基线+本机复现读数+三个口径逐条说明 · §1 表一 39 条漂锚逐条台账(含嵌套层 20 条附表) · §2 表二
+    A/B/C 三类机制修法 · §3 通用闸用法与判据 · §4 表三 板那一趟当天会不会再漂+当天怎么防 · §5 证据分级 · §6 未决项 7 条·一件不代拍★
+- path: SW/tools/scan_evidence_anchor_drift.py
+  kind: tool
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-441 扫描器 (新建·只读·零挂链·可复现) · 全仓 SW/HW/MECH 真相页 json 机器块 → 任意层级 evidence_lines[] → 按 文件:行号
+    读那一行 → 必须含该行 net/designators 之一 ⇒ 否则漂 · ★行号语义 = 真行号 (只认 \n)·与 sed/grep 一致★ · rc 恒 0 (是扫描器不是闸) · --json-out
+    供闸与真相页生成器复用★
+- path: SW/tools/check_truth_page_anchor_drift.py
+  kind: tool
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-441 通用漂移闸 (新建·零挂链·不改任何既有闸) · T1 全仓扫描+逐条点名(有漂即红) · T2 A/B/C 分级+真·指错位置计数 · T2b 行号语义自检 ·
+    T3 fail-closed · T4 反向用例 6 条(--selftest 末行逐字 ALL TESTS PASS) · T5 零写板零落表三证 · T6 零挂链自证 · ★裸跑 rc=1 是现状(红的是现状不是闸坏了)★
+- path: HANDOFF/2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-441 交卷页 (新建·B0~B6 块齐全·占位符 0) · 含本单每条命令的逐字输出 + 三张表 + 未决项 + 纪律自评★
+- path: logs/iss441/
+  kind: logs
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-441 留证目录 (项目盘内·零系统 /tmp 写入) · 扫描器输出+JSON · 闸 selftest 输出 · 闸裸跑输出 · 既有闸 unc45_fw_usage
+    输出 · 39 条台账表 + 嵌套 20 条台账表 · 板三证前后对拍·零挂链 grep 输出★
 blockers:
 - id: SW-B1
   desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
@@ -3632,6 +3662,53 @@ needs_from:
     **现跑** 解析 213 条 = stdout 自报 213 条 = 源文件块 213 条, ★集合完全相等 (缺 0 条 / 陈旧 0 条) ⇒ 「集合相等」这个判据现在是绿的 (★条数现跑算出来·**不是写死的**·L-38★)★。
     ★但【集合相等】不等于【以后都相等】: 每长一份新页/新真件, 现跑条数就会变 ⇒ `T3` 会再次判红 ⇒ 规格 §4-1 明写「重建时机 = 那一趟 S1 之前, 且一次建到位」⇒ ★**时点
     = main 拍** (★原派活书 §5-3: 本单交的是【机制可跑通 + 一次真重建 + T3 现在绿】, 不是【保证 S1 前不再红】★)★'
+- key: iss441_fix_three_no_candidate_anchors
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: '★ISS-441 · 请 main 拍【那 3 条 N 类(无候选)锚怎么修】 (★sw-lead 一件不代拍·★)★: ★现状 (本单本机实读)★ 3 条锚的【目标串在被引文件里 0
+    命中】且【锚行连该行的次级身份串都没有】 ⇒ 机器无法区分【锚写错了行】/【目标串改名了】/【指错了文件】三种可能 ⇒ ① `SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md`
+    [iss428-c4-bucket-table] idx7 · net=ID_DETECT_1 · `HW/PCB/FET3572C_PIN_TABLE.csv:37` · ★现在那行 = `P1,36,1AD17,SARADC_VIN4,——,1.8V,General
+    ADC4,SARADC_VIN4`★ ② 同页 idx11 · net=ID_DETECT_0 · `HW/PCB/FET3572C_PIN_TABLE.csv:33` · ★现在那行 = `P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General
+    ADC2,SARADC_VIN2_HW_ID`★ ③ 同页 idx11 · net=ID_DETECT_0 · `HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864`
+    · ★现在那行 = `Anglog Input Range  AIN  AVSS18  NA  AVDD18  V`★ (★另有嵌套层 1 条同类: `SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md`
+    [iss427-unc45-unjudgeable-table] idx6 · axis_polarity · `rk3572_datasheet_V1.1.txt:2864`★) ★三个候选判法
+    (★本单只交依据, 不拍★)★: (a) 锚写错了行 ⇒ 改指到脚表里真正含 `SARADC_VIN4`/`SARADC_VIN2_HW_ID` 的那一行; (b) 目标串改名了 ⇒ 改期望串 (ID_DETECT_0/1
+    是【网名】, 脚表里用的是【信号名 SARADC_VIN2_HW_ID / SARADC_VIN4】⇒ 本质是【名字体系不同】); (c) 指错了文件 ⇒ 该证据本该引 `HW/netlist_v1.csv`
+    而非脚表 ⇒ ★**改哪一条都是改【已签收真相页正文】⇒ main 的地界**★ ★逐条的机器依据 (那行的全部身份串 / 该文件里含该串的所有行) 见真相页 §1 台账 #2/#3/#4 + 嵌套表对应行★
+    ⇒ ★本单一个字节都没改★'
+- key: iss441_anchor_mechanism_decision
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: '★ISS-441 · 请 main 拍【真相页证据行锚的【机制修法】(★这是本单最有价值的交付物·★不是清 39 条账★)★】 (★sw-lead 一件不代拍·★)★: ★根因 (一句话)★:
+    【真相页把【会变的文件】的【行号】当成了【永久证据】】 ⇒ ★本单实测 (本机实跑)★ ① 行级 292 锚漂 39 (13.4%) · 全量 373 锚漂 59 (15.8%) · ② 但【真·指错位置且可重指】只有
+    1 条 ⇒ 32 条是【判据不适用】(锚行含该行的次级身份串 ⇒ 那一行就是该证据, 只是脚表/BOM 用球位或信号名标识对象) + 3 条【无候选】 + 3 条【分片锚】 ⇒ ③ 三个漂因每一个都在下一轮继续漂
+    ⇒ ★三个候选机制修法 (★建议, 判据归 main★)★: ★(A)【行号 → 内容锚+期望串】★ ⇒ 锚写成 `文件#定位串=期望串` (★例: `HW/PCB/FET3572C_PIN_TABLE.csv#ball=1AD17`
+    / `HW/netlist_v1.csv#net=ID_DETECT_1`★) ⇒ 行号重排不致命, 期望串才致命 ⇒ ★**闸侧已实现 `evidence_specs` 显式期望串分支, main
+    侧只需在真相页给那 32 条补上【这一行该含什么】** ⇒ ★**一次改完, 以后不漂**★; ★(B)【分片锚 → `文件#key+字段路径`】★ ⇒ `state/fragments/*.yaml`
+    由 `frag_write.py` 原子写 = 整份重排 ⇒ ★**行号锚结构上就不可能稳**★ ⇒ ★**铁证: 同一个行号 `state/fragments/hw.yaml:7860`, 题面抽验时是
+    `  ref: ''''`, 本单 20 分钟后读已是 `- key: iss260_selftest_11_cases` ⇒ 连内容都不稳定**★ ⇒ 3 条必改; ★(C)【板那一趟当天怎么防】★
+    ⇒ ★**268/373 锚 (71.8%) 挂在当天会被整份重出的文件上** (netlist 155 / netlist_v1_pins 62 / FET3572C 脚表 20 / BOM 12
+    / MECH 校准页 13 / STORAGE 矩阵 6) ⇒ ★**当天必然再漂一遍**★ ⇒ 建议【顺序 = 先把锚改成内容锚 ⇒ 再动板那一刀】(★否则当天要同时改 268 个行号锚, 而它们当天写完立刻又会被别的改动推走
+    ⇒ 这正是 ISS-438 的教训复刻: main 亲手修了自己眼前那 3 道闸, 其余 39 条没人管★) ⇒ 且把新闸挂进【板那一趟的收尾验收清单】(★不是门禁链·零挂链纪律★), 当场现算逐条点名;
+    ★另请 main 拍: 新闸【要不要挂 state/gate_check.py】★ ⇒ ★**本单零挂链 (T6 自证 grep=0) ⇒ 现状挂上去会立刻变恒红 ⇒ 必须先拍上面三条再谈挂链**★
+    ⇒ ★逐条建议 + 判据依据见真相页 §1 表一 / §2 表二 / §4 表三 · 机器读数见交卷页 §B2-2★'
+- key: iss441_sibling_gate_t5_red_register
+  to: main
+  since: '2026-11-30'
+  waiting_on: agent
+  item: '★ISS-441 · 请 main 处理【兄弟闸 `SW/tools/check_sw_unc45_unjudgeable_closure.py` 的 T5 被本单真相页打成假红】 (★owner
+    是本单·★本单没修它·★硬边界④零改既有闸★)★: ★**实测 (本单亲手对照实验·★可复现★)★ 移走本单真相页 ⇒ rc=0 / T5 ✅ (阳性对照 BAT_DET 163 行 · 声明零引用者实测全
+    0) · 放回 ⇒ rc=1 / T5 ❌ (阳性对照 170 行 · C4-3 命中 10 / FW-1 命中 17 / FW-2 命中 12 / FW-6 命中 10) ⇒ ★**owner
+    明确是本单**★ ⇒ ★**精确修法 (main 改一行·★本单只交底稿不代拍★)★**: 在该闸 `SELF_PRODUCED` 集合里加 `"BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md"`
+    (★本单两件工具脚本源码里那 10 个网名【全部 0 命中】⇒ 只需登记真相页这一件·不必像 ISS-433/434 那样连新闸一起登记★) ⇒ ★**机制级建议 (★别再手工加名单·★这才是治本★)★**:
+    ① 从 `state/fragments/*.yaml` 的 `artifacts` 现读【分析产物】自动排除 ② 真相页内带机器可读的 `artifact_class: analysis` 标记自动排除
+    ③ 兜底: T5 阳性对照从【命中 > 0】改成【命中数落在【上次值 ± 已知增量】】⇒ 漏登记也只是计数漂移不再红 ⇒ ★**★这个坑是第三次复发 (★该闸源码 L88-L93 逐字记着 main
+    11-30 10:45 为 ISS-433/434 登记过一次★) ⇒ 手工名单治标不治本 ⇒ 每出一张逐条讨论这些网名的新真相页就会再红一次**★ ★ ★**影响面 (本单逐个核过)★: 兄弟闸零挂链
+    ⇒ 不影响门禁链 (`state/gate_check.py` rc=0 · Q1 18/18) · `check_sw_unc45_fw_usage.py` 判绿结论没变 (★它 T2 那条红是既有的·与本单无关★)
+    · `check_sw_ref_reachability.py` rc=0 没影响 · 本单新闸也没影响 (★我的真相页无 json 机器块 ⇒ 锚数仍 373·漂仍 59★)★ ★留证: logs/iss441/existing_gate_unc45_unjudgeable_cont2.out
+    + logs/iss441/_probe_without_newpage.out (★移走我的页时的对照读数★) + 交卷页 §B2-4★'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -7189,6 +7266,47 @@ interface_claims:
   value: 611b869e13518c3c023fb178f91a0075
   note: '★板三证 + 三张真源表 md5 交卷前后逐字未变 ⇒ 零写板 · 零落表 · 零挂链 (grep -c = 0) 的机器凭据 · 条件: 无条件★'
   ref: ''
+- key: iss441_anchor_drift_top_tier
+  value: '39'
+  note: '★行级口径 (rows[].evidence_lines) 漂锚条数 = 39 / 292 锚 (13.4%) · 本单本机实跑扫描器复现题面逐字一致 · 留证 logs/iss441/scan_evidence_anchor_drift_cont2.out
+    + scan_records_cont2.json · 条件: 无条件★'
+  ref: SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md §0-2 / §1
+- key: iss441_anchor_drift_all_tier
+  value: '59'
+  note: '★全量口径 (行级 39 + 嵌套层 20 = 59) 漂锚条数 = 59 / 373 锚 (15.8%) · ★恒等式 39+20=59 ⇒ 三个数字是同一张表的三层切片不是互相打架★
+    · 条件: 无条件★'
+  ref: SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md §0-2
+- key: iss441_true_misanchored_count
+  value: '1'
+  note: '★39 条里【真正·指错位置且可重指】的只有 1 条 (check_sw_ref_reachability.py:178) · 其余 35 条 = 判据不适用(锚行含该行次级身份串·那一行就是该证据·只是不用网名标识)
+    + 3 条 = 无候选(需 main 逐条拍) + 3 条 C 类分片锚 ⇒ ★不许拿【漂】当【行号错】去改锚★ · 条件: 无条件★'
+  ref: SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md §1 台账 / §2-1
+- key: iss441_new_gate_rc_bare
+  value: '1'
+  note: '★新闸 check_truth_page_anchor_drift.py 裸跑 rc=1 (T1 红·T2/T2b/T3/T5/T6 全绿·逐条点名 59 条) ⇒ ★红的是现状(39/59
+    条漂着)不是闸坏了★ · 条件: 无条件★'
+  ref: logs/iss441/gate_bare_cont2.out
+- key: iss441_new_gate_rc_selftest
+  value: '0'
+  note: '★新闸 --selftest rc=0 且末行逐字 ALL TESTS PASS (反向用例 a~f 六条全过·含 fail-closed 空扫描面) · 条件: 无条件★'
+  ref: logs/iss441/gate_selftest_cont2.out
+- key: iss441_existing_gate_unc45_red
+  value: '1'
+  note: '★既有闸 check_sw_unc45_fw_usage.py 现在 rc=1 (T2 红 1 处: #37 LED_G_D → SW/tools/check_sw_ref_reachability.py:178)
+    ⇒ ★这条红是【今天才有的】(今天 07:44 那趟还是 T1~T6 全绿) ⇒ 因果链闭合: ISS-438 授权改动 ⇒ 行号后移 ⇒ 真相页锚失效 ⇒ 闸变红 · ★本单未修它(已签收闸=main
+    的地界)★ · 条件: 无条件★'
+  ref: logs/iss441/existing_gate_unc45_fw_usage_cont2.out
+- key: iss441_board_unchanged
+  value: 611b869e13518c3c023fb178f91a0075
+  note: '★板三证 + 三张真源表 md5 交卷前后逐字未变 ⇒ 零写板 · 零落表 · 零挂链 (grep -c check_truth_page_anchor_drift state/gate_check.py
+    = 0) 的机器凭据 · 条件: 无条件★'
+  ref: logs/iss441/board_three_proof.txt
+- key: iss441_sibling_gate_t5_red_owner
+  value: '1'
+  note: '★本单引入的红 = 1 处 (兄弟闸 check_sw_unc45_unjudgeable_closure.py 的 T5 零引用自证) ⇒ 实测对照: 移走本单真相页 ⇒ rc=0/T5
+    ✅ · 放回 ⇒ rc=1/T5 ❌ ⇒ owner 明确是本单 ⇒ ★本单未修它 (硬边界④零改既有闸判据) ⇒ 已交 need-3 给 main (精确修法 = SELF_PRODUCED 加一行
+    + 三条机制级建议) ⇒ ★它零挂链 ⇒ 不影响 gate_check rc=0/Q1 18/18 · 条件: 无条件★'
+  ref: HANDOFF/2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md §B2-4
 open_questions:
 - id: SW-Q1
   to: main
@@ -7239,6 +7357,12 @@ open_questions:
   text: '★ISS-438 cont1 · 【只有 main 能答】(★sw-lead 不代拍·★)★: `T1⑤` (收窄效应量) 要不要改成量【表【不】覆盖 186】时的效应? ★★现状: 它在【重建后的完整表】上恒为
     0 ⇒ 必红 ⇒ 与 `T3` (源表新鲜度) 结构性互斥★ ★★两条改法都能解: (a) 拿开工前的那张旧表量 (★开工前源表条数由现跑算出来·★别写死·★); (b) 把 `C2` 从 `T1`
     的测量口径里摘掉, 让它只量「收窄这一行有没有用」★ ★★sw-lead 只交了读数与改法 (真相页 §4-1 / §4-3 的建议 ①)·★判据归 main 拍★'
+- id: SW-Q-ISS441-1
+  to: main
+  text: '★ISS-441 · 【只有 main 能答】(★sw-lead 不代拍·★)★: 真相页的【证据行锚】今后【统一改成内容锚 (`文件#key+字段路径` / `文件#定位串=期望串`)】还是【保留行号
+    + 只补显式期望串 (`evidence_specs`)】? ★★现状读数 (本机实跑)★: 行级 292 锚漂 39 · 全量 373 锚漂 59 · 但真·指错位置只有 1 条 · 32 条是判据不适用
+    (锚行含次级身份串 ⇒ 那行就是该证据) · 3 条是分片锚 (结构上不可能稳) · 闸的 `evidence_specs` 分支【已经实现并被反向用例 (d) 覆盖】⇒ 两条路机器侧都支持 ⇒
+    ★★差在【真相页正文要改多少 + 要不要连【定位串】也写出来】★★ ⇒ ★**sw-lead 只交了两种形态的逐条建议与各自验证方式 (真相页 §1/§2/§4), 判据归 main 拍**★'
 risks:
 - id: R-sw-step
   text: 'NPU 延迟台阶效应: 纯 NPU 跨过 16.67ms 边界 → age 从 2 跳 3 → 端到端直接多一整个帧周期 (67→83.7ms)。差 2ms 可能等于差 17ms'

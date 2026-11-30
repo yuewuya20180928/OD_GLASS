@@ -1,0 +1,1145 @@
+{
+ "schema": "iss444.mech_acceptance_red_ledger.v1",
+ "generated": "2026-11-30",
+ "owner": "mech-lead",
+ "source_iss": "ISS-444",
+ "host_page": "MECH/BOARD_ONEPASS_ACCEPTANCE_RED_CLOSURE.md",
+ "gate": "MECH/check_onepass_acceptance_red_ledger.py",
+ "purpose": "★把「结构侧验收链今天为什么是红的、每一条红什么时候能归零」变成逐条台账 ⇒ 机器可核 ★",
+ "rc_semantics": {
+  "gate_rc0": "绿 = 台账自身合规 (21 条红全部登记 · 四分类每条恰好归一类 · 每条归零条件机器可判 · 每条到期口径对齐 · 边界未越) ⇒ **红项本身可以还是红的** ★",
+  "gate_rc1": "红 = 台账有洞 (漏登记 / 归错类 / 归零条件不可机判 / 到期口径缺 / 越界) ★",
+  "note": "★本闸是【台账合规闸】, 不是【现状闸】⇒ 现状的 21 条红被台账【钉住】, 闸本身应当是绿的★"
+ },
+ "class_definitions": {
+  "①": "现状值过期 (★可机判回填★): 判据本身有牙齿, 只是清单里写的期望值不是现读值 ⇒ 例: M-16 的 41/41→52/52",
+  "②": "结构侧自身账没平 (★自己就能修★): 缺口在 MECH 域自己的账本/标记上 ⇒ 例: M-21「回填位没有机器标记」· M-23「measurements 段回填不全」· PQ13~PQ16「注册表没落值」",
+  "③": "恒真断言 / 假绿: 判据问了一个永远不会摇头的问题 ⇒ 例: M-03/M-04/M-09/M-15 ⇒ **必须给「怎么让它有牙」的修法**",
+  "④": "实测或外部依赖: 值要靠实物/卡尺/收样, 或要等 main 的裁决才能定判据内容 ⇒ 例: M-18「实测还没发生」· M-02「等板框三选一」⇒ **不许挂成阻塞项, 必须带降级方案**"
+ },
+ "required_ids": [
+  "T1c:M-02",
+  "T1c:M-18",
+  "T1c:M-19",
+  "T1c:M-20",
+  "T1c:M-21",
+  "T1c:M-22",
+  "T1c:M-23",
+  "T1c:M-24",
+  "T1d:A",
+  "T1d:B",
+  "T1d:C",
+  "T1d:D",
+  "T2:M-03",
+  "T2:M-04",
+  "T2:M-09",
+  "T2:M-15",
+  "T3:M-16",
+  "0data:PQ13",
+  "0data:PQ14",
+  "0data:PQ15",
+  "0data:PQ16"
+ ],
+ "red_count": 21,
+ "entries": [
+  {
+   "id": "T1c:M-02",
+   "group": "T1c",
+   "items": [
+    "M-02"
+   ],
+   "title": "板框几何真源 `MECH/BOARD_GEOM_30MM.md` §1/§3 (板长 60 / 板宽 30 / 板厚 1.00 六层 / 套 A 四孔)",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "M-02 行给的是条件句 (★若选 ② F30A ⇒ 本表零改动; 若选 ① B160x100 ⇒ 本表整表作废★) ⇒ 判据内容随「板框三选一」的结果变 ⇒ §3-1 表头承诺的「验收判据 (命令 + 期望值)」这一格实际是空的",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-02"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批★)",
+    "expires_when": "★主人在板框三选一 (U-1) 落笔后本条即刻过期 ⇒ 届时必须换判据内容, 否则它会一直占着 T1c 的红★"
+   },
+   "fix_owner": "main",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★条件式判据草案 (★待 main 拍, 本单不代拍★): 若框 = F30A ⇒ 机器查 `MECH/BOARD_GEOM_30MM.md` §1/§3 的板框数与 `MECH/service_port_check.py` 的 BASE (pcb_l 60 / pcb_w 30 / pcb_thk 1.00) 逐位一致; 若框 = B160x100 ⇒ 本条从 25 件清单里移出并整表重出★",
+   "degradation": "★降级方案 (★三选一★): ① **实测样件** —— 不适用 (本件是【判据缺失】问题, 不是数据问题); ② **选官网参数直接满足的替代型号** —— 不适用 (板框几何是本项目自己的决策, 无「型号」可替); ③ **改设计路径绕开它** —— ★**正解: 把 M-02 的判据从「条件句」改成【条件式机判】** (若框 = F30A ⇒ 机器查 `MECH/BOARD_GEOM_30MM.md` §1/§3 与 `MECH/service_port_check.py` 的 BASE (pcb_l 60 / pcb_w 30 / pcb_thk 1.00) 逐位一致; 若框 = B160x100 ⇒ 机器判 M-02 从 25 件清单里移出并整表重出) ⇒ ⇒ 【这样不等 main 拍板也能先有判据】★ ⇒ **本单已把这条的机器判据写进新闸 (M-02 的 zero_condition) ★** ★**判据内容最终仍要 main 拍 (板框三选一 U-1) ⇒ 本单不代拍** ★",
+   "zero_condition": {
+    "type": "file_line_contains",
+    "path": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md",
+    "line_regex": "^\\|\\s*★\\*\\*M-02\\*\\*",
+    "needle": "python3"
+   },
+   "zero_condition_text": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 M-02 行必须含一条 `python3` 机器命令 ⇒ 归零 (★机器判: 该行命中 'python3'★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-18",
+   "group": "T1c",
+   "items": [
+    "M-18"
+   ],
+   "title": "打印件实物: B1 fit_coupon ×1 / B2 temple_cage ×1 + R11 J_CHG 防呆试样 ×2 / B3 镜框主体 + 光学舱托架 ×2 / B4 整机 ×1",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "§3-2 的表头是「排期口径」, 压根没有「验收判据」列 ⇒ 该件在清单层面就没有机器可判的槽; 且 0 件已打 ⇒ 实物根本不存在",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B15_SVC_PORT_SPLIT",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-18"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B1~B4 开工前 (★§3-2 后置批; 且 U-1 必须先冻结 —— 晚于 B1 ⇒ L4 回滚 2-4 周 + B2 打印件报废★)",
+    "expires_when": "★U-1 一落 ⇒ 本条的判据内容立刻变 (几何随板框定) ⇒ 届时必须重写, 否则它是一条过期判据★"
+   },
+   "fix_owner": "hw-lead (打印/量测执行方) + main (排批)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★降级方案 (★三选一, 必须选一个★): ① **实测样件** —— 拿到件后按 `MECH/print/MEASURE_CHECKLIST.md` 逐项量 → 回填 `state/measurements.yaml` 的 `M-PRINT` (kind 从「推算」升「实测」) ⇒ 机器可判; ② **选官网参数直接满足的替代型号** —— 打印件本身无「型号」可替, 故本路径只适用于上游材料/工艺 (如 P2S 材料牌号) ⇒ 由 `MECH/MATERIAL_SELECTION.md` 的官网参数兜底; ③ **改设计路径绕开它** —— 本件是「实物验证」而非「设计前置」⇒ 不能绕开, 但可以【降级为模型层交付】(Rev B 打印包 + 93/93 尺寸判据 + 38/38 STL↔规格互验, 全部已是 [实测] 级) ⇒ 板那一趟不被它卡住★",
+   "degradation": "★降级方案 (★三选一, 必须选一个★): ① **实测样件** —— 拿到件后按 `MECH/print/MEASURE_CHECKLIST.md` 逐项量 → 回填 `state/measurements.yaml` 的 `M-PRINT` (kind 从「推算」升「实测」) ⇒ 机器可判; ② **选官网参数直接满足的替代型号** —— 打印件本身无「型号」可替, 故本路径只适用于上游材料/工艺 (如 P2S 材料牌号) ⇒ 由 `MECH/MATERIAL_SELECTION.md` 的官网参数兜底; ③ **改设计路径绕开它** —— 本件是「实物验证」而非「设计前置」⇒ 不能绕开, 但可以【降级为模型层交付】(Rev B 打印包 + 93/93 尺寸判据 + 38/38 STL↔规格互验, 全部已是 [实测] 级) ⇒ 板那一趟不被它卡住★",
+   "zero_condition": {
+    "type": "yaml_measurement_kind",
+    "path": "state/measurements.yaml",
+    "id": "M-PRINT",
+    "kind": "实测"
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里 M-PRINT 条目的 kind 必须从「推算」升为「实测」(★机器判: 该条目块内出现 'kind: 实测'★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-19",
+   "group": "T1c",
+   "items": [
+    "M-19"
+   ],
+   "title": "骨架实物 / 石墨片裁切",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "§3-2 无「验收判据」列 ⇒ 无机器判据; 且现树里【没有骨架/石墨的实测回填槽】⇒ 连 L2 (回填位层) 都判不了",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-19"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-03/M-04 的几何★)",
+    "expires_when": "★M-03/M-04 的几何一改 (预算裁或结构改) ⇒ 本条判据内容即刻过期 ⇒ 届时必须跟着重出★"
+   },
+   "fix_owner": "hw-lead (裁切执行方) + main (排批)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★降级方案: ① **实测样件** —— 骨架/石墨片裁出来后按 `MECH/print/MEASURE_CHECKLIST.md` 量 → 需要先建回填槽 (★候选: `state/measurements.yaml` 的 measurements 段新增 `M-SKEL` 条目★); ② **选官网参数直接满足的替代型号** —— 石墨片可换石墨牌号/厚度规格, 用厂家官网密度算 g/对 ⇒ `MECH/MATERIAL_SELECTION.md` 路径, [官网] 级; ③ **改设计路径绕开它** —— 把「满宽段金属骨架」改成「石墨承担扩散 + 骨架分段」⇒ 骨架实物量测项可减到只验石墨片 (★但这属于 M-03/M-04 的题, 本单不代拍★)★",
+   "degradation": "★降级方案: ① **实测样件** —— 骨架/石墨片裁出来后按 `MECH/print/MEASURE_CHECKLIST.md` 量 → 需要先建回填槽 (★候选: `state/measurements.yaml` 的 measurements 段新增 `M-SKEL` 条目★); ② **选官网参数直接满足的替代型号** —— 石墨片可换石墨牌号/厚度规格, 用厂家官网密度算 g/对 ⇒ `MECH/MATERIAL_SELECTION.md` 路径, [官网] 级; ③ **改设计路径绕开它** —— 把「满宽段金属骨架」改成「石墨承担扩散 + 骨架分段」⇒ 骨架实物量测项可减到只验石墨片 (★但这属于 M-03/M-04 的题, 本单不代拍★)★",
+   "zero_condition": {
+    "type": "measurements_has",
+    "path": "state/measurements.yaml",
+    "id_regex": "(骨架|石墨|SKEL|GRAPH|SKELETON)",
+    "kind": "实测"
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里必须存在 id 命中 (骨架|石墨|SKEL|GRAPH) 且 kind=实测 的条目 ⇒ 归零 (★机器判: 条目集合里有匹配 id 且 kind 为「实测」★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-20",
+   "group": "T1c",
+   "items": [
+    "M-20"
+   ],
+   "title": "治具实物",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "§3-2 无「验收判据」列 ⇒ 无机器判据; 清单也没指定跑哪条命令 ⇒ 即使代理命令 `MECH/pinset2_mech_check.py` 有牙齿 (rc ∈ {0,1}), 也【不可机判】",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27"
+    ],
+    "align_items": [
+     "M-20"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-17 的几何★)",
+    "expires_when": "★B33 一落地 (J_DEBUG/J_UART 排针 land pitch 0.50→1.27mm + 钻孔 Ø0.65→Ø0.71mm) ⇒ 治具的 P1/P2/S1/S2 基准口径变 ⇒ 本条判据即刻过期★"
+   },
+   "fix_owner": "hw-lead (治具加工执行方) + main (排批)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★降级方案: ① **实测样件** —— 治具加工出来按 `MECH/print/MEASURE_CHECKLIST.md` 的 J 段逐项量 (J1~J7) → 回填 (需先建槽); ② **选官网参数直接满足的替代型号** —— 治具本体无「型号」可替, 但其配合件 (销钉/定位销) 可用官网规格件 ⇒ [官网] 路径; ③ **改设计路径绕开它** —— 借代理命令 `MECH/pinset2_mech_check.py` 上 L1 (★它有牙齿★) ⇒ 治具【几何一致性】先机判, 【实物配合】后置 —— 但「清单没指定跑哪条」这条洞要 main 补一句命令 (★本单不代拍★)★",
+   "degradation": "★降级方案: ① **实测样件** —— 治具加工出来按 `MECH/print/MEASURE_CHECKLIST.md` 的 J 段逐项量 (J1~J7) → 回填 (需先建槽); ② **选官网参数直接满足的替代型号** —— 治具本体无「型号」可替, 但其配合件 (销钉/定位销) 可用官网规格件 ⇒ [官网] 路径; ③ **改设计路径绕开它** —— 借代理命令 `MECH/pinset2_mech_check.py` 上 L1 (★它有牙齿★) ⇒ 治具【几何一致性】先机判, 【实物配合】后置 —— 但「清单没指定跑哪条」这条洞要 main 补一句命令 (★本单不代拍★)★",
+   "zero_condition": {
+    "type": "measurements_has",
+    "path": "state/measurements.yaml",
+    "id_regex": "(治具|JIG|FIXTURE|PINSET|PIN-SET)",
+    "kind": "实测"
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里必须存在 id 命中 (治具|JIG|FIXTURE|PINSET) 且 kind=实测 的条目 ⇒ 归零 (★机器判: 条目集合里有匹配 id 且 kind 为「实测」★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-21",
+   "group": "T1c",
+   "items": [
+    "M-21"
+   ],
+   "title": "`MECH/print/MEASURE_CHECKLIST.md` §J 的逐项实测回填",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "§3-2 无「验收判据」列 ⇒ 无机器判据; 且 §J 段【回填位在 (L285 起)】但【填没填】没有机器标记 ⇒ L2 也判不了",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-21"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-18★)",
+    "expires_when": "★§J 段的合格判据一旦改 (板厚三档口径 / 孔位坐标) ⇒ 本条判据即刻过期★"
+   },
+   "fix_owner": "mech-lead (★自己就能修: 补机器标记★) + hw-lead (填数)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★修法 (★结构侧自己能做的那一半★): 在 `MECH/print/MEASURE_CHECKLIST.md` 的 §J 表里把「实测」「判定」两列加上机器可读的标记 (★例: 实测列写数字, 判定列写 `OK` / `NG`★) ⇒ 闸就能判「填没填」; 数字本身要等实物 ⇒ 那半归 ④, 但【标记机制】归 ② ⇒ ⇒ **本单已经把这条的机器判据写进新闸 T3 (md_table_cells_filled) ★**",
+   "degradation": "★修法 (★结构侧自己能做的那一半★): 在 `MECH/print/MEASURE_CHECKLIST.md` 的 §J 表里把「实测」「判定」两列加上机器可读的标记 (★例: 实测列写数字, 判定列写 `OK` / `NG`★) ⇒ 闸就能判「填没填」; 数字本身要等实物 ⇒ 那半归 ④, 但【标记机制】归 ② ⇒ ⇒ **本单已经把这条的机器判据写进新闸 T3 (md_table_cells_filled) ★**",
+   "zero_condition": {
+    "type": "md_table_cells_filled",
+    "path": "MECH/print/MEASURE_CHECKLIST.md",
+    "section_regex": "^####\\s*J\\.",
+    "row_regex": "^\\|\\s*J\\d+\\s*\\|",
+    "col_indices": [
+     5,
+     7
+    ]
+   },
+   "zero_condition_text": "MECH/print/MEASURE_CHECKLIST.md 的 §J 段里每一行 J1~J7 的「实测」列与「判定」列都必须非空 ⇒ 归零 (★机器判: 该段全部 J 行第 5/第 7 单元格非空白★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-22",
+   "group": "T1c",
+   "items": [
+    "M-22"
+   ],
+   "title": "Type-C 第三档试样 `frame_typec_coupon_tier3_revb.stl` 实测 (余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8)",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "★清单把数字期望写在「产物」列, 【没有指定跑哪条命令】⇒ 不可机判★; 代理命令 `MECH/print/verify_pack_revb.py` 本身有牙齿 (rc ∈ {0,1}, 实跑 stdout 有「合计: 7/7 条对拍通过」), 但清单没引用它",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B15_SVC_PORT_SPLIT",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-22"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-18★)",
+    "expires_when": "★检修口几何 (B15 拆成两个独立窗口) 一改 ⇒ 本条的余量对拍口径即刻过期★"
+   },
+   "fix_owner": "main (指定命令) + hw-lead (实测)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★降级方案: ① **实测样件** —— 第三档试样按 §N 段 (N1~N27) 量 → 回填; ② **选官网参数直接满足的替代型号** —— Type-C 试样是几何件, 无可替型号, 但「余量对拍」的口径可由 `MECH/print/verify_pack_revb.py` 的解析模型 [实测] 级先兜住 ⇒ **本件可先借代理命令上 L1** (★main 只要在清单 M-22 行补一句命令★, 本单不代拍); ③ **改设计路径绕开它** —— 把第三档试样从「实物必测」降成「模型层对拍 + 实物抽检 3 件」⇒ 但抽样规则要 main 拍★",
+   "degradation": "★降级方案: ① **实测样件** —— 第三档试样按 §N 段 (N1~N27) 量 → 回填; ② **选官网参数直接满足的替代型号** —— Type-C 试样是几何件, 无可替型号, 但「余量对拍」的口径可由 `MECH/print/verify_pack_revb.py` 的解析模型 [实测] 级先兜住 ⇒ **本件可先借代理命令上 L1** (★main 只要在清单 M-22 行补一句命令★, 本单不代拍); ③ **改设计路径绕开它** —— 把第三档试样从「实物必测」降成「模型层对拍 + 实物抽检 3 件」⇒ 但抽样规则要 main 拍★",
+   "zero_condition": {
+    "type": "file_line_contains",
+    "path": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md",
+    "line_regex": "^\\|\\s*★\\*\\*M-22\\*\\*",
+    "needle": "python3"
+   },
+   "zero_condition_text": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 M-22 行必须含一条 `python3` 机器命令 ⇒ 归零 (★机器判: 该行命中 'python3'★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-23",
+   "group": "T1c",
+   "items": [
+    "M-23"
+   ],
+   "title": "`state/measurements.yaml` 的 M-PRINT / M-FIT / M-WEIGHT 回填",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★measurements 段的回填不全: M-PRINT (kind=推算) · M-FIT (kind=推算) · M-WEIGHT (无条目)★ ⇒ 三条里没有一条是「实测」级 ⇒ 阶段门 G2 永远红",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-23"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2/B4 开工前 (★§3-2 后置批; M-WEIGHT = B4 整机★)",
+    "expires_when": "★板框/板厚一改 ⇒ 设计态干涉值重算 ⇒ M-FIT 的推算值即刻过期 ⇒ 必须重算后再回填★"
+   },
+   "fix_owner": "mech-lead (★自己就能修: 补条目★) + hw-lead (填数)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★修法 (★结构侧自己能做的那一半★): `state/measurements.yaml` 的 measurements 段补齐 M-WEIGHT 条目 (kind 先写「推算」, 实测后升「实测」) ⇒ 三条 id 齐全; ★数字升级到「实测」要实物 ⇒ 那半归 ④★ ⇒ ⇒ **本单已把这条的机器判据写进新闸 T3 (yaml_measurement_kind) ★**",
+   "degradation": "★修法 (★结构侧自己能做的那一半★): `state/measurements.yaml` 的 measurements 段补齐 M-WEIGHT 条目 (kind 先写「推算」, 实测后升「实测」) ⇒ 三条 id 齐全; ★数字升级到「实测」要实物 ⇒ 那半归 ④★ ⇒ ⇒ **本单已把这条的机器判据写进新闸 T3 (yaml_measurement_kind) ★**",
+   "zero_condition": {
+    "type": "all",
+    "conditions": [
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-PRINT",
+      "kind": "实测"
+     },
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-FIT",
+      "kind": "实测"
+     },
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-WEIGHT",
+      "kind": "实测"
+     }
+    ]
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里 M-PRINT / M-FIT / M-WEIGHT 三条都必须存在且 kind=实测 ⇒ 归零 (★机器判: 三条 id 齐全且 kind 都是「实测」★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1c:M-24",
+   "group": "T1c",
+   "items": [
+    "M-24"
+   ],
+   "title": "石墨 / 隔热垫 / 导热垫的实测厚度回填",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "§3-2 无「验收判据」列; 且现树里【没有垫片厚度实测的回填槽】⇒ L1/L2 均判不了 (★最接近的 M-SKIN 条目已被老板 2026-11-04 指示移出当期验收, deferred★)",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1c 红: 「下列件号【没有 L1 值层机判判据】⇒ 这 8 件在清单层面仍不可机判: M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1c",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-24"
+    ],
+    "align_basis": "★期限锚点, 不是改动来源★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条清单; 件号取自 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 §3-1/§3-2 清单",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-19★)",
+    "expires_when": "★石墨/垫片方案一改 (M-03/M-04 的裁法) ⇒ 厚度目标值即刻过期 ⇒ 槽位必须跟着改★"
+   },
+   "fix_owner": "hw-lead (实测) + main (建槽)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★降级方案: ① **实测样件** —— 垫片裁出来后量厚度 → 需 main 先建槽 (★候选: `state/measurements.yaml` 的 measurements 段新增 `M-THK` 条目★); ② **选官网参数直接满足的替代型号** —— ★**本条最实在的一条**: 隔热垫/导热垫/石墨片都有厂家官网的标称厚度与导热系数 ⇒ 用官网参数做 [官网] 级热模型输入 ⇒ `MECH/MATERIAL_SELECTION.md` 路径 (★本单不外发, 用已在盘的官网快照与既有材料页★); ③ **改设计路径绕开它** —— 热模型改成【等效热阻 + 界面接触电阻】的参数化模型, 把「实测厚度」降级为「建模假设 + 敏感度区间」⇒ 但那要重算 `MECH/MECH_BUDGET.md` §2.3, 本单不代拍★",
+   "degradation": "★降级方案: ① **实测样件** —— 垫片裁出来后量厚度 → 需 main 先建槽 (★候选: `state/measurements.yaml` 的 measurements 段新增 `M-THK` 条目★); ② **选官网参数直接满足的替代型号** —— ★**本条最实在的一条**: 隔热垫/导热垫/石墨片都有厂家官网的标称厚度与导热系数 ⇒ 用官网参数做 [官网] 级热模型输入 ⇒ `MECH/MATERIAL_SELECTION.md` 路径 (★本单不外发, 用已在盘的官网快照与既有材料页★); ③ **改设计路径绕开它** —— 热模型改成【等效热阻 + 界面接触电阻】的参数化模型, 把「实测厚度」降级为「建模假设 + 敏感度区间」⇒ 但那要重算 `MECH/MECH_BUDGET.md` §2.3, 本单不代拍★",
+   "zero_condition": {
+    "type": "measurements_has",
+    "path": "state/measurements.yaml",
+    "id_regex": "(隔热垫|导热垫|垫片|THK|PAD-THK|垫)",
+    "kind": "实测"
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里必须存在 id 命中 (隔热垫|导热垫|垫片|THK) 且 kind=实测 的条目 ⇒ 归零 (★机器判: 条目集合里有匹配 id 且 kind 为「实测」★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1d:A",
+   "group": "T1d",
+   "items": [
+    "M-02",
+    "M-19",
+    "M-20",
+    "M-22",
+    "M-24"
+   ],
+   "title": "★T1d 第 1 类: M-02 / M-19 / M-20 / M-22 / M-24 —— L1 判不了 (实物/回填) + 现树没有回填槽 ⇒ L2 也机器判不了",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "★这 5 件的 L1 (值层) 本来就判不了 (要实物/回填), 退到 L2 (回填位层) 时【现树连槽都没有】⇒ 两层都判不了★ ⇒ 缺的不是技术, 是【一个槽】+【一次实测】",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T1d 红: 「M-02 (L1 判不了 (实物/回填) + 现树没有回填槽 ⇒ L2 也机器判不了) | M-19 (同) | M-20 (同) | M-22 (同) | M-24 (同)」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1d",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET",
+     "B33_PIN_LAND_1P27",
+     "B15_SVC_PORT_SPLIT"
+    ],
+    "align_items": [
+     "M-02",
+     "M-19",
+     "M-20",
+     "M-22",
+     "M-24"
+    ],
+    "align_basis": "★期限锚点★: 三条板侧动作 id 分别是板型 (B31) / 排针 land 口径 (B33) / 检修口拆窗 (B15); 件号取自 §3-1 + §3-2",
+    "due_when": "★这 5 件各自在 §3-1 (M-02 同批出) / §3-2 (其余 4 件装配验证批) 的期限内归零★; 建槽这件事【不排期】⇒ 建议 main 在板那一趟开工前一次性把 3 个槽建掉",
+    "expires_when": "★U-1 (板框三选一) 落笔 ⇒ M-02 的判据内容变; B33/B15 落地 ⇒ M-19/M-20/M-22/M-24 的几何口径变 ⇒ 届时这 5 条全部过期, 必须重写判据"
+   },
+   "fix_owner": "main (建槽 + 拍板框)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★一次建 3 个槽, 一次性解 5 件的 L2 缺位★: ① `state/measurements.yaml` 的 measurements 段新增 `M-SKEL` (骨架/石墨裁切实测) + `M-JIG` (治具实测) + `M-THK` (垫片厚度实测) 三条 (kind 先写「推算」, 拿到实物后升「实测」); ② M-02 由 main 拍板框后, 在 §3-1 的 M-02 行补一条 `python3` 命令 (条件式判据草案见 T1c:M-02); ③ M-22 由 main 在 §3-2 的 M-22 行补一条 `python3 MECH/print/verify_pack_revb.py` ⇒ ★本单把这三个槽位的机器判据【已经写进新闸 T3】, main 一落就自动转绿★ ★**本单零落表 ⇒ 只交建议**★",
+   "degradation": "★降级方案 (★本条是 5 件的共同底座, 降级方案逐件写在 T1c:M-02 / M-19 / M-20 / M-22 / M-24 各条里★); 共用底座 = ① 实测样件 (建槽后回填) ② 官网参数替代 (石墨/垫片用官网标称厚度与导热系数 ⇒ [官网]) ③ 改设计路径 (热模型改参数化等效热阻; 治具/骨架实测项降级为模型层对拍) ⇒ ★查不到的部分一律写 [0数据] + 降级方案, 不写「等原厂回信」★",
+   "zero_condition": {
+    "type": "all",
+    "conditions": [
+     {
+      "type": "file_line_contains",
+      "path": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md",
+      "line_regex": "^\\|\\s*★\\*\\*M-02\\*\\*",
+      "needle": "python3"
+     },
+     {
+      "type": "measurements_has",
+      "path": "state/measurements.yaml",
+      "id_regex": "(骨架|石墨|SKEL|GRAPH|SKELETON)",
+      "kind": "实测"
+     },
+     {
+      "type": "measurements_has",
+      "path": "state/measurements.yaml",
+      "id_regex": "(治具|JIG|FIXTURE|PINSET|PIN-SET)",
+      "kind": "实测"
+     },
+     {
+      "type": "measurements_has",
+      "path": "state/measurements.yaml",
+      "id_regex": "(隔热垫|导热垫|垫片|THK|PAD-THK|垫)",
+      "kind": "实测"
+     }
+    ]
+   },
+   "zero_condition_text": "★L2 归零条件 (机器判): ① M-02 行含 'python3' ② measurements 段有 (骨架|石墨) 类实测条目 ③ 有 (治具|JIG) 类实测条目 ④ 有 (垫片|THK) 类实测条目 ⇒ 四条同时满足才算归零★",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1d:B",
+   "group": "T1d",
+   "items": [
+    "M-18"
+   ],
+   "title": "★T1d 第 2 类: M-18 —— M-PRINT 回填位仍标「未测」⇒ 实测还没发生",
+   "verdict": "RED",
+   "root_cause_class": "④",
+   "root_cause_class_name": "实测或外部依赖",
+   "root_cause": "★回填位在 (`state/measurements.yaml` → measurements → M-PRINT) ★但它的 value 仍是「未测 (0件已打; Rev B 打印包已就绪待打印)」⇒ 【槽在, 没填】⇒ 实测还没发生★",
+   "evidence": [
+    "[实测] state/measurements.yaml 的 measurements 段 M-PRINT 条目: value=「未测 (0件已打; Rev B 打印包已就绪待打印)」 · kind=「推算」 (本单 2026-11-30 本机实读)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1d",
+   "expire_or_due": {
+    "align_ids": [
+     "B15_SVC_PORT_SPLIT",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-18"
+    ],
+    "align_basis": "★期限锚点★: 检修口拆窗 (B15) 改开口坐标 ⇒ 打印包几何变; 板型 (B31) 定板框 ⇒ 打印包几何变",
+    "due_when": "装配验证批 B1~B4 开工前 (★§3-2 后置批★)",
+    "expires_when": "★B15/B31 一落地 ⇒ 打印包几何重出 ⇒ 本条的实测目标值即刻过期 ⇒ 必须重出包再测★"
+   },
+   "fix_owner": "hw-lead (打印/量测执行方)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★拿到件后怎么补★: ① 按 `MECH/print/MEASURE_CHECKLIST.md` 逐项量 (116 项有效待测) ⇒ ② 回填 `state/measurements.yaml` 的 M-PRINT 条目: `kind: 实测` + `value: <实测汇总>` + `by: <执行人>` + `when: <日期>` + `evidence: MECH/print/MEASURE_CHECKLIST.md 表格 + 照片文件名` (★回填规则见该文件 §3 第 1 条★) ⇒ ③ 回填 `MECH/MECH_BUDGET.md` §5.4 的「实测尺寸 ❌ [0数据]」那一行 ⇒ ★**纪律: 绝不拿推算/模型值冒充实测**★",
+   "degradation": "★降级方案: ① 实测样件 (上面写的就是它) ② 选官网参数直接满足的替代型号 —— 打印件无型号可替, 但**工艺参数** (P2S 材料牌号/层高/打印精度) 可用官网参数兜 ⇒ `MECH/MATERIAL_SELECTION.md` 路径; ③ 改设计路径绕开它 —— ★本件【已经绕开过一次**: Rev B 打印包 + `MECH/print/verify_pack_revb.py` 的 93/93 尺寸判据 + 38/38 STL↔规格逐点互验 (rc=0, [实测]) 已经把【模型层】交付掉 ⇒ ⇒ 板那一趟【不被它卡住】, 它卡的是 G2 阶段门, 不是板那一趟★",
+   "zero_condition": {
+    "type": "yaml_measurement_kind",
+    "path": "state/measurements.yaml",
+    "id": "M-PRINT",
+    "kind": "实测"
+   },
+   "zero_condition_text": "state/measurements.yaml 的 M-PRINT 条目 kind 必须从「推算」升为「实测」⇒ 归零 (★机器判: 该条目块内出现 'kind: 实测'★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1d:C",
+   "group": "T1d",
+   "items": [
+    "M-21"
+   ],
+   "title": "★T1d 第 3 类: M-21 —— 回填位在 `MECH/print/MEASURE_CHECKLIST.md` 但【填没填】没有机器标记",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★回填位【在】 (§J 段 L285 起, PCB 定位组 J1~J7) ★但【表格里没有机器可读的标记】⇒ 人看得见「空着」, 机器看不见「填没填」⇒ 这是【结构侧自己的账没平】, 不是外部依赖★",
+   "evidence": [
+    "[实测] MECH/print/MEASURE_CHECKLIST.md §2.8 的 §J 段 (L285 起) 存在, 但 J1~J7 七行的「实测」列与「判定」列全空 (本单 2026-11-30 本机实读)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1d",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-21"
+    ],
+    "align_basis": "★期限锚点★: 排针 land 口径 (B33) 与板型 (B31) 都改 J 段的合格判据",
+    "due_when": "装配验证批 B2 开工前 (★§3-2 后置批; 上游 = M-18★)",
+    "expires_when": "★§J 的合格判据一改 ⇒ 本条判据即刻过期★"
+   },
+   "fix_owner": "mech-lead",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★结构侧自己能修★: 在 `MECH/print/MEASURE_CHECKLIST.md` 的 §J 表里让「实测」「判定」两列机器可读 —— 实测列写数字, 判定列写 `OK` / `NG` (★全表其余段同款★) ⇒ 闸就能判「填没填」; ★**本单已把这条的机器判据写进新闸 T3 (md_table_cells_filled) ★** ⇒ ★**但本单的硬边界是「零改已签收页正文」⇒ `MEASURE_CHECKLIST.md` 的正文改动要 main 批 ⇒ 本单只交判据与建议, 不动它★",
+   "degradation": "★降级方案: ① 实测样件 (填数) ② 官网参数替代 (★不适用: 卡尺/千分尺读数无官网替代★) ③ 改设计路径绕开它 —— ★**本条的最佳解就是「补机器标记」**: 标记补上后, 「还没填」机器一眼看得见 ⇒ 归零不再依赖实物, 实物只影响「填得对不对」★ ⇒ **本单给的就是这条路径**",
+   "zero_condition": {
+    "type": "md_table_cells_filled",
+    "path": "MECH/print/MEASURE_CHECKLIST.md",
+    "section_regex": "^####\\s*J\\.",
+    "row_regex": "^\\|\\s*J\\d+\\s*\\|",
+    "col_indices": [
+     5,
+     7
+    ]
+   },
+   "zero_condition_text": "MECH/print/MEASURE_CHECKLIST.md 的 §J 段每一行 J1~J7 的「实测」列与「判定」列都非空 ⇒ 归零 (★机器判: 该段全部 J 行第 5/第 7 单元格非空白★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T1d:D",
+   "group": "T1d",
+   "items": [
+    "M-23"
+   ],
+   "title": "★T1d 第 4 类: M-23 —— measurements 段的回填不全: M-PRINT (kind=推算) · M-FIT (kind=推算) · M-WEIGHT (无条目)",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★`state/measurements.yaml` 的 measurements 段今天只有 M-PRINT (kind=推算) 与 M-FIT (kind=推算) 两条, M-WEIGHT 【连条目都没有】(只在 needed: 段有定义, deferred: true) ⇒ 三条里没有一条是「实测」级 ⇒ 阶段门 G2 永远红★ ⇒ 这是【结构侧自己的账没平】",
+   "evidence": [
+    "[实测] state/measurements.yaml: measurements 段 = [M-PRINT(kind=推算), M-FIT(kind=推算)] · M-WEIGHT 只在 needed: 段 (deferred: true) 有定义, measurements 段无条目 (本单 2026-11-30 本机实读)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T1d",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-23"
+    ],
+    "align_basis": "★期限锚点★: 板型 (B31) 决定板框 ⇒ 决定设计态干涉值 ⇒ M-FIT 的推算值随它变",
+    "due_when": "装配验证批 B2/B4 开工前 (★§3-2 后置批; M-WEIGHT = B4 整机★)",
+    "expires_when": "★板框/板厚一改 ⇒ 设计态干涉值重算 ⇒ M-FIT 的推算值即刻过期★"
+   },
+   "fix_owner": "mech-lead",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★结构侧自己能修的那一半★: `state/measurements.yaml` 的 measurements 段补齐 M-WEIGHT 条目 (kind 先写「推算」, 整机称完升「实测」) ⇒ 三条 id 齐全 ⇒ 机器就能判「三条都在不在」; ★数字升级到「实测」要实物 ⇒ 那半归 ④★ ⇒ ⇒ **本单已把这条的机器判据写进新闸 T3 (yaml_measurement_kind) ★** ★**注: `state/measurements.yaml` 属状态文件, 改动走 main 的落表流程 ⇒ 本单只交判据与建议★**",
+   "degradation": "★降级方案: ① 实测样件 (称重 + 量测, 回填 M-WEIGHT/M-FIT/M-PRINT) ② 官网参数替代 (★整机重量无官网替代; 但**器件重量**可用官网参数逐颗加总 ⇒ `MECH/MECH_BUDGET.md` §3 W5 那条「元器件 ~4-6 g」正是待用官网参数重算的 ⇒ [官网] 路径, 且它同时解 M-05b 的口径题★) ③ 改设计路径绕开它 (把整机重量目标从「30-40 g」改成「按当前算出来的 52.7-78.1 g 验收」⇒ 但那要改验收指标, 属 main/老板的题, 本单不代拍★)",
+   "zero_condition": {
+    "type": "all",
+    "conditions": [
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-PRINT",
+      "kind": "实测"
+     },
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-FIT",
+      "kind": "实测"
+     },
+     {
+      "type": "yaml_measurement_kind",
+      "path": "state/measurements.yaml",
+      "id": "M-WEIGHT",
+      "kind": "实测"
+     }
+    ]
+   },
+   "zero_condition_text": "state/measurements.yaml 的 measurements 段里 M-PRINT / M-FIT / M-WEIGHT 三条都必须存在且 kind=实测 ⇒ 归零 (★机器判: 三条 id 齐全且 kind 都是「实测」★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T2:M-03",
+   "group": "T2",
+   "items": [
+    "M-03"
+   ],
+   "title": "骨架截面重做 (`MECH/BOARD_GEOM_30MM.md` §5 第 2 条) —— 30mm 板宽下金属骨架候选全部超预算 (最好候选 C = 4.08 g/对 vs 预算 3 g ⇒ 超 1.08 g)",
+   "verdict": "RED",
+   "root_cause_class": "③",
+   "root_cause_class_name": "恒真断言/假绿",
+   "root_cause": "★恒真断言 / 假绿★: ★`main()` 默认路径只有 L544 / L635 两处 `return 0` ⇒ 可达 rc 集合 = {0} ⇒ 清单期望值 `rc=0` 恒真★ ⇒ ★清单期望值 `rc=0` 永远绿 ⇒ ★**红的部分结构性不可见**★",
+   "evidence": [
+    "[实测] ★脚本 stdout: `✅ all_candidates_over_budget: ★**30mm 板宽下 4 个候选全部超 §2.4 B 的 +1~3g/对 预算** (最好 4.08g/对)` ★★注意前缀 ✅ 的语义 = 【诊断项命中并已报数】, 不是【判据通过】 (键名本身就是发现的名字, 与判据方向相反)★★",
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T2 红: 「恒真断言仍在 (rc=0 而 stdout 判红) ⇒ 包装闸已看得见 ⇒ 判红」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_onepass_acceptance_teeth.py T3 静态检测: 「★NO_TEETH★ ⇒ 判决可达 rc = [0] ⇒ 「跑绿」恒真 ⇒ 这条断言永远抓不到真缺陷」 (本单 2026-11-30 本机实跑 rc=1)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T2",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-03"
+    ],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; 件号取自 §3-1",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批★)",
+    "expires_when": "★预算 (main 裁) 或骨架几何一改 ⇒ 判据内容即刻过期★"
+   },
+   "fix_owner": "mech-lead (包装闸侧) + main (口径裁定 / 既有脚本 --strict 改造)",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★怎么让它有牙 (★方案 A 包装闸, 零改既有脚本★): 在包装闸里取 `all_candidates_over_budget:` 行【冒号后的内容】(★绝不判前缀符号★) + 数值副判 (最好候选 g/对 ≤ 骨架预算 g) ⇒ 内容含「全部超」⇒ 红; 数值 > 预算 ⇒ 红 ⇒ ★**本单已把这条判据写进新闸 (T3 里 M-03 的 zero_condition) ★** ★**方案 B (给既有脚本加 `--strict`, ★留给 main 拍★)**: 加一个判据结果聚合器, 与预算有关的判据任一为假 ⇒ rc=1★",
+   "degradation": "★降级方案 (★本条不依赖实测, 降级方案 = 「怎么让它有牙」★): ① **实测样件** —— 不适用 (本条是【断言设计】问题, 不是数据问题); ② **选官网参数直接满足的替代型号** —— 不适用; ③ **改设计路径绕开它** —— ★**这就是本条的正解: 走方案 A 包装闸 (零改既有脚本, 包装闸自己判 stdout 内容与数值), 或走方案 B (给既有脚本加 `--strict`, ★留给 main 拍★) ⇒ ★**本单已交方案 A 的实现 (零改既有脚本) ★** ★**本条【不许挂成阻塞项】★ ⇒ 它卡的是【验收链可信度】, 不是板那一趟★",
+   "zero_condition": {
+    "type": "cmd_stdout_regex",
+    "cmd": "python3 MECH/skeleton_section_check.py",
+    "conditions": [
+     {
+      "pattern": "all_candidates_over_budget:[^\\n]*无候选超",
+      "must_not_match": false
+     },
+     {
+      "pattern": "最好 (3\\.[1-9]|[4-9]\\.\\d|\\d{2,}\\.\\d+)g/对",
+      "must_not_match": true
+     }
+    ]
+   },
+   "zero_condition_text": "★python3 MECH/skeleton_section_check.py 的 `all_candidates_over_budget:` 行内容必须表示【无候选超预算】, 且【最好候选 g/对 ≤ 3.0】⇒ 归零 (★机器判: 内容关键词 + 数值副判, 两条都要满足★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T2:M-04",
+   "group": "T2",
+   "items": [
+    "M-04"
+   ],
+   "title": "石墨片覆盖方案 (`BOARD_GEOM_30MM.md` §5 第 3 条) —— 满板 60×30×0.30 → 1.08 g/片 → 2.16 g/对 > W11「1~2 g/对」上限 0.16 g",
+   "verdict": "RED",
+   "root_cause_class": "③",
+   "root_cause_class_name": "恒真断言/假绿",
+   "root_cause": "★恒真断言 / 假绿★: ★同一脚本同一 `main()` ⇒ 可达 rc 集合 = {0} ⇒ 清单期望值 `rc=0` 恒真★ ⇒ ★清单期望值 `rc=0` 永远绿 ⇒ ★**红的部分结构性不可见**★",
+   "evidence": [
+    "[实测] ★脚本 stdout: `⚠️  graphite_in_W11: 石墨 1.08g/片 = 2.16g/对 vs W11 的 1.0-2.0g => ★**超上限 +0.16g**` ★★前缀 ⚠️ 的语义同样是【诊断命中】, 不是【判据通过】★★",
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T2 红: 「恒真断言仍在 (rc=0 而 stdout 判红) ⇒ 包装闸已看得见 ⇒ 判红」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_onepass_acceptance_teeth.py T3 静态检测: 「★NO_TEETH★ ⇒ 判决可达 rc = [0] ⇒ 「跑绿」恒真 ⇒ 这条断言永远抓不到真缺陷」 (本单 2026-11-30 本机实跑 rc=1)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T2",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-04"
+    ],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; 件号取自 §3-1",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批★)",
+    "expires_when": "★W11 预算 (main 裁) 或石墨覆盖方案一改 ⇒ 判据内容即刻过期★"
+   },
+   "fix_owner": "mech-lead (包装闸侧) + main (口径裁定 / 既有脚本 --strict 改造)",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★怎么让它有牙 (★方案 A 包装闸★): 取 `graphite_in_W11:` 行冒号后内容 (含「超上限」⇒ 红) + 数值副判 (石墨 g/对 ≤ W11 上限 2.0) ⇒ ★**本单已把这条判据写进新闸 (M-04 的 zero_condition) ★** ★**方案 B (留给 main 拍★)**: `--strict` 下与 W11/预算相关的判据为假 ⇒ rc=1★",
+   "degradation": "★降级方案 (★本条不依赖实测, 降级方案 = 「怎么让它有牙」★): ① **实测样件** —— 不适用 (本条是【断言设计】问题, 不是数据问题); ② **选官网参数直接满足的替代型号** —— 不适用; ③ **改设计路径绕开它** —— ★**这就是本条的正解: 走方案 A 包装闸 (零改既有脚本, 包装闸自己判 stdout 内容与数值), 或走方案 B (给既有脚本加 `--strict`, ★留给 main 拍★) ⇒ ★**本单已交方案 A 的实现 (零改既有脚本) ★** ★**本条【不许挂成阻塞项】★ ⇒ 它卡的是【验收链可信度】, 不是板那一趟★",
+   "zero_condition": {
+    "type": "cmd_stdout_regex",
+    "cmd": "python3 MECH/skeleton_section_check.py",
+    "conditions": [
+     {
+      "pattern": "graphite_in_W11:[^\\n]*在 W11 内",
+      "must_not_match": false
+     },
+     {
+      "pattern": "= (2\\.[1-9]|[3-9]\\.\\d|\\d{2,}\\.\\d+)g/对",
+      "must_not_match": true
+     }
+    ]
+   },
+   "zero_condition_text": "★python3 MECH/skeleton_section_check.py 的 `graphite_in_W11:` 行内容必须表示【石墨 ≤ 2 g/对 (在 W11 内)】, 且【数值副判: g/对 ≤ 2.0】⇒ 归零 (★机器判: 内容关键词 + 数值副判, 两条都要满足★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T2:M-09",
+   "group": "T2",
+   "items": [
+    "M-09"
+   ],
+   "title": "开口几何真源 `MECH/BOARD_PORT_OPENING_S6_WORKPACKET.md` §1~§5 (开口矩形 / 必须清空区 / P-5 / `jd` 合法区间)",
+   "verdict": "RED",
+   "root_cause_class": "③",
+   "root_cause_class_name": "恒真断言/假绿",
+   "root_cause": "★恒真断言 / 假绿★: ★`main()` 默认路径只有 L604 `return selftest()` / L607 / L618 两处 `return 0` ⇒ 可达 rc 集合 = {0} ⇒ 清单期望值 `rc=0` 恒真★ ⇒ ★清单期望值 `rc=0` 永远绿 ⇒ ★**红的部分结构性不可见**★",
+   "evidence": [
+    "[实测] ★脚本 stdout 印着 `判定: ❌ 不能开 —— 盖板内腔/探针伸入深度链断 (4.10 < 4.50) + V/L 两条链判红` (台架板段 ①) 与 `判定: ❌ 不能开 —— 几何全绿但【孔位套 A 在 15mm 板上不成立】` (15mm 段 ③) ⇒ ★**该件现在就是红的, 而它的验收判据【结构性地看不见】**★ (段 ② = MECH 现行 60×30 套 A 段 = ✅ 能开)",
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T2 红: 「恒真断言仍在 (rc=0 而 stdout 判红) ⇒ 包装闸已看得见 ⇒ 判红」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_onepass_acceptance_teeth.py T3 静态检测: 「★NO_TEETH★ ⇒ 判决可达 rc = [0] ⇒ 「跑绿」恒真 ⇒ 这条断言永远抓不到真缺陷」 (本单 2026-11-30 本机实跑 rc=1)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T2",
+   "expire_or_due": {
+    "align_ids": [
+     "B14_S6_20_COORDS",
+     "B15_SVC_PORT_SPLIT",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-09"
+    ],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; 件号取自 §3-1",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批★)",
+    "expires_when": "★板型 (B31) / S6 坐标 (B14) / 检修口拆窗 (B15) 一落地 ⇒ 判据内容即刻过期★"
+   },
+   "fix_owner": "mech-lead (包装闸侧) + main (口径裁定 / 既有脚本 --strict 改造)",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★怎么让它有牙 (★方案 A 包装闸, fail-closed 宽口径★): stdout 出现任一 `判定: ❌` 或 `❌ 判红` ⇒ 红; 全部 `判定: ✅` ⇒ 绿 ⇒ ★**本单已把这条判据写进新闸 (M-09 的 zero_condition) ★** ★**口径待 main 裁 (ISS-436 §7 Q-3)★: 若 M-09 只管 ② (MECH 现行 60×30 套 A) 段 ⇒ 该段今天 ✅ ⇒ 应收窄判据 ⇒ ★**收窄与否本单不代拍**★ ★**方案 B (留给 main 拍★)**: `--strict` + `--frame WHICH` 只判某一段★",
+   "degradation": "★降级方案 (★本条不依赖实测, 降级方案 = 「怎么让它有牙」★): ① **实测样件** —— 不适用 (本条是【断言设计】问题, 不是数据问题); ② **选官网参数直接满足的替代型号** —— 不适用; ③ **改设计路径绕开它** —— ★**这就是本条的正解: 走方案 A 包装闸 (零改既有脚本, 包装闸自己判 stdout 内容与数值), 或走方案 B (给既有脚本加 `--strict`, ★留给 main 拍★) ⇒ ★**本单已交方案 A 的实现 (零改既有脚本) ★** ★**本条【不许挂成阻塞项】★ ⇒ 它卡的是【验收链可信度】, 不是板那一趟★",
+   "zero_condition": {
+    "type": "cmd_stdout_regex",
+    "cmd": "python3 MECH/board_port_opening_s6_check.py",
+    "conditions": [
+     {
+      "pattern": "判定:\\s*❌",
+      "must_not_match": true
+     },
+     {
+      "pattern": "❌\\s*判红",
+      "must_not_match": true
+     }
+    ]
+   },
+   "zero_condition_text": "★python3 MECH/board_port_opening_s6_check.py 的 stdout 不得出现 `判定: ❌` 或 `❌ 判红` ⇒ 归零 (★机器判: 两个关键词都必须不命中★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T2:M-15",
+   "group": "T2",
+   "items": [
+    "M-15"
+   ],
+   "title": "`MECH/jd_y0_feasibility.py` + `MECH/board_port_opening_s6_check.py` 的基准 —— ★`jd_y0_feasibility.py` 的 2.5 判据上限 13.00 = 15mm 板遗留常量, 对 30mm 板应是 28.00★",
+   "verdict": "RED",
+   "root_cause_class": "③",
+   "root_cause_class_name": "恒真断言/假绿",
+   "root_cause": "★恒真断言 / 假绿★: ★`main()` 默认路径只有 L634 `return selftest()` / L639 / L647 两处 `return 0` ⇒ 可达 rc 集合 = {0} ⇒ 清单期望值 `rc=0` 恒真★ ⇒ ★清单期望值 `rc=0` 永远绿 ⇒ ★**红的部分结构性不可见**★",
+   "evidence": [
+    "[实测] ★脚本 stdout 印着 `H PCB 段: 需求 5.00 / 余 +2.30 | 盖板内腔 4.10 (需 ≥4.50) ❌ 判红` / `V PCB 段 … ❌ 判红` / `L 链 … ❌ 判红` 与 `【判红】: 2.5 余量 -12.77mm (焊盘上沿 25.77 > 13.00)` ⇒ ★**该件现在就是红的, 验收判据看不见**★",
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T2 红: 「恒真断言仍在 (rc=0 而 stdout 判红) ⇒ 包装闸已看得见 ⇒ 判红」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_onepass_acceptance_teeth.py T3 静态检测: 「★NO_TEETH★ ⇒ 判决可达 rc = [0] ⇒ 「跑绿」恒真 ⇒ 这条断言永远抓不到真缺陷」 (本单 2026-11-30 本机实跑 rc=1)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T2",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET",
+     "B15_SVC_PORT_SPLIT"
+    ],
+    "align_items": [
+     "M-15"
+    ],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; 件号取自 §3-1",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批★)",
+    "expires_when": "★排针 land 口径 (B33) / 板型 (B31) / 拆窗 (B15) 一落地 ⇒ jd_y0 基准即刻过期 (★今天 13.00 就是 15mm 板遗留常量★)★"
+   },
+   "fix_owner": "mech-lead (包装闸侧) + main (口径裁定 / 既有脚本 --strict 改造)",
+   "fix_owner_can_be_mech": true,
+   "fix_proposal": "★怎么让它有牙 (★方案 A 包装闸, fail-closed 宽口径★): stdout 出现「判红」/「❌」⇒ 红 ⇒ ★**本单已把这条判据写进新闸 (M-15 的 zero_condition) ★** ★**口径待 main 裁 (ISS-436 §7 Q-3)★: 若 M-15 只管现役候选 A (jd_y0=9.50) 的判据列 ⇒ 该列今天 ✅ ⇒ 应收窄 ⇒ ★**本单不代拍**★ ★**方案 B (留给 main 拍★)**: `--strict` + `--only-current`★",
+   "degradation": "★降级方案 (★本条不依赖实测, 降级方案 = 「怎么让它有牙」★): ① **实测样件** —— 不适用 (本条是【断言设计】问题, 不是数据问题); ② **选官网参数直接满足的替代型号** —— 不适用; ③ **改设计路径绕开它** —— ★**这就是本条的正解: 走方案 A 包装闸 (零改既有脚本, 包装闸自己判 stdout 内容与数值), 或走方案 B (给既有脚本加 `--strict`, ★留给 main 拍★) ⇒ ★**本单已交方案 A 的实现 (零改既有脚本) ★** ★**本条【不许挂成阻塞项】★ ⇒ 它卡的是【验收链可信度】, 不是板那一趟★",
+   "zero_condition": {
+    "type": "cmd_stdout_regex",
+    "cmd": "python3 MECH/jd_y0_feasibility.py",
+    "conditions": [
+     {
+      "pattern": "判红",
+      "must_not_match": true
+     },
+     {
+      "pattern": "❌",
+      "must_not_match": true
+     }
+    ]
+   },
+   "zero_condition_text": "★python3 MECH/jd_y0_feasibility.py 的 stdout 不得出现「判红」或「❌」⇒ 归零 (★机器判: 两个关键词都必须不命中★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "T3:M-16",
+   "group": "T3",
+   "items": [
+    "M-16"
+   ],
+   "title": "打印包改版五件 (通窗 / 螺钉凸台 / 磁铁沉槽 / 定位凸台 / 盖板件) 的几何 —— ★清单写 `41/41 逐项一致`, 实跑现值 `52/52 点一致`★",
+   "verdict": "RED",
+   "root_cause_class": "①",
+   "root_cause_class_name": "现状值过期",
+   "root_cause": "★现状值过期 (★可机判回填★): 脚本 `MECH/print/verify_pack_revb.py` 【有牙齿】(L769 `return 0 if good else 1` ⇒ rc ∈ {0,1}) ★但清单页 M-16 行写的期望值是 `41/41`, 实跑现值是 `合计: 52/52 点一致` ⇒ ★**照清单逐字对 41 反而会对不上** ★ ⇒ 这是 25 件里唯一一件【脚本有牙、清单把期望值写漂了】的件★",
+   "evidence": [
+    "[实测] MECH/check_onepass_acceptance_teeth_fix.py T3 红: 「M-16 的期望值过期 · 清单写 41/41 · 实跑现值 52/52 ⇒ 判红」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md L251 的 M-16 行逐字含 `41/41 逐项一致`",
+    "[实测] python3 MECH/print/verify_pack_revb.py 实跑 stdout 逐字含 `合计: 52/52 点一致 (✅ STL 就是这套规格)` (fit_coupon 15/15 + temple_cage 18/18 + frame_typec 5/5 + frame_typec_tier3 14/14)"
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-436",
+   "source_gate": "MECH/check_onepass_acceptance_teeth_fix.py",
+   "source_reading": "T3",
+   "expire_or_due": {
+    "align_ids": [
+     "B15_SVC_PORT_SPLIT",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [
+     "M-16"
+    ],
+    "align_basis": "★期限锚点★: 检修口拆窗 (B15) 改开口坐标 ⇒ 打印包几何重出; 板型 (B31) 定板框 ⇒ 同上",
+    "due_when": "板那一趟开工前 (★§3-1 同批出批, 顺序位 ④★)",
+    "expires_when": "★打印包几何一改 (开口坐标 / 板框 / 板厚) ⇒ 合计数立刻变 ⇒ 期望值必须跟着重出 ⇒ ⇒ **改一次就漂一次, 所以归零条件写成「清单值 == 实跑现值」而不是写死 52/52** ★"
+   },
+   "fix_owner": "main (改清单正文)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★把 §3-1 的 M-16 行期望值从 `41/41 逐项一致` 改成【实跑现读值】★ ⇒ ★**但改清单正文是 main 的地界 (本单零改已签收页正文) ⇒ 只交建议, 不代改** ★ ⇒ ★**注意: 现读值会随打印包重出而变 ⇒ 建议写成「`合计: N/N 点一致` (N 现读)」而不是硬写 52/52 ⇒ 否则下一趟又漂★ ★",
+   "degradation": "★降级方案 (★本条不依赖实测★): ① 实测样件 —— 不适用 (本条是【期望值漂】问题); ② 官网参数替代 —— 不适用; ③ 改设计路径绕开它 —— ★**正解: 把期望值写成「机读现值」而不是手抄常数★ ⇒ 本单的新闸就是这么判的 (取实跑 stdout 的 N/N, 再去清单行里找同一个 N/N) ⇒ ⇒ **本单已交实现** ★",
+   "zero_condition": {
+    "type": "cmd_value_in_file_line",
+    "cmd": "python3 MECH/print/verify_pack_revb.py",
+    "cmd_regex": "合计:\\s*(\\d+/\\d+)\\s*点一致",
+    "path": "MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md",
+    "line_regex": "^\\|\\s*★\\*\\*M-16\\*\\*"
+   },
+   "zero_condition_text": "★M-16 的期望值必须等于现读值: 取 `python3 MECH/print/verify_pack_revb.py` stdout 的 `合计: N/N 点一致` 里的 N/N, 要求 MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的 M-16 行里含同一个 N/N ⇒ 归零 (★机器判: 清单值 == 实跑现值, 不写死 52/52★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "0data:PQ13",
+   "group": "0data",
+   "items": [
+    "PQ13"
+   ],
+   "title": "★依赖图前提格 `PQ13` (座体外形宽 X (绝缘体)) 仍是 `[0数据]` / 无真源 ⇒ 0data 收口闸判红★",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★结构侧自身账没平 (★MECH 域自己的注册表没落值★): ★依赖图注册表里 PQ13 还是 `current_value=[0数据]` / `read_status=无真源` / `read_point.kind=missing` ⇒ 未闭合★ ⇒ ★真相页 `MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md` 已备好值 + 出处 + 降级方案, 但依赖图注册表 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md` 那一格没落 ⇒ ⇒ **落表是 main 的地界 ⇒ 本单只交判据与建议, 不落表** ★ ⇒ ★注意: 四格里 PQ13/PQ14/PQ15 的官网真值【已在盘】(官网机械图原件), PQ16 的 5 档代价表也已在盘 ⇒ ⇒ **它们【不是外部依赖】, 是【没人落表】** ⇒ ⇒ 这也是本单把它们归到 ② 而不是 ④ 的原因★",
+   "evidence": [
+    "[实测] MECH/check_premise_0data_closure.py T1a 红: 「PQ13 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_premise_landing_gate.py T1a 红: 「PQ13 current_value = '[0数据]' ⇒ 不是【标量数字】」/「read_status 仍是「无真源」」/「read_point = {'kind': 'missing'}」 (本单 2026-11-30 本机实跑 rc=1)",
+    "[实测] MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ13 的 current_value=\"[0数据]\" · read_status=\"无真源\" · read_point.kind=\"missing\""
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-413 / ISS-415",
+   "source_gate": "MECH/check_premise_0data_closure.py + MECH/check_premise_landing_gate.py",
+   "source_reading": "T1a",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; ★本条不属于 25 件清单, 故 align_items 为空, 用板侧 id 锚★",
+    "due_when": "★板那一趟开工前必须落表 (★理由: 板厚/座体三量一改, 判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次★)★",
+    "expires_when": "★U-1 (板框三选一) / 板厚档 / 座体三量一落 ⇒ 本格的当前值即刻过期 ⇒ 落表前必须先定值, 落表后必须随值重算 E01~E05/E13/E15★"
+   },
+   "fix_owner": "main (落表)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★归零 = main 把 PQ13 落成【标量数字 + 有真源 + read_point.kind ≠ missing + evidence 在五级白名单】落进 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md` 的注册表 ⇒ ⇒ `MECH/check_premise_0data_closure.py` T1a 与 `MECH/check_premise_landing_gate.py` T1a 自动转绿★",
+   "degradation": "★降级方案 (★三选一★): ① **实测样件** —— 座体三量实测 (收样) ⇒ 回填; ② **选官网参数直接满足的替代型号** —— ★**本条最实在的一条**: Samtec 官方机械图原件已在盘 (`tmp/iss413/fts-1xx-xx-x-sx-mkt.pdf`) ⇒ 可用官网标称值 (X/Y/Z 三量) 作为 [官网] 级真值落表 ⇒ 落表后 E01~E05/E13/E15 六条边全部可重算; ③ **改设计路径绕开它** —— 把座体三量从「前提量」降级为「按库件模型隐含」⇒ 但那要重算全部六条边 ⇒ 本单不代拍★ ★★查不到的部分标 [0数据] + 写降级方案; **绝不写「等原厂回信」/「等外部确认」, 也不外发** (★老板 2026-11-11 19:31 + 2026-11-12 02:02★) ★",
+   "zero_condition": {
+    "type": "dependency_pq_closed",
+    "path": "MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md",
+    "id": "PQ13"
+   },
+   "zero_condition_text": "★MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ13 必须满足: current_value 是【标量数字】+ read_status=\"有真源\" + read_error 为空 + read_point.kind ≠ \"missing\" ⇒ 归零 (★机器判: 四项全中★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "0data:PQ14",
+   "group": "0data",
+   "items": [
+    "PQ14"
+   ],
+   "title": "★依赖图前提格 `PQ14` (座体外形宽 Y (绝缘体)) 仍是 `[0数据]` / 无真源 ⇒ 0data 收口闸判红★",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★结构侧自身账没平 (★MECH 域自己的注册表没落值★): ★依赖图注册表里 PQ14 还是 `current_value=[0数据]` / `read_status=无真源` / `read_point.kind=missing` ⇒ 未闭合★ ⇒ ★真相页 `MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md` 已备好值 + 出处 + 降级方案, 但依赖图注册表 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md` 那一格没落 ⇒ ⇒ **落表是 main 的地界 ⇒ 本单只交判据与建议, 不落表** ★ ⇒ ★注意: 四格里 PQ13/PQ14/PQ15 的官网真值【已在盘】(官网机械图原件), PQ16 的 5 档代价表也已在盘 ⇒ ⇒ **它们【不是外部依赖】, 是【没人落表】** ⇒ ⇒ 这也是本单把它们归到 ② 而不是 ④ 的原因★",
+   "evidence": [
+    "[实测] MECH/check_premise_0data_closure.py T1a 红: 「PQ13 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_premise_landing_gate.py T1a 红: 「PQ13 current_value = '[0数据]' ⇒ 不是【标量数字】」/「read_status 仍是「无真源」」/「read_point = {'kind': 'missing'}」 (本单 2026-11-30 本机实跑 rc=1)",
+    "[实测] MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ14 的 current_value=\"[0数据]\" · read_status=\"无真源\" · read_point.kind=\"missing\""
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-413 / ISS-415",
+   "source_gate": "MECH/check_premise_0data_closure.py + MECH/check_premise_landing_gate.py",
+   "source_reading": "T1a",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; ★本条不属于 25 件清单, 故 align_items 为空, 用板侧 id 锚★",
+    "due_when": "★板那一趟开工前必须落表 (★理由: 板厚/座体三量一改, 判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次★)★",
+    "expires_when": "★U-1 (板框三选一) / 板厚档 / 座体三量一落 ⇒ 本格的当前值即刻过期 ⇒ 落表前必须先定值, 落表后必须随值重算 E01~E05/E13/E15★"
+   },
+   "fix_owner": "main (落表)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★同 PQ13: main 落表 ⇒ 两道 0data/落表闸自动转绿★",
+   "degradation": "★降级方案: ① 实测样件 ② 官网参数 (Samtec 官方机械图原件已在盘 ⇒ [官网] 级 Y 向标称值) ③ 改设计路径 (同 PQ13) ★ ★★同 PQ13 的外发纪律★",
+   "zero_condition": {
+    "type": "dependency_pq_closed",
+    "path": "MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md",
+    "id": "PQ14"
+   },
+   "zero_condition_text": "★MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ14 必须满足: current_value 是【标量数字】+ read_status=\"有真源\" + read_error 为空 + read_point.kind ≠ \"missing\" ⇒ 归零 (★机器判: 四项全中★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "0data:PQ15",
+   "group": "0data",
+   "items": [
+    "PQ15"
+   ],
+   "title": "★依赖图前提格 `PQ15` (座体外形高 Z (绝缘体)) 仍是 `[0数据]` / 无真源 ⇒ 0data 收口闸判红★",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★结构侧自身账没平 (★MECH 域自己的注册表没落值★): ★依赖图注册表里 PQ15 还是 `current_value=[0数据]` / `read_status=无真源` / `read_point.kind=missing` ⇒ 未闭合★ ⇒ ★真相页 `MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md` 已备好值 + 出处 + 降级方案, 但依赖图注册表 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md` 那一格没落 ⇒ ⇒ **落表是 main 的地界 ⇒ 本单只交判据与建议, 不落表** ★ ⇒ ★注意: 四格里 PQ13/PQ14/PQ15 的官网真值【已在盘】(官网机械图原件), PQ16 的 5 档代价表也已在盘 ⇒ ⇒ **它们【不是外部依赖】, 是【没人落表】** ⇒ ⇒ 这也是本单把它们归到 ② 而不是 ④ 的原因★",
+   "evidence": [
+    "[实测] MECH/check_premise_0data_closure.py T1a 红: 「PQ13 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_premise_landing_gate.py T1a 红: 「PQ13 current_value = '[0数据]' ⇒ 不是【标量数字】」/「read_status 仍是「无真源」」/「read_point = {'kind': 'missing'}」 (本单 2026-11-30 本机实跑 rc=1)",
+    "[实测] MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ15 的 current_value=\"[0数据]\" · read_status=\"无真源\" · read_point.kind=\"missing\""
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-413 / ISS-415",
+   "source_gate": "MECH/check_premise_0data_closure.py + MECH/check_premise_landing_gate.py",
+   "source_reading": "T1a",
+   "expire_or_due": {
+    "align_ids": [
+     "B33_PIN_LAND_1P27",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; ★本条不属于 25 件清单, 故 align_items 为空, 用板侧 id 锚★",
+    "due_when": "★板那一趟开工前必须落表 (★理由: 板厚/座体三量一改, 判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次★)★",
+    "expires_when": "★U-1 (板框三选一) / 板厚档 / 座体三量一落 ⇒ 本格的当前值即刻过期 ⇒ 落表前必须先定值, 落表后必须随值重算 E01~E05/E13/E15★"
+   },
+   "fix_owner": "main (落表)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★同 PQ13: main 落表 ⇒ 两道 0data/落表闸自动转绿★",
+   "degradation": "★降级方案: ① 实测样件 ② 官网参数 (Samtec 官方机械图原件已在盘 ⇒ [官网] 级 Z 向标称值) ③ 改设计路径 (同 PQ13) ★ ★★同 PQ13 的外发纪律★",
+   "zero_condition": {
+    "type": "dependency_pq_closed",
+    "path": "MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md",
+    "id": "PQ15"
+   },
+   "zero_condition_text": "★MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ15 必须满足: current_value 是【标量数字】+ read_status=\"有真源\" + read_error 为空 + read_point.kind ≠ \"missing\" ⇒ 归零 (★机器判: 四项全中★)",
+   "status_now": "RED"
+  },
+  {
+   "id": "0data:PQ16",
+   "group": "0data",
+   "items": [
+    "PQ16"
+   ],
+   "title": "★依赖图前提格 `PQ16` (板厚) 仍是 `[0数据]` / 无真源 ⇒ 0data 收口闸判红★",
+   "verdict": "RED",
+   "root_cause_class": "②",
+   "root_cause_class_name": "结构侧自身账没平",
+   "root_cause": "★结构侧自身账没平 (★MECH 域自己的注册表没落值★): ★依赖图注册表里 PQ16 还是 `current_value=[0数据]` / `read_status=无真源` / `read_point.kind=missing` ⇒ 未闭合★ ⇒ ★真相页 `MECH/BOARD_ONEPASS_PREMISE_0DATA_CLOSURE.md` 已备好值 + 出处 + 降级方案, 但依赖图注册表 `MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md` 那一格没落 ⇒ ⇒ **落表是 main 的地界 ⇒ 本单只交判据与建议, 不落表** ★ ⇒ ★注意: 四格里 PQ13/PQ14/PQ15 的官网真值【已在盘】(官网机械图原件), PQ16 的 5 档代价表也已在盘 ⇒ ⇒ **它们【不是外部依赖】, 是【没人落表】** ⇒ ⇒ 这也是本单把它们归到 ② 而不是 ④ 的原因★",
+   "evidence": [
+    "[实测] MECH/check_premise_0data_closure.py T1a 红: 「PQ13 依赖图注册表里仍是 [[0数据]] / 无真源 ⇒ 未闭合 (值 or 显式降级登记都没有)」 (本单 2026-11-30 本机实跑 rc=1, 逐字抄录)",
+    "[实测] MECH/check_premise_landing_gate.py T1a 红: 「PQ13 current_value = '[0数据]' ⇒ 不是【标量数字】」/「read_status 仍是「无真源」」/「read_point = {'kind': 'missing'}」 (本单 2026-11-30 本机实跑 rc=1)",
+    "[实测] MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ16 的 current_value=\"[0数据]\" · read_status=\"无真源\" · read_point.kind=\"missing\""
+   ],
+   "evidence_grade": "[实测]",
+   "source_iss": "ISS-413 / ISS-415",
+   "source_gate": "MECH/check_premise_0data_closure.py + MECH/check_premise_landing_gate.py",
+   "source_reading": "T1a",
+   "expire_or_due": {
+    "align_ids": [
+     "B31_P7_TARGET",
+     "B31_P7_TARGET"
+    ],
+    "align_items": [],
+    "align_basis": "★期限锚点★: 板侧动作 id 取自 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 42 条; ★本条不属于 25 件清单, 故 align_items 为空, 用板侧 id 锚★",
+    "due_when": "★板那一趟开工前必须落表 (★理由: 板厚/座体三量一改, 判决链的 Z 向与罩住需求全部作废 ⇒ 落表晚了 = 按 [0数据] 的公差投板 = 板改第二次★)★",
+    "expires_when": "★U-1 (板框三选一) / 板厚档 / 座体三量一落 ⇒ 本格的当前值即刻过期 ⇒ 落表前必须先定值, 落表后必须随值重算 E01~E05/E13/E15★"
+   },
+   "fix_owner": "main (落表)",
+   "fix_owner_can_be_mech": false,
+   "fix_proposal": "★同 PQ13: main 落表 (标量 + 有真源 + read_point.kind ≠ missing) ⇒ `check_premise_0data_closure.py` / `check_premise_landing_gate.py` 自动转绿★ ★**但板厚档本身是 main 的拍板题 (5 档代价表) ⇒ 本单不代拍** ★",
+   "degradation": "★降级方案: ① 实测样件 (成品板量厚度) ② 官网参数 (★PCB 板厚由层数与铜厚决定 ⇒ 可用板厂能力表 [官网] 级推导; `MECH/BOARD_ONEPASS_PAD_SIZE_COUPLING.md` 的 fab_capability 机器块已有先例★) ③ 改设计路径 (★**板厚五档全算一遍** —— `MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md` 的 5 档代价表已备好 ⇒ 不必等落表就能按最坏档做保守设计★) ★ ★★同 PQ13 的外发纪律★",
+   "zero_condition": {
+    "type": "dependency_pq_closed",
+    "path": "MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md",
+    "id": "PQ16"
+   },
+   "zero_condition_text": "★MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md 的机器块 premise_quantities[] 里 PQ16 必须满足: current_value 是【标量数字】+ read_status=\"有真源\" + read_error 为空 + read_point.kind ≠ \"missing\" ⇒ 归零 (★机器判: 四项全中★)",
+   "status_now": "RED"
+  }
+ ],
+ "summary": {
+  "by_class": {
+   "①": 1,
+   "②": 8,
+   "③": 4,
+   "④": 8
+  },
+  "by_class_ids": {
+   "①": [
+    "T3:M-16"
+   ],
+   "②": [
+    "T1c:M-21",
+    "T1c:M-23",
+    "T1d:C",
+    "T1d:D",
+    "0data:PQ13",
+    "0data:PQ14",
+    "0data:PQ15",
+    "0data:PQ16"
+   ],
+   "③": [
+    "T2:M-03",
+    "T2:M-04",
+    "T2:M-09",
+    "T2:M-15"
+   ],
+   "④": [
+    "T1c:M-02",
+    "T1c:M-18",
+    "T1c:M-19",
+    "T1c:M-20",
+    "T1c:M-22",
+    "T1c:M-24",
+    "T1d:A",
+    "T1d:B"
+   ]
+  },
+  "by_group": {
+   "T1c": [
+    "T1c:M-02",
+    "T1c:M-18",
+    "T1c:M-19",
+    "T1c:M-20",
+    "T1c:M-21",
+    "T1c:M-22",
+    "T1c:M-23",
+    "T1c:M-24"
+   ],
+   "T1d": [
+    "T1d:A",
+    "T1d:B",
+    "T1d:C",
+    "T1d:D"
+   ],
+   "T2": [
+    "T2:M-03",
+    "T2:M-04",
+    "T2:M-09",
+    "T2:M-15"
+   ],
+   "T3": [
+    "T3:M-16"
+   ],
+   "0data": [
+    "0data:PQ13",
+    "0data:PQ14",
+    "0data:PQ15",
+    "0data:PQ16"
+   ]
+  },
+  "by_owner": {
+   "main": 1,
+   "hw-lead (打印/量测执行方) + main (排批)": 1,
+   "hw-lead (裁切执行方) + main (排批)": 1,
+   "hw-lead (治具加工执行方) + main (排批)": 1,
+   "mech-lead (★自己就能修: 补机器标记★) + hw-lead (填数)": 1,
+   "main (指定命令) + hw-lead (实测)": 1,
+   "mech-lead (★自己就能修: 补条目★) + hw-lead (填数)": 1,
+   "hw-lead (实测) + main (建槽)": 1,
+   "main (建槽 + 拍板框)": 1,
+   "hw-lead (打印/量测执行方)": 1,
+   "mech-lead": 2,
+   "mech-lead (包装闸侧) + main (口径裁定 / 既有脚本 --strict 改造)": 4,
+   "main (改清单正文)": 1,
+   "main (落表)": 4
+  },
+  "all_red_now": true
+ }
+}

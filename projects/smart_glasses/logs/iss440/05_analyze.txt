@@ -1,0 +1,86 @@
+=== PAIRS 来源: ★tools/diff_pair_audit.py PAIRS (22 对) (22 对) ===
+official unc: 45 项 / 43 网 | 复用现成 DRC JSON (/tmp/_pcb_drc_latest_demo_mainboard.kicad_pcb.json)
+arm      unc: 29 项 / 28 网 | 复用现成 DRC JSON (/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss339/cache/drc_final_chain.kicad_pcb_a45d9766.json)
+
+=== 臂新坏 (arm unc - official unc) = 7 ===
+    BAT
+    CSI_D0_CK_N
+    CSI_MCLK
+    CSI_MCLK_SRC
+    KEY_VOL_P
+    LED_B
+    VBUS_DET_D
+=== 臂修好 (official unc - arm unc) = 22 ===
+    BAT_DET CSI_D0_D1_P CSI_D0_D3_N CSI_D0_D3_N_SRC DSI_D0_CK_P DSI_D0_D0_P DSI_D0_D0_P_SRC DSI_D0_D1_N_SRC DSI_D0_D1_P DSI_D0_D1_P_SRC DSI_D0_D2_N DSI_D0_D2_N_SRC FSIN_OUT I2C_A_SDA I2C_B_SDA ID_DETECT_0 JTAG_TDI LED_G_D LIGHT_3V3 LIGHT_5V SPI_SCLK_BOOT USB_CC2
+=== 两边都 unc = 21 ===
+    CAM_RESET_N CSI_D0_D0_N CSI_D0_D0_N_SRC CSI_D0_D1_N CSI_D0_D1_N_SRC CSI_D0_D2_N CSI_D0_D2_P DSI_D0_CK_N DSI_D0_D0_N DSI_D0_D0_N_SRC DSI_D0_D1_N DSI_D0_D3_N_SRC I2C_A_SCL I2C_B_SCL ID_DETECT_1 KEY_CAM LED_G PWR_GOOD SPI_MISO_BOOT SPI_MOSI_BOOT UART_RX
+
+=== 退铜名单 (官方有铜 -> 臂零铜) = 1 ===
+   CSI_MCLK_SRC           off_cu=    25.5 off_seg= 75 arm_cu=     0.0 arm_seg=  0 off_pad=2 arm_pad=2 unc_o=- unc_a=1
+
+=== 新增铜 (官方零铜 -> 臂有铜) = 13 ===
+   CSI_D0_D0_N            off_pad=3 arm_pad=3 arm_cu=    36.0
+   CSI_D0_D1_P            off_pad=2 arm_pad=2 arm_cu=    37.4
+   CSI_D0_D3_N            off_pad=2 arm_pad=2 arm_cu=    79.8
+   CSI_D0_D3_N_SRC        off_pad=2 arm_pad=2 arm_cu=    17.1
+   DSI_D0_D0_P_SRC        off_pad=2 arm_pad=2 arm_cu=    62.6
+   DSI_D0_D1_N_SRC        off_pad=2 arm_pad=2 arm_cu=    73.8
+   DSI_D0_D1_P_SRC        off_pad=2 arm_pad=2 arm_cu=    73.8
+   DSI_D0_D2_N_SRC        off_pad=2 arm_pad=2 arm_cu=    96.0
+   FSIN_OUT               off_pad=2 arm_pad=2 arm_cu=     6.3
+   JTAG_TDI               off_pad=2 arm_pad=2 arm_cu=    19.6
+   LED_G_D                off_pad=2 arm_pad=2 arm_cu=    99.7
+   SPI_SCLK_BOOT          off_pad=2 arm_pad=2 arm_cu=    20.0
+   USB_CC2                off_pad=2 arm_pad=2 arm_cu=    47.9
+
+=== 7 条新坏网逐条明细 ===
+
+-- BAT
+   official: segs=55 cu=59.0 pads=3 unc=-
+   arm     : segs=24 cu=54.3 pads=3 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=3
+
+-- CSI_D0_CK_N
+   official: segs=198 cu=62.9 pads=3 unc=-
+   arm     : segs=43 cu=56.9 pads=3 unc=1
+   diff partner = CSI_D0_CK_P
+     partner official: segs=229 cu=62.9 | arm: segs=36 cu=56.9 | unc_o=- unc_a=-
+   classify => [必需] (高速差分腿)
+   dnp_o=0 dnp_a=3
+
+-- CSI_MCLK
+   official: segs=194 cu=56.4 pads=3 unc=-
+   arm     : segs=8 cu=3.6 pads=3 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=1
+
+-- CSI_MCLK_SRC
+   official: segs=75 cu=25.5 pads=2 unc=-
+   arm     : segs=0 cu=0.0 pads=2 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=1
+
+-- KEY_VOL_P
+   official: segs=95 cu=28.7 pads=5 unc=-
+   arm     : segs=14 cu=12.7 pads=5 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=4
+
+-- LED_B
+   official: segs=167 cu=47.4 pads=3 unc=-
+   arm     : segs=8 cu=4.3 pads=3 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=3
+
+-- VBUS_DET_D
+   official: segs=336 cu=106.5 pads=3 unc=-
+   arm     : segs=15 cu=11.0 pads=3 unc=1
+   diff partner = (无)
+   classify => [待定] (未列入已裁口径)
+   dnp_o=0 dnp_a=2

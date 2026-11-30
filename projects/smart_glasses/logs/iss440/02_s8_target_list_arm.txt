@@ -1,0 +1,71 @@
+═══ S8 布线归零 · 目标名单重读器 (★ISS-339·hw-lead·零写板★) ═══
+  本板   : tmp/iss420/chain/final_chain.kicad_pcb
+          md5 65adcc134d9d35d5450c0bd25929303b
+  参照板 : HW/PCB/demo_mainboard.kicad_pcb (★只读·不改★)
+          md5 611b869e13518c3c023fb178f91a0075
+  必需性分级: ★main 2026-11-22 20:5x 已裁口径 (23 必需 = 15 差分腿 + 8 单端脚 / 1 可悬空 FSIN_OUT / 0 待定) ⇒ 沿用·不重开★
+  差分对备注来源: ★tools/diff_pair_audit.py PAIRS (22 对)
+  本板统计: 段数 4947 · 过孔 659 · 焊盘网 135 · 有铜网 102
+  参照统计: 段数 18092 · 过孔 433 · 焊盘网 136 · 有铜网 90
+
+── ① 目标名单 (★pad≥2 焊盘网口径·本板零铜网 12 条★) ──
+  网名                         分级         本板有铜         本板铜长mm 参照有铜           参照铜长mm  备注
+  CAM_RESET_N                [必需]       无               0.0 无                 0.0  单端脚
+  CSI_D0_D0_N_SRC            [必需]       无               0.0 无                 0.0  高速差分腿 (对: CSI_D0_D0_P_SRC) · DNP 预留位
+  CSI_D0_D1_N                [必需]       无               0.0 无                 0.0  高速差分腿 (对: CSI_D0_D1_P) · DNP 预留位
+  CSI_D0_D1_N_SRC            [必需]       无               0.0 无                 0.0  高速差分腿 (对: CSI_D0_D1_P_SRC) · DNP 预留位
+  CSI_D0_D2_N                [必需]       无               0.0 无                 0.0  高速差分腿 (对: CSI_D0_D2_P) · DNP 预留位
+  CSI_D0_D2_P                [必需]       无               0.0 无                 0.0  高速差分腿 (对: CSI_D0_D2_N) · DNP 预留位
+  CSI_MCLK_SRC               [待定]       无               0.0 有                25.5  未列入已裁口径
+  DSI_D0_D0_N_SRC            [必需]       无               0.0 无                 0.0  高速差分腿 (对: DSI_D0_D0_P_SRC) · DNP 预留位
+  DSI_D0_D3_N_SRC            [必需]       无               0.0 无                 0.0  高速差分腿 (对: DSI_D0_D3_P_SRC) · DNP 预留位
+  SPI_MISO_BOOT              [必需]       无               0.0 无                 0.0  单端脚 · DNP 预留位
+  SPI_MOSI_BOOT              [必需]       无               0.0 无                 0.0  单端脚 · DNP 预留位
+  UART_RX                    [必需]       无               0.0 无                 0.0  单端脚 · DNP 预留位
+
+  ★分级自检: 必需 11 (期望 23) · 可悬空 0 (期望 1) · 待定 1 (期望 0) ⇒ ★不一致 ⇒ 如实上报·不硬凑 (★交 main 裁★)
+
+── ② 汇总 (★三行必给·不许混着写★) ──
+  ★N' = 本板 unconnected 条数 = 29  (★本板自己跑 DRC 得出·不是照抄 45★·复用现成 DRC JSON (/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss339/cache/drc_final_chain.kicad_pcb_a45d9766.json))
+     ★同时: DRC violations = 15
+     ★逐条 unconnected 网名 (28 个网):
+        · I2C_B_SCL                          2 项
+        · BAT                                1 项
+        · CAM_RESET_N                        1 项
+        · CSI_D0_CK_N                        1 项
+        · CSI_D0_D0_N                        1 项
+        · CSI_D0_D0_N_SRC                    1 项
+        · CSI_D0_D1_N                        1 项
+        · CSI_D0_D1_N_SRC                    1 项
+        · CSI_D0_D2_N                        1 项
+        · CSI_D0_D2_P                        1 项
+        · CSI_MCLK                           1 项
+        · CSI_MCLK_SRC                       1 项
+        · DSI_D0_CK_N                        1 项
+        · DSI_D0_D0_N                        1 项
+        · DSI_D0_D0_N_SRC                    1 项
+        · DSI_D0_D1_N                        1 项
+        · DSI_D0_D3_N_SRC                    1 项
+        · I2C_A_SCL                          1 项
+        · ID_DETECT_1                        1 项
+        · KEY_CAM                            1 项
+        · KEY_VOL_P                          1 项
+        · LED_B                              1 项
+        · LED_G                              1 项
+        · PWR_GOOD                           1 项
+        · SPI_MISO_BOOT                      1 项
+        · SPI_MOSI_BOOT                      1 项
+        · UART_RX                            1 项
+        · VBUS_DET_D                         1 项
+  ★分母口径① 全部网口径 (★对照宇宙 = 两板有铜网并集·共 103 个网名★): 本板零铜 1 条
+                               参照板零铜 13 条
+  ★分母口径② pad≥2 焊盘网口径 (★板自身焊盘网·官方板实测 24★): 本板零铜 12 条
+                               参照板零铜 24 条
+  ★★**「24 条零铜网」和「45 条 unconnected」是两个东西, 不许互相替代**★
+  ★两边都零铜 (本板 ∩ 参照板 · pad≥2 口径) = 11 条: CAM_RESET_N / CSI_D0_D0_N_SRC / CSI_D0_D1_N / CSI_D0_D1_N_SRC / CSI_D0_D2_N / CSI_D0_D2_P / DSI_D0_D0_N_SRC / DSI_D0_D3_N_SRC / SPI_MISO_BOOT / SPI_MOSI_BOOT / UART_RX
+  ★两边都零铜 (全部网口径) = 0 条: (无)
+
+── ③ 铁律 (★必须带进板那一趟★) ──
+  ★**「靶更小」≠「板子更好」** (★现役链终板自己过不了名单制闸 ⇒ 靶更小只是【工作量口径】变了★)
+  ★**判据顺序 = 先可比性 → 再名单 → 最后才看计数有没有变好**
+  ★**本单只出尺子 + 现值快照, 不许改板 / 不许跑臂 / 不许对板下判决**

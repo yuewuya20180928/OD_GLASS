@@ -1,0 +1,49 @@
+$ python3 MECH/check_onepass_acceptance_red_ledger.py
+============================================================================================
+ISS-444 · 结构侧验收链红项台账闸 (★mech-lead · 2026-11-30★)
+============================================================================================
+★rc 口径: rc=0 ⇒ 绿 = 台账合规 (T1~T5 全绿) 且台账登记的红项【全部已归零】
+★         rc=1 ⇒ 红 = ①【现状】那条红还没归零  ②【闸坏】台账本身有洞
+★         ⇒ 【红的是现状, 不是闸坏了】★ —— 两种红 stdout 逐条分开打
+★根: /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+
+── A 部分 · 台账合规性 (★红了 = 闸坏了★) ─────────────────────────────────────────
+  · 上游闸实跑: teeth_fix rc=1 · 0data rc=1
+  · T1 ✔ T1c 8 件与上游闸实跑逐件一致: ['M-02', 'M-18', 'M-19', 'M-20', 'M-21', 'M-22', 'M-23', 'M-24']
+  · T1 ✔ T1d 4 个分类覆盖的件号与上游闸实跑一致 (上游分的类: ['incomplete_backfill', 'no_machine_mark', 'no_slot', 'not_measured'])
+  · T1 ✔ T2 恒真四件与上游闸实跑一致: ['M-03', 'M-04', 'M-09', 'M-15']
+  · T1 ✔ T3 期望值过期件与上游闸实跑一致: ['M-16']
+  · T1 ✔ 0data 四条与 0data 闸实跑一致: ['PQ13', 'PQ14', 'PQ15', 'PQ16']
+  · 对齐口径: 板侧动作 id = 42 条 · 25 件清单 = 25 件
+
+── B 部分 · 归零进度 (★红了 = 现状还没归零★) ─────────────────────────────────────────
+[现状] `T1c:M-02` 尚未归零 ⇒ MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的目标行不含 'python3'
+[现状] `T1c:M-18` 尚未归零 ⇒ state/measurements.yaml 的 M-PRINT 条目 kind='推算' (期望 '实测')
+[现状] `T1c:M-19` 尚未归零 ⇒ state/measurements.yaml 的 measurements 段里没有 id 匹配 '(骨架|石墨|SKEL|GRAPH|SKELETON)' 的条目
+[现状] `T1c:M-20` 尚未归零 ⇒ state/measurements.yaml 的 measurements 段里没有 id 匹配 '(治具|JIG|FIXTURE|PINSET|PIN-SET)' 的条目
+[现状] `T1c:M-21` 尚未归零 ⇒ MECH/print/MEASURE_CHECKLIST.md 的目标段里有空格子 [('J1', 5), ('J1', 7), ('J2', 5), ('J2', 7), ('J3', 5), ('J3', 7), ('J4', 5), ('J4', 7), ('J5', 5), ('J5', 7), ('J6', 5), ('J6', 7), ('J7', 5), ('J7', 7)]
+[现状] `T1c:M-22` 尚未归零 ⇒ MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的目标行不含 'python3'
+[现状] `T1c:M-23` 尚未归零 ⇒ all 未满足: state/measurements.yaml 的 M-PRINT 条目 kind='推算' (期望 '实测'); state/measurements.yaml 的 M-FIT 条目 kind='推算' (期望 '实测'); state/measurements.yaml 的 measurements 段里没有 M-WEIGHT 条目
+[现状] `T1c:M-24` 尚未归零 ⇒ state/measurements.yaml 的 measurements 段里没有 id 匹配 '(隔热垫|导热垫|垫片|THK|PAD-THK|垫)' 的条目
+[现状] `T1d:A` 尚未归零 ⇒ all 未满足: MECH/BOARD_FRAME_FREEZE_DECISION_PACK.md 的目标行不含 'python3'; state/measurements.yaml 的 measurements 段里没有 id 匹配 '(骨架|石墨|SKEL|GRAPH|SKELETON)' 的条目; state/measurements.yaml 的 measurements 段里没有 id 匹配 '(治具|JIG|FIXTURE|PINSET|PIN-SET)' 的条目; state/measurements.yaml 的 measurements 段里没有 id 匹配 '(隔热垫|导热垫|垫片|THK|PAD-THK|垫)' 的条目
+[现状] `T1d:B` 尚未归零 ⇒ state/measurements.yaml 的 M-PRINT 条目 kind='推算' (期望 '实测')
+[现状] `T1d:C` 尚未归零 ⇒ MECH/print/MEASURE_CHECKLIST.md 的目标段里有空格子 [('J1', 5), ('J1', 7), ('J2', 5), ('J2', 7), ('J3', 5), ('J3', 7), ('J4', 5), ('J4', 7), ('J5', 5), ('J5', 7), ('J6', 5), ('J6', 7), ('J7', 5), ('J7', 7)]
+[现状] `T1d:D` 尚未归零 ⇒ all 未满足: state/measurements.yaml 的 M-PRINT 条目 kind='推算' (期望 '实测'); state/measurements.yaml 的 M-FIT 条目 kind='推算' (期望 '实测'); state/measurements.yaml 的 measurements 段里没有 M-WEIGHT 条目
+[现状] `T2:M-03` 尚未归零 ⇒ python3 MECH/skeleton_section_check.py 的 stdout 没命中 'all_candidates_over_budget:[^\\n]*无候选超'
+[现状] `T2:M-04` 尚未归零 ⇒ python3 MECH/skeleton_section_check.py 的 stdout 没命中 'graphite_in_W11:[^\\n]*在 W11 内'
+[现状] `T2:M-09` 尚未归零 ⇒ python3 MECH/board_port_opening_s6_check.py 的 stdout 命中了不该命中的 '判定:\\s*❌'
+[现状] `T2:M-15` 尚未归零 ⇒ python3 MECH/jd_y0_feasibility.py 的 stdout 命中了不该命中的 '判红'
+[现状] `T3:M-16` 尚未归零 ⇒ 清单期望值不含现读值 '52/52'
+[现状] `0data:PQ13` 尚未归零 ⇒ PQ13 的 current_value='[0数据]' 不是标量数字
+[现状] `0data:PQ14` 尚未归零 ⇒ PQ14 的 current_value='[0数据]' 不是标量数字
+[现状] `0data:PQ15` 尚未归零 ⇒ PQ15 的 current_value='[0数据]' 不是标量数字
+[现状] `0data:PQ16` 尚未归零 ⇒ PQ16 的 current_value='[0数据]' 不是标量数字
+  · 归零进度: 0 / 21 条已归零
+
+── 汇总 ──────────────────────────────────────────────────────────────────────────
+  台账登记红项: 21 条 (T1c 8 / T1d 4 / T2 4 / T3 1 / 0data 4)
+  【闸坏】红项: 0 条
+  【现状】红项: 21 条
+
+RESULT: FAIL (现状 21 条红项尚未归零 ⇒ ★红的是现状, 不是闸坏了★)
+rc=1

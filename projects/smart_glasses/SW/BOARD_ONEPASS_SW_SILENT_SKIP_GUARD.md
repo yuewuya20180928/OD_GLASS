@@ -462,30 +462,30 @@ if 闸3.stdout 里有【未登记却豁免】的 token:  → 判红
     "rel": "SW/tools/check_sw_ref_reachability.py",
     "role": "闸2 · 链上 · SW 侧位号引用可达性闸 (ISS-318)",
     "skip_kind": "形状豁免 (C7~C13) ⇒ token 不进 FAIL_CLASSES",
-    "md5": "1c4e74aafd772e84c7908f7e199d7208",
+    "md5": "8a49de6ad0ca81c6198b531705e73091",
     "anchors": [
      [
       131,
       "BASELINE_COUNT = 3"
      ],
      [
-      259,
+      398,
       "FAIL_CLASSES = (\"DESIGNATOR_DRIFT\", \"DESIGNATOR_MISSING\")"
      ],
      [
-      436,
+      575,
       "return (\"DOC_INTERNAL\", \"C7\", \"后缀含小写字母 ⇒ 物理量符号 (不是位号)\")"
      ],
      [
-      440,
+      579,
       "return (\"DOC_INTERNAL\", \"C8\", \"以 `_` 结尾 ⇒ 文本被截断的前缀\")"
      ],
      [
-      463,
+      602,
       "return (\"DOC_INTERNAL\", \"C13\", \"`SW_` 开头 ⇒ SW 侧文档 / 锚点 / 环境变量键 / 条目编号\")"
      ],
      [
-      516,
+      655,
       "baseline_ok = (missing_total <= BASELINE_COUNT) and (not new_missing)"
      ]
     ]
@@ -552,7 +552,7 @@ if 闸3.stdout 里有【未登记却豁免】的 token:  → 判红
    "HW/BOM_v1.csv": "5b9993992405904a60ac96a020b375d8"
   }
  },
- "registry_sha256": "c1fced76d725e98132ccac9ea012b7c7f86647eb6ea9906274f78683aa48bc87",
+ "registry_sha256": "9f590e48e48f8a4306c6562da024a6086d0162d87b7d367e21d528322f6939b4",
  "counts": {
   "cross_shape_exempt_vs_v2_hazard": 10,
   "gate1_probe_values": 8,

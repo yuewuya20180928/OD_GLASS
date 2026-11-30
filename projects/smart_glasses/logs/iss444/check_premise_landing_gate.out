@@ -1,0 +1,64 @@
+==============================================================================
+ISS-415 · MECH 「板那一趟」4 格【落表后果闸】
+真相页: MECH/BOARD_ONEPASS_THICKNESS_CALIBER_MATRIX.md
+依赖页: MECH/BOARD_ONEPASS_VERDICT_PREMISE_DEPENDENCY.md
+==============================================================================
+
+--- T2 fail-closed (真相页 / 依赖页 / pcb_thk 读得到吗) ---
+  [OK ] 三个真源都读得到并解析成功
+
+--- T1 四格逐格真落地 (标量 + 有真源 + 证据级 + read_point) ---
+  PQ13   current_value=[0数据]        read_status=无真源      evidence=0数据    read_point=missing
+  PQ14   current_value=[0数据]        read_status=无真源      evidence=0数据    read_point=missing
+  PQ15   current_value=[0数据]        read_status=无真源      evidence=0数据    read_point=missing
+  PQ16   current_value=[0数据]        read_status=无真源      evidence=0数据    read_point=missing
+  [RED] T1a PQ13 current_value = '[0数据]' ⇒ 不是【标量数字】(★不许 dict/map; 实测: 落成 map 上游 T1a 不转绿★)
+  [RED] T1a PQ13 read_status 仍是「无真源」 ⇒ 未闭合
+  [RED] T1a PQ13 read_error 非空 = '无真值读取点 (kind=missing)' ⇒ 未闭合
+  [RED] T1a PQ13 read_point = {'kind': 'missing'} ⇒ 没有【真值读取点】(kind=missing)
+  [RED] T1a PQ14 current_value = '[0数据]' ⇒ 不是【标量数字】(★不许 dict/map; 实测: 落成 map 上游 T1a 不转绿★)
+  [RED] T1a PQ14 read_status 仍是「无真源」 ⇒ 未闭合
+  [RED] T1a PQ14 read_error 非空 = '无真值读取点 (kind=missing)' ⇒ 未闭合
+  [RED] T1a PQ14 read_point = {'kind': 'missing'} ⇒ 没有【真值读取点】(kind=missing)
+  [RED] T1a PQ15 current_value = '[0数据]' ⇒ 不是【标量数字】(★不许 dict/map; 实测: 落成 map 上游 T1a 不转绿★)
+  [RED] T1a PQ15 read_status 仍是「无真源」 ⇒ 未闭合
+  [RED] T1a PQ15 read_error 非空 = '无真值读取点 (kind=missing)' ⇒ 未闭合
+  [RED] T1a PQ15 read_point = {'kind': 'missing'} ⇒ 没有【真值读取点】(kind=missing)
+  [RED] T1a PQ16 current_value = '[0数据]' ⇒ 不是【标量数字】(★不许 dict/map; 实测: 落成 map 上游 T1a 不转绿★)
+  [RED] T1a PQ16 read_status 仍是「无真源」 ⇒ 未闭合
+  [RED] T1a PQ16 read_error 非空 = '无真值读取点 (kind=missing)' ⇒ 未闭合
+  [RED] T1a PQ16 read_point = {'kind': 'missing'} ⇒ 没有【真值读取点】(kind=missing)
+  ⇒ T1 红项 16 条 (T1a 16 / T1b 0 / T1c 0)
+
+--- T3 真相页机器块自洽 (10 格矩阵 + 4 格 landing_cells + 5 档) ---
+  combination_matrix 10 行 · landing_cells 4 条 · thickness_tiers 5 档
+  ⇒ T3 红项 0 条
+
+--- T4 口径已登记 (两个必须清空区 X 必须同一套口径) ---
+  j_debug_required_clear_x=6.61 · j_uart_required_clear_x=4.07
+  ⇒ T4 红项 0 条
+
+--- T5 板厚档物理一致 (PQ16 vs service_port_check.py) ---
+  PQ16=[0数据] · BASE['pcb_thk']=1.0
+  ⇒ T5 红项 0 条
+
+--- T6 不代拍 ---
+  decision_taken_here = 'not_decided_here' · thickness_decision = 'not_decided_here' · caliber_decision = 'not_decided_here'
+  ⇒ T6 红项 0 条
+
+--- T7 零挂链 + 板三证 + 零外发 + 既有闸零改动 ---
+  挂链命中 0 (必须 0)
+  板 md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime=2026-11-06 07:07:17.362193413
+  outbox 摘要=7c5f45e922447340349a224cf05a9807 (22 件)
+  既有闸 MECH/check_debug_seat_3d_fit.py            md5=667e6006280cc8c0533d8ce8fa39f8be
+  既有闸 MECH/check_debug_seat_rework_spec.py       md5=babadd6b073d691374051ea7409a6a1f
+  ⇒ T7 红项 0 条
+
+------------------------------------------------------------------------------
+红项合计 16 条
+★**红的根因 = 依赖图注册表那 4 格还没【真落地】(标量 + 有真源 + read_point)★
+★ ⇒ 【本单已备好真相页 + 10 格矩阵 + 落表清单 (精确到格)】, 但 **落表是 main 的地界**
+★ ⇒ 本闸比上游 `check_premise_0data_closure.py` 更严: **只挂降级方案不落值 ⇒ 照样打红**
+★**本闸不改任何既有页正文 ⇒ 落表后本闸自动转绿**
+RESULT: FAIL (16 条红项 · ★红的是现状, 不是闸故障★)
+==============================================================================
