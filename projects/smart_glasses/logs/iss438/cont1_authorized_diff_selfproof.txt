@@ -1,0 +1,19 @@
+★ISS-438 cont1 · 授权表 diff 自证 (★本机实跑·★脚本 `tmp/iss438/cont1_diff_selfproof.py`★)
+★before = tmp/iss438/source_gate_BEFORE.py  md5=1c4e74aafd772e84c7908f7e199d7208
+★after  = SW/tools/check_sw_ref_reachability.py  md5=8a49de6ad0ca81c6198b531705e73091
+
+★── 授权表里【不许动】的块 · 逐块逐字比对 ──
+  FAIL_CLASSES     before=59 B  after=59 B  md5_before=7394cd785672  md5_after=7394cd785672  ⇒ ★逐字相同·零改动★
+  BASELINE_TOKENS  before=640 B  after=640 B  md5_before=da24fd79e290  md5_after=da24fd79e290  ⇒ ★逐字相同·零改动★
+  BASELINE_COUNT   before=59 B  after=59 B  md5_before=e0756b7fb14d  md5_after=e0756b7fb14d  ⇒ ★逐字相同·零改动★
+  def classify()    before=2257 B  after=2257 B  ⇒ ★逐字相同·零改动★
+  def collect_doc_tokens() before=980 B  after=980 B  ⇒ ★逐字相同·零改动★
+
+★── 授权表里【只许动】的三处 ──
+  NET_COLUMNS      before: NET_COLUMNS = ("net", "node1", "node2", "board")
+  NET_COLUMNS      after : NET_COLUMNS = ("net",)
+  DESIGNATOR_REGISTRY before=74 条 after=213 条  新增=139 条  移除=0 条  集合相等=False
+  ★只增不删 ⇒ 方向 = 『抓得更准』★
+  --selftest 用例 before=['RC-1', 'RC-2', 'RC-3', 'RC-4', 'RC-5', 'RC-6', 'RC-7']
+  --selftest 用例 after =['RC-1', 'RC-2', 'RC-3', 'RC-4', 'RC-5', 'RC-6', 'RC-7', 'RC-8', 'RC-9', 'RC-10', 'RC-11', 'RC-12']  ⇒ 新增=['RC-10', 'RC-11', 'RC-12', 'RC-8', 'RC-9']
+  ★只【加】用例·没删任何一条 ⇒ 方向 = 『抓得更准』★

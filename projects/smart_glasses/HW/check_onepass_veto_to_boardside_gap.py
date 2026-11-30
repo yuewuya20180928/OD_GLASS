@@ -246,8 +246,18 @@ def _action_covered(action, item_blob, wp02_3, markers):
     if not toks:
         return False, "没有探针 token ⇒ 无法判定"
     for it in item_blob:
-        if all(t in it for t in toks):
-            return True, "§2 清单 %s" % it["id"]
+        # ★★ISS-437 · 2026-11-30 (hw-lead): 修【真 bug】 ★★
+        #   ★**病根**: 老写法 `all(t in it for t in toks)` 里 `it` 是一个 dict ⇒ ★`t in it` 判的是
+        #     【字典的键名】(id / text) ⇒ ★探针 token 永远打不中 ⇒ ★**§2 逐条表这条登记通道形同虚设**★
+        #     ⇒ ★★落完 9 条它照样红 (★这【不是】现状红, 是闸坏了★) ★★
+        #   ★**修法 (★按 L-40 误报修闸不修产物 + L-47 假红修在产生点★)**: ★改成按【条目内容】判命中★
+        #     ⇒ `it["text"]` = 该 item 的完整 JSON (★与 `HW/check_onepass_boardside_universe_delta.py`
+        #       的 `_action_covered` 同一口径★) ★
+        #   ★**方向纪律**: ★判据方向一字未动 (★匹配不上 ⇒ 仍红★) · 只把「拿什么去匹配」从
+        #     【键名】改成【条目内容】· ★且配了反向用例 (★删掉任一新条目 ⇒ 当场判红·见 --selftest R16/R17★) ★★
+        blob = str(it.get("text") or "")
+        if all(t in blob for t in toks):
+            return True, "§2 清单 %s" % it.get("id")
     if all(t in wp02_3 for t in toks):
         return True, "作业包 §0.2③"
     if all(t in markers for t in toks):
@@ -816,6 +826,115 @@ def run_selftest():
     env = base_env("r15", coverage="SOURCES = {\"ISS-266\"}\n")
     ok, per = run(env)
     cases.append(("R15 覆盖度闸源码读不出 MARKERS ⇒ T2 判红 (判据来源缺失)", (not ok) and (not per[1]), per))
+
+    # ---------- ★★ISS-437 · 反向 16/17: §2 逐条表登记通道的【真修复】证明 ★★
+    #   ★病根 (★本单实跑定位★): `all(t in it for t in toks)` 里 `it` 是 dict ⇒ 判的是【键名】★
+    #     ⇒ ★**清单页里落满 9 条, T2 照样红** (★闸坏了·不是现状红·L-40/L-47★) ★
+    #   ★R16 正向: 5 条老账动作的探针 token 全部落在【清单页条目内容】里 ⇒ T2 转绿 ★
+    #     (★作业包 §0.2③ 与 MARKERS 都不含那些 token ⇒ 只可能靠 §2 通道命中★) ★
+    #   ★R17 反向: 删掉【任一】那 5 条中的一条 ⇒ T2 必须当场判红 (★证明这次改动自己抓得住漏项★) ★
+    _iss437_probe_items = [
+        ("B38_SOM_PIN1_SILK",
+         "4 个 SoM 座 (J_SOM_P1..J_SOM_P4) 加 pin-1 丝印 (F.SilkS) 极性标注"),
+        ("B39_LOADSW_UQFN4_LAND",
+         "U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4 (TI TPS22991RAA land = 4 脚单排 @0.4mm pitch)"),
+        ("B40_FP_5REF_SWAP",
+         "Q1/Q2 = CSD16406Q3 / BQ2970 · U_BATPROT = TPS3808G01DBVR · U_LDO_S28 = TPS7A2028DQNR"),
+        ("B41_FP_TPS7A20_FAMILY",
+         "同族 6 只 TPS7A20 LDO 的 TPS7A20 封装几何一并改正 (U_LDO_IO18 / U_LDO_S18B ...)"),
+        ("B42_Q1Q2_PADNET",
+         "Q1/Q2 板面 pad->net 重排 (pad2=G/pad3=S) + 拆 BAT_GATE 共网 + 符号补 8 脚 (CSD16406Q3)"),
+    ]
+
+    def _iss437_preflight(drop=None):
+        items = [{
+            "id": iid, "source_iss": "ISS-354", "title": act,
+            "current_state": "[实测] x", "action": act,
+            "criterion": "python3 HW/check_step1_parts_spec.py",
+            "step": "S6", "blocked_by": "-", "evidence": "[实测]",
+        } for iid, act in _iss437_probe_items if iid != drop]
+        items.append({
+            "id": "B01_TEST", "source_iss": "ISS-266", "title": "t",
+            "current_state": "[实测] x", "action": "x", "criterion": "python3 HW/x.py",
+            "step": "S1", "blocked_by": "-", "evidence": "[实测]",
+        })
+        return ("## §7\n```json\n" + json.dumps({"schema": "x", "items": items}, ensure_ascii=False) +
+                "\n```\n### ★V-1 · 一票否决项一\n### ★V-2 · 一票否决项二\n"
+                "### ★V-3 · 一票否决项三\n### ★V-3b · 一票否决项三b\n"
+                "### ★V-3c · 一票否决项三c\n")
+
+    _iss437_actions = [{
+        "id": "A-SILK-SOM-PIN1", "veto_refs": ["V-1"], "gap_id": "GAP-1", "gap_class": "A_void",
+        "boardside_action": "4 个 SoM 座加 pin-1 极性丝印",
+        "probe_tokens": ["F.SilkS", "极性", "pin-1 丝印", "J_SOM_P1"],
+        "kind": "silkscreen_annotation", "refdes": [], "blind_class": ["no_refdes_marker_blind"],
+        "criterion_cmd": "python3 HW/check_step1_parts_spec.py",
+        "criterion_scripts": ["HW/check_step1_parts_spec.py"],
+        "step": "S7", "changes_board_md5": True, "covered_by_item": None,
+    }, {
+        "id": "A-LAND-LOADSW", "veto_refs": ["V-3c"], "gap_id": "GAP-2", "gap_class": "A_void",
+        "boardside_action": "U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4",
+        "probe_tokens": ["U_PWR_SW", "UQFN-4", "TPS22991RAA land"],
+        "kind": "footprint_swap", "refdes": ["U_EN_SW", "U_PWR_SW"],
+        "blind_class": ["new_refdes_not_in_MARKERS"],
+        "criterion_cmd": "python3 HW/check_step1_parts_spec.py",
+        "criterion_scripts": ["HW/check_step1_parts_spec.py"],
+        "step": "S6", "changes_board_md5": True, "covered_by_item": None,
+    }, {
+        "id": "A-FP-5REF-SWAP", "veto_refs": ["V-3"], "gap_id": "GAP-3", "gap_class": "A_void",
+        "boardside_action": "Q1/Q2 -> VSON-8 + U_BATPROT/U_LDO_S28/U_SUPV 换真封装",
+        "probe_tokens": ["CSD16406Q3", "BQ2970", "TPS3808G01DBVR", "TPS7A2028DQNR"],
+        "kind": "footprint_swap", "refdes": ["Q1", "Q2", "U_BATPROT", "U_LDO_S28", "U_SUPV"],
+        "blind_class": ["new_refdes_not_in_MARKERS"],
+        "criterion_cmd": "python3 HW/check_step1_parts_spec.py",
+        "criterion_scripts": ["HW/check_step1_parts_spec.py"],
+        "step": "S6", "changes_board_md5": True, "covered_by_item": None,
+    }, {
+        "id": "A-FP-6LDO-TPS7A20", "veto_refs": ["V-3"], "gap_id": "GAP-4", "gap_class": "A_void",
+        "boardside_action": "同族 6 只 TPS7A20 LDO 封装几何改正",
+        "probe_tokens": ["TPS7A20 封装几何", "U_LDO_IO18", "U_LDO_S18B"],
+        "kind": "footprint_swap", "refdes": ["U_LDO_IO18", "U_LDO_L18", "U_LDO_S12",
+                                             "U_LDO_IO33", "U_LDO_S18B", "U_LDO_L33"],
+        "blind_class": ["new_refdes_not_in_MARKERS"],
+        "criterion_cmd": "python3 HW/check_step1_parts_spec.py",
+        "criterion_scripts": ["HW/check_step1_parts_spec.py"],
+        "step": "S6", "changes_board_md5": True, "covered_by_item": None,
+    }, {
+        "id": "A-PADNET-Q1Q2", "veto_refs": ["V-3b"], "gap_id": "GAP-5", "gap_class": "A_void",
+        "boardside_action": "Q1/Q2 板面 pad->net 重排 + 拆 BAT_GATE 共网",
+        "probe_tokens": ["BAT_GATE 共网", "CSD16406Q3", "pad->net 重排"],
+        "kind": "padnet_remap", "refdes": ["Q1", "Q2"],
+        "blind_class": ["new_refdes_not_in_MARKERS"],
+        "criterion_cmd": "python3 HW/check_step1_parts_spec.py",
+        "criterion_scripts": ["HW/check_step1_parts_spec.py"],
+        "step": "S6", "changes_board_md5": True, "covered_by_item": None,
+    }]
+    _iss437_audit = _base_audit(
+        actions=_iss437_actions,
+        veto_items=[
+            {"id": "V-1", "disposition": "boardside",
+             "actions": ["A-SILK-SOM-PIN1"], "note": "n"},
+            {"id": "V-2", "disposition": "non_board_side", "reason": "理由", "actions": []},
+            {"id": "V-3", "disposition": "boardside",
+             "actions": ["A-FP-5REF-SWAP", "A-FP-6LDO-TPS7A20"], "note": "n"},
+            {"id": "V-3b", "disposition": "boardside", "actions": ["A-PADNET-Q1Q2"], "note": "n"},
+            {"id": "V-3c", "disposition": "boardside", "actions": ["A-LAND-LOADSW"], "note": "n"},
+        ])
+
+    # ★R16 正向: 5 条老账动作的 token 全在【清单页条目内容】里 ⇒ T2 转绿 (★证明修好了·不是恒红★) ★
+    env = base_env("r16", preflight=_iss437_preflight(), audit=_iss437_audit)
+    ok, per = run(env)
+    cases.append(("R16 ★ISS-437★ 5 条老账动作的探针 token 落在【清单页条目内容】里 ⇒ T2 转绿 "
+                  "(★证明『§2 逐条表』这条登记通道真能打中★)",
+                  ok and per[1], per))
+
+    # ★R17 反向: 删掉任一那 5 条中的一条 ⇒ T2 必须当场判红 (★证明这次改动自己抓得住漏项★) ★
+    _r17_drop = "B42_Q1Q2_PADNET"
+    env = base_env("r17", preflight=_iss437_preflight(drop=_r17_drop), audit=_iss437_audit)
+    ok, per = run(env)
+    cases.append(("R17 ★ISS-437★ 删掉清单页里的 %s ⇒ T2 当场判红 "
+                  "(★证明这次改动不是把红灯调没★)" % _r17_drop,
+                  (not ok) and (not per[1]), per))
 
     print("=" * 96)
     print("★ISS-412 新闸 --selftest (★临时副本全在 tmp/iss412/_selftest/ · 不写系统 /tmp★)")

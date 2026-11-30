@@ -1,0 +1,156 @@
+{
+  "spec": "board-seat-caliber-decision/v1",
+  "title": "「板那一趟」开工前 · 座体口径八连问 · 单一决策记录 (待填模板)",
+  "generated": "2026-11-30",
+  "generated_by": "mech-lead",
+  "issue": "ISS-439",
+  "reply_window": "与板框上位问题 boss_u1_upper_axis_board_trip_physical_product 同一窗口 (板那一趟开工前 · 结构件开模下单后不可回头)",
+  "how_to_fill": [
+    "只改每条 question 的 selected / selected_by / decided_at 三个字段",
+    "selected 必须逐字取自该条 options 集合里的一个值 (大小写敏感)",
+    "selected 留空字符串 = 该问待拍 (机器闸读数为【待拍 N 条】, 不等于已决定)",
+    "OI-12 与 OI-14 必须一起填 (机器闸 T4 判红)",
+    "notes 自由字段, 留空即空"
+  ],
+  "questions": [
+    {
+      "key": "iss389_oi1_housing_width_window",
+      "oid": "OI-1",
+      "ask": "J_UART 座体必须清空区按 2.5400 还是 3.4700 出件?",
+      "to": "boss",
+      "options": ["2.5400", "3.4700", "4.0700"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi2_b33_scope_window",
+      "oid": "OI-2",
+      "ask": "那一趟 B33_PIN_LAND_1P27 的范围含不含 J_UART?",
+      "to": "main",
+      "options": ["contains_juart", "excludes_juart"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi3_juart_landing_window",
+      "oid": "OI-3",
+      "ask": "J_UART 落点三选一 (C1 rot 270 / C2 rot 90 / C3 rot 90) 定哪个?",
+      "to": "main",
+      "options": ["C1_rot270", "C2_rot90", "C3_rot90"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi5_clearance_x_tier_window",
+      "oid": "OI-5",
+      "ask": "J_DEBUG 的必须清空区 X 宽以 1.7750 / 4.0850 / 4.8100 哪个为准?",
+      "to": "main",
+      "options": ["1.7750", "4.0850", "4.8100"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi11_seat_height_window",
+      "oid": "OI-11",
+      "ask": "座体真实高 h (0数据) 走三档参数化 0.90/2.54/4.00 还是定版一个值锁死?",
+      "to": "boss",
+      "options": ["param_three_tier", "lock_0.9000", "lock_2.5400", "lock_4.0000"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi12_cover_criterion_window",
+      "oid": "OI-12",
+      "ask": "5 号罩住判据 (座体必须清空区必须罩住铜箔, 每边 >= CRIT) 对 THT 排针是不是过严, 要不要改口径?",
+      "to": "main + boss",
+      "options": ["path_A_criterion_unchanged", "path_B_nominal_margin"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi13_y_zero_margin_window",
+      "oid": "OI-13",
+      "ask": "Y 向零制造余量接受吗 (铜箔中心允许偏心 0.0000, 偏 1 微米就装不下)?",
+      "to": "main + boss",
+      "options": ["path_A_accept_zero_margin", "path_B_widen_5.6000", "path_B_widen_5.8000"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    },
+    {
+      "key": "iss389_oi14_dp1_correction_window",
+      "oid": "OI-14",
+      "ask": "ISS-377 第 3.2 节 DP-1 给的 J_UART 清空区 3.4700 要不要订正为 4.0700, 订正块往老页落不落?",
+      "to": "main",
+      "options": ["correct_4.0700_new_page_only", "correct_4.0700_with_old_page", "withdraw_correction_keep_3.4700"],
+      "selected": "",
+      "selected_by": "",
+      "decided_at": ""
+    }
+  ],
+  "related": {
+    "iss389_oi1_housing_width_window": ["iss389_oi12_cover_criterion_window", "iss389_oi14_dp1_correction_window", "iss389_oi2_b33_scope_window"],
+    "iss389_oi2_b33_scope_window": ["iss389_oi1_housing_width_window", "iss389_oi3_juart_landing_window"],
+    "iss389_oi3_juart_landing_window": ["iss389_oi2_b33_scope_window", "iss389_oi13_y_zero_margin_window", "iss389_oi11_seat_height_window"],
+    "iss389_oi5_clearance_x_tier_window": ["iss389_oi12_cover_criterion_window"],
+    "iss389_oi11_seat_height_window": ["iss389_oi13_y_zero_margin_window", "iss389_oi3_juart_landing_window"],
+    "iss389_oi12_cover_criterion_window": ["iss389_oi1_housing_width_window", "iss389_oi14_dp1_correction_window", "iss389_oi5_clearance_x_tier_window", "iss389_oi13_y_zero_margin_window"],
+    "iss389_oi13_y_zero_margin_window": ["iss389_oi11_seat_height_window", "iss389_oi3_juart_landing_window"],
+    "iss389_oi14_dp1_correction_window": ["iss389_oi12_cover_criterion_window", "iss389_oi1_housing_width_window"]
+  },
+  "coupling": {
+    "must_decide_together": [
+      ["iss389_oi12_cover_criterion_window", "iss389_oi14_dp1_correction_window"]
+    ],
+    "groups": {
+      "same_source": [
+        ["iss389_oi1_housing_width_window", "iss389_oi14_dp1_correction_window"]
+      ],
+      "coupled": [
+        ["iss389_oi2_b33_scope_window", "iss389_oi3_juart_landing_window"]
+      ],
+      "same_solution": [
+        ["iss389_oi5_clearance_x_tier_window", "iss389_oi11_seat_height_window", "iss389_oi13_y_zero_margin_window"]
+      ]
+    },
+    "conditional_rules": [
+      {
+        "id": "CR-1",
+        "when": {"iss389_oi12_cover_criterion_window": "path_B_nominal_margin"},
+        "then": {"iss389_oi14_dp1_correction_window": "withdraw_correction_keep_3.4700"},
+        "why": "OI-12 走路 B (改名义余量口径) 时 3.4700 反而是对的, 订正动作必须撤销"
+      },
+      {
+        "id": "CR-2",
+        "when": {"iss389_oi12_cover_criterion_window": "path_A_criterion_unchanged"},
+        "then": {"iss389_oi14_dp1_correction_window": ["correct_4.0700_new_page_only", "correct_4.0700_with_old_page"]},
+        "why": "OI-12 走路 A (判据不动) 时 3.4700 差 0.6000 不过阈, 订正动作必须发生"
+      },
+      {
+        "id": "CR-3",
+        "when": {"iss389_oi3_juart_landing_window": "C2_rot90"},
+        "then": {"iss389_oi13_y_zero_margin_window": ["path_B_widen_5.6000", "path_B_widen_5.8000"]},
+        "why": "落点 C2 的 Y 向内缩只有 1.6000, 比要求的 1.8000 差 0.2000, 罩开口 Y 必须放大"
+      },
+      {
+        "id": "CR-4",
+        "when": {"iss389_oi11_seat_height_window": "lock_4.0000"},
+        "then": {"iss389_oi13_y_zero_margin_window": ["path_B_widen_5.6000", "path_B_widen_5.8000"]},
+        "why": "h 定版 4.0000 时罩开口 Y 必需 4.0000 + 2 x 0.9000 = 5.8000"
+      },
+      {
+        "id": "CR-5",
+        "when": {"iss389_oi2_b33_scope_window": "excludes_juart"},
+        "then": {"iss389_oi1_housing_width_window": ["2.5400", "3.4700", "4.0700"]},
+        "why": "OI-2 判不含时 J_UART 结构件零返工, OI-1 出件宽可维持现状 2.5400"
+      }
+    ]
+  },
+  "notes": ""
+}

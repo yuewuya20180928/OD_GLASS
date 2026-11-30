@@ -1004,3 +1004,138 @@
   task_name: queue_iss436
   run_id: 14eacddd-5a39-4e85-8381-8bebfba093b8
   child_session_key: agent:mech-lead:subagent:93ed9a6b-26f8-43bf-981a-c8685c01918e
+- issue: ISS-436
+  agent: mech-lead
+  at: 2026-11-30 10:35
+  brief: '★★[续跑 cont1 · 半交卷僵尸 fixing 回收] 上一趟 spawn (run `queue_iss436`) 的 session `b517ac10-89e4-4920-adab-08dec4e67e5d`
+    于 2026-11-30 09:54:47 死于 `timeout` (★sessions status = timeout 终态·transcript 末行 = 2026-11-30T01:54:47Z·静默
+    40 分钟★) ⇒ ★**不是空壳: 是【半交卷】—— 真相页 `MECH/BOARD_ONEPASS_ACCEPTANCE_TEETH_FIX.md` (60,919 B @ 09:48) +
+    新闸 `MECH/check_onepass_acceptance_teeth_fix.py` (44,522 B @ 09:50) + `mech.yaml` 登记 5 处 全部已在盘** ⇒
+    ★**唯一缺的 = 交卷页 `HANDOFF/2026-11-30_mech-lead_ISS436_验收清单补牙齿.md` 不在盘 + `logs/iss436/` 无机器读数留证 (★沙盒 `tmp/iss436/`
+    不是留证位★)** ⇒ 本趟【只补交卷页 + 补留证】, ★**真相页与新闸一律不许重做** (★重做会打乱已核过的 md5★) ★★纯查证 + 纯分析 (零写板·零落表·零改既有脚本·零改既有闸·零挂链·零外发·不代拍)
+    ⇒ 合「板只改一次」纪律 ①★★'
+  brief_file: state/dispatch_briefs/ISS-436_mech_acceptance_teeth_fix.md
+  job: 'main (webchat 会话) · ★2026-11-30 10:35 · ★**为什么 main 直接派 (★本机实读·零抄★)★**: 兄弟 job fb67af40 的 payload
+    全文 0 次「签收」/0 次「verified」/0 次「issue_log」⇒ 它下一趟只做「看队列→派 open 单」⇒ 看不见这条 fixing 单 ⇒ 而 advance.py 的 internal
+    段只列 status=open ⇒ fixing 单对它不可见 ⇒ 若不收则永远卡 fixing 且交卷页永远补不上 ⇒ main 在【交卷页缺】这一格直接续派 = 补它的 payload 缺的那一格,
+    不是抢地界** ★ · ★**命令存在性守卫 `python3 state/check_brief_commands.py --brief-file state/dispatch_briefs/ISS-436_mech_acceptance_teeth_fix.md`
+    ⇒ rc=0** ★ · ★**三与判据实测: ① transcript 在盘 (635,100 B) ② 末行 09:54:47 静默 40 分钟 ⇒ 死 ③ 产物 = 真相页 + 新闸 + 分片登记
+    5 处 全在盘 ⇒ 判「半交卷·不是空壳」** ★ · ★**runTimeoutSeconds=7200 (2 小时) + brief 里加「每做完一件立刻落盘」纪律 (★上一趟就是死之前没写完交卷页才丢的★)**
+    ★'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 internal 段看不见 ⇒ 任何 job 都不会重复派该 agent ⇒ 零撞车窗口★
+  task_name: queue_iss436_cont1
+  run_id: 5e3fca3d-7629-40ad-802b-bece2382f50d
+  child_session_key: agent:mech-lead:subagent:a8c4d339-87be-4161-80a0-a64e1ec5c15a
+  redispatch_zombie: true
+  carried_over_from: '★★上一趟 10:0x 由兄弟 job fb67af40 派 (run `queue_iss436`) ⇒ 09:54:47 死于 timeout ⇒ 按 L-44「判有没有交卷只看盘上产物」:
+    三件里两件已在盘 ⇒ 本趟只补交卷页 + 留证, 真相页/新闸不许重做** ★'
+- issue: ISS-437
+  agent: hw-lead
+  at: 2026-11-30 11:1x
+  brief: '★★[★新开·★main 逐条授权改 5 个既有文件的指定位置·零写板·零落表·不放宽任何闸的判据方向·不代拍★] 「板那一趟」【板侧项全集】收口 (S0) ★★本 job 本机实跑四个闸
+    (★零抄报告★): 覆盖度闸 rc=0 (清单 33 条 · SOURCES 11 · MARKERS 26) · boardside_action_spec rc=1 (T2 红: 9 条 B34~B42
+    的 source_iss ISS-427/430/354 不在 SOURCES) · boardside_universe_delta rc=1 (T2 红: 4 条新动作 + T3 红: ISS-412
+    那 5 条老账一条未销 + T4 红: 来源单未闭合) · veto_to_boardside_gap rc=1 (T2 红: 5 条差集) · patch_landing_gate rc=1 (T1
+    SOURCES 11→12 / T2 MARKERS 26→27 / T3 清单 33→38 / T4 §0.2③ 7→12 子项 + WP02_BINDING 缺 ⑧~⑫ + WP02_ORDINALS
+    不含 ⑪⑫) ★★本 job 本机做的交叉 (★没人做过★): 四个闸数的漏项【就是同一批 9 条】⇒ 落一次可同时消四红 ★★BUT ★★四个闸的目标计数互相矛盾 (清单 38 vs 实际 42
+    · SOURCES 12 vs 实际 14) ⇒ 必须同步到真值 + 每个改动配反向用例 ⇒ 且 patch_landing_gate 自己逐字点名 「ISS-412 闸的 T2 登记通道在现码下打不中
+    (★`t in it` 里 it 是 dict ⇒ 判的是键名★)」⇒ 【真 bug】修在产生点★ ★★交件: 真相页 HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+    + 清单页 §2 追加 B34~B42 (9 条·九字段齐全) + 覆盖度闸 SOURCES/MARKERS/WP02_BINDING/WP02_ORDINALS 扩容 + 作业包 §0.2③ 扩到
+    12 子项 + 落地闸目标计数同步 + veto 闸 T2 匹配 bug 修 + 交卷页 + 自有分片★'
+  brief_file: state/dispatch_briefs/ISS-437_hw_boardside_universe_closure.md
+  job: 'cron fb67af40 (ARS45 队列自动派活) · ★2026-11-30 11:1x · ★**台账 status 直接落 fixing (★不落 open 窗口★) ⇒ advance.py
+    的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★ · ★**命令存在性守卫 python3 state/check_brief_commands.py
+    --brief-file 三份全 rc=0★ · ★**三条 spawn 故意错开 ~30 秒 (★L-36 ⑤★) · spawn 后 subagents list 核对 = 恰好 3 条 running
+    · 每 agent 各 1 · 零重复★ · ★**开单依据: advance.py --json ⇒ internal 0 (三槽全空·L-36 第一档「真空」⇒ 处置 = 开新单·L-37 地界)★**'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★
+  task_name: queue_iss437
+  run_id: 5f3cb5d8-514c-4d9e-94c3-2b2a18bcf327
+  child_session_key: agent:hw-lead:subagent:2a283b39-68bd-480d-ba6c-69183351677d
+- issue: ISS-438
+  agent: sw-lead
+  at: 2026-11-30 11:1x
+  brief: '★★[★新开·★main 授权改真件三处 (只许加严不许放宽)·零写板·零落表·零挂链·不代拍★] 「板那一趟」S1 改名当天 · SW 侧【改名漂移检测面】收口 ★★本 job 本机实跑
+    `SW/tools/check_sw_rename_detect_repair.py` ⇒ rc=1 (★零抄报告★): T1 红 = 源闸 NET_COLUMNS 还是 [''net'',''node1'',''node2'',''board'']
+    (推荐收窄 [''net''] · 网名索引 654→164 · 净收益: 新增抓到 123 条/丢失 0/误伤 0) ⇒ 且按推荐口径 P1 仍有 5 条改名后落不进 FAIL_CLASSES
+    (CHG_GND_STAR/J_DEBUG/L_CHG/R_SER_SPI_CSn/SW_KEY_CAM) ⇒ 「改了名没人抓」; T2 红 = 现状冻结表下 P2 永久落空 4 条 (CHG_GND_STAR→NET_NAME
+    C11 / L_CHG→DOC_INTERNAL C10 / R_SER_SPI_CSn→DOC_INTERNAL C7 / SW_KEY_CAM→DOC_INTERNAL C13) 而重建表下
+    P2 落空 0 条; T3 红 = 源表 74 条 vs 现跑重建 213 条 ⇒ 【检测面失守 139 条】; T4 红 = 仓内受控真源 SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json
+    不存在; T5 红 = P1/P2 重算不一致; T6 绿 ⇒ ★★ISS-422 规格已签收但逐字写「上面的命令本单【一条都没有执行】」⇒ 本单 = 执行它★★ ⇒ 交件: 真相页 + NET_COLUMNS
+    收窄 + 5 条落空落进 FAIL_CLASSES + 冻结表重建对齐 (--freeze-registry 只读 stdout·逐条对齐·不许手抄) + 仓内受控真源 JSON (sw-rename-truth-source/v1)
+    + 交卷页 + 自有分片★'
+  brief_file: state/dispatch_briefs/ISS-438_sw_rename_detect_closure.md
+  job: 'cron fb67af40 (ARS45 队列自动派活) · ★2026-11-30 11:1x · ★**台账 status 直接落 fixing (★不落 open 窗口★) ⇒ advance.py
+    的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★ · ★**命令存在性守卫 python3 state/check_brief_commands.py
+    --brief-file 三份全 rc=0★ · ★**三条 spawn 故意错开 ~30 秒 (★L-36 ⑤★) · spawn 后 subagents list 核对 = 恰好 3 条 running
+    · 每 agent 各 1 · 零重复★ · ★**开单依据: advance.py --json ⇒ internal 0 (三槽全空·L-36 第一档「真空」⇒ 处置 = 开新单·L-37 地界)★**'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★
+  task_name: queue_iss438
+  run_id: 0fc33037-e2c0-4f8a-8688-7fc3250076d6
+  child_session_key: agent:sw-lead:subagent:90848a31-2387-4008-801f-f946b8de5c88
+- issue: ISS-439
+  agent: mech-lead
+  at: 2026-11-30 11:1x
+  brief: '★★[★新开·零写板·零落表·零改既有 MECH 脚本/页正文·不代拍 (★建议 ≠ 决定★)★] 「板那一趟」开工前 · 结构侧【放行清单 + 座体口径八连问一页式决策输入 + 单一决策记录复算闸】
+    ★★本 job 本机实读 state/fragments/mech.yaml 的 needs_from ⇒ 结构侧还有 8 问没拍 (OI-1 清空区 X 2.5400 vs 3.4700·已推到
+    4.0700 / OI-2 B33 范围含不含 J_UART / OI-3 J_UART 落点三选一·C2 内缩差 0.2000 不可行 / OI-5 J_DEBUG 清空区 X 三档 1.7750·4.0850·4.8100
+    目标值同为 6.6100 / OI-11 座体真实高 h = 0数据 三档 0.90·2.54·4.00 / OI-12 罩住判据对 THT 排针是否过严·差额每边 0.2600 / OI-13
+    Y 向零余量·罩开口 Y 4.6000 只容 2.8000 / OI-14 DP-1 的 3.4700 要不要订正为 4.0700·差 0.6000) ⇒ ★★8 问里 5 问互相耦合 ⇒ 分开拍必然拍出互相矛盾的两个数
+    (OI-14 自己逐字写了这个风险) ★★且全部标注【答复窗口 = 与板框上位问题同一窗口·板那一趟开工前·结构件开模下单后不可回头】★★ ⇒ 另: ISS-436 闸 rc=1 (按设计红) ⇒
+    T1c/T1d = 8 件 (M-02/M-18~M-24) 仍无 L1 机判判据且 L2 回填位也补不上 + T3 = M-16 期望值过期 (清单 41/41 vs 实跑 52/52) ★★
+    ⇒ 交件: 真相页 (§A 八问决策输入 + §B 结构侧放行清单) + 决策记录 JSON (★selected 全空·待填模板★) + 复算闸 MECH/check_onepass_seat_caliber_decision.py
+    (只读 import MECH/service_port_check.py·阈值零自造·「值没填」判【待拍】不许判绿·OI-12/OI-14 必须一起判) + 交卷页 + 自有分片★'
+  brief_file: state/dispatch_briefs/ISS-439_mech_seat_caliber_decision_packet.md
+  job: 'cron fb67af40 (ARS45 队列自动派活) · ★2026-11-30 11:1x · ★**台账 status 直接落 fixing (★不落 open 窗口★) ⇒ advance.py
+    的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★ · ★**命令存在性守卫 python3 state/check_brief_commands.py
+    --brief-file 三份全 rc=0★ · ★**三条 spawn 故意错开 ~30 秒 (★L-36 ⑤★) · spawn 后 subagents list 核对 = 恰好 3 条 running
+    · 每 agent 各 1 · 零重复★ · ★**开单依据: advance.py --json ⇒ internal 0 (三槽全空·L-36 第一档「真空」⇒ 处置 = 开新单·L-37 地界)★**'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 in_flight 规则继续挡住任何 job 再给该 agent 派活 ⇒ 零撞车窗口★
+  task_name: queue_iss439
+  run_id: d307d810-6a0d-4b2e-b2c1-40b8eed3b68e
+  child_session_key: agent:mech-lead:subagent:8ad8fc09-250a-4bb6-a2d7-c677d15c16f4
+- issue: ISS-439
+  agent: mech-lead
+  at: '2026-11-30 12:35'
+  brief: '★★[续跑 cont1 · 半交卷僵尸 fixing 回收] 上一趟 spawn (session `d6605538` · mech-lead) 于 2026-11-30 12:14:52 死于 `timeout` (★sessions status = timeout 终态·transcript 末行 = 2026-11-30T04:14:52Z★) ⇒ ★**不是空壳: 是【半交卷】—— 复算闸 `MECH/check_onepass_seat_caliber_decision.py` (64,728 B @ 12:10) + 决策记录 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json` (6,783 B @ 11:50) + `logs/iss439/` 20+ 件留证 全部已在盘** ⇒ ★**main 12:20 本机实跑: 该闸 `--selftest` rc=0 末行逐字 `ALL TESTS PASS` (反向 RT-1..RT-11 十一条全抓到) · 裸跑 rc=0 ⇒ 判决段逐字「【待拍 (8 条中 8 条待拍)】 ⇒ 结构侧【尚未放行】」★ ⇒ ★**闸本身是好的 (★12:05 那版 selftest 曾崩于 RT-9 写坏 JSON 未复原, 上一趟 12:10 已修: RT-9 之后先 `write_decision(sbx, lambda d: None)` 从真树重新起一份·不是删用例★) ⇒ 本趟【不许重做闸】** ★ ⇒ ★**唯一缺的 3 件: ① 真相页 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` 不在盘 ② 交卷页 `HANDOFF/2026-11-30_mech-lead_ISS439_座体口径八连问.md` 不在盘 ③ 自有分片 `state/fragments/mech.yaml` 命中 `iss439` = 0 条** ⇒ 本趟【只补这 3 件】 ★★纯查证 + 纯分析 (零写板·零落表·零改既有脚本·零改既有页正文·零挂链·零外发·不代拍) ⇒ 合「板只改一次」纪律 ①★★'
+  brief_file: state/dispatch_briefs/ISS-439_mech_seat_caliber_decision_packet.md
+  job: 'main (webchat 会话) · ★2026-11-30 12:35 · ★**为什么 main 直接派 (★本机实读·零抄★)★**: 兄弟 job fb67af40 的 payload 全文 0 次「签收」/0 次「verified」/0 次「issue_log」⇒ 它下一趟只做「看队列→派 open 单」⇒ 看不见这条 fixing 单 ⇒ 而 advance.py 的 internal 段只列 status=open ⇒ fixing 单对它不可见 ⇒ 若不收则永远卡 fixing 且交卷页/真相页永远补不上 ⇒ main 在【缺 3 件】这一格直接续派 = 补它的 payload 缺的那一格, 不是抢地界** ★ · ★**三与判据实测: ① transcript 在盘 (1,845,219 B) ② 末行 12:14:52 且 status = timeout 终态 ⇒ 死 ③ 产物 = 闸 + 决策记录 + 20+ 件留证 全在盘 ⇒ 判「半交卷·不是空壳」** ★ · ★**runTimeoutSeconds=7200 (2 小时) + brief 里加「每做完一件立刻落盘」纪律 (★上一趟就是死之前没写完交卷页才丢的★)** ★'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 internal 段看不见 ⇒ 任何 job 都不会重复派该 agent ⇒ 零撞车窗口★
+  task_name: queue_iss439_cont1
+  run_id: c4cca018-70c2-4a9f-bb8c-f73f2bd84c35
+  child_session_key: 'agent:mech-lead:subagent:0c711e19-13c1-4bea-ac31-ae647fd4574d'
+  redispatch_zombie: true
+  carried_over_from: '★★上一趟 11:28 由兄弟 job fb67af40 派 (taskName `queue_iss439`) ⇒ 12:14:52 死于 timeout ⇒ 按 L-44「判有没有交卷只看盘上产物」: 5 件里 3 件已在盘 ⇒ 本趟只补缺的 3 件, 闸与决策记录不许重做** ★'
+- issue: ISS-439
+  agent: mech-lead
+  at: '2026-11-30 12:35'
+  brief: '★★[续跑 cont2 · 只补 1 件: 自有分片登记] 上一趟 cont1 (session `5fafdf5d` · mech-lead) 于 2026-11-30 12:22 前后被掐 (★status = timed out·运行 10m50s·末句逐字「Now I have everything needed. Writing the truth page」★) ⇒ ★**它不是没干活: 真相页 + 交卷页赶在死前落盘了** (★main 12:30 实算: 真相页 52,693 B `1de8da11…` mtime 12:24 · 交卷页 34,563 B mtime 12:26★) ⇒ ★**唯一还缺 = 自有分片 `state/fragments/mech.yaml` 的 `iss439` 登记 (main 12:30 实读命中 = 0 条)**** ★ ⇒ ★**本趟只写这一个文件**: 用 `state/frag_write.py --agent mech-lead` 原子写 · artifacts ≥1 · interface_claims ≥3 (★key 用 `iss439_` 前缀·value 只写短规范值·说明进 note★) · needs_from ≥2 (★`to=main` + ★**`waiting_on=agent`**★ ★**注意: 写 `waiting_on=main` 会被 merge.py 判成「等外部」⇒ 那几条会落进「等外部(老板/原厂/JBD)」桶·反过来让 main 看着像在等外部——而等的人正是 main 自己★ ⇒ 必须写 `agent`★) · open_questions ≥1 · ★**真相页 / 交卷页 / 闸 / 决策记录 四件一律不许碰 (main 已实算过它们的 md5·碰了就乱)★** · ★**一件不许代拍 (决策记录 JSON 的 `selected` 仍全空·不许代老板定甲/乙)★** ★★纯查证 (零写板·零落表·零改既有脚本·零改既有页正文·零挂链·零外发·不代拍) ⇒ 合「板只改一次」纪律 ①★★'
+  brief_file: state/dispatch_briefs/ISS-439_mech_seat_caliber_decision_packet.md
+  job: 'main (webchat 会话) · ★2026-11-30 12:35 · ★**为什么 main 直接派 (★本机实读·零抄★)★**: 兄弟 job fb67af40 的 payload 全文 0 次「签收」/0 次「verified」/0 次「issue_log」⇒ 它下一趟只做「看队列→派 open 单」⇒ 看不见这条 fixing 单 ⇒ 而 advance.py 的 internal 段只列 status=open ⇒ fixing 单对它不可见 ⇒ 若不收则永远卡 fixing ⇒ main 在【缺 1 件】这一格直接续派 = 补它的 payload 缺的那一格, 不是抢地界** ★ · ★**三与判据实测: ① transcript 在盘 (421,727 B) ② status = timed out 终态 ⇒ 死 ③ 产物 = 真相页 + 交卷页 + 闸 + 决策记录 + 20+ 件留证 全在盘 ⇒ 判「半交卷·不是空壳」** ★ · ★**runTimeoutSeconds=3600 (这一趟只写一个文件, 1 小时足够) + brief 里明确「做完就结束」** ★'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 internal 段看不见 ⇒ 任何 job 都不会重复派该 agent ⇒ 零撞车窗口★
+  task_name: queue_iss439_cont2
+  run_id: 768957a3-6268-444c-88b9-c34770597eed
+  child_session_key: 'agent:mech-lead:subagent:5767c50b-6922-44a2-a13e-5f895983b6a6'
+  redispatch_zombie: true
+  carried_over_from: '★★上一趟 cont1 由 main 12:35 派 ⇒ 10m50s 后被掐 ⇒ 但真相页 + 交卷页已落盘 (main 12:30 实算 md5 对得上) ⇒ 本趟只补分片登记** ★'
+- issue: ISS-438
+  agent: sw-lead
+  at: 2026-11-30 14:2x
+  brief: '★★[★续做 cont1·★只补 3 件交卷凭据·★已落盘的一律复用一行不许重做★] 「板那一趟」S1 改名当天 · SW 侧【改名漂移检测面】收口 ★★上一趟 (11:30:54~13:36:58 · session agent:sw-lead:subagent:90848a31 · runId 0fc33037) 末行是一段【以纯文本形式写出的 <invoke> 编辑块】⇒ 那一次编辑【没有真正执行】⇒
+    旅程在那一行终止 ⇒ transcript 3,909,607 B @13:36 · 此刻已静止 50 分钟 ⇒ 会话已死★ ★★盘上【已有·直接用不许重跑那 7 个慢闸】: SW/tools/check_sw_ref_reachability.py md5 8a49de6a… (★改前 1c4e74aa…★) · 裸跑 rc=0 · --selftest rc=0 末行逐字「反向用例: 12/12
+    通过」· SW/ONETRIP_SW_TRUTH… 实际路径 SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json (14,199 B @12:30) · tmp/iss438/gen_closure_page.py (34,650 B @13:36·还差最后一刀·上一趟死前正在补 §4-3) · logs/iss438/ 3 件 ★★盘上【没有·本趟只补这 3 件】:
+    ① 真相页 SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md (不存在) ② 交卷页 HANDOFF/2026-11-30_sw-lead_ISS438_改名漂移检测面收口.md (不存在) ③ state/fragments/sw.yaml 命中 iss438 = 0 条 ★★★**真相页 §2 的冻结表条数必须由 --freeze-registry 现跑算出来再对拍
+    (不许写死 213/74/126·L-38)★ · ★**七个 import 源闸的脚本前后 rc 对照表·超时的写「超时 rc=124」不许写成「红」★ · ★**§4-3 必须写完: 新闸 check_sw_rename_detect_repair.py 的 rc 变化逐条归因 (RT-a/RT-b/RT-e/RT-g 四条失效用例把【修复前的现状形状】写成了判据常量)★★ ★★★**新闸今天红
+    (裸跑 rc=1 / --selftest rc=1 末行「反向用例: 3/7 通过」· T1 红 = 收窄效应量 = 0 · T6 红 = 源闸 md5 8a49de6a… ≠ 基线 1c4e74aa…) 且这是【本单的授权改动】导致的 ⇒ 但新闸是 ISS-422 的已签收交付物·不在本单授权表内 ⇒ sw-lead 不许改它 ⇒ 只许【如实登记】(真相页 §6 + 交卷页 + 一条 to=main
+    / waiting_on=agent 的 need) + 给建议改法 (L-51: waiting_on 只许写 agent·写 main 会被 merge.py 判成等外部)★ ★★零写板 · 零落表 · 零改授权表外的文件 · 零挂链 · 不代拍 · 零外发 · 不自签 issue_log ⇒ 合「板只改一次」纪律 ①★★'
+  brief_file: state/dispatch_briefs/ISS-438_sw_rename_detect_closure_cont1.md
+  job: 'cron 775d9893 (ARS45 继续执行后继计划) · ★2026-11-30 14:2x · ★**续做派活 (★不是新开单★)** · ★**依据: advance.py --json ⇒ internal 0 (★16 条 open 的 owner = boss 5 + main 11 ⇒ 全在可派域之外 ⇒ 队列真空★) ⇒ 但台账 fixing 全量 = 1 条 =
+    ISS-438 且其会话 13:36:58 已死 (★transcript 3,909,607 B @13:36·此刻静止 50 分钟★) ⇒ 判【半交卷·不是空壳】(★L-44: 判有没有交卷只看盘上产物·不看会话 status★) ⇒ 兄弟 job fb67af40 14:0x 那趟 在 14:09:58 写好了 cont1 任务书却在 14:14:43 被 Aborted ⇒ 任务书写好了没派
+    ⇒ sw-lead 槽位空转 50 分钟 ⇒ 本 job 补这一刀★ · ★**台账 status 保持 fixing ⇒ advance.py 的 in_flight 规则继续挡住任何 job 再给 sw-lead 派活 ⇒ 零撞车窗口★ · ★**命令存在性守卫 python3 state/check_brief_commands.py --brief-file rc=0 (★本轮先修了一处守卫误报:
+    真相页那行把『★新建★』标记从路径【后面】挪到【前面】⇒ 闸的产出物识别窗口才框得住 ⇒ 修的是 brief 一行文字·闸判据一个字没动★)★ · ★**spawn 后 subagents list 核对 = 恰好 1 条 running (advance_iss438_cont1) · sw-lead 单槽 · 零重复★**★'
+  status_note: ★台账 status 保持 fixing ⇒ advance.py 的 in_flight 规则继续挡住任何 job 再给 sw-lead 派活 ⇒ 零撞车窗口★
+  task_name: advance_iss438_cont1
+  run_id: 10ff9960-438e-410d-9add-8a3fbc26c218
+  child_session_key: agent:sw-lead:subagent:c1358204-db54-4a82-952e-567761d59a43
+  redispatch_zombie: true
+  carried_over_from: ★上一趟 (cron fb67af40 · 2026-11-30 11:1x · taskName queue_iss438 · runId 0fc33037-e2c0-4f8a-8688-7fc3250076d6 · childSessionKey agent:sw-lead:subagent:90848a31-2387-4008-801f-f946b8de5c88)
+    于 13:36:58 末行死 ⇒ ★**且它的续做任务书 (cont1) 是兄弟 job fb67af40 于 14:09:58 写好的, 但那趟 14:14:43 被 Aborted ⇒ 写好了没派**★ ⇒ 本趟 = 续做 + 派出去 (★只补 3 件·已落盘的不许重做★)★

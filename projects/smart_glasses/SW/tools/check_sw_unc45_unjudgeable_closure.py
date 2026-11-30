@@ -85,6 +85,15 @@ SELF_PRODUCED = {
     "ONETRIP_ZERO_COPPER_SINGLE_END_FW_USAGE.md",    # ISS-338 原页 (含 9 条网名)
     "BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",       # ISS-428 真相页 (含 45 条网名)
     "build_c4_bucket_table.py",                      # ISS-428 生成器 (含 45 条网名)
+    # ★**2026-11-30 (main 10:45) 追加登记 4 件 (★范围登记 · 不是判据变更★)**:
+    #   ★**ISS-433 (sw-lead) 真相页 + 新闸 · ISS-434 (sw-lead) 真相页 + 新闸** ★
+    #   ★**它们逐条讨论 `LED_G` / `ID_DETECT_0` / `ID_DETECT_1` ⇒ 是【分析产物】不是【固件引用】★
+    #   ★**⇒ 不登记 ⇒ T5 零引用自证把它们当成固件引用 ⇒ 假红 (★与 2026-11-30 01:5x 那次
+    #   ★**`.bak_` 备份副本同一个坑, 同一个修法★) ★
+    "BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md",        # ISS-433 真相页 (含 LED_G/ID_DETECT_0/1)
+    "check_c4_geometry_premise.py",                 # ISS-433 新闸 (含网名)
+    "BOARD_ONEPASS_C4_GEOMETRY_VERSION_MECHANISM.md",  # ISS-434 真相页 (含网名)
+    "check_c4_geometry_version.py",                 # ISS-434 新闸 (含网名)
 }
 EXCL_DIRS = {"__pycache__"}
 

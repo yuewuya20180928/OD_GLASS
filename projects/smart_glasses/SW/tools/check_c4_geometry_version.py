@@ -207,7 +207,7 @@ def generator_hash_literals():
 # ═══════════════════════════════════════════════════════════════════════════
 # 判据 (★纯函数, 好测★)
 # ═══════════════════════════════════════════════════════════════════════════
-def run_checks(table, live_fp, ref_rows, hits, board_before, board_after,
+def run_checks(table, live_fp, ref_rows, lit_hits, board_before, board_after,
                src_before, src_after, gate_hits, sandbox_ok):
     """返回 [(tid, name, ok, msg)]"""
     res = []
@@ -232,11 +232,11 @@ def run_checks(table, live_fp, ref_rows, hits, board_before, board_after,
     bad = []
     for r in table:
         gv = (r.get("geometry_version") or "").strip()
-        if not gv:
-            continue                      # ★缺字段由 T1 负责点名, 这里不重复计数★
         if gv != live_fp:
-            bad.append("#%s %s=%s" % (r.get("idx", "?"), r.get("net", "?"), gv[:16]))
-    lits = hits
+            # ★**空值也算对不上** ★ (★没值 ⇒ 不等于现算指纹 ⇒ 同样是红★)
+            bad.append("#%s %s=%s" % (r.get("idx", "?"), r.get("net", "?"),
+                                      (gv[:16] if gv else "(空)")))
+    lits = lit_hits
     ok2a = not bad
     ok2b = not lits
     parts = []
@@ -283,13 +283,21 @@ def run_checks(table, live_fp, ref_rows, hits, board_before, board_after,
     probe_bad = []
     for r in probe:
         gv = (r.get("geometry_version") or "").strip()
-        if gv and gv != live_fp:
+        if gv != live_fp:
             probe_bad.append(r.get("idx", "?"))
     caught = bool(probe_bad)          # ★假戳必须被判为「不等于现算指纹」★
-    ok4 = caught
-    msg4 = ("反向自检: 注入假戳 %s ⇒ %s (★证明本闸不只抓「缺字段」, 也抓「算不出来的串」★)"
-            % (fake[:12], ("抓到行 idx=%s" % ",".join(str(x) for x in probe_bad[:5])) if caught
-               else "★没抓到 ⇒ 本闸坏了★"))
+    # ★**再补一个方向: 一个【形态合法但是别的板】的指纹也必须被抓** ★
+    other = "b" * 64
+    probe2 = _clone_table(table)
+    if probe2:
+        probe2[0]["geometry_version"] = other
+    caught2 = any((r.get("geometry_version") or "").strip() != live_fp for r in probe2)
+    ok4 = caught and caught2
+    msg4 = ("反向自检: ①注入假戳 %s ⇒ %s ; ②注入异形 64 位 %s ⇒ %s"
+            " (★证明本闸不只抓「缺字段」, 也抓「算不出来的串」★)"
+            % (fake[:12],
+               ("抓到行 idx=%s" % ",".join(str(x) for x in probe_bad[:5])) if caught else "★没抓到★",
+               other[:12], "抓到了" if caught2 else "★没抓到★"))
     res.append(("T4", "反向: 假戳必须被打红", ok4, msg4))
 
     # ── T5: 边界 ─────────────────────────────────────────────────────────────
@@ -381,16 +389,20 @@ def selftest(a):
     src_before = sources_state()
     hits = gate_link_hits()
 
-    def run(tbl, live_=None, ref_=None, hits_=None, bb=None, ba=None, sb=None, sa=None, sbx=True):
+    _UNSET = object()          # ★区分「没传」与「显式传 None」(★显式 None = 现算失败★)★
+
+    def run(tbl, live_=None, ref_=_UNSET, lits_=None, ghits_=None,
+            bb=None, ba=None, sb=None, sa=None, sbx=True):
         return run_checks(
             tbl,
             live_ if live_ is not None else live_fp,
-            ref_ if ref_ is not None else ref_rows,
-            hits_ if hits_ is not None else hits,
+            ref_rows if ref_ is _UNSET else ref_,
+            lits_ if lits_ is not None else [],
             bb if bb is not None else board_before,
             ba if ba is not None else board_before,
             sb if sb is not None else src_before,
             sa if sa is not None else src_before,
+            ghits_ if ghits_ is not None else hits,
             sbx)
 
     # (a) 删掉两行的 geometry_version ⇒ T1 必须红
@@ -425,13 +437,16 @@ def selftest(a):
           "T2 ok=%s msg=%s" % (t2c[0][2] if t2c else "无",
                                 t2c[0][3][:120] if t2c else ""))
 
-    # (d) 生成器源码里塞一个 64 位指纹字面量 ⇒ T2b 必须红
-    hits_fake = [("SW/tools/build_c4_bucket_table.py", 999, '"' + "a" * 64 + '"')]
-    t2d = [x for x in run(_clone_table(table), hits_=hits_fake) if x[0] == "T2"]
+    # (d) 生成器源码里塞一个 64 位指纹字面量 ⇒ T2b 必须红 (★且 T2a 必须仍绿, 证明是这条判红★)
+    lits_fake = [("SW/tools/build_c4_bucket_table.py", 999, '"' + "a" * 64 + '"')]
+    td = _clone_table(table)
+    for r in td:
+        r["geometry_version"] = live_fp
+    t2d = [x for x in run(td, lits_=lits_fake) if x[0] == "T2"]
     check("(d) 生成器源码里有 64 位指纹字面量 ⇒ T2 必须红 (★「不许写死」当场可抓★)",
-          bool(t2d) and not t2d[0][2],
+          bool(t2d) and not t2d[0][2] and "0 处" not in t2d[0][3],
           "T2 ok=%s msg=%s" % (t2d[0][2] if t2d else "无",
-                                t2d[0][3][:120] if t2d else ""))
+                                t2d[0][3][:130] if t2d else ""))
 
     # (e) 偷偷改一个桶值 ⇒ T3 必须红 (★「桶值一个都没被偷偷改掉」的机器证据★)
     te = _clone_table(table)
@@ -486,7 +501,7 @@ def selftest(a):
                                 t5h[0][3][:120] if t5h else ""))
 
     # (i) 假装挂链 ⇒ T5 必须红
-    t5i = [x for x in run(_clone_table(table), hits_=1) if x[0] == "T5"]
+    t5i = [x for x in run(_clone_table(table), ghits_=1) if x[0] == "T5"]
     check("(i) 本闸被挂进 gate_check.py ⇒ T5 必须红 (★零挂链可被抓★)",
           bool(t5i) and not t5i[0][2],
           "T5 ok=%s msg=%s" % (t5i[0][2] if t5i else "无",
@@ -611,8 +626,9 @@ def main(argv=None):
     except Exception:                            # noqa: BLE001
         sandbox_ok = False
 
-    res = run_checks(table, live_fp, ref_rows, hits, board_before, board_after,
-                     src_before, src_after, gate_hits, sandbox_ok)
+    res = run_checks(table, live_fp, ref_rows, generator_hash_literals(),
+                     board_before, board_after, src_before, src_after,
+                     gate_hits, sandbox_ok)
 
     if a.dump:
         dump(table, live_fp, counts, ref_rows, board_after, src_after, hits)

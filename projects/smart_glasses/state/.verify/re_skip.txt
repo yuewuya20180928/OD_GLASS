@@ -1,0 +1,57 @@
+============================================================================================
+ISS-416 · 「板那一趟」SW 侧三道【真·静默跳过】闸的兜底闸
+  根 = /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+  真相页 = SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md
+============================================================================================
+  [PASS] T0
+  [FAIL] T1
+        ★★★真相页登记的 v1 源码行锚 ≠ 本闸冻结的那一份 ⇒ 判红 (★两边必须同时改★)
+        ★★SW/tools/check_sw_ref_reachability.py 的真源 md5 = 8a49de6ad0ca81c6198b531705e73091 ≠ 真相页登记册登记的 1c4e74aafd772e84c7908f7e199d7208 ⇒ 登记册与真源对不上 ⇒ 判红
+        ★★SW/tools/check_sw_ref_reachability.py L259 的源码锚点漂了 (找 «FAIL_CLASSES = ("DESIGNATOR_DRIFT", "DESIGNATOR_MISSING")») ⇒ 判红
+        ★★SW/tools/check_sw_ref_reachability.py L436 的源码锚点漂了 (找 «return ("DOC_INTERNAL", "C7", "后缀含小写字母 ⇒ 物理量符号 (不是位号)")») ⇒ 判红
+        ★★SW/tools/check_sw_ref_reachability.py L440 的源码锚点漂了 (找 «return ("DOC_INTERNAL", "C8", "以 `_` 结尾 ⇒ 文本被截断的前缀")») ⇒ 判红
+        ★★SW/tools/check_sw_ref_reachability.py L463 的源码锚点漂了 (找 «return ("DOC_INTERNAL", "C13", "`SW_` 开头 ⇒ SW 侧文档 / 锚点 / 环境变量键 / 条目编号")») ⇒ 判红
+  [FAIL] T2
+        ★★★静默跳过: 闸1 绿 (rc=0) 而探针 SW04_CHG_LED_REF 的抽取值 = 'D_CHG_LED 0 次 · Q_CHG_LED 6 次' ⇒ 第 1 个位号计数槽 = 0 ⇒ ★W5 的抽取正则 `\d+` 吃 0 ⇒ 探针 grep 不到位号时输出 `0 次` 仍能抽到值 ⇒ W5 只比对了「0 次 == 0 次」⇒ 闸绿而那个位号一次都没被测★ ⇒ 【闸没在判那件事】★
+  [FAIL] T3
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `BT_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `CHG_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `CONN_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `C_AC_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `C_AC_CSI_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `FB_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `L_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `R_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `R_BAT_DET` 在闸2 里被形状豁免 C12 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `R_ID_JMP` 在闸2 里被形状豁免 C12 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `R_PU_ID` 在闸2 里被形状豁免 C12 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `R_SEL_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `SW_MD5` 在闸2 里被形状豁免 C13 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `SW_SYNC_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `SW_TEMP_ISSX` 在闸2 里被形状豁免 C13 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `TP_CSI_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `TP_DSI_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `TP_INT_ISS_x` 在闸2 里被形状豁免 C7 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `TP_TEMP_ISS_x` 在闸2 里被形状豁免 C7 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        ★★★静默跳过: 闸2 绿 (rc=0) 而 token `U_TEMP_` 在闸2 里被形状豁免 C8 判成 DOC_INTERNAL (⇒ 没进 FAIL_CLASSES ⇒ 没判) ★ 而闸3 把同一个 token 判成真隐患 (C14) ⇒ 【链上那道闸在静默跳过】★
+        · 闸2 形状豁免 token 36 个 · 闸3 判真隐患 token 20 个 · 交叉 20 个; 闸2 基线实测 3 条 / 上限 3 条 ⇒ 无松弛
+  [PASS] T4
+        · ★闸3 已经报红 (rc=1) ⇒ 按口径【已经报红的闸不兜底·只有真·静默跳过才兜】★
+  [PASS] T5
+  [PASS] T6
+  [PASS] T7
+--------------------------------------------------------------------------------------------
+★被兜底闸 sync (SW/tools/check_onepass_sw_sync.py): rc=0
+★被兜底闸 v1 (SW/tools/check_sw_ref_reachability.py): rc=0
+★被兜底闸 v2 (SW/tools/check_sw_ref_reachability_v2.py): rc=1
+★闸1 现状探针抽取值 (回声取证):
+      SW01_PCB_MD5       = '611b869e13518c3c023fb178f91a0075'
+      SW02_KICAD_PRO_MD5 = '3e504d2be83152e337949723e909be1b'
+      SW03_LAND8_DNP     = '落表残项 8 行'
+      SW04_CHG_LED_REF   = 'D_CHG_LED 0 次 · Q_CHG_LED 6 次'
+      SW05_KEY_NETNAMES  = 'SW_BOOT→BOOT_N · SW_KEY_PWR→KEY_PWR · SW_KEY_VM→KEY_VOL_M · SW_KEY_VP→KEY_VOL_P · SW_RST→RESET_N'
+      SW06_TP_INT        = 'TP_INT 命中数: 网表 0 · 脚表 0 · 板 0'
+      SW07_C_VBUS_GND    = '多余 2'
+      SW08_ESD_USB_D     = '板面距离 = 47.99 mm'
+--------------------------------------------------------------------------------------------
+判据结果 5/8 通过, rc=1

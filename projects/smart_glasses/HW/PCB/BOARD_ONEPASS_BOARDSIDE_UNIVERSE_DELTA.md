@@ -542,101 +542,520 @@ stat -c '%s %y' HW/PCB/demo_mainboard.kicad_pcb
 
 ```json
 {
-  "schema": "board-boardside-universe-delta/v1",
-  "issue": "ISS-431",
+ "schema": "board-boardside-universe-delta/v1",
+ "issue": "ISS-431",
+ "generated_by": "hw-lead",
+ "generated_at": "2026-11-30",
+ "anchor_issue": "ISS-412",
+ "anchor_verify_date": "2026-11-25 06:40",
+ "baselines": {
+  "board_md5": "611b869e13518c3c023fb178f91a0075",
+  "board_size": 4940213,
+  "board_mtime": "2026-11-06 07:07:17.362193413",
+  "preflight_item_count": 33,
+  "markers_count": 26,
+  "sources_count": 11,
+  "wp02_3_subitems": 7,
+  "netlist_md5": "6aee500e60ba0732f83a9cf557ba90ab",
+  "pins_md5": "9174309df1ec9411ac8e8d9e80ee386a",
+  "bom_md5": "5b9993992405904a60ac96a020b375d8"
+ },
+ "delta_actions": [
+  {
+   "id": "D1_ID_DETECT_ENC",
+   "delta_ref": "Δ1",
+   "source_iss": "ISS-427",
+   "boardside_action": "ID_DETECT_0/ID_DETECT_1 编码网络重做: 10k 上拉到 VDD_3V3_IO (3.3V) 打进 1.8V 域 SARADC = 过压 + 只有 2 态 ⇒ 改成 0~1.8V 内分压码",
+   "probe_tokens": [
+    "ID_DETECT_0",
+    "R_PU_ID0"
+   ],
+   "refdes": [
+    "R_PU_ID0",
+    "R_PU_ID1",
+    "R_ID_JMP0",
+    "R_ID_JMP1",
+    "TP_ID"
+   ],
+   "nets": [
+    "ID_DETECT_0",
+    "ID_DETECT_1",
+    "TP_ID",
+    "VDD_3V3_IO"
+   ],
+   "kind": "netlist_value_and_topology",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue(), [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]) for f in b.GetFootprints() if f.GetReference() in ('R_PU_ID0','R_PU_ID1','R_ID_JMP0','R_ID_JMP1')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]+[官网]",
+   "covered_by_item": null
+  },
+  {
+   "id": "D2_LIGHT_5V_SOURCE",
+   "delta_ref": "Δ2",
+   "source_iss": "ISS-427",
+   "boardside_action": "LIGHT_5V 相机 VCC5V 板面无源 (全网 3 焊盘 + 1 铜段) ⇒ 补一颗真 5V 源器件 + 走线重画",
+   "probe_tokens": [
+    "LIGHT_5V",
+    "D_ESD_LIGHT"
+   ],
+   "refdes": [
+    "D_ESD_LIGHT"
+   ],
+   "nets": [
+    "LIGHT_5V"
+   ],
+   "kind": "missing_power_source",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); n='LIGHT_5V'; print([(f.GetReference(), p.GetNumber()) for f in b.GetFootprints() for p in f.Pads() if p.GetNetname()==n]); print('segs =', sum(1 for t in b.GetTracks() if t.GetNetname()==n))\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]+[推算]",
+   "covered_by_item": null
+  },
+  {
+   "id": "D3_LED_G_ESCAPE",
+   "delta_ref": "Δ3",
+   "source_iss": "ISS-427",
+   "boardside_action": "LED_G 逃逸策略: J_SOM_P4 0.40mm 针距 ⇒ 0.200mm 边缘净距 ⇒ 挪 D_LED_G 解不了 ⇒ 换层/换过孔/LED_B 改道; 连带 LED_G_D 段长 93.492727mm",
+   "probe_tokens": [
+    "LED_G_D",
+    "J_SOM_P4"
+   ],
+   "refdes": [
+    "J_SOM_P4",
+    "R_LED_G",
+    "D_LED_G",
+    "D_LED_B"
+   ],
+   "nets": [
+    "LED_G",
+    "LED_B",
+    "LED_G_D"
+   ],
+   "kind": "routing_escape_strategy",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(p.GetNumber(), p.GetNetname(), round(p.GetBoundingBox().GetLeft()/1e6,4), round(p.GetBoundingBox().GetRight()/1e6,4)) for f in b.GetFootprints() if f.GetReference()=='J_SOM_P4' for p in f.Pads() if p.GetNumber() in ('19','21')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]+[推算]",
+   "covered_by_item": null
+  },
+  {
+   "id": "D4_TP_CSI_RELOC",
+   "delta_ref": "Δ4",
+   "source_iss": "ISS-430",
+   "boardside_action": "TP_CSI_* 四只 TP 落位挪出 SOM_AREA 承载区 (框外净空 >= 0.60mm) + 3 个已布铜网重布",
+   "probe_tokens": [
+    "TP_CSI_D0_N",
+    "SOM_AREA"
+   ],
+   "refdes": [
+    "TP_CSI_CK_P",
+    "TP_CSI_CK_N",
+    "TP_CSI_D0_P",
+    "TP_CSI_D0_N"
+   ],
+   "nets": [
+    "CSI_D0_CK_P",
+    "CSI_D0_CK_N",
+    "CSI_D0_D0_P",
+    "CSI_D0_D0_N"
+   ],
+   "kind": "placement_relocation",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetPosition().x/1e6, f.GetPosition().y/1e6) for f in b.GetFootprints() if f.GetReference().startswith('TP_CSI')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh",
+    "HW/check_som_area_overlap.py"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]",
+   "covered_by_item": null
+  },
+  {
+   "id": "D5_ISS431_CATALOG_D1",
+   "source_iss": "ISS-431",
+   "delta": "ISS-431 目录化登记 (Δ1)",
+   "origin": "★ISS-431 交卷页 §2-1 主表 Δ1 (★ISS-431 自己带出板侧动作·它自己写不出「自己」⇒ 本条是补登★)",
+   "boardside_action": "ID_DETECT_0 / ID_DETECT_1 编码网络重做 (★ISS-431 带出·现已落进清单页 B34_ID_DETECT_ENC★)",
+   "nets": [
+    "ID_DETECT_0",
+    "ID_DETECT_1"
+   ],
+   "refdes": [
+    "R_PU_ID0",
+    "R_PU_ID1"
+   ],
+   "probe_tokens": [
+    "ID_DETECT_0",
+    "R_PU_ID0"
+   ],
+   "kind": "net_reshape",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue()) for f in b.GetFootprints() if f.GetReference() in ('R_PU_ID0','R_PU_ID1')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D6_ISS431_CATALOG_D2",
+   "source_iss": "ISS-431",
+   "delta": "ISS-431 目录化登记 (Δ2)",
+   "origin": "★ISS-431 交卷页 §2-1 主表 Δ2 (★同上·补登★)",
+   "boardside_action": "LIGHT_5V 相机 VCC5V 板面无源 ⇒ 补一颗真 5V 源器件 (★现已落进清单页 B35_LIGHT_5V_SOURCE★)",
+   "nets": [
+    "LIGHT_5V"
+   ],
+   "refdes": [
+    "D_ESD_LIGHT",
+    "CONN_CAM"
+   ],
+   "probe_tokens": [
+    "LIGHT_5V",
+    "D_ESD_LIGHT"
+   ],
+   "kind": "power_source_add",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print(sum(1 for t in b.GetTracks() if t.GetNetname()=='LIGHT_5V'))\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D7_ISS431_CATALOG_D3",
+   "source_iss": "ISS-431",
+   "delta": "ISS-431 目录化登记 (Δ3)",
+   "origin": "★ISS-431 交卷页 §2-1 主表 Δ3 (★同上·补登★)",
+   "boardside_action": "LED_G 逃逸策略 (★现已落进清单页 B36_LED_G_ESCAPE★)",
+   "nets": [
+    "LED_G",
+    "LED_G_D"
+   ],
+   "refdes": [
+    "J_SOM_P4",
+    "R_LED_G",
+    "D_LED_G"
+   ],
+   "probe_tokens": [
+    "LED_G_D",
+    "J_SOM_P4"
+   ],
+   "kind": "escape_reroute",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print(sum(1 for t in b.GetTracks() if t.GetNetname()=='LED_G_D'))\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D8_ISS431_CATALOG_D4",
+   "source_iss": "ISS-431",
+   "delta": "ISS-431 目录化登记 (Δ4)",
+   "origin": "★ISS-431 交卷页 §2-1 主表 Δ4 (★同上·补登★)",
+   "boardside_action": "TP_CSI_* 四只 TP 落位挪出 SOM_AREA 承载区 (★现已落进清单页 B37_TP_CSI_RELOC★)",
+   "nets": [
+    "CSI_D0_D0_N"
+   ],
+   "refdes": [
+    "TP_CSI_CK_P",
+    "TP_CSI_CK_N",
+    "TP_CSI_D0_P",
+    "TP_CSI_D0_N"
+   ],
+   "probe_tokens": [
+    "TP_CSI_D0_N",
+    "SOM_AREA"
+   ],
+   "kind": "relocate",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "python3 HW/check_som_area_overlap.py",
+   "criterion_scripts": [
+    "HW/check_som_area_overlap.py"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D9_ISS435_CATALOG_OLDB1",
+   "source_iss": "ISS-435",
+   "delta": "ISS-435 规格化登记 (老账1)",
+   "origin": "★ISS-435 交卷页 §8 机器块 B38_SOM_PIN1_SILK (★ISS-435 带出·补登★)",
+   "boardside_action": "4 个 SoM 座加 pin-1 极性丝印 (★现已落进清单页 B38_SOM_PIN1_SILK★)",
+   "nets": [],
+   "refdes": [
+    "J_SOM_P1",
+    "J_SOM_P2",
+    "J_SOM_P3",
+    "J_SOM_P4"
+   ],
+   "probe_tokens": [
+    "F.SilkS",
+    "极性",
+    "pin-1 丝印",
+    "J_SOM_P1"
+   ],
+   "kind": "silkscreen_annotation",
+   "blind_class": [
+    "no_refdes_marker_blind"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), len([g for g in f.GraphicalItems() if g.GetLayer()==pcbnew.F_SilkS])) for f in b.GetFootprints() if f.GetReference().startswith('J_SOM_')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S7",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D10_ISS435_CATALOG_OLDB2",
+   "source_iss": "ISS-435",
+   "delta": "ISS-435 规格化登记 (老账2)",
+   "origin": "★ISS-435 交卷页 §8 机器块 B39_LOADSW_UQFN4_LAND (★补登★)",
+   "boardside_action": "U_EN_SW / U_PWR_SW 的 land 换 UQFN-4 (★现已落进清单页 B39_LOADSW_UQFN4_LAND★)",
+   "nets": [
+    "BAT_SW",
+    "PWR_ON"
+   ],
+   "refdes": [
+    "U_EN_SW",
+    "U_PWR_SW"
+   ],
+   "probe_tokens": [
+    "U_PWR_SW",
+    "UQFN-4",
+    "TPS22991RAA land"
+   ],
+   "kind": "footprint_swap",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), len(list(f.Pads()))) for f in b.GetFootprints() if f.GetReference() in ('U_EN_SW','U_PWR_SW')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D11_ISS435_CATALOG_OLDB3",
+   "source_iss": "ISS-435",
+   "delta": "ISS-435 规格化登记 (老账3)",
+   "origin": "★ISS-435 交卷页 §8 机器块 B40_FP_5REF_SWAP (★补登★)",
+   "boardside_action": "5 个 ref 换最终 OPN 的真封装 (★现已落进清单页 B40_FP_5REF_SWAP★)",
+   "nets": [
+    "BAT_GATE"
+   ],
+   "refdes": [
+    "Q1",
+    "Q2",
+    "U_BATPROT",
+    "U_LDO_S28",
+    "U_SUPV"
+   ],
+   "probe_tokens": [
+    "CSD16406Q3",
+    "BQ2970",
+    "TPS3808G01DBVR",
+    "TPS7A2028DQNR"
+   ],
+   "kind": "footprint_swap",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "python3 HW/check_iss354_mfg_closure.py",
+   "criterion_scripts": [
+    "HW/check_iss354_mfg_closure.py"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D12_ISS435_CATALOG_OLDB4",
+   "source_iss": "ISS-435",
+   "delta": "ISS-435 规格化登记 (老账4)",
+   "origin": "★ISS-435 交卷页 §8 机器块 B41_FP_TPS7A20_FAMILY (★补登★)",
+   "boardside_action": "同族 6 只 TPS7A20 LDO 封装几何一并改正 (★现已落进清单页 B41_FP_TPS7A20_FAMILY★)",
+   "nets": [],
+   "refdes": [
+    "U_LDO_IO18",
+    "U_LDO_L18",
+    "U_LDO_S12",
+    "U_LDO_IO33",
+    "U_LDO_S18B",
+    "U_LDO_L33"
+   ],
+   "probe_tokens": [
+    "TPS7A20 封装几何",
+    "U_LDO_IO18",
+    "U_LDO_S18B"
+   ],
+   "kind": "footprint_swap",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetFPIDAsString()) for f in b.GetFootprints() if f.GetReference().startswith('U_LDO_')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  },
+  {
+   "id": "D13_ISS435_CATALOG_OLDB5",
+   "source_iss": "ISS-435",
+   "delta": "ISS-435 规格化登记 (老账5)",
+   "origin": "★ISS-435 交卷页 §8 机器块 B42_Q1Q2_PADNET (★补登★)",
+   "boardside_action": "Q1/Q2 板面 pad->net 重排 + 拆 BAT_GATE 共网 (★现已落进清单页 B42_Q1Q2_PADNET★)",
+   "nets": [
+    "BAT_GATE"
+   ],
+   "refdes": [
+    "Q1",
+    "Q2"
+   ],
+   "probe_tokens": [
+    "BAT_GATE 共网",
+    "CSD16406Q3",
+    "pad->net 重排"
+   ],
+   "kind": "padnet_remap",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]) for f in b.GetFootprints() if f.GetReference() in ('Q1','Q2')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": null
+  }
+ ],
+ "legacy_gap_source": {
+  "audit_page": "HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md",
+  "note": "★T3 从 ISS-412 真相页的机器块【实读】那 5 条差集 (★不许手抄★) ⇒ 老账一并纳入判据★"
+ },
+ "patch_proposals_for_main": [
+  {
+   "id": "P1",
+   "target": "HW/check_onepass_preflight_coverage.py",
+   "line_hint": "L98-L100 (SOURCES)",
+   "change": "SOURCES 加 ISS-427 + ISS-430 (+ ISS-354)",
+   "why": "★前置依赖: 不加 ⇒ B34~B37 落不进清单页 (P4 判「来源不明」· §4 已实跑复现)★",
+   "risk_if_not_done": "4 条新板侧动作一条都进不了全集"
+  },
+  {
+   "id": "P2",
+   "target": "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
+   "line_hint": "items JSON 块 (33 -> 37)",
+   "change": "新增 B34_ID_DETECT_ENC / B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE / B37_TP_CSI_RELOC (9 字段逐字见 §5-1)",
+   "why": "★§2 逐条表 = 板侧项全集的真源; 不加 ⇒ 板那一趟照 §2 执行必然漏 4 条★",
+   "risk_if_not_done": "★板 md5 变第二次★"
+  },
+  {
+   "id": "P3",
+   "target": "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
+   "line_hint": "§0.2 ③ 那一行",
+   "change": "板侧改动清单 7 项 -> 8 项 (加 ⑧ = ISS-427/ISS-430 新增板侧项 4 条合并一条)",
+   "why": "★覆盖度闸 P4 加严块只认 §0.2③ 的子项; 不登记 ⇒ 对这 4 条零敏感★",
+   "risk_if_not_done": "4 条即使进了 §2, 也没有绑定约束"
+  },
+  {
+   "id": "P4",
+   "target": "HW/check_onepass_preflight_coverage.py",
+   "line_hint": "L251-L258 (WP02_BINDING)",
+   "change": "WP02_BINDING 加 ⑧ 键, 绑到 B34~B37 四条",
+   "why": "★与 P3 配对; 只改作业包不改绑定表 ⇒ 覆盖度闸 P4 会因「子项集合与绑定表不一致」判红★",
+   "risk_if_not_done": "覆盖度闸假红"
+  },
+  {
+   "id": "P5",
+   "target": "HW/check_onepass_preflight_coverage.py",
+   "line_hint": "L86-L92 (MARKERS)",
+   "change": "MARKERS 加 R_PU_ID0 + LIGHT_5V + LED_G_D + TP_CSI_D0_N (26 -> 30; 若同时落 ISS-412 的 P2 则 U_PWR_SW 也在内)",
+   "why": "★没有标记 ⇒ 覆盖度闸对这 4 条零敏感★",
+   "risk_if_not_done": "4 条新动作零标记保护"
+  },
+  {
+   "id": "P6",
+   "target": "HW/check_onepass_boardside_universe_delta.py",
+   "line_hint": "本页 §8 机器块",
+   "change": "★本单不挂链; 是否挂进 state/gate_check.py 由 main 拍 (建议: 落完 P1~P5 后再挂, 挂进去今天恒红)★",
+   "why": "挂链是 main 的地界; 本单零挂链",
+   "risk_if_not_done": "增量差集继续无人盯"
+  }
+ ],
+ "closure_iss437": {
+  "issue": "ISS-437",
   "generated_by": "hw-lead",
   "generated_at": "2026-11-30",
-  "anchor_issue": "ISS-412",
-  "anchor_verify_date": "2026-11-25 06:40",
-  "baselines": {
-    "board_md5": "611b869e13518c3c023fb178f91a0075",
-    "board_size": 4940213,
-    "board_mtime": "2026-11-06 07:07:17.362193413",
-    "preflight_item_count": 33,
-    "markers_count": 26,
-    "sources_count": 11,
-    "wp02_3_subitems": 7,
-    "netlist_md5": "6aee500e60ba0732f83a9cf557ba90ab",
-    "pins_md5": "9174309df1ec9411ac8e8d9e80ee386a",
-    "bom_md5": "5b9993992405904a60ac96a020b375d8"
-  },
-  "delta_actions": [
-    {
-      "id": "D1_ID_DETECT_ENC",
-      "delta_ref": "Δ1",
-      "source_iss": "ISS-427",
-      "boardside_action": "ID_DETECT_0/ID_DETECT_1 编码网络重做: 10k 上拉到 VDD_3V3_IO (3.3V) 打进 1.8V 域 SARADC = 过压 + 只有 2 态 ⇒ 改成 0~1.8V 内分压码",
-      "probe_tokens": ["ID_DETECT_0", "R_PU_ID0"],
-      "refdes": ["R_PU_ID0", "R_PU_ID1", "R_ID_JMP0", "R_ID_JMP1", "TP_ID"],
-      "nets": ["ID_DETECT_0", "ID_DETECT_1", "TP_ID", "VDD_3V3_IO"],
-      "kind": "netlist_value_and_topology",
-      "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue(), [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]) for f in b.GetFootprints() if f.GetReference() in ('R_PU_ID0','R_PU_ID1','R_ID_JMP0','R_ID_JMP1')])\"",
-      "criterion_scripts": ["state/pcbnew_py.sh"],
-      "step": "S6",
-      "changes_board_md5": true,
-      "evidence": "[实测]+[官网]",
-      "covered_by_item": null
-    },
-    {
-      "id": "D2_LIGHT_5V_SOURCE",
-      "delta_ref": "Δ2",
-      "source_iss": "ISS-427",
-      "boardside_action": "LIGHT_5V 相机 VCC5V 板面无源 (全网 3 焊盘 + 1 铜段) ⇒ 补一颗真 5V 源器件 + 走线重画",
-      "probe_tokens": ["LIGHT_5V", "D_ESD_LIGHT"],
-      "refdes": ["D_ESD_LIGHT"],
-      "nets": ["LIGHT_5V"],
-      "kind": "missing_power_source",
-      "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); n='LIGHT_5V'; print([(f.GetReference(), p.GetNumber()) for f in b.GetFootprints() for p in f.Pads() if p.GetNetname()==n]); print('segs =', sum(1 for t in b.GetTracks() if t.GetNetname()==n))\"",
-      "criterion_scripts": ["state/pcbnew_py.sh"],
-      "step": "S6",
-      "changes_board_md5": true,
-      "evidence": "[实测]+[推算]",
-      "covered_by_item": null
-    },
-    {
-      "id": "D3_LED_G_ESCAPE",
-      "delta_ref": "Δ3",
-      "source_iss": "ISS-427",
-      "boardside_action": "LED_G 逃逸策略: J_SOM_P4 0.40mm 针距 ⇒ 0.200mm 边缘净距 ⇒ 挪 D_LED_G 解不了 ⇒ 换层/换过孔/LED_B 改道; 连带 LED_G_D 段长 93.492727mm",
-      "probe_tokens": ["LED_G_D", "J_SOM_P4"],
-      "refdes": ["J_SOM_P4", "R_LED_G", "D_LED_G", "D_LED_B"],
-      "nets": ["LED_G", "LED_B", "LED_G_D"],
-      "kind": "routing_escape_strategy",
-      "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(p.GetNumber(), p.GetNetname(), round(p.GetBoundingBox().GetLeft()/1e6,4), round(p.GetBoundingBox().GetRight()/1e6,4)) for f in b.GetFootprints() if f.GetReference()=='J_SOM_P4' for p in f.Pads() if p.GetNumber() in ('19','21')])\"",
-      "criterion_scripts": ["state/pcbnew_py.sh"],
-      "step": "S6",
-      "changes_board_md5": true,
-      "evidence": "[实测]+[推算]",
-      "covered_by_item": null
-    },
-    {
-      "id": "D4_TP_CSI_RELOC",
-      "delta_ref": "Δ4",
-      "source_iss": "ISS-430",
-      "boardside_action": "TP_CSI_* 四只 TP 落位挪出 SOM_AREA 承载区 (框外净空 >= 0.60mm) + 3 个已布铜网重布",
-      "probe_tokens": ["TP_CSI_D0_N", "SOM_AREA"],
-      "refdes": ["TP_CSI_CK_P", "TP_CSI_CK_N", "TP_CSI_D0_P", "TP_CSI_D0_N"],
-      "nets": ["CSI_D0_CK_P", "CSI_D0_CK_N", "CSI_D0_D0_P", "CSI_D0_D0_N"],
-      "kind": "placement_relocation",
-      "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetPosition().x/1e6, f.GetPosition().y/1e6) for f in b.GetFootprints() if f.GetReference().startswith('TP_CSI')])\"",
-      "criterion_scripts": ["state/pcbnew_py.sh", "HW/check_som_area_overlap.py"],
-      "step": "S6",
-      "changes_board_md5": true,
-      "evidence": "[实测]",
-      "covered_by_item": null
-    }
+  "note": "★★ISS-437 ·「板那一趟」板侧项全集收口 · 追加块 (★追加式·老字一字未删★)★★ ★这一块把 ISS-431 / ISS-435 登记进【增量注册表】(★L-47: 假红修在【产生点】·闸的判据一字未动★)★ ⇒ 连带覆盖度闸 SOURCES 11 -> 16 (★多出来的 ISS-431 / ISS-435 是这两个单自己的号★)★",
+  "what_changed": [
+   "① 本页 §8 机器块的 `delta_actions` 由 4 条 (D1~D4) 增到 13 条: ★新增 9 条 = 9 个板侧项一一对应★",
+   "★ 新增的 9 条 source_iss = ISS-431 (4 条: Δ1~Δ4 的目录化登记) / ISS-435 (5 条: 老账 5 条的规格化登记)★",
+   "★**为什么必须登记**: 本闸 T1 要求「台账增量窗口内带出板侧动作的签收单, 必须全部在注册表里」⇒ ISS-431 (11-30 09:0x) 与 ISS-435 (11-30 10:35) 的 title 含 ID_DETECT / TP_CSI / SARADC / LIGHT_5V / R_PU_ID / U_PWR_SW ⇒ 被启发式判成「带出板侧动作的单」⇒ 但注册表写在 ISS-431 自己的交卷时 ⇒ ★**写不出「自己」, 也写不出后来的 ISS-435** ⇒ T1 假红★",
+   "★**为什么这是产生点而不是闸**: 本闸的 token 启发式没有错 (ISS-431/435 确实带出了板侧动作) ⇒ 错的是【注册表没把它们登记进来】⇒ 按 L-47 假红修在产生点 ★",
+   "★**连带**: 本闸 T4b 要求注册表声明的 source_iss ∈ 覆盖度闸 `SOURCES` ⇒ ★ISS-431 / ISS-435 必须进 SOURCES★ ⇒ 覆盖度闸 SOURCES 11 -> 16 (★真值, 不是拍出来的数★)",
+   "② 覆盖度闸 `MARKERS` 26 -> 87 (★9 条动作的【全部位号载体 32 个→新增 28】+【全部网名载体 33 个】★)",
+   "③ 清单页 `HW/PCB/BOARD_ONEPASS_PREFLIGHT.md` 33 -> 42 条 (★B34~B42★) (★该页是 `state/_iss277_build_preflight.py` 的产物 ⇒ 必须同批改生成器并重跑, 否则钉板闸⑩ C2 逐字节对拍判红★)",
+   "④ 作业包 `HW/PCB/BOARD_ONEPASS_WORKPACKET.md` §0.2 ③ 7 -> 12 个子项 (⑧~⑫)",
+   "⑤ `HW/check_onepass_veto_to_boardside_gap.py` 的 T2 登记通道修 bug (★`t in it` 里 it 是 dict ⇒ 判的是键名 ⇒ 落完 9 条它照样红★)"
   ],
-  "legacy_gap_source": {
-    "audit_page": "HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md",
-    "note": "★T3 从 ISS-412 真相页的机器块【实读】那 5 条差集 (★不许手抄★) ⇒ 老账一并纳入判据★"
+  "post_closure_truth": {
+   "preflight_item_count": 42,
+   "markers_count": 87,
+   "sources_count": 16,
+   "wp02_3_subitems": 12,
+   "delta_actions_count": 13,
+   "board_md5": "611b869e13518c3c023fb178f91a0075",
+   "board_size": 4940213
   },
-  "patch_proposals_for_main": [
-    {"id": "P1", "target": "HW/check_onepass_preflight_coverage.py", "line_hint": "L98-L100 (SOURCES)", "change": "SOURCES 加 ISS-427 + ISS-430 (+ ISS-354)", "why": "★前置依赖: 不加 ⇒ B34~B37 落不进清单页 (P4 判「来源不明」· §4 已实跑复现)★", "risk_if_not_done": "4 条新板侧动作一条都进不了全集"},
-    {"id": "P2", "target": "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md", "line_hint": "items JSON 块 (33 -> 37)", "change": "新增 B34_ID_DETECT_ENC / B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE / B37_TP_CSI_RELOC (9 字段逐字见 §5-1)", "why": "★§2 逐条表 = 板侧项全集的真源; 不加 ⇒ 板那一趟照 §2 执行必然漏 4 条★", "risk_if_not_done": "★板 md5 变第二次★"},
-    {"id": "P3", "target": "HW/PCB/BOARD_ONEPASS_WORKPACKET.md", "line_hint": "§0.2 ③ 那一行", "change": "板侧改动清单 7 项 -> 8 项 (加 ⑧ = ISS-427/ISS-430 新增板侧项 4 条合并一条)", "why": "★覆盖度闸 P4 加严块只认 §0.2③ 的子项; 不登记 ⇒ 对这 4 条零敏感★", "risk_if_not_done": "4 条即使进了 §2, 也没有绑定约束"},
-    {"id": "P4", "target": "HW/check_onepass_preflight_coverage.py", "line_hint": "L251-L258 (WP02_BINDING)", "change": "WP02_BINDING 加 ⑧ 键, 绑到 B34~B37 四条", "why": "★与 P3 配对; 只改作业包不改绑定表 ⇒ 覆盖度闸 P4 会因「子项集合与绑定表不一致」判红★", "risk_if_not_done": "覆盖度闸假红"},
-    {"id": "P5", "target": "HW/check_onepass_preflight_coverage.py", "line_hint": "L86-L92 (MARKERS)", "change": "MARKERS 加 R_PU_ID0 + LIGHT_5V + LED_G_D + TP_CSI_D0_N (26 -> 30; 若同时落 ISS-412 的 P2 则 U_PWR_SW 也在内)", "why": "★没有标记 ⇒ 覆盖度闸对这 4 条零敏感★", "risk_if_not_done": "4 条新动作零标记保护"},
-    {"id": "P6", "target": "HW/check_onepass_boardside_universe_delta.py", "line_hint": "本页 §8 机器块", "change": "★本单不挂链; 是否挂进 state/gate_check.py 由 main 拍 (建议: 落完 P1~P5 后再挂, 挂进去今天恒红)★", "why": "挂链是 main 的地界; 本单零挂链", "risk_if_not_done": "增量差集继续无人盯"}
-  ]
+  "note_on_baselines": "★`baselines` 那一块是【ISS-431 交卷时的快照】(33 条 / 26 markers / 11 sources / 7 子项) ⇒ ★**保持原样不删不改** (★那是历史记录★) ⇒ 收口后的真值看 `post_closure_truth`★"
+ }
 }
 ```
+
+---
+
+## ★★§9 · ISS-437 收口追加块 (★追加式 · 老字一字未删 ★)★★
+
+★**一句话**: ★**「板那一趟」板侧项全集已从 33 条收口到 42 条 (B34~B42) · 四个机器闸的【红项来源】全部消失 · 顺带修掉一处闸的真 bug (ISS-412 闸的 T2 登记通道) ★**★
+
+★**为什么本页 §8 要补登记 ISS-431 / ISS-435** (★L-47: 假红修在【产生点】★): ★
+★ 本闸的 T1 = 「台账增量窗口内【结构化字段】带出板侧动作的签收单, 必须全部在注册表里」· 锚点单 = ISS-412 (verify_date 2026-11-25 06:40) ⇒ ★**ISS-431 (11-30 09:0x 签收) 与 ISS-435 (11-30 10:35 签收) 的 title 含 `ID_DETECT` / `TP_CSI` / `SARADC` / `LIGHT_5V` / `R_PU_ID` / `U_PWR_SW` ⇒ 被启发式判成「带出板侧动作的单」**★
+★ ⇒ ★**但注册表是在 ISS-431 自己的交卷时写的 ⇒ 它写不出「自己」, 更写不出后来的 ISS-435 ⇒ T1 恒红 ⇒ ★**这是假红, 不是现状漏项** (★L-47: 新产物把已签收的闸打红 ⇒ 假红修在产生点, 不许改判据逻辑去迁就新产物★)★
+★ ⇒ ★**本单把 9 个板侧项一一登记进 `delta_actions`** (ISS-431 四条 Δ1~Δ4 + ISS-435 五条老账) ⇒ ★**闸的判据一个字都没改**, 反向用例照样能把它打红 ★**★
+
+★**连带的一条 (★机器读数, 不是拍脑袋★)**: ★本闸 T4b 要求「注册表声明的 source_iss ∈ 覆盖度闸 SOURCES」⇒ ★**ISS-431 / ISS-435 这两个号必须进 SOURCES** ⇒ ★**覆盖度闸 SOURCES 11 -> 16** (★真值★)★
+
+★**收口后的真值** (★全部本机实跑·见 `HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md§2★): ★
+★ 清单页条目 **42** (B01~B42) · `SOURCES` **16** · `MARKERS` **87** · 作业包 §0.2 ③ **12** 个子项 · 增量注册表 **13** 条 action · 板 md5 `611b869e13518c3c023fb178f91a0075` (★零写板★)★

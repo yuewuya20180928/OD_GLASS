@@ -3,17 +3,15 @@ role: 结构总工(带散热)
 updated_at: '2026-11-30'
 updated_by: mech-lead (ISS-410 cont2 复核补记)
 status:
-  phase: iss432_delivered
+  phase: iss439_delivered
   progress_pct: 100
-  health: amber
-  summary: 'ISS-432 交卷: 真相页 + 新闸 + 交卷页 + 自有分片 4 件落盘; 核心读数 = 「板那一趟」MECH 侧 25 件同批出清单里 18 件有机器验收命令, 其中 4
-    件 (M-03/M-04/M-09/M-15) 是【恒真断言】 (main() 默认路径判决可达 rc 集合 = {0} ⇒ 期望 rc=0 永远绿); M-09/M-15 现在就是红的 (stdout
-    印 判定: ❌ 不能开 + 2.5 余量 -12.77mm) 而 rc 恒 0 ⇒ 红看不见; M-16 期望值过期 (41/41 vs 52/52); M-02 + §3-2 七件无机器判据 ⇒
-    真正有牙齿的只有 12 件 (46%); 沙盒 3 例受控实验证明 stdout 变红而 rc 不变; 新闸 --selftest rc=0 ALL TESTS PASS (反向 4/4), 裸跑
-    rc=1 (红的是现状·不是闸坏), 零挂链零写板零落表不代拍; 实读订正: 任务书假设改脚本要走 md5 通道, 实读 MD5_EXPECTED 6 条后确认那 4 个脚本一个都不在 ⇒ 方案
-    B 的 md5 成本 = 0; 等 main 拍 Q-1~Q-10 (health=amber 的理由: 交付完整但真相页结论本身是现状红)'
-  updated_at: '2026-11-25'
-  updated_by: mech-lead (ISS-413 cont1)
+  health: yellow
+  summary: 'ISS-439 交卷完成 (2026-11-30): 真相页 MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md (52693 B,
+    md5 1de8da1149a2a17922473c97696ec8cf, 387 行) + 交卷页 HANDOFF/2026-11-30_mech-lead_ISS439_座体口径八连问.md
+    (34563 B, md5 9112aa17066e866aa2e7929d7eb26dba, 323 行) + 留证 logs/iss439/ 34 件; 机器读数: 复算闸 --selftest
+    rc=0 末行 ALL TESTS PASS (反向 RT-1..RT-11 十一条全抓到) + 裸跑 rc=0 ⇒ 判决 【待拍 (8 条中 8 条待拍)】 ⇒ 结构侧尚未放行; 8 条问句全部登记成
+    needs_from (to=main, waiting_on=agent) 等 main 裁; 零写板 611b869e13518c3c023fb178f91a0075 / 零落表 / 零改 4
+    既有脚本 / 零挂链 / 不代拍 / 零自签'
 artifacts:
 - path: MECH/MECH_BUDGET.md
   kind: budget
@@ -2187,22 +2185,56 @@ artifacts:
 - path: MECH/BOARD_ONEPASS_ACCEPTANCE_TEETH_FIX.md
   kind: truth_page
   version: iss436
-  updated_at: '2026-10-25'
+  updated_at: '2026-11-30'
   summary: 'ISS-436 真相页: 25 件逐件牙齿现状表 (6 字段全填) + 机器可读包装闸判据登记表 (25 件) + 方案 A 判据设计 T1~T6 + 方案 B 规格 (只出规格不实施)
     + 零改既有脚本的机器判据 + 证据分级 22 条 + 边界自证 10 条 + 留给 main 的 8 条问句'
 - path: MECH/check_onepass_acceptance_teeth_fix.py
   kind: gate
   version: iss436
-  updated_at: '2026-10-25'
+  updated_at: '2026-11-30'
   summary: 'ISS-436 新闸 (方案 A 包装闸): 自己跑那 4 个恒真脚本判 stdout 真伪 (绝不判 rc) + 25 件判据覆盖 fail-closed + M-16 期望值现读比对
     + 反向用例 8 条 + 4 既有脚本 md5 零改自证 + 板三证/三表/零挂链/沙盒项目盘边界自证; --selftest rc=0 末行 ALL TESTS PASS, 裸跑 rc=1 (T1/T2/T3
     红 = 现状有洞), 零挂链'
 - path: HANDOFF/2026-11-30_mech-lead_ISS436_验收清单补牙齿.md
   kind: handoff
   version: iss436
-  updated_at: '2026-10-25'
-  summary: 'ISS-436 交卷页: B1 结论摘要+交付物清单 / B2 验收标准自评+机器读数 / B3 证据分级+问句 / B4 interface_claims+分片登记 / B5 未决项+边界自证
-    / B6 自证复现命令+未完成项'
+  updated_at: '2026-11-30'
+  summary: 'ISS-436 交卷页: B0 一句话 / B1 结论摘要+交付物清单 (逐条路径+字节+md5) / B2 验收标准自评+机器读数 (新闸 selftest rc=0 ALL TESTS
+    PASS · 裸跑 rc=1 判决段「★判决: ★红★ ⇒ 现状有问题 ⇒ 红的项: T1, T2, T3」· 25 件逐件覆盖读数 · 板三证 · 4 既有脚本 md5 · merge rc=0
+    · gate_check rc=0 Q1 18/18) / B3 证据分级 25 条 + 8 条问句 / B4 interface_claims 5 条 + 分片登记 / B5 未决项 10 条
+    + 边界自证 10 条 / B6 复现命令 10 条 + 未完成项 8 条 (如实登记); 落盘终稿实测 size=53376 md5=b6e5f0bab1cee7c05a40ad00c3c58128
+    (414 行); 零写板 611b869e13518c3c023fb178f91a0075 / 零落表 / 零改 4 既有脚本 / 零挂链 (grep=0) / 不代拍 / 零自签台账'
+- path: logs/iss436/
+  kind: evidence
+  version: iss436
+  updated_at: '2026-11-30'
+  summary: '★ISS-436 机器读数留证位 (★沙盒 tmp/iss436/ 不算留证位★) —— 14 件: 00_pre_run_baseline.txt / 01_selftest.txt(+rc)
+    / 02_bare_run.txt(+rc) / 03_merge.txt(+rc) / 04_gate_check.txt(+rc) / 05_four_scripts_stdout.txt /
+    06_post_run_baseline.txt / 07_coverage_25.txt / 08_mech_ref_reachability.txt + 09_final_summary.txt
+    (最终交付读数: 板三证/三表/4 既有脚本/2 既有页/3 交付物 md5 + 零挂链 + 分片命中数)'
+- path: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md
+  kind: truth_page
+  version: iss439
+  updated_at: '2026-11-30'
+  summary: 'ISS-439 座体口径八连问 (OI-1/OI-2/OI-3/OI-5/OI-11/OI-12/OI-13/OI-14) 一页式决策输入真相页: 八问逐条候选集与每候选结构侧后果
+    + 耦合图 §A-2 + 拍不完会怎样 §A-3 + 一次拍完的推荐顺序 §A-4 (只给顺序不给答案) + 结构侧放行清单 §B-1 9 行 + 25 件里 8 件不可机判 (M-02/M-18~M-24)
+    与 M-16 期望值过期 (41/41 vs 52/52) 的降级判据与回填位契约与解锁键 §B-2 + 复算闸用法 §C + 证据分级 20 条 §D + 边界自证 10 条 §E; 52693
+    B, md5 1de8da1149a2a17922473c97696ec8cf, 387 行, §0~§E 六节齐全; 只新建·零写板·零落表·零改既有脚本与页正文·零挂链·不代拍·不外发; 所有建议一律标【建议·非已决定】+
+    置信度 + 条件式'
+- path: HANDOFF/2026-11-30_mech-lead_ISS439_座体口径八连问.md
+  kind: handoff
+  version: iss439
+  updated_at: '2026-11-30'
+  summary: 'ISS-439 mech-lead 交卷页 (B0~B6 六块齐全): 八问逐条问句+候选集+谁拍+机器判据 + 每候选结构侧后果 + 自有分片登记情况 + 未决项与卡点 + 边界自证
+    + 机器读数留证; 34563 B, md5 9112aa17066e866aa2e7929d7eb26dba, 323 行; 上一趟 cont1 已在盘的 3 件 (复算闸 / 决策记录 JSON
+    / logs/iss439/base_* 留证) 本趟一律零改'
+- path: logs/iss439/
+  kind: evidence
+  version: iss439
+  updated_at: '2026-11-30'
+  summary: 'ISS-439 机器读数留证位 (沙盒 tmp/iss439/ 不算留证位): 34 件 = base_* 9 (上一趟基线·一字未改) + cont1_* 13 (本趟: --selftest
+    末行 ALL TESTS PASS 与反向 RT-1..RT-11 十一条全抓到 / 裸跑判决 待拍 8 条 ⇒ 结构侧尚未放行 / 7 道既有结构闸 rc / merge / gate_check
+    / 板三证与三表 md5) + gate_* 11 + pre_manifest_mech_md5_py.txt 1'
 blockers:
 - id: MECH-B1
   desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -4374,6 +4406,93 @@ needs_from:
     / skeleton_section_check.py / verify_budget.py **一个都不在** ⇒ 方案 B 的 md5 通道成本 = 0, 真成本是「改既有脚本 = main
     的地界」。★ —— ★**本单不代拍板框三选一 boss_u1_upper_axis_board_trip_physical_product**★'
   since: '2026-11-30'
+- key: iss436_q1_m02_criterion
+  to: main
+  item: 'ISS-436 Q-1 · M-02 要不要补机器判据? 补的话按哪个框? —— 事实: M-02 的判据内容随「板框三选一」的结果变 (清单原文是条件句: 选 F30A ⇒ 本表零改动
+    / 选 B160x100 ⇒ 本表整表作废); 条件式判据草案在真相页 §1-1 的 M-02 行 (若框=F30A ⇒ 机器查 BOARD_GEOM_30MM.md §1/§3 的板框数与 MECH/service_port_check.py
+    的 BASE 一致); 不裁的后果: T1 永远缺 1 件 ⇒ 8 件缺口降不下来。★本单不代拍板框三选一★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q2_m16_expected_value
+  to: main
+  item: 'ISS-436 Q-2 · M-16 的期望值要不要从 41/41 改成现读的 52/52? 谁改? —— 事实: 实跑现值 = 合计: 52/52 点一致 (fit_coupon 15/15
+    + temple_cage 18/18 + frame_typec 5/5 + frame_typec_tier3 14/14); 清单 M-16 行 (BOARD_FRAME_FREEZE_DECISION_PACK.md
+    L251) 写的仍是 41/41 逐项一致; 改清单正文是 main 的地界 (本单零改既有页); 不裁的后果: T3 永远红 ⇒ 期望值过期这个坑不再被钉住。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q3_m09_m15_narrow_scope
+  to: main
+  item: 'ISS-436 Q-3 · M-09 / M-15 的包装闸判据要不要收窄? —— 事实: M-09 宽口径 (任一 判定: ❌ ⇒ 红) ⇒ 今天红 (① 台架板段 + ③ 15mm
+    段), 收窄到只管 ② (MECH 现行 60×30 套 A) 段 ⇒ 今天绿 (该段 stdout = 判定: ✅ 能开); M-15 宽口径 (含 判红/❌ ⇒ 红) ⇒ 今天红, 收窄到只管现役候选
+    A 的判据列 ⇒ 今天绿 (A 行判据列 = ✅); 本单交付的是宽口径 (fail-closed, 闸必须 fail-closed), 但收窄与否是判据语义问题不是闸的实现问题; 不裁的后果:
+    收窄后 T2 从 4 件红变成 2 件红 (M-03/M-04 的红是数值事实收窄不掉)。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q4_sec32_seven_items_criterion_column
+  to: main
+  item: 'ISS-436 Q-4 · §3-2 的 7 件 (M-18~M-24) 要不要补「验收判据」列? —— 事实: §3-2 的表头是「排期口径」, 压根没有验收列 (对比 §3-1 表头有「验收判据
+    (命令 + 期望值)」列); 其中 M-20 的几何代理 = M-17 (有牙齿 rc {0,1}), M-22 的几何代理 = MECH/print/verify_pack_revb.py (有牙齿),
+    但两件的清单里都没指定跑哪条命令 ⇒ 不可机判; 不裁的后果: 8 件缺口里的 6 件永远在清单层面不可机判。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q5_m22_number_expectation_command
+  to: main
+  item: 'ISS-436 Q-5 · M-22 的数字期望 (余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8) 要不要落到具体命令上? —— 事实: 该数字期望现在写在清单的「产物」列,
+    没有命令 ⇒ 不可机判; MECH/print/verify_pack_revb.py 的 rc 有牙齿 {0,1}, 且它实跑 stdout 里就有「合计: 7/7 条对拍通过」这一段 ⇒ 可作为候选落点;
+    实测回填位候选 = MECH/print/MEASURE_CHECKLIST.md §2.8 的 N 段; 不裁的后果: M-22 的实测要求会漏。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q6_m19_m24_backfill_slot
+  to: main
+  item: 'ISS-436 Q-6 · M-19 (骨架/石墨实测) 与 M-24 (垫片厚度实测) 要不要建回填槽? 建在哪? —— 事实: 现树里这两个回填槽不存在 (全树搜只命中推算文本, 无
+    measurements 条目) ⇒ [0数据]; 候选位置 = state/measurements.yaml 的 measurements: 段新增条目 (该段今天只有 M-PRINT (kind=推算)
+    与 M-FIT (kind=推算) 两条, M-WEIGHT 只在 needed: 段有定义 deferred:true 而 measurements 段没有条目); M-24 最接近的 M-SKIN
+    条目已被老板 2026-11-04 指示移出当期验收; 不裁的后果: 这两件在任何机器口径下都判不了 ⇒ 阶段门 G2 永远红。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q7_m03_m04_prefix_semantics
+  to: main
+  item: 'ISS-436 Q-7 · M-03 / M-04 那两行的 ✅ / ⚠️ 语义, 认不认本单的读法 (「诊断命中」≠「判据通过」)? —— 事实: 本单读法标 [推算] (从键名 all_candidates_over_budget
+    的方向 + 内容推出: 键名本身就是「都超预算」这个发现, 与判据「都不超预算」方向相反; 不是脚本作者的原话); 实测事实: M-03 最好候选 4.08g/对 > 骨架预算 3.0g/对, M-04
+    石墨 2.16g/对 > W11 上限 2.0g/对 ⇒ 两条判据都为假; 不认的后果: 包装闸的 T2a/T2b/T2c 判据没有语义依据, 且 M-03/M-04 会回到恒真 (4.08>3.0
+    与 2.16>2.0 是数值事实)。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss436_q8_new_gate_hang_or_not
+  to: main
+  item: 'ISS-436 Q-8 · 新闸 MECH/check_onepass_acceptance_teeth_fix.py 挂不挂进 state/gate_check.py? —— 事实:
+    本单的建议 = 先不挂 (理由一: 它开局就是红的 T1/T2/T3 红 ⇒ 挂上去门禁链立刻红, 而这个红是现状问题不是新闸坏了 ⇒ 挂了会淹没真信号; 理由二: 挂链是 main 的地界; 理由三:
+    建议先裁 Q-1~Q-7 再挂); 挂上去大概要多久: 改 1 行 EXTRA_GATES + 跑一次门禁 = 5~10 分钟 (不含 main 裁断时间); 不挂的风险: 「板那一趟」期间没人自动盯这
+    8 件 + 4 件恒真 + 1 件过期; 本单按硬边界已做零挂链 (state/gate_check.py 里 grep -c = 0), 所以只能交建议。★本单不代拍★'
+  since: '2026-11-30'
+  waiting_on: agent
+- key: iss439_oi12_and_oi14_must_decide_together
+  to: main
+  since: '2026-11-30'
+  item: 'ISS-439 座体口径八连问 · 归 main 裁的部分 (1/2) —— 【OI-12 与 OI-14 必须同拍】+ M-16 期望值改不改。逐字问句: (a) OI-12『5 号罩住判据
+    (座体必须清空区必须罩住铜箔, 每边 >= CRIT) 对 THT 排针是不是过严, 要不要改口径?』候选 path_A_criterion_unchanged / path_B_nominal_margin
+    (谁拍: main + boss); (b) OI-14『ISS-377 第 3.2 节 DP-1 给的 J_UART 清空区 3.4700 要不要订正为 4.0700, 订正块往老页落不落?』候选
+    correct_4.0700_new_page_only / correct_4.0700_with_old_page / withdraw_correction_keep_3.4700 (谁拍:
+    main)。硬约束: 机器闸 T4 判红 ⇒ 这两条必须同一批拍; 条件式 CR-1: OI-12 选 path_B_nominal_margin ⇒ OI-14 必选 withdraw_correction_keep_3.4700
+    (3.4700 反而对, 订正动作撤销); 条件式 CR-2: OI-12 选 path_A_criterion_unchanged ⇒ OI-14 必发生订正 (二选一)。附带同拍件: M-16
+    期望值 41/41 vs 现读 52/52 改不改 (归 main)。老板侧同批件 (拍板权不在 main, 仅供同批参考): OI-1『J_UART 座体必须清空区按 2.5400 还是 3.4700
+    出件?』(与 OI-14 同源 ⇒ 分开拍会出矛盾两个数)。答复窗口: 与板框上位问题同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)。★本单不代拍 (决策记录 8 条 selected
+    全空)。'
+  waiting_on: agent
+- key: iss439_oi2_before_oi3_and_oi5_tier
+  to: main
+  since: '2026-11-30'
+  item: 'ISS-439 座体口径八连问 · 归 main 裁的部分 (2/2) —— 【OI-2 范围必须早于 OI-3 落点】+【OI-5 三档口径】+【OI-13 Y 向零余量】。逐字问句:
+    (a) OI-2『那一趟 B33_PIN_LAND_1P27 的范围含不含 J_UART?』候选 contains_juart / excludes_juart (谁拍: main); (b) OI-3『J_UART
+    落点三选一 (C1 rot 270 / C2 rot 90 / C3 rot 90) 定哪个?』候选 C1_rot270 / C2_rot90 / C3_rot90 (谁拍: main); (c)
+    OI-5『J_DEBUG 的必须清空区 X 宽以 1.7750 / 4.0850 / 4.8100 哪个为准?』候选 1.7750 / 4.0850 / 4.8100 (谁拍: main); (d)
+    OI-13『Y 向零制造余量接受吗 (铜箔中心允许偏心 0.0000, 偏 1 微米就装不上)?』候选 path_A_accept_zero_margin / path_B_widen_5.6000
+    / path_B_widen_5.8000 (谁拍: main + boss)。顺序硬约束: OI-2 必须早于 OI-3 (先定范围再定落点, 否则结构件返工第二次); 条件式 CR-5: OI-2
+    选 excludes_juart ⇒ J_UART 结构件零返工 ⇒ OI-1 可维持现状 2.5400; 条件式 CR-3: OI-3 选 C2_rot90 ⇒ OI-13 必走 path_B_widen_5.6000
+    / 5.8000 (Y 向内缩 1.6000 比要求 1.8000 差 0.2000); 条件式 CR-4: OI-11 (老板) 选 lock_4.0000 ⇒ OI-13 同解; OI-5 与
+    OI-11 与 OI-13 同一解组 ⇒ 三档口径必须同批。老板侧同批件 (拍板权不在 main): OI-11『座体真实高 h (0数据) 走三档参数化 0.90/2.54/4.00 还是定版一个值锁死?』。答复窗口:
+    与板框上位问题同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)。★本单不代拍 (决策记录 8 条 selected 全空)。'
+  waiting_on: agent
 answers:
 - key: pcb_outline_confirm
   to: hw-lead
@@ -7999,10 +8118,54 @@ interface_claims:
     + 零落表 (三表 md5 未变) + 零改 4 既有脚本 (md5 逐字未变) + 零改既有页正文 + 零挂链 (grep 计数 = 0)
   note: ISS-436 方案 A 的定义就是零改既有脚本 ⇒ 新闸 T5 把这件事做成机器判据 (跑前 = 跑后 = 登记基线), 一旦这 4 个 md5 变了, 方案 A 就已偷偷变成方案 B
   ref: MECH/BOARD_ONEPASS_ACCEPTANCE_TEETH_FIX.md §4 + §6
+- key: iss439_seat_caliber_eight_questions
+  value: 8 问候选集 + 耦合关系 + 答复窗口; 决策记录 spec=board-seat-caliber-decision/v1
+  note: '来源: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-0/§A-1 (387 行) + MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (questions[].options 逐字取回, 8 条 ask 与交卷页 B1-2 逐字一致)。条件式: 8 条 selected 全部为空 ⇒ 这是空白模板不是决定 ⇒ 复算闸判决 = 【待拍
+    (8 条中 8 条待拍)】 ⇒ 结构侧尚未放行 (裸跑 rc=0 不等于可以开工); OI-12 与 OI-14 必须一起填 (机器闸 T4 判红); 谁拍: OI-1/OI-11 归老板, OI-2/OI-3/OI-5/OI-14
+    归 main, OI-12/OI-13 归 main+boss。'
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A
+- key: iss439_seat_caliber_coupled_decisions
+  value: OI-1↔OI-14 同源; OI-2↔OI-3 耦合; OI-5↔OI-11↔OI-13 同解; OI-12 决定 OI-14 订正动作
+  note: '来源: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-2 + MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    coupling.conditional_rules (CR-1~CR-5) + related 邻接表 (与 JSON 逐字对拍)。条件式: OI-12 选 path_B_nominal_margin
+    ⇒ OI-14 必选 withdraw_correction_keep_3.4700 (订正动作撤销); OI-12 选 path_A_criterion_unchanged ⇒ OI-14 必发生订正
+    (correct_4.0700_new_page_only / correct_4.0700_with_old_page 二选一); 分开拍必然拍出互相矛盾的两个数 ⇒ OI-12 与 OI-14
+    必须同拍。'
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-2
+- key: iss439_seat_caliber_gate_verdict
+  value: 判决 = 待拍 (8 条中 8 条待拍) ⇒ 结构侧尚未放行
+  note: '来源: MECH/check_onepass_seat_caliber_decision.py (md5 6662432c35b5764b38613c81c52d7cdb) + logs/iss439/cont1_bare.txt
+    + logs/iss439/cont1_selftest.txt。条件式: 裸跑 rc=0 ⇒ 判决 = 待拍 8 条 ⇒ 结构侧未放行 (rc=0 不等于放行, 不等于可以开工); --selftest
+    rc=0 末行 ALL TESTS PASS ⇒ 反向用例 RT-1..RT-11 十一条全抓到; 阈值零自造 ⇒ 只读 import MECH/service_port_check.py (CRIT=0.60
+    / TOL fdm_part=0.30)。'
+  ref: MECH/check_onepass_seat_caliber_decision.py + logs/iss439/cont1_selftest.txt · cont1_bare.txt
+- key: iss439_seat_caliber_unmachineable_8plus_m16
+  value: 25 件里 8 件现在还不可机判 (M-02/M-18~M-24) + M-16 期望值过期 (41/41 vs 52/52)
+  note: '来源: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §B-2 + MECH/BOARD_ONEPASS_ACCEPTANCE_TEETH_FIX.md
+    §1-1/§1-2/§7 + logs/iss439/cont1_check_onepass_acceptance_teeth_fix.out (rc=1 = 按设计红, 红的是现状不是闸坏)。条件式:
+    本单零改 ISS-436 既有闸 (方案 A = 零改既有脚本) ⇒ 只给降级判据 + 回填位字段契约 + 解锁键; M-16 期望值改不改归 main 裁 (清单正文漂移); 8 件解锁键 =
+    M-02 等 U-1 拍板框 · M-19/M-24 等 main 建回填槽 · M-20/M-22 等 main 认可代理命令 · M-21 等一个『填没填』机器标记 · M-18/M-23 等实测回填。'
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §B-2
+- key: iss439_zero_write_proof
+  value: 零写板 611b869e13518c3c023fb178f91a0075 / size 4940213 / mtime 2026-11-06 07:07:17.362193413 + 零落表
+    + 零挂链 + 不代拍
+  note: '来源: logs/iss439/cont1_proof.txt + logs/iss439/cont1_gates_rc.txt + logs/iss439/pre_manifest_mech_md5_py.txt。条件式:
+    本单只新建真相页 + 交卷页 + 改自有分片 ⇒ 上一趟已在盘的 3 件 (复算闸 / 决策记录 JSON / logs/iss439/base_*) 全部零改 ⇒ HW/netlist_v1.csv
+    6aee500e60ba0732f83a9cf557ba90ab / HW/netlist_v1_pins.csv 9174309df1ec9411ac8e8d9e80ee386a / HW/BOM_v1.csv
+    5b9993992405904a60ac96a020b375d8 三表 md5 逐字未变; grep -c check_onepass_seat_caliber_decision state/gate_check.py
+    = 0 ⇒ 零挂链 ⇒ Q1~Q7 读数不受本单影响。'
+  ref: logs/iss439/cont1_proof.txt · logs/iss439/cont1_gates_rc.txt
 open_questions:
 - id: MECH-Q1
   to: main
   text: 675mAh 形态否决的兜底方案 (拆左右镜脚分摊电池) 是否走? 还是靠 Q4 口径把电池压下来
+- id: MECH-Q2
+  to: main
+  text: 'ISS-439 · 老板认哪一版几何 (板框第一问 甲/乙) 与 8 条座体口径八连问 (OI-1/OI-2/OI-3/OI-5/OI-11/OI-12/OI-13/OI-14) 要不要照交卷页
+    §B4-2 记的 6 步顺序 (OI-5 可并行 → OI-12 → OI-14+OI-1 同拍 → OI-11 → OI-13 → OI-2 → OI-3 最后) 一次拍完? 条件式: 甲/乙
+    未拍 ⇒ 板那一趟真正要用的那一版几何不存在 ⇒ 8 问的余量算在错误的板几何上 (含 OI-11 定 h 与 OI-3 落点 C2 的 0.2000 死结是否同解) ⇒ 拍完 8 问仍要按板框结果重算一次。★本单不代拍
+    (决策记录 8 条 selected 全空)。'
 risks:
 - id: R-mech-heat
   text: 持续满载 1.22W 与'眼镜贴皮肤佩戴'热学上不相容 (差 6-8 倍)。出路是降功耗不是加散热片

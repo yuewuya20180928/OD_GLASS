@@ -7,15 +7,9 @@ status:
   progress_pct: 100
   health: green
   updated_at: '2026-11-30'
-  summary: '★ISS-433 (2026-11-30) C4 45 行表【几何前提过期】审计交卷 · ★核心结论: 那 24 条『不可布』的几何前提【没过期】(官方板 P/N 翻转 47/17
-    今天探针 rc=0 逐字复现·板 24 天未动) ⇒ 真正过期的是【桶值没记自己算在哪一版几何上】⇒ ★且错的是【从「P/N 顺序翻转」推到「不可布」那一步的推理链】(臂几何 G2 上 22 条前提
-    22/22 仍成立 却有 11 条被臂连上) 不是几何 · ★★本单推翻题面三处读数: ① 交叉核对宽口径 12 ≠ 题面 8 (题面 8 = 窄口径 gain∩已连通) ② 臂的几何 ≠ 官方板
-    (70 器件坐标不同·186→185 ref) ③ 臂的 P/N 翻转 19 > 官方板 17 (多 DSI_D0_D3 那族 2 处) ★ · ★★交给 main 的一句话动作: 「C4 表每行加一列
-    geometry_version (载体 = 几何指纹 sha256 不用板 md5 · 三块同几何臂板 md5 各异而指纹相同) 且生成器不许写死」★ · ★『老板认哪一版几何』现在无解 (板框甲/乙未拍
-    ⇒ C3 几何不存在) ⇒ 只交选项 + 建议默认值 G1 + 置信度 中 + 条件式 · 一件不代拍★ · ★交付: 真相页 SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md
-    + 新闸 SW/tools/check_c4_geometry_premise.py (自测 rc=0 末行 ALL TESTS PASS · 裸跑 rc=1 现状红·设计意图 · dump rc=0)
-    + 本交卷页 · 板三证 md5 611b869e13518c3c023fb178f91a0075 与三张真源表逐字未变 · 零挂链 grep-c=0 · 零落表 · 零改既有闸判据 · 零改既有页正文
-    · 零外发 · 不自签台账★'
+  summary: '★ISS-438 cont1 交卷 (上一趟的技术改动已在盘且是绿的 · 本单只补 3 件交卷凭据: 真相页 / 交卷页 / 本分片) · 源闸 rc=0 + selftest 12/12
+    + md5 8a49de6a… · 冻结表现跑 213 条集合相等 (缺 0 陈旧 0 · L-38 不写死) · 新闸 bare=1 selftest=1 (3/7) 如实登记 + 逐条归因 (4
+    条失效用例把修复前的现状形状写成了判据常量) + 建议改法 1~6 · 一件不代拍 · 零写板 · 零落表 · 零挂链 · 零改授权表外的文件 · 不自签台账 · 零外发★'
 artifacts:
 - path: SW/SW_REQUIREMENTS.md
   kind: requirements
@@ -2315,12 +2309,14 @@ artifacts:
     + 分布与自守 / §3 4 行条件式 / §4 剩余真死因归属表 (A 4 / C 4 / D 1 / B 24 / 归属分布) / §5 给 main 的 5 问 / §6 证据分级 + 复现命令
     + 边界自证 + 对 ISS-427 闸的两处改动如实登记 + 机器块 iss428-c4-bucket-table (45 行)'
 - path: SW/tools/build_c4_bucket_table.py
-  kind: tool
-  version: v1.0
+  kind: tooling
+  version: '1.1'
   updated_at: '2026-11-30'
-  summary: 'ISS-428 C4 45 行表生成器 (★取代 logs/iss322/scripts/build_table45.py 的硬编码 PENDING 死因源 · 那个脚本只读引用
-    · 一字未改★): 死因源 = 查已落表状态 (网表行 / BOM 行 / 板面已锁坐标 / need 答复 / 已签收真相页) · 四道只读探针 + A~E 死因分类判据 + 去硬编码前后逐条对比
-    + c4_disposition 45 行全空 (零代拍) · --selftest 8 条反向用例 + 5 条基线用例 ⇒ 末行 ALL TESTS PASS · rc=0 · 零挂链'
+  summary: '★ISS-434 唯一被改的既有文件 (★md5 f8452c871dff44531b501f0a6dab1666 → 419d7db10332e6c81992d12f47eda2ee★)
+    ★**改动仅 3 处: ①加 import gen_geometry_version ②build_table() 开头现算一次几何戳 ③每行加一行 rec[geometry_version]=geo_version**
+    ★ · ★**既有判据一个值都没改** (bucket_c4/cause_cat/death_cause/fw_verdict/c4_disposition) · 机器证据: 重跑后 45 行既有字段差异
+    = 0 处 + 桶分布逐字 17/24/4 不变 + 生成器自己的 --selftest 8 条反向用例仍 ALL TESTS PASS★ · 落表与否交 main (★一条命令: python3
+    SW/tools/build_c4_bucket_table.py --out-dir logs/iss428★)'
 - path: logs/iss428/c4_bucket_table_45.json
   kind: evidence
   version: v1.0
@@ -2371,6 +2367,67 @@ artifacts:
     10 条+自有分片登记 / B5 未决项 7 条+边界自证 10 条 / B6 自证复现命令+未完成项 8 条) · ★一句话: C4 那 24 条『不可布』的几何前提【没过期】(官方板 47/17
     今天仍复现) ⇒ 真正过期的是【桶值没记自己算在哪一版几何上】⇒ 动作 = 每行加 geometry_version (几何指纹 sha256·不用板 md5) 且生成器不许写死; 而『老板认哪一版』现在无解
     (板框甲/乙未拍) ⇒ 只交选项+建议默认值 G1+条件式, 一件不代拍★'
+- path: SW/BOARD_ONEPASS_C4_GEOMETRY_VERSION_MECHANISM.md
+  kind: truth-page
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: '★ISS-434 (2026-11-30) C4 45 行表【几何版本戳机制】真相页 (37,765 B) ★**核心: 版本戳载体 = 几何指纹 sha256 (口径 fp-pad-netlist
+    = 规范化 [FP 行 + PAD 行] 排序后 sha256; PAD 行含焊盘所属网名; 刻意排除走线/铜箔/板框), 不是板 md5** · §0 基线: 同版几何三块臂板 md5 三各不相同而戳逐字相同
+    ⇒ 板 md5 不能当版本戳 · §1 四个候选逐个正面回答 + 判别矩阵 (M1~M9 七个变异; ★M8 对调两个焊盘网名 ⇒ 本单口径变/题面 §0-2 口径不变★) · §2 「不许写死」的两条机器判据
+    (T2a 取值==此刻现算 + T2b 生成器源码零 64 位指纹字面量) · §3 加戳不许动桶值的机器证据 (既有字段差异 0 处) · §4 证据分级 22 条 · §5 边界自证 10 条
+    · §6 给 main 的 5 条问句 (★一件不代拍★)'
+- path: SW/tools/gen_geometry_version.py
+  kind: tooling
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: '★ISS-434 几何版本戳生成器 (25,849 B; 纯标准库, 不依赖 pcbnew/KiCad) ★**职责: 给一块 .kicad_pcb ⇒ 输出几何指纹 + 口径自述
+    + 可复现命令** · 口径 fp-pad-netlist · 零硬编码 (★源码 0 个 64 位 sha256 字面量, selftest (0) 条自证★) · 零写板 (只 rb 读, 不写回)
+    · 计数自证 (封装/焊盘/网名三个计数; 全 0 = 解析器坏了不是板坏了) · ★与 pcbnew 在 9 块板 (5 真 + 4 旋转沙盒) 上规范化清单 diff = 0 行★ ⇒ 换工具不算错
+    · --selftest 9 条反向用例 rc=0, 末行 ALL TESTS PASS'
+- path: SW/tools/check_c4_geometry_version.py
+  kind: tooling
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: '★ISS-434 几何版本戳机器闸 (35,572 B; 新闸, 零挂链, 不替老板拍板) ★**T1 每行带 geometry_version (今天 45/45 缺 ⇒ 红)
+    · T2 取值必须是现算的 (T2a 逐行对拍现算指纹 + T2b 静态扫生成器源码 64 位字面量) · T3 加戳不许动桶值 (T3a 桶分布 17/24/4 + T3b 45 行既有字段与生成器现算逐字相同)
+    · T4 反向: 注入假戳必须被抓 · T5 边界 (板三证 + 三张真源表跑前跑后逐字未变 + 零挂链 + 沙盒只落项目盘)** · 权威板 = 表生成器实际读的那块板 (机械事实, 非拍板)
+    · 裸跑 rc=1 = 现状红 (★红的是现状不是闸坏了★) · --selftest 20 条反向用例 rc=0 末行 ALL TESTS PASS (含端到端正向用例证明闸不是恒红)'
+- path: HANDOFF/2026-11-30_sw-lead_ISS434_C4几何版本戳机制.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-434 交卷页 (B1~B6 六块齐全; ★Q1 六关键词逐字命中; ★Q5 硬指标 0/5 如实登记不编★) ★**交付物 7 件 (真相页/生成器/闸/交卷页/被改的表生成器/留证目录/分片)
+    · 验收 25 条自评 + 机器读数逐条命令+rc+关键行 · interface_claims 7 条 · needs_from 3 条 (to=main, ★一件不代拍★) · open_questions
+    2 条**★
+- path: logs/iss434/
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-434 留证目录 (项目盘内, 零系统 /tmp 写入) ★**含 caliber_readings.json (5 块板的戳/md5/计数逐条读数) + 本单各命令的 stdout
+    存档**★
+- path: SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-438 cont1 真相页 (新建 · §0~§9 · 含 §4-3 新闸 rc 变化逐条归因 + §1-3 授权表 diff 自证 + §6 需要 main 裁的两条)
+    · 53,231 B · md5 84518c5e7e4e6645a260e58d3d229858★
+- path: HANDOFF/2026-11-30_sw-lead_ISS438_改名漂移检测面收口.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-438 cont1 交卷页 (B0~B6 六块齐全 · 占位符扫描 0 · 机器读数逐条命令+rc+关键行 · 如实登记授权表外那页 mtime 变化但内容逐字未变)★
+- path: logs/iss438/
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-438 留证目录 (项目盘内 · 零系统 /tmp 写入) · 含 cont1_freeze_verify.txt (集合相等校验) + cont1_authorized_diff_selfproof.txt
+    (授权表逐块 md5 对拍) + cont1_rc_attribution.txt (新闸 rc 变化逐条归因) + proof_T1_5_vs_T3.txt (结构性互斥的机器证明)★
+- path: tmp/iss438/
+  kind: sandbox
+  version: '1.0'
+  updated_at: '2026-11-30'
+  summary: ★ISS-438 沙盒 + 真相页生成器 gen_closure_page.py + 三个机器自证脚本 (cont1_diff_selfproof.py / cont1_freeze_verify.py
+    / cont1_rc_attribution.py) · 项目盘内★
 blockers:
 - id: SW-B1
   desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
@@ -3533,6 +3590,48 @@ needs_from:
     Q6 / check_sw_unc45_fw_usage.py 已写死零挂链) · 等 C4 表加戳 + 桶值重算完 (T1/T3 转绿) 再挂 · 挂上去约 5 分钟 · 本单零挂链自证: grep
     -c check_c4_geometry_premise state/gate_check.py = 0'
   since: '2026-10-25'
+- key: iss434_need_c4_table_stamp_land_decision
+  to: main
+  item: '★请拍 C4 45 行表【落不落 geometry_version 这一列】· 选项甲(建议): 落 ⇒ 一条命令 python3 SW/tools/build_c4_bucket_table.py
+    --out-dir logs/iss428 (30 秒内) ⇒ 本单闸 T1/T2 转绿 + ISS-433 闸 T1/T2 也转绿 (★已实测, 交卷页 §B2-5★) · 选项乙: 不落 ⇒
+    本单交的是机制, 表保持现状 · 建议默认值 = 落, 置信度 高, 条件式 = 无 (★既有字段差异实测 = 0 处 ⇒ 落表零风险★) · 本单一件不代拍'
+  since: '2026-11-30'
+- key: iss434_need_gate_hookup_decision
+  to: main
+  item: '★请拍新闸 SW/tools/check_c4_geometry_version.py 挂不挂进 state/gate_check.py · 选项甲(建议): 暂不挂 ⇒ 该闸今天裸跑
+    rc=1 (T1/T2 现状红) ⇒ 挂进去就恒红 ⇒ 恒红的闸不传递信息 · 选项乙: 落表后挂 ⇒ 等本闸裸跑 rc=0 再挂, 挂上去约 2 分钟, 挂链后每轮约 3~6 秒 (★内含一次生成器现算
+    + 一次 45 行全量对拍★) · 建议默认值 = 落表后挂, 置信度 高, 条件式 = 必须等裸跑 rc=0 之后 · 本单零挂链自证: grep -c check_c4_geometry_version
+    state/gate_check.py = 0'
+  since: '2026-11-30'
+- key: iss434_need_caliber_change_protocol
+  to: main
+  item: '★请拍【几何戳口径将来若要改】的规约 · 现状: 口径写在 gen_geometry_version.py --caliber + 真相页 §1-2, 并由闸 T2b 守着 (★改口径
+    ⇒ 源码里出现新指纹字面量 ⇒ 当场红★) · 选项甲(建议): 改口径时同批更新 4 处 (①生成器 --caliber 自述 ②真相页 §1-2 ③ISS-433 页 §3-0 白名单 ④闸的
+    T2b) ⇒ 四件一起走, 历史戳作废并留档 · 选项乙: 永远不改口径 ⇒ 历史戳永久有效 · 建议默认值 = 选项甲, 置信度 中, 条件式 = ★改口径必须先落一个新 issue 走签收流程,
+    不许在普通单里顺手改★'
+  since: '2026-11-30'
+- key: iss438_new_gate_reanchor
+  to: main
+  waiting_on: agent
+  since: '2026-11-30'
+  item: '★ISS-438 cont1 · 请 main 裁新闸 `SW/tools/check_sw_rename_detect_repair.py` 的三件事 (★sw-lead 一件不代拍·★)★:
+    ① `T1⑤` 的测量口径 —— 现在它量的是【表已覆盖 186】时的收窄效应 ⇒ 效应量必然 = 0 ⇒ 与 `T3` 结构性互斥 (★实测: 表 213 ⇒ 效应量 0 红; 表 74 ⇒ 效应量
+    123 绿但 T3 红·证据 logs/iss438/proof_T1_5_vs_T3.txt★) ⇒ 建议改成量【表【不】覆盖 186】时的效应; ② `T6` 的源闸 md5 基线重锚 ——
+    `SRC_GATE_MD5_EXPECTED` 现在钉着开工前的 `1c4e74aafd772e84c7908f7e199d7208`, 而本单【授权改动后】的源闸 md5 是 `8a49de6ad0ca81c6198b531705e73091`
+    ⇒ `T6` 必红 (★重锚 = 改基线 = 落台账 ⇒ main 的动作·ISS-411 §Q4★); ③ 那 4 条失效反向用例 (`RT-a`/`RT-b`/`RT-e`/`RT-g`) 怎么重写
+    —— 它们各自把【修复前的现状形状】写成了判据常量 (★RT-a 锚「收窄在改名场景里读数必须不同」/ RT-b 锚「R_CC1 不在受控表里」/ RT-e 锚「CHG_GND_STAR 此刻在落空清单里」/
+    RT-g 锚【修复前的整体红集】★) ⇒ 建议 ①~⑥ 逐条见真相页 SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md §4-3。 ★现状读数 (★本机实跑·★):
+    裸跑 rc=1 (红项 T1/T6) · --selftest rc=1 末行逐字「反向用例: 3/7 通过 / ❌ 有用例没抓到」· ★**新闸是 ISS-422 的已签收交付物, 不在本单授权表内
+    ⇒ sw-lead 一个字都没改它 (md5 62d7043717931fea60cf04a21475b1f2 · mtime 2026-11-29 21:45:34 早于本单开工·★)★** ⇒
+    ★只交读数 + 精确到行的改法, 判据由 main 拍★'
+- key: iss438_s1_final_rebuild_timing
+  to: main
+  waiting_on: agent
+  since: '2026-11-30'
+  item: '★ISS-438 cont1 · 请 main 拍【S1 那一趟的最终冻结表重建时点】 (★sw-lead 不代拍·★)★: ★本单交的是【2026-11-30 这一次真重建】—— `--freeze-registry`
+    **现跑** 解析 213 条 = stdout 自报 213 条 = 源文件块 213 条, ★集合完全相等 (缺 0 条 / 陈旧 0 条) ⇒ 「集合相等」这个判据现在是绿的 (★条数现跑算出来·**不是写死的**·L-38★)★。
+    ★但【集合相等】不等于【以后都相等】: 每长一份新页/新真件, 现跑条数就会变 ⇒ `T3` 会再次判红 ⇒ 规格 §4-1 明写「重建时机 = 那一趟 S1 之前, 且一次建到位」⇒ ★**时点
+    = main 拍** (★原派活书 §5-3: 本单交的是【机制可跑通 + 一次真重建 + T3 现在绿】, 不是【保证 S1 前不再红】★)★'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -7030,6 +7129,66 @@ interface_claims:
   value: not_declared
   note: 留给老板的 c4_disposition (45 行全空 = 刻意留白) · 本单只交选项 + 建议默认值 + 置信度 + 条件式
   ref: ''
+- key: c4_geometry_version_caliber
+  value: fp-pad-netlist
+  note: '★来源: SW/tools/gen_geometry_version.py --caliber 的口径自述 (机器可读, 与实现同源, 不抄写) + 真相页 §1-2★ · ★条件: 无条件;
+    ★换口径必须同批更新 4 处 (生成器自述/真相页/ISS-433 白名单/闸 T2b)★'
+  ref: ''
+- key: c4_geometry_version_official_board
+  value: 5357485266f02bcdd03dbe7d4523084612f67d0e00d60d35c13165ff4e5f580b
+  note: '★来源: 现算 HW/PCB/demo_mainboard.kicad_pcb (★= 表生成器实际读的那块板, 机械事实, 非拍板★)★ · ★条件: 板一改即变 ⇒ 闸 T2a 当场报红★'
+  ref: ''
+- key: c4_geometry_version_arm_boards
+  value: 三块臂板同戳 375ef8572a36967df7b682f94b30c5469bba7dbe4361da76c210df83a6fa1f82 (三块 md5 各异)
+  note: '★来源: 现算三块臂板 (iss420_official_anchor_R / chain/final_chain / clrfix/clrfix_final)★ · ★条件: 无条件★
+    · ★⇒ 这是「板 md5 不能当版本戳」的机器证据本身★'
+  ref: ''
+- key: c4_bucket_baseline_distribution
+  value: 可布 17 / 不可布 24 / 不可判 4 (45 行)
+  note: '★来源: logs/iss428/c4_bucket_table_45.json 本机实测 + 生成器现算逐行对拍 (★差异 0 处★)★ · ★条件: 桶值被【合法】改动时该基线须由
+    main 显式更新 (★闸会如实报红, 这正是它的用途★)★'
+  ref: ''
+- key: c4_geometry_version_generation_contract
+  value: 取值为现算 · 生成器源码零 64 位指纹字面量
+  note: '★来源: 本单生成器 selftest (0) 条 + 闸 T2a/T2b 两条机器判据★ · ★条件: 无条件★ · ★⇒ 这条是 ISS-433 那句「不许写死」的可执行定义★'
+  ref: ''
+- key: c4_geometry_version_net_name_policy
+  value: 网名【进】戳 (写在 PAD 行里, 不单列字段)
+  note: '★来源: M8 判别实验 (★对调两个焊盘网名 ⇒ 本单口径变 / 题面 §0-2 口径不变★)★ · ★条件: 若将来改口径, 须同批更新 4 处 (见交卷页问句 4)★'
+  ref: ''
+- key: c4_geometry_version_gate_status
+  value: 本闸裸跑 rc=1 (T1/T2 现状红, T3/T4/T5 绿); 零挂链 grep -c = 0
+  note: '★来源: 本机实跑 (交卷页 §B2-2 ④⑤)★ · ★条件: 落表后 (交卷页问句 2) ⇒ T1/T2 转绿 ⇒ rc=0 ⇒ 此时才建议挂链 (问句 3)★'
+  ref: ''
+- key: iss438_rename_freeze_registry_caliber
+  value: 现跑重建·集合相等为判据
+  note: '★条数由 --freeze-registry 现跑算出 (解析=自报=源文件块=213 · 集合完全相等 · 缺 0 / 陈旧 0) ⇒ 期望值不许写死 (L-38) · 换一天跑数字自己变判据仍绿
+    · 来源: 本机实跑 logs/iss438/cont1_freeze_verify.txt · 条件: 无条件★'
+  ref: ''
+- key: iss438_rename_detect_scope
+  value: 路线A·不豁免·不改FAIL_CLASSES
+  note: '★那 5 个 token (CHG_GND_STAR / J_DEBUG / L_CHG / R_SER_SPI_CSn / SW_KEY_CAM) 靠重建后的冻结表落进 DESIGNATOR_DRIFT
+    ⇒ 不是豁免 · 改名后仍被抓的机器证据 = 源闸 --selftest 的 RC-8~RC-12 逐条点名 (12/12 通过) · 条件: 无条件★'
+  ref: ''
+- key: iss438_source_gate_md5_current
+  value: 8a49de6ad0ca81c6198b531705e73091
+  note: '★本单授权改动后的源闸 md5 (开工前 1c4e74aafd772e84c7908f7e199d7208) ⇒ 任何钉着旧 md5 的闸 (修复闸 T6 / 覆盖闸 / 静默跳过闸)
+    在重锚前必然红 · 重锚 = main 的动作 (ISS-411 §Q4) · 条件: 等 main 拍★'
+  ref: ''
+- key: iss438_new_gate_rc_reading
+  value: bare=1·selftest=1(3/7)
+  note: '★新闸 check_sw_rename_detect_repair.py 现在的读数 (红项 = T1/T6 · 失败用例 = RT-a/RT-b/RT-e/RT-g) ⇒ 这是现状红
+    · 不是闸坏了 · 也不是已修好 · 失败的 4 条各自把修复前的现状形状写成了判据常量 ⇒ 需 main 重锚 · 本单一个字都没改它 · 条件: 等 main 拍★'
+  ref: ''
+- key: iss438_truth_source_ref
+  value: logs/iss321/rename_sets.json@3668ae74dca4c4f458ab44cb93f6b877
+  note: '★仓内受控真源 SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json 只引用留证文件的路径 + md5 (JSON 顶层只有 spec/rows/counts/source_of_truth/source_md5
+    五个字段) ⇒ 留证目录的内容一个字节都没进仓 · md5 与留证文件现读逐字相同 · 条件: 无条件★'
+  ref: ''
+- key: iss438_board_unchanged
+  value: 611b869e13518c3c023fb178f91a0075
+  note: '★板三证 + 三张真源表 md5 交卷前后逐字未变 ⇒ 零写板 · 零落表 · 零挂链 (grep -c = 0) 的机器凭据 · 条件: 无条件★'
+  ref: ''
 open_questions:
 - id: SW-Q1
   to: main
@@ -7056,6 +7215,30 @@ open_questions:
     22 条 DESIGNATOR_MISSING, 其中 11 条指向本单自建的真相页 SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md 第 62 行 (位号形状举例表:
     形如 J_/U_/C_/TP_ 等) 与第 119 行 (§3 表(a) 第 29 行的夹具 token 写法) ⇒ ★若 main 要把 v2 挂进门禁链, 这两行必须先改成【长得不像真位号】的写法★
     (★链上那道 v1 已由 cont2 做过同样的处理, 实测 v1 rc=0 绿★) ⇒ ★要不要现在改这两行 / 改不改正都是 main 的地界★'
+- id: SW-Q-ISS434-geom-version-owner
+  to: main
+  text: '★ISS-434 报一个【只有老板能答】的问题 (★sw-lead 不代拍★): ★**「C4 表的桶值按哪一版几何算?」** ★ · 现状: 板框第一问 (甲/乙) 未拍 ⇒ ★现在【无解】★
+    (ISS-433 已签收页 §3-0 逐字记着) · ★本单的机制与这个决定【正交】: 戳只回答「桶值算在哪块板上」这个事实, 不回答「哪块板才对」★ · 建议默认值 = G1 (官方板现行几何,
+    戳 5357485266f02bcd…), 置信度 中, 条件式 = 若板框第一问拍「甲」⇒ G1 继续有效; 若拍「乙」⇒ 整表作废重算 (戳会随之变, 闸 T2a 当场报红) ★'
+- id: SW-Q-ISS434-iss372-manifest-1-line
+  to: main
+  text: '★ISS-434 报一个【登记动作】(★sw-lead 不代拍★): ★**本单新建的真相页 SW/BOARD_ONEPASS_C4_GEOMETRY_VERSION_MECHANISM.md
+    第 332 行有 1 处板 md5 字面量 ⇒ SW/tools/check_sw_board_md5_rebase_readiness.py 的 H1 (逐行扫 SW/ 全域板 md5 前缀,
+    要求 §1 清单逐处登记) 会【多红 1 条】** ★ · ★该闸【开工前就已经是红的】(H1 7 条 + H4 1 条, 全部来自 ISS-433 / ISS-427 的既有文件), 且【不在】门禁链里
+    (grep -c check_sw_board_md5_rebase_readiness state/gate_check.py = 0)★ · ★本单已主动收敛: 真相页里的板 md5 字面量从
+    4 处减到 1 处 (其余 3 处改成「见 §5-1」交叉引用); 两个新建 .py 里【零】板 md5 字面量 (grep 命中 0) ⇒ 不给该闸的 H4「类A 检测」添新债★ · ★建议:
+    在 ISS-372 页 §1 清单里登记这 1 行 (分类 = 历史留证, 处置 = 不许改)★'
+- id: SW-Q-ISS438-1
+  to: main
+  text: '★ISS-438 cont1 · 【只有 main 能答】(★sw-lead 不代拍·★)★: 新闸那 4 条失效反向用例 (`RT-a`/`RT-b`/`RT-e`/`RT-g`) ——
+    ★是按「现状形状」重写 (★即把期望红集/期望落空清单跟着现状更新·★), 还是把它们的判据常量改成【与表覆盖度无关】的量 (★建议: RT-a 量网名索引条数 654→164 · RT-b 换一条既不在冻结表也不在网表
+    net 列的注入样本 · RT-e 去掉「此刻在落空清单里」这个前置条件 · RT-g 让期望红集跟着现读数走·★)?★ ★sw-lead 交了 6 条建议 (真相页 §4-3)·★**但一条都没动手**
+    —— 因为新闸是 ISS-422 的已签收交付物, 不在本单授权表内★'
+- id: SW-Q-ISS438-2
+  to: main
+  text: '★ISS-438 cont1 · 【只有 main 能答】(★sw-lead 不代拍·★)★: `T1⑤` (收窄效应量) 要不要改成量【表【不】覆盖 186】时的效应? ★★现状: 它在【重建后的完整表】上恒为
+    0 ⇒ 必红 ⇒ 与 `T3` (源表新鲜度) 结构性互斥★ ★★两条改法都能解: (a) 拿开工前的那张旧表量 (★开工前源表条数由现跑算出来·★别写死·★); (b) 把 `C2` 从 `T1`
+    的测量口径里摘掉, 让它只量「收窄这一行有没有用」★ ★★sw-lead 只交了读数与改法 (真相页 §4-1 / §4-3 的建议 ①)·★判据归 main 拍★'
 risks:
 - id: R-sw-step
   text: 'NPU 延迟台阶效应: 纯 NPU 跨过 16.67ms 边界 → age 从 2 跳 3 → 端到端直接多一整个帧周期 (67→83.7ms)。差 2ms 可能等于差 17ms'

@@ -1,0 +1,38 @@
+================================================================================================
+★ISS-414 落地闸 --selftest (★临时副本全在 tmp/iss414/_selftest/ · 不写系统 /tmp★)
+================================================================================================
+[PASS] P0 全补丁已落 (SOURCES+MARKERS+§2 五条+§0.2③ 十二项+WP02_BINDING) ⇒ 五条全绿
+        判据位 T1..T5 = [True, True, True, True, True]
+[PASS] R1 SOURCES 缺 ISS-354 ⇒ T1 判红
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R2 MARKERS 缺 U_PWR_SW ⇒ T2 判红
+        判据位 T1..T5 = [False, False, True, False, True]
+[PASS] R3 清单页 §2 少 B37_ 那条 ⇒ T3 判红
+        判据位 T1..T5 = [True, True, False, True, True]
+[PASS] R4 清单页 §2 新条目 source_iss=ISS-999 ⇒ T3 判红
+        判据位 T1..T5 = [True, True, False, True, True]
+[PASS] R5 清单页 §2 总数 = 41 (不是 42) ⇒ T3 判红
+        判据位 T1..T5 = [True, True, False, True, True]
+[PASS] R6 作业包 §0.2③ 只有 10 项 (缺 ⑪⑫) ⇒ T4 判红
+        判据位 T1..T5 = [True, True, True, False, True]
+[PASS] R7 覆盖度闸 WP02_BINDING 不认 ⑧⑨⑩⑪⑫ ⇒ T4 判红
+        判据位 T1..T5 = [True, True, True, False, True]
+[PASS] R8 覆盖度闸 WP02_ORDINALS 只到 ⑩ ⇒ T4 判红 (它自己解析不出 12 项)
+        判据位 T1..T5 = [True, True, True, False, True]
+[PASS] R9 state/gate_check.py 里出现本闸名 ⇒ T5 判红 (挂链了)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R10 板文件被改一个字节 ⇒ T5 判红 (板指纹变了)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R11 state/outbox/ 多了一个文件 ⇒ T5 判红 (outbox 被动过)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R12 真相页注册表读不出来 ⇒ T5 判红 (拿不到基线·fail-closed)
+        判据位 T1..T5 = [True, True, True, True, False]
+[PASS] R13 ★ISS-437★ SOURCES 删掉另一个新来源单 ISS-427 ⇒ T1 判红 (★证明 5 个新来源单一个都不能少★)
+        判据位 T1..T5 = [False, True, True, True, True]
+[PASS] R14 ★ISS-437★ MARKERS 删掉另一个专属 marker TP_CSI_D0_N ⇒ T2 判红 (★证明 87 个标记不是摆设★)
+        判据位 T1..T5 = [True, False, True, True, True]
+[PASS] R15 ★ISS-437★ 清单页 §2 少 B42_ 那条 ⇒ T3 判红 (★证明 9 条一条都不能少★)
+        判据位 T1..T5 = [True, True, False, True, True]
+------------------------------------------------------------------------------------------------
+用例: 共 16 条 (正向 1 + 反向 15) · 通过 16 · 失败 0
+ALL TESTS PASS

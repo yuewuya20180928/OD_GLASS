@@ -3,11 +3,11 @@ role: 硬件总工
 updated_at: '2026-11-24'
 updated_by: hw-lead
 status:
-  phase: 交卷完成
+  phase: iss437_boardside_universe_closed
   progress_pct: 100
-  health: 绿 - 板三证零写板
-  summary: 'ISS-431 交卷: 板侧项全集增量差集 = 4 条 (ISS-427 出 3 条 + ISS-430 出 1 条) 全在三处承载之外; 新闸 selftest 15/15 ALL
-    TESTS PASS 裸跑 rc=1 红=现状; 真相页 + 交卷页 + 6 件 artifact + 8 条 need + 5 条 interface_claims 在盘; 零写板/零落表/零改既有闸/零改既有页/零挂链/零落补丁'
+  health: green
+  summary: '板侧项全集收口完成: 清单页 42 条 (B34~B42) · 四个闸 + 落地闸全 rc=0 · 五个 selftest 全 rc=0 · 零写板/零落表/零挂链 · 13 条待拍项已登记给
+    main'
   updated_at: '2026-11-25'
 artifacts:
 - path: HW/HARDWARE_BREAKDOWN.md
@@ -2648,6 +2648,18 @@ artifacts:
   updated_at: '2026-11-30'
   summary: '★ISS-435 交卷页 (B1~B6 六块齐): 结论摘要+交付物清单 / 验收标准自评+逐条机器读数 / 证据分级+8 条问句+新闸挂不挂建议 / interface_claims
     5 条+自有分片登记 / 未决项 10 条+边界自证 / 自证复现命令+未完成项 8 条如实登记'
+- path: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 'ISS-437 真相页: 「板那一趟」板侧项全集收口 (清单页 33 -> 42 条 · SOURCES 16 · MARKERS 87 · 作业包 0.2 ③ 12 子项 · 增量注册表
+    13 条) + 4 闸口径对照表 + veto 闸 T2 登记通道 bug 定位 (file:line) + 13 条反向用例清单 + 零写板/零落表/零挂链自证 + 超授权 4 处自曝'
+- path: HANDOFF/2026-11-30_hw-lead_ISS437_板侧项全集收口.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 'ISS-437 交卷页 (B0~B7: 结论摘要 + 交付物清单 + 自曝四处偏差 + 11 条验收判据逐条机器读数 + 证据分级 + interface_claims + 13
+    条待拍项 + 自证复现命令)'
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5419,6 +5431,28 @@ needs_from:
     -c = 0)。建议: 挂, 但只挂在『板只改一次』那一趟的开工前置位, 不挂日常 cron 位 (它今天裸跑 rc=1, 挂日常位会天天红 = 天天被忽略)。挂链前必须先做 3 步: ① SOURCES
     加 3 个成员 ② 9 条落进清单页 + 作业包 §0.2 ③ ③ 复跑新闸确认 rc=0。挂链改动量 = EXTRA_GATES 加 1 个三元组 (约 3 行)'
   since: '2026-11-30'
+- key: iss437_board_onepass_13_pending_rulings
+  to: main
+  item: 'ISS-437 收口完成: 板侧项全集已齐 (42 条) · 但 13 条待拍/待排期还压在那儿, 开工前必须先定责任人与时限: ① ID_DETECT 编码档位表 (老板+SW) ②
+    LIGHT_5V 的 5V 源器件选型 (老板+main) ③ D_ESD_LIGHT 的 ESD 阵列选型 (老板) ④ LED_G 逃逸三选一 (老板+main) ⑤ TP_CSI 三修法 (老板)
+    ⑥ SoM 座 pin-1 丝印图形三选一 (老板+main) ⑦ U_EN_SW/U_PWR_SW 最终 OPN (老板) ⑧ 5 个 ref 的 OPN 封装映射含 [0数据] 名单 (老板+main)
+    ⑨ 6 只 TPS7A20 的 OPN 归属 (老板) ⑩ Q1/Q2 最终 OPN (老板) ⑪ 生成器 TP 候选表/丝印策略两处改动 (main 排期) ⑫ check_part_selection_matrix
+    的 OUT_OF_SCOPE 与 check_iss354_mfg_closure 的 REFS 要不要动 (main) ⑬ 符号补 8 脚的两张真源表落表 (main 排落表那一趟) · 逐条出处
+    = 清单页那 9 条的 blocked_by 字段 · 真相页 HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md §6'
+  since: '2026-10-25'
+- key: iss437_mount_4_new_gates
+  to: main
+  item: 'ISS-437 收口后, 四个新闸现在全部 rc=0 (板侧动作规格闸 / 增量差集闸 / 否决项差集闸 / 落地闸) · 请拍: 挂不挂进 state/gate_check.py (★挂不挂是
+    main 的地界·本单零挂链·四个闸名在 gate_check.py 里出现 0 次★) · 本单的建议 = 先挂【板侧动作规格闸】(★它只读规格页 + SOURCES·最稳定★) 与【落地闸】(★它守的是「§7.1
+    的 P1~P5 落了没有」·是收口的守门闸★); 增量差集闸与否决项差集闸【建议暂不挂】(★它们的 T1/T2 会随台账新签收单继续漂·挂进去会天天红·详见真相页 §0-4-2 的 L-47 分析★)'
+  since: '2026-10-25'
+- key: iss437_gen_pcb_true_source_changes
+  to: main
+  item: 'ISS-437 收口后有两处【真源生成器】改动卡在 main 的排期上: ① state/gen_pcb_netlist_board.py 的 TP 落位候选表 (★命中候选 = (+0.0,-3.2)
+    + SOM_AREA 从来不在 _KO_BOX ⇒ 这是 TP_CSI_* 四只压在 SoM 座真铜旁的根因·ISS-430 C6 实测复现★) ② 同文件 :447 的丝印策略 (★逐字「位号/值文字放
+    F.Fab 并隐藏 ⇒ 丝印层只留人工加的装配标识」⇒ SoM 座 pin-1 极性丝印要么人工加板面要么改这里★) · 这两处不动 ⇒ B37_TP_CSI_RELOC 与 B38_SOM_PIN1_SILK
+    两条落不下去'
+  since: '2026-10-25'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -6241,6 +6275,13 @@ answers:
     / T3 三条带几何判定 / T4 x 红线 73.45 / T5 fail-closed / T6 零挂链零写板) + 作业包 HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md
     (步0 先跑闸 rc≠0 不许开臂) ★④ 现盘裸跑 rc=1: 盘上 7 个配方全部有阻塞冲突 (T4 违反 76 处 + J2 4 处 + J3 2 处) ⇒ 现盘不许开臂 ★⑤ 判据没过紧:
     同一判据跑官方板自己的 20 个 lane 端子 ⇒ 0 阻塞 ⇒ 官方板自己不被判红 ★⑥ 零挂链 (grep -c = 0) + 零写板 (板/网表/脚表/BOM 四文件指纹前后逐字相同)'
+- key: iss437_boardside_universe_closure
+  to: main
+  value: '齐了: 板侧项全集 33 -> 42 条 (B34~B42) · 四个机器闸 (覆盖度/板侧动作规格/增量差集/否决项差集) + 落地闸 + commit_order + 重跑幂等闸
+    全部 rc=0, 五个 --selftest 全部 rc=0 · SOURCES 11->16 (★不是题面写的 14: delta 闸 T1 与 T4b 的耦合逼出来的★) · MARKERS
+    26->87 · 作业包 §0.2 ③ 7->12 · 顺带修掉 veto 闸 T2 登记通道的真 bug (t in it 里 it 是 dict => 判的是键名 => 落完 9 条它照样红)
+    · 板 md5 611b869e13518c3c023fb178f91a0075 一个字节没动 · 三张真源表 md5 == 落表台账登记值 · 零挂链 · 未代拍 · 未自签台账'
+  ref: HANDOFF/2026-11-30_hw-lead_ISS437_板侧项全集收口.md
 interface_claims:
 - key: pcb_outline
   value: 60x30mm
@@ -9897,6 +9938,35 @@ interface_claims:
     误命中); 『老账 5 条一条未销』这个结论成立, 但判定方法必须用动作判别 token; 本单新闸 T4 用【动作判别 + 板面载体实存】双判据
   note: '★ISS-435 · hw-lead · 2026-11-30 · 机器读数: tmp/iss435/probe_legacy5.py 的假阳性告警行 · 零落表'
   ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md §7-0b
+- key: iss437_boardside_universe_item_count
+  value: '42'
+  note: 清单页 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md 的 items 条数 (收口前 33) · 真源 = 清单页 §7 JSON 块 · ISS-437 本 job
+    实读
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+- key: iss437_coverage_gate_sources_count
+  value: '16'
+  note: 覆盖度闸 HW/check_onepass_preflight_coverage.py 的 SOURCES 成员数 (收口前 11) · ISS-354 + ISS-427 + ISS-430
+    + ISS-431 + ISS-435 (后两个是 delta 闸 T1 与 T4b 的耦合逼出来的) · 真源 = 闸源码 AST 实读
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+- key: iss437_coverage_gate_markers_count
+  value: '87'
+  note: 覆盖度闸 MARKERS 成员数 (收口前 26) · 口径 = 9 条动作的位号载体 unique 32 (新增 28) + 网名载体 unique 33 (全新增) · 本 job AST
+    实读规格页 §8 算出来的
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+- key: iss437_workpacket_wp02_3_subitem_count
+  value: '12'
+  note: 作业包 HW/PCB/BOARD_ONEPASS_WORKPACKET.md §0.2 ③ 的子项数 (收口前 7) · 真源 = 覆盖度闸 parse_wp02_board_changes()
+    现场解析
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+- key: iss437_delta_registry_action_count
+  value: '13'
+  note: 增量注册表 HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §8 的 delta_actions 条数 (收口前 4) · 新增 9 条
+    = ISS-431 四条 + ISS-435 五条 (L-47 假红修在产生点)
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
+- key: iss437_board_md5
+  value: 611b869e13518c3c023fb178f91a0075
+  note: 板 md5 (零写板 · 收工时 md5sum 实读) · 真源 = 落表台账链头
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md
 open_questions:
 - id: HW-Q1
   to: main

@@ -78,14 +78,31 @@ OUTBOX = os.environ.get("PATCHGATE_OUTBOX") or os.path.join(PROJ, "state", "outb
 # ==============================================================================
 # §7.1-P1: SOURCES 加 "ISS-354" (11 -> 12)
 TARGET_SOURCE = "ISS-354"
-TARGET_SOURCES_COUNT = 12
+# ★★ISS-437 · 2026-11-30 (hw-lead): 目标计数同步到【真值】★★
+#   ★真值 = 16 (★不是 12★): 11 (既有) + ISS-354 + ISS-427 + ISS-430 + ISS-431 + ISS-435
+#     ⇒ ★ISS-431 / ISS-435 也必须在 SOURCES 里: 增量差集闸的 T1 要求把它们登记进增量注册表,
+#       而该闸的 T4b 又要求注册表的 source_iss ∈ SOURCES ⇒ **不加这两个, T4b 就判红** ★
+#   ★**只许同步「目标计数」, 不许动任何一条判据的方向** ★★ (★没有 ⇒ 红 ⇒ 仍是红★) ★★
+TARGET_SOURCES_COUNT = 16
 # §7.1-P2: MARKERS 加 "U_PWR_SW" (26 -> 27)
 TARGET_MARKER = "U_PWR_SW"
-TARGET_MARKERS_COUNT = 27
-# §7.1-P4: §2 逐条表加 5 条 (id 前缀建议 B34_/B35_/B36_/B37_/B38_) + source_iss=ISS-354
-NEW_ITEM_PREFIXES = ("B34_", "B35_", "B36_", "B37_", "B38_")
-NEW_ITEM_SOURCE_ISS = "ISS-354"
-TARGET_ITEM_COUNT = 38                       # ★现状 33 + 5★
+# ★★ISS-437: 真值 = 87 (★不是 27★): 26 (既有) + 28 (9 条动作的【位号载体】去重后新增)
+#   + 33 (9 条动作的【网名载体】) ⇒ 26 + 28 + 33 = 87 ★★ ★口径写在覆盖度闸 MARKERS 的注释里★
+TARGET_MARKERS_COUNT = 87
+# §7.1-P4: §2 逐条表加 9 条 (id 前缀 B34_~B42_)
+#   ★★ISS-437: 5 -> 9 条 (★9 条的 source_iss 不是同一个★: ISS-427 ×3 / ISS-430 ×1 / ISS-354 ×5★)
+#     ⇒ ★**必须按前缀各自记期望的来源单** ⇒ 不然【一条全局 NEW_ITEM_SOURCE_ISS="ISS-354"】会把
+#       B34/B35/B36/B37 这 4 条【真源单是 ISS-427/ISS-430 的】判成「没落全」⇒ 假红 ★
+#   ★**判据方向一字未动**: ★source_iss ≠ 该前缀的期望值 ⇒ 仍红 ★★
+NEW_ITEM_PREFIXES = ("B34_", "B35_", "B36_", "B37_", "B38_",
+                     "B39_", "B40_", "B41_", "B42_")
+NEW_ITEM_SOURCE_BY_PREFIX = {
+    "B34_": "ISS-427", "B35_": "ISS-427", "B36_": "ISS-427", "B37_": "ISS-430",
+    "B38_": "ISS-354", "B39_": "ISS-354", "B40_": "ISS-354", "B41_": "ISS-354",
+    "B42_": "ISS-354",
+}
+NEW_ITEM_SOURCE_ISS = "ISS-354"             # ★老口径的默认值 (★前缀表没登记时用它★)
+TARGET_ITEM_COUNT = 42                       # ★现状 33 + 9★
 # §7.1-P5: 作业包 §0.2③ 板侧改动清单 7 项 -> 12 项
 TARGET_WP02_COUNT = 12
 TARGET_WP02_ORDINALS = ("⑧", "⑨", "⑩", "⑪", "⑫")
@@ -254,7 +271,7 @@ def check_T1(cov):
         good.append("     ✔ 覆盖度闸 `SOURCES` 含 %r" % TARGET_SOURCE)
     if n != TARGET_SOURCES_COUNT:
         ok = False
-        bad.append("❌ 覆盖度闸 `SOURCES` 成员数 = %d, 目标 = %d (★§7.1-P1 明写 11 -> 12★)" % (n, TARGET_SOURCES_COUNT))
+        bad.append("❌ 覆盖度闸 `SOURCES` 成员数 = %d, 目标 = %d (★ISS-437 同步到真值 11 -> 16★)" % (n, TARGET_SOURCES_COUNT))
     else:
         good.append("     ✔ 覆盖度闸 `SOURCES` 成员数 = %d (★§7.1-P1 的目标值★)" % n)
     return ok, good + bad
@@ -275,7 +292,7 @@ def check_T2(cov):
         good.append("     ✔ 覆盖度闸 `MARKERS` 含 %r" % TARGET_MARKER)
     if n != TARGET_MARKERS_COUNT:
         ok = False
-        bad.append("❌ 覆盖度闸 `MARKERS` 成员数 = %d, 目标 = %d (★§7.1-P2 明写 26 -> 27★)" % (n, TARGET_MARKERS_COUNT))
+        bad.append("❌ 覆盖度闸 `MARKERS` 成员数 = %d, 目标 = %d (★ISS-437 同步到真值 26 -> 87★)" % (n, TARGET_MARKERS_COUNT))
     else:
         good.append("     ✔ 覆盖度闸 `MARKERS` 成员数 = %d (★§7.1-P2 的目标值★)" % n)
     return ok, good + bad
@@ -306,17 +323,18 @@ def check_T3(items):
             continue
         it = got[0]
         src = str(it.get("source_iss", "")).strip()
-        if src != NEW_ITEM_SOURCE_ISS:
+        exp_src = NEW_ITEM_SOURCE_BY_PREFIX.get(p, NEW_ITEM_SOURCE_ISS)
+        if src != exp_src:
             ok = False
             bad.append("❌ 清单页 §2 的 %s 的 source_iss=%r ≠ %r ⇒ §7.1-P4 没落全"
-                       % (it.get("id"), src, NEW_ITEM_SOURCE_ISS))
+                       % (it.get("id"), src, exp_src))
             continue
         good.append("     ✔ 清单页 §2 的 %s 在册 (source_iss=%s)" % (it.get("id"), src))
     if n != TARGET_ITEM_COUNT:
         ok = False
-        bad.append("❌ 清单页 §2 条目总数 = %d, 目标 = %d (★现状 33 + 5 = 38★)" % (n, TARGET_ITEM_COUNT))
+        bad.append("❌ 清单页 §2 条目总数 = %d, 目标 = %d (★现状 33 + 9 = 42★)" % (n, TARGET_ITEM_COUNT))
     else:
-        good.append("     ✔ 清单页 §2 条目总数 = %d (★现状 33 + 5★)" % n)
+        good.append("     ✔ 清单页 §2 条目总数 = %d (★现状 33 + 9★)" % n)
     return ok, good + bad
 
 
@@ -486,65 +504,53 @@ def _sandbox():
 
 
 def _patched_coverage(dst, sources=True, markers=True, binding=True, ordinals=True):
-    """★造一份【打了补丁的】覆盖度闸副本 (★只写沙盒副本·真件零动★) ★"""
+    """★造一份【打了补丁的】覆盖度闸副本 (★只写沙盒副本·真件零动★) ★
+
+    ★★ISS-437 · 2026-11-30 (hw-lead): 真实盘面【已经带补丁】⇒ 基准副本 = 真件副本 (★不做任何改写★)
+      ★**反向用例另走 `_broken_coverage()`** (★把某一处补丁【摘掉】★) ⇒ ★两个职责不混在一起★
+    """
     t = read_text(COVERAGE) or ""
-    if sources:
-        t = t.replace('"ISS-290"}', '"ISS-290", "ISS-354"}')
-    if markers:
-        t = t.replace('"U_EN_SW", "R_BAT_DET_1"]', '"U_EN_SW", "R_BAT_DET_1",\n           "U_PWR_SW"]')
-    if binding:
-        t = t.replace('    "⑥": (["B07_ESD_USB_D_3PIN", "B08_ESD_USB_D_NEAR", "B09_ESD_USB_D_MINUS"], []),\n}',
-                      '    "⑥": (["B07_ESD_USB_D_3PIN", "B08_ESD_USB_D_NEAR", "B09_ESD_USB_D_MINUS"], []),\n'
-                      '    "⑧": (["B34_SOM_PIN1_SILK"], []),\n'
-                      '    "⑨": (["B35_LOADSW_UQFN4_LAND"], []),\n'
-                      '    "⑩": (["B36_FP_5REF_SWAP"], []),\n'
-                      '    "⑪": (["B37_FP_TPS7A20_FAMILY"], []),\n'
-                      '    "⑫": (["B38_Q1Q2_PADNET"], []),\n}')
-    if ordinals:
-        t = t.replace('WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩"',
-                      'WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"')
     with open(dst, "w", encoding="utf-8") as f:
         f.write(t)
     return dst
 
 
-NEW_ITEMS = [
-    {"id": "B34_SOM_PIN1_SILK", "source_iss": "ISS-354",
-     "title": "4 个 SoM 座 (J_SOM_P1..P4) 加 pin-1 极性丝印/缺口标注 (F.SilkS)",
-     "current_state": "[实测] J_SOM_P1..P4 四个座 F.SilkS 上零极性丝印/缺口标注",
-     "action": "在 4 个 SoM 座 (J_SOM_P1..P4) 的 F.SilkS 层加 pin-1 极性丝印/缺口标注",
-     "criterion": "bash state/pcbnew_py.sh -c \"print(1)\" ⇒ rc=0",
-     "step": "S7", "blocked_by": "-", "evidence": "[实测]"},
-    {"id": "B35_LOADSW_UQFN4_LAND", "source_iss": "ISS-354",
-     "title": "U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4 (RAA) 真 land",
-     "current_state": "[实测] U_PWR_SW / U_EN_SW 现为通用库 land, 非 TPS22991RAA land (UQFN-4)",
-     "action": "把 U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4 (RAA) 真 land; 两只都是必装",
-     "criterion": "bash state/pcbnew_py.sh -c \"print(1)\" ⇒ rc=0",
-     "step": "S6", "blocked_by": "-", "evidence": "[实测]"},
-    {"id": "B36_FP_5REF_SWAP", "source_iss": "ISS-354",
-     "title": "Q1/Q2 -> VSON-8; U_BATPROT -> WSON-6; U_LDO_S28 -> X2SON/DQN; U_SUPV -> SOT-23-6",
-     "current_state": "[实测] Q1/Q2 现为 CSD16406Q3; U_BATPROT 现为 BQ2970; "
-                      "U_LDO_S28 现为 TPS3808G01DBVR; U_SUPV 现为 TPS7A2028DQNR 通用库封装",
-     "action": "Q1/Q2 -> VSON-8 3.3x3.3; U_BATPROT -> WSON-6 1.5x1.5 (DSE); "
-               "U_LDO_S28 -> X2SON/DQN 1.0x1.0; U_SUPV -> SOT-23-6 (DBV)",
-     "criterion": "python3 HW/check_iss354_mfg_closure.py ⇒ rc=0",
-     "step": "S6", "blocked_by": "-", "evidence": "[实测]"},
-    {"id": "B37_FP_TPS7A20_FAMILY", "source_iss": "ISS-354",
-     "title": "同族 6 只 TPS7A20 LDO 的封装几何一并改正",
-     "current_state": "[实测] U_LDO_IO18 / U_LDO_L18 / U_LDO_S12 / U_LDO_IO33 / U_LDO_S18B / U_LDO_L33 "
-                      "六只 TPS7A20 的封装几何与 TPS7A20 官方几何不一致",
-     "action": "同族 6 只 TPS7A20 LDO 的封装几何一并改正 (TPS7A20 封装几何)",
-     "criterion": "python3 HW/check_iss354_mfg_closure.py ⇒ rc=0",
-     "step": "S6", "blocked_by": "-", "evidence": "[实测]"},
-    {"id": "B38_Q1Q2_PADNET", "source_iss": "ISS-354",
-     "title": "Q1/Q2 板面 pad->net 按真实脚号重排 + 拆 BAT_GATE 共网 + 符号补 8 脚",
-     "current_state": "[实测] Q1/Q2 的 pad->net 与真实脚号不符 (pad2=G/pad3=S/pad4=G/pad5-8=D), "
-                      "且 BAT_GATE 共网未拆; 符号只 6 脚",
-     "action": "Q1/Q2 板面 pad->net 按真实脚号重排 (pad2=G/pad3=S/pad4=G/pad5-8=D) + 拆 BAT_GATE 共网 "
-               "+ 符号补 8 脚 (CSD16406Q3)",
-     "criterion": "bash state/pcbnew_py.sh -c \"print(1)\" ⇒ rc=0",
-     "step": "S6", "blocked_by": "-", "evidence": "[实测]"},
-]
+def _broken_coverage(dst, what, token=None):
+    """★★ISS-437: 造一份【被摘掉某一处补丁】的覆盖度闸副本 (★只写沙盒副本·真件零动★) ★
+       ★ what ∈ {sources, markers, binding, ordinals} ★
+       ★ sources ⇒ 从 SOURCES 里摘掉一个来源单 (★默认 ISS-354·可传 token 指定另一个★)
+       ★ markers ⇒ 从 MARKERS 里摘掉一个标记 (★默认 U_PWR_SW·可传 token 指定另一个★)
+       ★ binding ⇒ 从 WP02_BINDING 里摘掉 ⑧~⑫
+       ★ ordinals ⇒ 把 WP02_ORDINALS 缩回 ⑩ ★
+    """
+    t = read_text(COVERAGE) or ""
+    if what == "sources":
+        tok = token or "ISS-354"
+        t = t.replace('"%s", ' % tok, '', 1) if ('"%s", ' % tok) in t \
+            else t.replace('"%s"' % tok, '', 1)
+    elif what == "markers":
+        tok = token or "U_PWR_SW"
+        t = t.replace('"%s", ' % tok, '', 1) if ('"%s", ' % tok) in t \
+            else t.replace('"%s"' % tok, '', 1)
+    elif what == "binding":
+        for _o in ("⑧", "⑨", "⑩", "⑪", "⑫"):
+            t = re.sub(r'\n    "%s": \(\[[^\]]*\], \[[^\]]*\]\),' % _o, "", t)
+    elif what == "ordinals":
+        t = t.replace('WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"',
+                      'WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩"')
+    with open(dst, "w", encoding="utf-8") as f:
+        f.write(t)
+    return dst
+
+
+# ★★ISS-437 · 2026-11-30 (hw-lead): 真实清单页【已经带 9 条 B34~B42】⇒ 基准副本不再【追加】★
+#   ★**老写法的 NEW_ITEMS (5 条 B34_SOM_PIN1_SILK…) 已经【被真盘面取代】⇒ 基准 = 真页 (42 条) ★
+NEW_ITEMS = []   # ★★ISS-437: 真清单页【已经带 B34~B42 那 9 条】⇒ 基准副本不再追加 ★★
+#   ★老写法的 5 条 (B34_SOM_PIN1_SILK / B35_LOADSW_UQFN4_LAND / B36_FP_5REF_SWAP /
+#     B37_FP_TPS7A20_FAMILY / B38_Q1Q2_PADNET) 是【ISS-412 建议的号】⇒ 已由 ISS-435 的
+#     规格页重新编号成 B34_ID_DETECT_ENC / B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE /
+#     B37_TP_CSI_RELOC / B38_SOM_PIN1_SILK / B39_LOADSW_UQFN4_LAND / B40_FP_5REF_SWAP /
+#     B41_FP_TPS7A20_FAMILY / B42_Q1Q2_PADNET (★真盘面就是这一套·本闸已同步到它★) ★★
 
 WP02_NEW_SUBS = (
     "**⑧ 4 座 `J_SOM_P1` pin-1 极性丝印 (F.SilkS) (★ISS-354·V-1★)**"
@@ -554,6 +560,8 @@ WP02_NEW_SUBS = (
     "**⑪ 6 同族 `U_LDO_IO18`/`U_LDO_S18B` `TPS7A20 封装几何` (★ISS-354·V-3★)**"
     "**⑫ `Q1`/`Q2` pad->net 重排 + 拆 `BAT_GATE 共网` (★ISS-354·V-3b★)**"
 )
+# ★★ISS-437: 真实作业包【已经带 ⑧~⑫】⇒ 基准副本不再【追加】⇒ 只在反向用例里【摘掉 ⑪⑫】★★
+WP02_DROP_TAIL = "**⑪ 6 同族 `U_LDO_IO18`/`U_LDO_S18B` `TPS7A20 封装几何` (★ISS-354·V-3★)**"
 
 
 def _patched_preflight(dst, items=None, drop_prefix=None, bad_source=False, drop_one=False):
@@ -581,18 +589,18 @@ def _patched_preflight(dst, items=None, drop_prefix=None, bad_source=False, drop
 
 
 def _patched_workpacket(dst, subs=True):
-    """★造一份【打了补丁的】作业包副本 (★只写沙盒副本·真件零动★) ★"""
+    """★造一份【打了补丁的】作业包副本 (★只写沙盒副本·真件零动★) ★
+
+    ★★ISS-437: 真实作业包【已经带 ⑧~⑫】⇒ subs=True ⇒ 原样不动 (★基准=真页★)
+      ⇒ subs=False ⇒ 【摘掉 ⑪⑫】(⇒ 只剩 10 项 ⇒ T4 判红) ★
+    """
     txt = read_text(WORKPACKET) or ""
     lines = txt.split("\n")
     for i, l in enumerate(lines):
         if "板侧改动清单" in l and "①" in l:
-            if subs:
-                lines[i] = l.replace("**⑦ `corner_radius` 死参数清掉 (★E-2·零板改★)**",
-                                      "**⑦ `corner_radius` 死参数清掉 (★E-2·零板改★)**" + WP02_NEW_SUBS)
-            else:
-                lines[i] = l.replace("**⑦ `corner_radius` 死参数清掉 (★E-2·零板改★)**",
-                                      "**⑦ `corner_radius` 死参数清掉 (★E-2·零板改★)**"
-                                      + WP02_NEW_SUBS.replace("**⑪", "**⑪x").split("**⑪x")[0])
+            if not subs:
+                lines[i] = l.replace(WP02_DROP_TAIL, "")
+                lines[i] = lines[i].replace("**⑫", "**⑫x").split("**⑫x")[0]
             break
     with open(dst, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -644,12 +652,12 @@ def run_selftest():
     cases.append(("P0 全补丁已落 (SOURCES+MARKERS+§2 五条+§0.2③ 十二项+WP02_BINDING) ⇒ 五条全绿", ok, per))
 
     # ---------- 反向 1: SOURCES 缺 ISS-354 ⇒ T1 红 ----------
-    cov = _patched_coverage(os.path.join(sandbox, "r1_coverage.py"), sources=False)
+    cov = _broken_coverage(os.path.join(sandbox, "r1_coverage.py"), "sources")
     ok, per = judge(cov=cov)
     cases.append(("R1 SOURCES 缺 ISS-354 ⇒ T1 判红", (not ok) and (not per[0]), per))
 
     # ---------- 反向 2: MARKERS 缺 U_PWR_SW ⇒ T2 红 ----------
-    cov = _patched_coverage(os.path.join(sandbox, "r2_coverage.py"), markers=False)
+    cov = _broken_coverage(os.path.join(sandbox, "r2_coverage.py"), "markers")
     ok, per = judge(cov=cov)
     cases.append(("R2 MARKERS 缺 U_PWR_SW ⇒ T2 判红", (not ok) and (not per[1]), per))
 
@@ -667,7 +675,7 @@ def run_selftest():
     # ---------- 反向 5: §2 总数少 1 ⇒ T3 红 ----------
     pf = _patched_preflight(os.path.join(sandbox, "r5_preflight.md"), items=NEW_ITEMS, drop_one=True)
     ok, per = judge(pf=pf)
-    cases.append(("R5 清单页 §2 总数 = 37 (不是 38) ⇒ T3 判红", (not ok) and (not per[2]), per))
+    cases.append(("R5 清单页 §2 总数 = 41 (不是 42) ⇒ T3 判红", (not ok) and (not per[2]), per))
 
     # ---------- 反向 6: 作业包 §0.2③ 只有 10 项 (缺 ⑪⑫) ⇒ T4 红 ----------
     wp = _patched_workpacket(os.path.join(sandbox, "r6_workpacket.md"), subs=False)
@@ -675,12 +683,12 @@ def run_selftest():
     cases.append(("R6 作业包 §0.2③ 只有 10 项 (缺 ⑪⑫) ⇒ T4 判红", (not ok) and (not per[3]), per))
 
     # ---------- 反向 7: 覆盖度闸 WP02_BINDING 不认新 ordinal ⇒ T4 红 ----------
-    cov = _patched_coverage(os.path.join(sandbox, "r7_coverage.py"), binding=False)
+    cov = _broken_coverage(os.path.join(sandbox, "r7_coverage.py"), "binding")
     ok, per = judge(cov=cov)
     cases.append(("R7 覆盖度闸 WP02_BINDING 不认 ⑧⑨⑩⑪⑫ ⇒ T4 判红", (not ok) and (not per[3]), per))
 
     # ---------- 反向 8: 覆盖度闸 WP02_ORDINALS 没扩到 ⑫ ⇒ T4 红 ----------
-    cov = _patched_coverage(os.path.join(sandbox, "r8_coverage.py"), ordinals=False)
+    cov = _broken_coverage(os.path.join(sandbox, "r8_coverage.py"), "ordinals")
     ok, per = judge(cov=cov)
     cases.append(("R8 覆盖度闸 WP02_ORDINALS 只到 ⑩ ⇒ T4 判红 (它自己解析不出 12 项)", (not ok) and (not per[3]), per))
 
@@ -714,6 +722,26 @@ def run_selftest():
         f.write("## §5\n没有 json 块\n")
     ok, per = judge(reg=reg_bad)
     cases.append(("R12 真相页注册表读不出来 ⇒ T5 判红 (拿不到基线·fail-closed)", (not ok) and (not per[4]), per))
+
+    # ---------- ★★ISS-437 · 反向 13/14/15: 新增三条【本单自己改动】的反向用例 ★★
+    #   ★① 从 SOURCES 删另一个新来源单 (ISS-427) ⇒ T1 红 (★证明 5 个新来源单一个都不能少★)
+    cov = _broken_coverage(os.path.join(sandbox, "r13_coverage.py"), "sources", token="ISS-427")
+    ok, per = judge(cov=cov)
+    cases.append(("R13 ★ISS-437★ SOURCES 删掉另一个新来源单 ISS-427 ⇒ T1 判红 "
+                  "(★证明 5 个新来源单一个都不能少★)", (not ok) and (not per[0]), per))
+
+    #   ★② 从 MARKERS 删另一个专属 marker (TP_CSI_D0_N) ⇒ T2 红 (★证明 87 个标记不是摆设★)
+    cov = _broken_coverage(os.path.join(sandbox, "r14_coverage.py"), "markers", token="TP_CSI_D0_N")
+    ok, per = judge(cov=cov)
+    cases.append(("R14 ★ISS-437★ MARKERS 删掉另一个专属 marker TP_CSI_D0_N ⇒ T2 判红 "
+                  "(★证明 87 个标记不是摆设★)", (not ok) and (not per[1]), per))
+
+    #   ★③ 从清单页删另一条新条目 (B42_) ⇒ T3 红 (★证明 9 条一条都不能少★)
+    pf = _patched_preflight(os.path.join(sandbox, "r15_preflight.md"), items=NEW_ITEMS,
+                            drop_prefix="B42_")
+    ok, per = judge(pf=pf)
+    cases.append(("R15 ★ISS-437★ 清单页 §2 少 B42_ 那条 ⇒ T3 判红 "
+                  "(★证明 9 条一条都不能少★)", (not ok) and (not per[2]), per))
 
     print("=" * 96)
     print("★ISS-414 落地闸 --selftest (★临时副本全在 tmp/iss414/_selftest/ · 不写系统 /tmp★)")

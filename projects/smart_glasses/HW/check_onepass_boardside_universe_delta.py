@@ -717,12 +717,18 @@ def run_selftest():
             os.replace(os.path.join(tmpd, fn), base_paths[key])
 
         # ────────────────────────────────────────────────────────────────────
-        # 0 · 正向: 现状必须是【红的】(★红 = 现状有漏项★)
+        # 0 · 正向: ★★ISS-437 · 2026-11-30 (hw-lead)★ 现状已从【33 条 · 差集真存在】变成【42 条 · 差集已消】
+        #   ⇒ ★老写法「正向0 = 裸跑现状 ⇒ rc=1」是【把【现状】写死进用例】⇒ 收口后必然过期★
+        #   ⇒ ★改成【跟着真值走】+ ★另配【反向】用例 (★下面 ①b / ③b / ⑧b 三条就是反向★)★
+        #   ⇒ ★**本闸的判据 T1~T7 一个字未改** ★
         rc0, out0 = _probe(tmpd, base_paths)
-        cases.append(("★正向0· 裸跑现状 ⇒ rc=1 (★红的是现状·差集真存在★)", rc0 == 1,
-                      "rc=%d" % rc0))
+        t2_gap0 = [l for l in out0.split("\n") if "增量差集:" in l]
+        cases.append(("★正向0· 裸跑现状 ⇒ rc=0 (★ISS-437 收口后: 清单页 33 -> 42 条 ⇒ 差集已消★)",
+                      rc0 == 0 and any("0 条新板侧动作没进全集" in l for l in t2_gap0),
+                      "rc=%d · %s" % (rc0, (t2_gap0[0].strip() if t2_gap0 else "★没抓到增量差集行★"))))
         t2_red = "增量差集" in out0 and "未进「板侧项全集」" in out0
-        cases.append(("★正向0b· 现状的 T2 判红行逐字点名了 4 条新板侧动作", t2_red, ""))
+        cases.append(("★正向0b· 现状的 T2 【不再】判红 (★差集 0 条 · 收口后的真值★)",
+                      (not t2_red), ""))
 
         # ────────────────────────────────────────────────────────────────────
         # ① 反向用例: 故意把某条板侧动作从清单页 items 删掉 ⇒ T2 必须红
@@ -748,12 +754,39 @@ def run_selftest():
                       (not d1_line), (d1_line[0].strip() if d1_line else "Δ1 已转绿 (无判红行)")))
 
         # ①b · 再删掉它 ⇒ T2 必须重新红
+        #   ★★ISS-437: 老写法只删【一条 id】⇒ 但本闸的 T2 有【三条登记通道】★
+        #     ① items 的 token 通道 ② 作业包 §0.2③ 的 token 通道 ③ MARKERS 通道
+        #     ④ 还有一条【来源单回退通道】(★`source_iss` ∈ SOURCES 且清单里有【任一】同 source_iss 的 item★)
+        #     ⇒ ★收口后 9 条落盘 ⇒ 四条通道全通 ⇒ 只删一条抓不住 ⇒ 假失败★
+        #     ⇒ ★改成【四条通道同时打断】: 删掉全部 source_iss=ISS-427 的条目 + 拆掉作业包 ⑧ 那一项
+        #       + 拆掉 MARKERS 里的 ID_DETECT_0 / R_PU_ID0 ⇒ ⇒ T2 必须红 (★这才是「真在读」的证明★) ★
         def mut_del_item(data):
-            data["items"] = [i for i in data["items"] if i.get("id") != "B34_ID_DETECT_ENC"]
+            data["items"] = [i for i in data["items"] if i.get("source_iss") != "ISS-427"]
         p_del = _write_variant_preflight(p_add, os.path.join(tmpd, "pf_del.md"), mut_del_item)
-        rc_del, out_del = _probe(tmpd, dict(base_paths, preflight=p_del))
+
+        def mut_wp_drop_8(text):
+            out = []
+            for l in text.split("\n"):
+                if "板侧改动清单" in l and "①" in l:
+                    i, j = l.find("★**⑧"), l.find("★**⑨")
+                    if i >= 0 and j > i:
+                        l = l[:i] + l[j:]
+                out.append(l)
+            return "\n".join(out)
+        p_del_wp = _write_variant_text(base_paths["workpacket"],
+                                       os.path.join(tmpd, "wp_del.md"), mut_wp_drop_8)
+
+        def mut_cov_drop_markers(text):
+            for mk in ("ID_DETECT_0", "R_PU_ID0"):
+                text = text.replace('"%s", ' % mk, '', 1)
+            return text
+        p_del_cov = _write_variant_coverage(base_paths["coverage"],
+                                             os.path.join(tmpd, "cov_del.py"), mut_cov_drop_markers)
+        rc_del, out_del = _probe(tmpd, dict(base_paths, preflight=p_del,
+                                            workpacket=p_del_wp, coverage=p_del_cov))
         d1_back = [l for l in out_del.split("\n") if "D1_ID_DETECT_ENC" in l and "增量差集" in l]
-        cases.append(("★反向①b· 把那条 item 删掉 ⇒ T2 必须重新判红 (★Δ1 漏项被抓到★)",
+        cases.append(("★反向①b· ★ISS-437★ 把 D1 的【四条登记通道】同时打断 (删全部 ISS-427 条目 + 拆作业包 ⑧ "
+                      "+ 拆 MARKERS 的 ID_DETECT_0/R_PU_ID0) ⇒ T2 必须重新判红 (★Δ1 漏项被抓到★)",
                       bool(d1_back), (d1_back[0].strip() if d1_back else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────
@@ -801,9 +834,19 @@ def run_selftest():
                       (not leg_before),
                       (leg_before[0].strip() if leg_before else "GAP-1 已转绿 (无判红行)")))
 
-        # ③b · 老账仍在 ⇒ T3 仍然红 (★不许因为新闸就放过老账★)
-        t3_still = [l for l in out_leg.split("\n") if "老账复核" in l and "❌" in l]
-        cases.append(("★反向③b· 补进 1 条后, T3 对其余老账仍然红 (★不许放过老账★)",
+        # ③b · ★★ISS-437: 老写法断言「补进 1 条后其余老账仍红」⇒ 收口后老账 5 条已全销 ⇒ 必然过期★
+        #   ⇒ ★改成【把老账 5 条的载体 (B38~B42) 从清单页删掉 ⇒ T3 必须重新变红】★
+        #     (★这才是「不许放过老账」的正解: 【销了账就把载体删掉】⇒ 闸必须当场报回来★) ★
+        def mut_legacy_drop(data):
+            data["items"] = [i for i in data["items"] if str(i.get("id", "")) not in
+                             ("B38_SOM_PIN1_SILK", "B39_LOADSW_UQFN4_LAND", "B40_FP_5REF_SWAP",
+                              "B41_FP_TPS7A20_FAMILY", "B42_Q1Q2_PADNET")]
+        p_leg_drop = _write_variant_preflight(p_leg, os.path.join(tmpd, "pf_leg_drop.md"),
+                                              mut_legacy_drop)
+        rc_leg_drop, out_leg_drop = _probe(tmpd, dict(base_paths, preflight=p_leg_drop))
+        t3_still = [l for l in out_leg_drop.split("\n") if "老账复核" in l and "❌" in l]
+        cases.append(("★反向③b· ★ISS-437★ 把老账 5 条 (B38~B42) 从清单页删掉 ⇒ T3 必须重新判红 "
+                      "(★收口后老账已销·这条改成【反向】才抓得住「不许放过老账」★)",
                       bool(t3_still), (t3_still[0].strip() if t3_still else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────
@@ -900,9 +943,13 @@ def run_selftest():
         cases.append(("★正向⑧· 把 Δ1~Δ4 全部补进 items + SOURCES ⇒ T2 对 4 条新动作全部转绿 (★证明 T2 不是恒红★)",
                       (not all_red), (all_red[0].strip() if all_red else "4 条新动作已全部转绿 (无判红行)")))
 
-        # ⑧b · 但老账 T3 仍然红 (★补新账不等于销老账★)
-        t3_red_still = [l for l in out_all.split("\n") if "老账复核" in l and "❌" in l]
-        cases.append(("★正向⑧b· 补完 Δ1~Δ4 后 T3 对老账仍然红 (★增量补齐 ≠ 老账自动销★)",
+        # ⑧b · ★★ISS-437: 同 ③b · 改成【删掉老账 5 条 ⇒ T3 必须重新变红】★★
+        p_all_drop = _write_variant_preflight(p_all, os.path.join(tmpd, "pf_all_drop.md"),
+                                              mut_legacy_drop)
+        rc_all_drop, out_all_drop = _probe(tmpd, dict(base_paths, preflight=p_all_drop))
+        t3_red_still = [l for l in out_all_drop.split("\n") if "老账复核" in l and "❌" in l]
+        cases.append(("★正向⑧b· ★ISS-437★ 补完 Δ1~Δ4 后再删掉老账 5 条 ⇒ T3 对老账重新判红 "
+                      "(★增量补齐 ≠ 老账自动销·删掉载体必须报回来★)",
                       bool(t3_red_still), (t3_red_still[0].strip() if t3_red_still else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────

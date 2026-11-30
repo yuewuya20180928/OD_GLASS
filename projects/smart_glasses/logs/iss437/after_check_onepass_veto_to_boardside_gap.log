@@ -1,0 +1,43 @@
+================================================================================================
+★ISS-412 · 「板侧改动全集 vs 下料前一票否决项」漏项审计闸 ★
+★真相页: HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md (机器块 = 注册表) ★
+★★红的是【现状】(5 条板侧动作没进板侧项全集), 不是闸故障 ★★
+================================================================================================
+
+【T1 否决项集合自洽 (fail-closed)】 ✔ 通过
+     否决项集合 (按标题行实读 5 条: V-1,V-2,V-3,V-3b,V-3c): ✔
+
+【T2 差集判红 (★命门★)】 ❌ 不通过
+     差集: 4 条板侧动作没进全集 (甲=真空洞 / 乙=换域登记): ❌
+     ❌ ★差集★ 否决项 V-3c 的板侧动作 [U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4 (RAA] 未进「板侧项全集」(§2 清单 / §0.2③ / 26 MARKERS 三处都找不到) ⇒ 板那一趟会漏做
+     ❌ ★差集★ 否决项 V-3 的板侧动作 [Q1/Q2 -> VSON-8 3.3x3.3 (8 脚 + 中心 EP); U] 未进「板侧项全集」(§2 清单 / §0.2③ / 26 MARKERS 三处都找不到) ⇒ 板那一趟会漏做
+     ❌ ★差集★ 否决项 V-3 的板侧动作 [同族 6 只 TPS7A20 LDO (U_LDO_IO18/U_LDO_L18] 未进「板侧项全集」(§2 清单 / §0.2③ / 26 MARKERS 三处都找不到) ⇒ 板那一趟会漏做
+     ❌ ★差集★ 否决项 V-3b 的板侧动作 [Q1/Q2 板面 pad->net 按真实脚号重排 (pad2=G/pad3=S] 未进「板侧项全集」(§2 清单 / §0.2③ / 26 MARKERS 三处都找不到) ⇒ 板那一趟会漏做
+
+【T3 差集项 4 字段齐全】 ✔ 通过
+     差集项 4 字段 (板侧动作/判据命令/落进步/板 md5 是否变) 齐全: ✔
+
+【T4 覆盖度闸盲区点名 (★题眼★)】 ❌ 不通过
+     覆盖度闸盲区: 4 条差集项落在 MARKERS 视野外: ❌
+     ❌ 盲区: [GAP-2] same_marker_different_action ⇒ 同位号 · 不同动作 (U_EN_SW,U_PWR_SW 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区: [GAP-3] same_marker_different_action ⇒ 同位号 · 不同动作 (Q1,Q2,U_BATPROT,U_LDO_S28,U_SUPV 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区: [GAP-4] same_marker_different_action ⇒ 同位号 · 不同动作 (U_LDO_IO18,U_LDO_L18,U_LDO_S12,U_LDO_IO33,U_LDO_S18B,U_LDO_L33,TPS7A20 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区: [GAP-5] same_marker_different_action ⇒ 同位号 · 不同动作 (Q1,Q2 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区 [GAP-2] 的注册表声明 blind_class=['new_refdes_not_in_MARKERS', 'same_marker_different_action'] 与本闸实算 ['same_marker_different_action'] 不一致 ⇒ 判红
+     ❌ 盲区 [GAP-2] ⇒ 同位号 · 不同动作 (U_EN_SW,U_PWR_SW 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区 [GAP-3] 的注册表声明 blind_class=['new_refdes_not_in_MARKERS', 'same_marker_different_action'] 与本闸实算 ['same_marker_different_action'] 不一致 ⇒ 判红
+     ❌ 盲区 [GAP-3] ⇒ 同位号 · 不同动作 (Q1,Q2,U_BATPROT,U_LDO_S28,U_SUPV 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区 [GAP-4] 的注册表声明 blind_class=['new_refdes_not_in_MARKERS', 'same_marker_different_action'] 与本闸实算 ['same_marker_different_action'] 不一致 ⇒ 判红
+     ❌ 盲区 [GAP-4] ⇒ 同位号 · 不同动作 (U_LDO_IO18,U_LDO_L18,U_LDO_S12,U_LDO_IO33,U_LDO_S18B,U_LDO_L33,TPS7A20 在标记集里, 但标记串命中的【是别的动作】)
+     ❌ 盲区 [GAP-5] 的注册表声明 blind_class=['new_refdes_not_in_MARKERS'] 与本闸实算 ['same_marker_different_action'] 不一致 ⇒ 判红
+     ❌ 盲区 [GAP-5] ⇒ 同位号 · 不同动作 (Q1,Q2 在标记集里, 但标记串命中的【是别的动作】)
+
+【T5 零挂链 + 板指纹自证】 ✔ 通过
+     零挂链: state/gate_check.py 里本闸名出现 0 次
+     板指纹: md5=611b869e13518c3c023fb178f91a0075 size=4940213
+     outbox: 22 件 digest=098539a001f662415997f869d6725655
+
+------------------------------------------------------------------------------------------------
+❌ 不通过 —— ★★板侧项全集漏了否决项的板侧动作 ⇒ 板那一趟照 §2+§0.2③ 做会漏做 ⇒ 板 md5 变第二次★★
+   ⇒ 补丁建议见真相页 §7.1 (P1~P6) · ★由 main 拍, 本闸零挂链★
+------------------------------------------------------------------------------------------------

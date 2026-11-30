@@ -1,0 +1,167 @@
+=== ISS-436 · 25 件包装闸判据覆盖逐件读数 (来源: 真相页 §1-0 机器可读登记表) ===
+registry_version = iss436-v1   件数 = 25   host_page = MECH/BOARD_ONEPASS_ACCEPTANCE_TEETH_FIX.md
+
+★口径澄清 (防止与真相页 §1-2 的数字对不上):
+  · 登记表字段 l2_target 非空 = 该件【有机器可读的回填槽位置】 ⇒ 实测 3/25 件 (M-18, M-21, M-23)
+  · 真相页 §1-2 的「L2 回填位层机判 = 2/25」= 【回填槽的填没填能被机器判出绿/红】 ⇒ 实测 2/25 件 (M-18, M-23)
+  · 差的那 1 件 = M-21 (★回填位在 MEASURE_CHECKLIST.md §2.8 §J, 但【填没填】无机器标记 ⇒ L2 判不了★)
+
+L1 值层机判 = 17/25 (68%)
+机器完全判不了 (★= T1c/T1d 点名的 8 件★) = M-02, M-18, M-19, M-20, M-21, M-22, M-23, M-24
+
+【 M-01】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_board_frame_freeze_gate.py
+        expect : rc=0 (七条判据全绿) · 2026-11-30 实跑 rc=2 (U-1 还没拍 ⇒ 真红·有牙)
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红 (今天 rc=2 ⇒ 红)
+        note   : 清单写「(若 main 决定建闸)」是过期措辞 · 闸文件已存在 · [实测]
+
+【 M-02】L1NG L2槽NG | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (清单给的是条件句: 选 F30A ⇒ 本表零改动 / 选 B160x100 ⇒ 本表整表作废)
+        wrapper: 包装闸: 无 L1 判据 (板框三选一未拍 ⇒ 判据内容随拍板结果变) ⇒ T1 判红并点名; 条件式判据见本表正文 §1-1
+        note   : ★等 main 拍板框 · 本单不代拍 (见 §7 Q-1)
+
+【 M-03】L1OK L2槽NG | 类=恒真断言
+        cmd    : python3 MECH/skeleton_section_check.py
+        expect : rc=0 · 关键行 all_candidates_over_budget 冒号后内容须表示【无候选超预算】 · 实测现内容 = 「4 个候选全部超 … (最好 4.08g/对)」⇒ 判据为假
+        wrapper: 包装闸(★内容判据, 绝不判前缀符号★): 取 all_candidates_over_budget: 行冒号后内容 · 含「全部超」⇒ 红; 含「无候选超」⇒ 绿 · 数值副判: 最好候选 g/对 > 骨架预算 g ⇒ 红 (实测 4.08 > 3.0 ⇒ 红)
+        note   : ★该行前缀 ✅ 的语义 = 诊断命中, 不是判据通过 · [实测]
+
+【 M-04】L1OK L2槽NG | 类=恒真断言
+        cmd    : python3 MECH/skeleton_section_check.py
+        expect : rc=0 · 关键行 graphite_in_W11 冒号后内容须表示【石墨 ≤ 2 g/对】 · 实测现内容 = 「2.16g/对 vs W11 的 1.0-2.0g ⇒ 超上限 +0.16g」⇒ 判据为假
+        wrapper: 包装闸(★内容判据, 绝不判前缀符号★): 取 graphite_in_W11: 行冒号后内容 · 含「超上限」⇒ 红; 含「在 W11 内」⇒ 绿 · 数值副判: 石墨 g/对 > W11 上限 ⇒ 红 (实测 2.16 > 2.0 ⇒ 红)
+        note   : ★该行前缀 ⚠️ 的语义 = 诊断命中并报数, 不是判据通过 · [实测]
+
+【 M-05】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/verify_budget.py
+        expect : rc=0 · DOC_WEIGHT 与 §3 合计行逐位一致 · 2026-11-30 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【M-05b】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/verify_budget.py
+        expect : 同上 (★清单写「同上」⇒ 指的是 M-05 那条命令★) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : ★M-05b 的【元器件段】口径本身要 main/hw 裁 ⇒ 命令能跑, 但【裁完了没有】机器判不了 · [实测]
+
+【 M-06】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_onepass_mech_sync.py
+        expect : rc=0 (M1 帧标签齐全 + 帧 id ∈ 三套) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-07】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_onepass_struct_crosscheck.py
+        expect : rc=0 (N1 逐个带帧标 + N3 三条开口分别验) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-08】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_onepass_struct_crosscheck.py
+        expect : rc=0 · 最小净距 ≥ 0.60 · 实跑 rc=0 (N4 必清空区净距 ≥ CRIT)
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红 (副判可选: stdout 净距数值 < 0.60 ⇒ 红)
+        note   : [实测]
+
+【 M-09】L1OK L2槽NG | 类=恒真断言
+        cmd    : python3 MECH/board_port_opening_s6_check.py
+        expect : rc=0 · 判定段不得出现 ❌ 判红 / 不能开 · 实测现值 = 台架板段 ❌ 不能开 + 15mm 段 ❌ 不能开 ⇒ 判据为假
+        wrapper: 包装闸(★fail-closed 宽口径★): stdout 出现任一「判定: ❌」或「❌ 判红」⇒ 红; 全部「判定: ✅」⇒ 绿 · 今天红 (两段红)
+        note   : ★★口径待 main 裁: 若 M-09 只管 ② (MECH 现行 60×30 套 A) 段 ⇒ 该段今天 ✅ ⇒ 应收窄判据 ⇒ 见 §7 Q-3 · [实测]
+
+【 M-10】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_board_frame_coords.py
+        expect : rc=0 (C1 帧标签 + C2 不压 SoM 座 + C3 负向断言 + C4 受保护 5 件 md5) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-11】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/service_port_check.py
+        expect : rc=0 · 57/57 · 实跑 rc=0 且 stdout「57/57 项一致 | FAIL 0 项」
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红 (副判: stdout 的「FAIL N 项」N>0 ⇒ 红)
+        note   : ★受保护闸 · 零改 · 走口径变更流程 · [实测]
+
+【 M-12】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_onepass_struct_crosscheck.py
+        expect : 同上 (★清单写「同上」⇒ 指的是 M-07 那条命令★) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-13】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_onepass_mech_sync.py
+        expect : 同上 (★清单写「同上」⇒ 指的是 M-06 那条命令★) · 实跑 rc=0
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-14】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/check_mech_verdict_freshness.py
+        expect : rc=0 · 实跑 rc=0 (F1~F6 全绿)
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红
+        note   : [实测]
+
+【 M-15】L1OK L2槽NG | 类=恒真断言
+        cmd    : python3 MECH/jd_y0_feasibility.py
+        expect : rc=0 · stdout 不得出现「判红」 · 实测现值 = 「【判红】: 2.5 余量 -12.77mm」⇒ 判据为假
+        wrapper: 包装闸(★fail-closed 宽口径★): stdout 出现「判红」或「❌」⇒ 红 · 今天红
+        note   : ★★口径待 main 裁: 若 M-15 只管【现役候选 A (jd_y0=9.50) 的判据列】⇒ 该列今天 ✅ ⇒ 应收窄判据 ⇒ 见 §7 Q-3 · [实测]
+
+【 M-16】L1OK L2槽NG | 类=期望值过期
+        cmd    : python3 MECH/print/verify_pack_revb.py
+        expect : ★清单写 41/41 逐项一致 · 实跑现值 52/52 点一致 ⇒ 清单期望值过期 (脚本 rc 有牙齿 {0,1})
+        wrapper: 包装闸: 现读 stdout「合计: N/N 点一致」⇒ 与清单页 M-16 行写的期望值比对 · 不等 ⇒ 红 · 今天红 (清单 41/41 vs 实跑 52/52)
+        note   : ★改清单期望值是 main 的地界 (见 §7 Q-2) · [实测]
+
+【 M-17】L1OK L2槽NG | 类=有牙齿
+        cmd    : python3 MECH/pinset2_mech_check.py
+        expect : rc=0 (打印包一致性判据) · 实跑 rc=0 且「复算项 38 | FAIL 0 | WARN 1」
+        wrapper: 包装闸: rc==0 ⇒ 绿; rc!=0 ⇒ 红 (副判: stdout「FAIL N」N>0 ⇒ 红)
+        note   : ★本脚本会把自己的机读产物写回 MECH/pinset2_mech_check.json ⇒ 闸在沙盒里跑, 写落沙盒不落真树 · [实测]
+
+【 M-18】L1NG L2槽OK(state/measurements.yaml) | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (实物: B1 fit_coupon ×1 / B2 temple_cage ×1 + J_CHG 防呆试样 ×2 / B3 镜框主体 + 光学舱托架 ×2 / B4 整机 ×1)
+        wrapper: 包装闸: L1 判不了 (实物) ⇒ T1 判红并点名 · L2 能判到【回填位是否已填】: state/measurements.yaml 的 M-PRINT 条目 value 仍含「未测」⇒ 红 (今天红)
+        note   : ★实测回填位 = state/measurements.yaml → measurements: → - id: M-PRINT (★今天 value = 未测 (0件已打)★) · L1 机器判不了
+
+【 M-19】L1NG L2槽NG | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (实物: 骨架 / 石墨片裁切)
+        wrapper: 包装闸: L1 判不了 (实物) ⇒ T1 判红并点名 · L2 也判不了 (★现树没有【骨架/石墨实测】的回填槽★) ⇒ 需 main 先建槽
+        note   : ★几何代理 = M-03/M-04 的口径, 但那两件是恒真 ⇒ 代理也不可信 · L1/L2 均机器判不了
+
+【 M-20】L1NG L2槽NG | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (实物: 治具)
+        wrapper: 包装闸: L1 判不了 (实物) ⇒ T1 判红并点名 · 几何代理 = M-17 (有牙齿 rc {0,1}) ⇒ 若 main 认可「治具几何即 M-17 判据」⇒ 可借代理上 L1 (★待 main 裁, 见 §7 Q-4★)
+        note   : ★ISS-432 实读同结论: 代理有牙齿, 但清单没指定命令 ⇒ 不可机判 · L1/L2 均机器判不了
+
+【 M-21】L1NG L2槽OK(MECH/print/MEASURE_CHECKLIST.md) | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (回填动作: MECH/print/MEASURE_CHECKLIST.md §J 的逐项实测回填)
+        wrapper: 包装闸: L1 判不了 (回填动作) ⇒ T1 判红并点名 · L2 判到【回填位存在】: MEASURE_CHECKLIST.md §2.8 的 §J 段在 (★今天在★) ⇒ 但【填没填】无机器标记 ⇒ 仍判红
+        note   : ★实测回填位 = MECH/print/MEASURE_CHECKLIST.md §2.8 §J (PCB 定位组, L285 起) · 回填规则见同文件 §3 · L1/L2 均机器判不了
+
+【 M-22】L1NG L2槽NG | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : ★清单未指定命令 ★(数字期望「余量对拍 4/4 + MECH_ANCHORS 7/7 + 反向用例 8/8」写在「产物」列) · 代理命令 = python3 MECH/print/verify_pack_revb.py (有牙齿)
+        wrapper: 包装闸: L1 判不了 (实物实测) ⇒ T1 判红并点名 · 代理命令有牙齿, 但【清单没指定跑哪条】⇒ 不可机判 · 需 main 指定 (见 §7 Q-5)
+        note   : ★实测回填位 = 待 main 指定 (候选: MECH/print/MEASURE_CHECKLIST.md §2.8 的 N 段) · L1/L2 均机器判不了
+
+【 M-23】L1NG L2槽OK(state/measurements.yaml) | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (回填: state/measurements.yaml 的 M-PRINT / M-FIT / M-WEIGHT)
+        wrapper: 包装闸: L1 判不了 (实测值) ⇒ T1 判红并点名 · L2 能判: state/measurements.yaml 的 measurements 段里 M-PRINT / M-FIT / M-WEIGHT 三条是否都在且 kind=实测 ⇒ 今天 M-WEIGHT 条目【不存在】⇒ 红
+        note   : ★实测回填位 = state/measurements.yaml → measurements: 段 · ★本单实读: 该段今天只有 M-PRINT (kind=推算) 与 M-FIT (kind=推算) 两条, M-WEIGHT 只在 needed: 段有定义 (deferred: true) 而 measurements 段没有条目★
+
+【 M-24】L1NG L2槽NG | 类=无机器判据
+        cmd    : 无 (机器判不了)
+        expect : 无 (实测回填: 石墨 / 隔热垫 / 导热垫的实测厚度)
+        wrapper: 包装闸: L1 判不了 (实测值) ⇒ T1 判红并点名 · L2 也判不了 (★现树没有【垫片厚度实测】的回填槽★) ⇒ 需 main 先建槽
+        note   : ★实测回填位 = 无 (★最接近的 M-SKIN 条目已被老板 11-04 指示移出当期验收, deferred★) ⇒ 需 main 建槽 · L1/L2 均机器判不了
+
+=== 现状类分布 (★25 件逐件·四选一·无空缺★) ===
+  有牙齿: 12
+  无机器判据: 8
+  恒真断言: 4
+  期望值过期: 1
+  合计: 25

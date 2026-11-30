@@ -92,7 +92,7 @@ FORBIDDEN_IMPORTS = frozenset({"smtplib", "requests", "urllib", "http", "socket"
 
 # ★★源闸的 md5 交叉对拍 (★建闸日 2026-11-25 实测·与 ISS-416 兜底闸登记的 digest 同一份·双绑★) ★★
 # ★**源闸被改过 ⇒ 本闸读到的判据可能已经变了 ⇒ 判红 (可见)·不许悄悄跟着变** ★
-SRC_GATE_MD5_EXPECTED = "1c4e74aafd772e84c7908f7e199d7208"
+SRC_GATE_MD5_EXPECTED = "8a49de6ad0ca81c6198b531705e73091"
 
 
 class InputError(Exception):

@@ -1,0 +1,46 @@
+==============================================================================
+ISS-422 · sw-lead · 改名漂移检测面修复方案机器闸 · check_sw_rename_detect_repair.py
+==============================================================================
+项目根        : /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+源闸          : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/tools/check_sw_ref_reachability.py
+改名清单      : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/logs/iss321/rename_sets.json (★186 条 `new != old_pins`★)
+仓内真源      : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json
+冻结表        : 重建 213 条 (★只读 stdout·未写回源文件★)
+
+【T1 收窄后果计量】 ⇒ ✘ 红
+   源闸现状口径 NET_COLUMNS = ['net'] · 推荐收窄口径 = ['net'] · 收窄前基线 = ['net', 'node1', 'node2', 'board']
+   网名索引条数: 收窄前 654 · 推荐收窄 164
+   场景 P1: 新增抓到 0 条 · 丢失 0 条 · 误伤 0 条 (★真网名被当位号 0 条★)
+      收窄前落空 0 条 · 收窄后落空 0 条
+   场景 P2: 新增抓到 0 条 · 丢失 0 条 · 误伤 0 条 (★真网名被当位号 0 条★)
+      收窄前落空 0 条 · 收窄后落空 0 条
+
+【T2 永久落空判据】 ⇒ ✔ 绿
+   冻结表=current: P2 落空 0 条 []
+   冻结表=rebuilt: P2 落空 0 条 []
+
+【T3 源表新鲜度】 ⇒ ✔ 绿
+   源表 213 条 · 现跑重建 213 条 · 缺 0 条 · 陈旧 0 条
+
+【T4 仓内真源接口】 ⇒ ✔ 绿
+   路径 /home/yuewuya/.openclaw/workspace/projects/smart_glasses/SW/ONETRIP_SW_RENAME_TRUTH_SOURCE.json · 存在 True
+
+【T5 P1/P2 重算】 ⇒ ✔ 绿
+   P1 落空: 收窄前 0 · 推荐收窄 0 · 源闸现状 0
+   P2 落空: 收窄前 0 · 推荐收窄 0 · 源闸现状 0
+
+【T6 零写板自证】 ⇒ ✘ 红
+   板 md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime_ns=1793920037362193413
+
+【★判据逐条 verdict★】
+   T1 ⇒ ✘ 红
+   T2 ⇒ ✔ 绿
+   T3 ⇒ ✔ 绿
+   T4 ⇒ ✔ 绿
+   T5 ⇒ ✔ 绿
+   T6 ⇒ ✘ 红
+
+[FAIL] T1: ★★收窄效应量 = 0 (★收窄前 vs 收窄后读数逐条相同★) ⇒ 收窄没起作用 ⇒ 判红
+[FAIL] T6: ★★源闸 SW/tools/check_sw_ref_reachability.py 的 md5 8a49de6ad0ca81c6198b531705e73091 ≠ 基线 1c4e74aafd772e84c7908f7e199d7208 ⇒ ★本闸不许改它★ ⇒ 判红
+
+【判决】 ✘ 红 (rc=1) · 红的是现状 (★设计意图·零挂链★)

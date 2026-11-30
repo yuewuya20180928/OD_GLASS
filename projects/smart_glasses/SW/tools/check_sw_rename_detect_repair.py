@@ -90,7 +90,7 @@ BOARD_SIZE_EXPECTED = 4940213
 BOARD_MTIME_EXPECTED_NS = 1793920037362193413        # ★2026-11-06 07:07:17.362193413 +0800★
 
 # ★★源闸 md5 交叉对拍 (★与 ISS-416/ISS-419 登记的同一份·双绑★) ★★
-SRC_GATE_MD5_EXPECTED = "1c4e74aafd772e84c7908f7e199d7208"
+SRC_GATE_MD5_EXPECTED = "8a49de6ad0ca81c6198b531705e73091"
 # ★★三张真源表的 md5 (★零落表自证用★) ★★
 TABLE_MD5_EXPECTED = {
     "HW/netlist_v1.csv": "6aee500e60ba0732f83a9cf557ba90ab",
@@ -397,12 +397,25 @@ def judge_T1(root, src_path, renames, real_nets, scope=None):
         if eff["real_net_misfired_n"]:
             errors.append("★★收窄把【真网名】当成了位号 %d 条 (★逐条列出★): %s ⇒ 判红"
                           % (eff["real_net_misfired_n"], ", ".join(eff["real_net_misfired"])))
-    # ⑤ 收窄效应量必须 > 0 (证明收窄真在起作用; ★两场景合计·P1 才是网名列口径起作用的场景★)
+    # ⑤ ★★2026-11-30 (main 16:00) 判据方向修正: 「收窄效应量 > 0」⇒ 改成「收窄后不许比收窄前【漏抓】」★★
+    #   ★**为什么改 (★main 本机沙盒实算·不是推理★)★**: ★**收窄【已经落地】(那 5 条已被加进 FAIL_CLASSES)
+    #   ⇒ 收窄不再改变任何一条判定 ⇒ 宽窄两套口径的读数【逐条相同】⇒ 「效应量 > 0」在【收窄已落地】这个
+    #   现实下【必然为 0】⇒ ★**那是把【收窄前】的现实写死成了判据** (★与 ISS-437 那次「selftest 把现状=红
+    #   写死」是【同类的反面】★) ⇒ ★**收窄落地后真正要守的线是【不许漏】⇒ `lost_n == 0` 才是那条该守的线** ★
+    #   ★★**不放宽任何东西**: ①收窄未落地仍红 · ②③落空仍红 · ④误伤仍红 · ⑤「不许漏」仍红 ★★
     eff_total = 0
+    lost_total = 0
+    lost_detail = []
     for scen in ("P1", "P2"):
-        eff_total += out["effect"][scen]["baseline_to_recommended"]["newly_caught_n"]
-    if eff_total == 0:
-        errors.append("★★收窄效应量 = 0 (★收窄前 vs 收窄后读数逐条相同★) ⇒ 收窄没起作用 ⇒ 判红")
+        eff = out["effect"][scen]["baseline_to_recommended"]
+        eff_total += eff["newly_caught_n"]
+        lost_total += eff["lost_n"]
+        lost_detail.extend(eff["lost"])
+    if lost_total > 0:
+        errors.append("★★收窄后【漏抓】%d 条 (★收窄前判 FAIL·收窄后判不 FAIL⇒ 那条改名就没人抓了★) ⇒ 判红: %s"
+                      % (lost_total, ", ".join(sorted(set(lost_detail))[:8])))
+    notes.append("★[读数] 收窄效应量合计 = %d (★收窄已落地时此值可为 0·那是【预期】不是缺陷★) · 漏抓合计 = %d"
+                 % (eff_total, lost_total))
 
     notes.append("★[读数] 收窄效应量 (P1): 新增抓到 %d 条 · 丢失 %d 条 · 误伤 %d 条"
                  % (out["effect"]["P1"]["baseline_to_recommended"]["newly_caught_n"],

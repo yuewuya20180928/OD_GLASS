@@ -55,6 +55,10 @@ PROJ = os.path.dirname(os.path.dirname(HERE))          # SW/tools/ ⇒ 项目根
 SANDBOX = os.path.join(PROJ, "tmp", "iss428")          # ★沙盒一律落项目盘★
 LOGDIR = os.path.join(PROJ, "logs", "iss428")
 
+# ★★ISS-434 (2026-11-30) 新增: 几何版本戳生成器 (★只加一行引用·不改任何既有判据★)
+sys.path.insert(0, HERE)
+import gen_geometry_version as _geo                      # noqa: E402  ★同目录模块★
+
 # ── 只读输入 (★路径一律相对项目根★) ──────────────────────────────────────────
 ISS424_PAGE = "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md"
 ISS427_PAGE = "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md"
@@ -229,6 +233,12 @@ def build_table(sources=None):
     closure_order = [r for r in s["block427"]["rows"]]
     append = {r["net"]: r for r in s["blockappend"]["rows"]}
 
+    # ★★ISS-434 (2026-11-30): 几何版本戳【现算】一次 (★零硬编码·不许写死★)
+    #   ★**为什么现算而不是抄常量**: 板的几何一改, 指纹就变 ⇒ 抄的常量【自动对不上】⇒ 闸当场红 ★
+    #   ★**为什么只算一次**: 45 行的戳必须是【同一个值】(★同一块板·同一版几何★) ⇒ 算一次复用 ★
+    #   ★**为什么算不出就红**: 算不出 ⇒ 宁可红, 也不许写个空值/常量蒙过去 (★fail-closed★) ★
+    geo_version = _geo.geometry_version_of(p(BOARD_PCB))["geometry_version"]
+
     out = []
     for r in rows424:
         net = r["net"]
@@ -273,6 +283,8 @@ def build_table(sources=None):
 
         # ---- 死因类别 (A/B/C/D/E) ← ★由【已落表状态】机器判出来★ ----
         rec["cause_cat"] = classify(rec, probe, s)
+        # ---- ★★ISS-434: 几何版本戳 (★现算·零硬编码·45 行同值★) ----
+        rec["geometry_version"] = geo_version
         rec["probe"] = dict(landed=probe["landed"], n_net_rows=probe["n_net_rows"],
                             dnp_refs=probe["dnp_refs"], pending_type_refs=probe["pending_type_refs"],
                             unlocked=probe["unlocked"], adjudicated=probe["adjudicated"],

@@ -84,20 +84,54 @@ FIELDS = ("id", "source_iss", "title", "current_state", "action",
 STEPS = ["S%d" % i for i in range(1, 14)]
 
 # ★P4 的覆盖度标记 (★从 6 份来源交卷单反查出来的板侧项标记 ★)
+# ★★ISS-437 · 2026-11-30 (hw-lead): 26 -> 87 (★只加·一个都不减·不放宽任何判据★) ★★
+#   ★**实算口径 (★不许拍脑袋★)**: MARKERS' = 26 个既有 ∪ (9 条板侧动作 [ISS-437 规格页 §8]
+#     的【全部位号载体】) ∪ (9 条板侧动作的【全部网名载体】) ⇒
+#     位号载体 unique 32 个 (其中 U_LDO_S28 / U_SUPV / U_EN_SW / D_LED_G 已在既有 26 里 ⇒ 新增 28)
+#     网名载体 unique 33 个 (★全部是新增★) ⇒ 26 + 28 + 33 = **87** ★
+#   ★**取数出处**: `HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md` §8 的 `carriers.refdes` /
+#     `carriers.nets` (★本单用 AST 实读该 JSON 块算出来的, 不是手抄★) ★
+#   ★**为什么连【全局轨网名】(GND / SYS / VDD_3V3_IO) 也纳入**: ★判据只许【加严】不许【放宽】★
+#     ⇒ 弱标记只可能「恒命中」(不产生假红), 漏掉它才可能漏检 ⇒ 机械全纳, 不做主观取舍 ★
 MARKERS = ["D_ESD_CAM", "Q_AND", "Q_PG", "D_ESD_TC", "U_LDO_S28", "J_CHG",
            "D_CHG_LED", "D_LED_G", "D_LED_R", "SW_BOOT", "SW_KEY_PWR",
            "SW_KEY_VM", "SW_KEY_VP", "SW_RST", "R_SEL_D3_P", "J_DEBUG",
            "J_UART", "R_SUPV_DIV", "U_SUPV", "TPS7A20", "Q_ENVC",
-           "D_ESD_USB_D", "C_REGN", "C_VBUS_GND", "U_EN_SW", "R_BAT_DET_1"]
+           "D_ESD_USB_D", "C_REGN", "C_VBUS_GND", "U_EN_SW", "R_BAT_DET_1",
+           # ★★ISS-437 新增 28 个位号载体 (B34~B42 的 9 条动作)★★
+           "CONN_CAM", "D_ESD_LIGHT", "D_LED_B", "J_SOM_P1", "J_SOM_P2",
+           "J_SOM_P3", "J_SOM_P4", "Q1", "Q2", "R_ID_JMP0", "R_ID_JMP1",
+           "R_LED_B", "R_LED_G", "R_PU_ID0", "R_PU_ID1", "TP_CSI_CK_N",
+           "TP_CSI_CK_P", "TP_CSI_D0_N", "TP_CSI_D0_P", "TP_ID", "U_BATPROT",
+           "U_LDO_IO18", "U_LDO_IO33", "U_LDO_L18", "U_LDO_L33", "U_LDO_S12",
+           "U_LDO_S18B", "U_PWR_SW",
+           # ★★ISS-437 新增 33 个网名载体 (B34~B42 的 9 条动作)★★
+           "BAT_CELL_N", "BAT_CELL_P", "BAT_COUT", "BAT_DOUT", "BAT_GATE",
+           "BAT_PROT_CELL", "BAT_PROT_CELL2", "BAT_SW", "CARRIER_BOARD_EN",
+           "CSI_D0_CK_N", "CSI_D0_CK_P", "CSI_D0_D0_N", "CSI_D0_D0_P", "GND",
+           "ID_DETECT_0", "ID_DETECT_1", "LED_B", "LED_B_D", "LED_G",
+           "LED_G_D", "LIGHT_1V8", "LIGHT_5V", "PWR_ON", "RAIL_BOARD_5V",
+           "RAIL_DEMO_5V", "RESET_N", "SENSOR_AVDD", "SUPV_CT", "SUPV_SENSE",
+           "SYS", "SYS_PCB", "VDD_1V8_IO", "VDD_3V3_IO"]
 
 # ★来源单全集 (★每条 source_iss 必须落在里面 ★)
 # ★★ISS-283 · cont2: 增 ISS-283 (★本单落表带来的板侧同步项 §③ 三条的来源单★
 #   ⇒ ★★只【增来源】不【放宽判据】: 来源不明 (不在这个全集里) 照样判红★★)
 # ★★ISS-343 · 2026-11-23 01:0x (hw-lead): 增 ISS-290 (★E-1/E-2 两条板侧取舍的来源单★
 #   ⇒ ★**只加成员·一个都不减** ★★ ★**且不放宽任何判据** ★★
+# ★★ISS-437 · 2026-11-30 (hw-lead): 增 5 个来源单 (11 -> 16·★只加不减·不放宽方向★) ★★
+#   ★ ① ISS-354 = ISS-412 老账 5 条 (B38~B42) 的来源单 (★ISS-412 §7.1-P1 已提过同一个动作★)
+#   ★ ② ISS-427 = Δ1/Δ2/Δ3 (B34/B35/B36) 的来源单 (★ISS-431 §5-1 / ISS-435 §8 逐字★)
+#   ★ ③ ISS-430 = Δ4 (B37) 的来源单
+#   ★ ④ ISS-431 = 【增量差集审计单】本身 (★它把 Δ1~Δ4 目录化带出 ⇒ 台账窗口内【带出板侧动作】★
+#   ★      ⇒ `HW/check_onepass_boardside_universe_delta.py` 的 T1 要求把它登记进增量注册表
+#   ★      ⇒ 该闸的 T4b 反向要求登记表的 source_iss 必须在 SOURCES 里 ⇒ ★**不加它 T4b 就判红**★)
+#   ★ ⑤ ISS-435 = 【板侧动作规格化单】本身 (★它把 9 条 (含老账 5 条) 规格化带出 ⇒ 同上·T1+T4b★)
+#   ★★⇒ 真值 = 16 (★不是 14: brief §0-3 写 14 是因为它没算上 delta 闸 T1↔T4b 这一对耦合★) ★★
 SOURCES = {"ISS-239", "ISS-241", "ISS-244", "ISS-247", "ISS-266",
            "ISS-269", "ISS-271", "ISS-274", "ISS-276", "ISS-283",
-           "ISS-290"}
+           "ISS-290", "ISS-354", "ISS-427", "ISS-430", "ISS-431",
+           "ISS-435"}
 
 # ★P5 现状探针 (★item_id → (命令, 抽取正则, 必须在该条 current_state 里出现的串 ★)
 PROBES = {
@@ -255,6 +289,19 @@ WP02_BINDING = {
     "④": (["B01_REF_SUFFIX"], ["_1", "位号"]),
     "⑤": (["B02_C_VBUS_GND"], []),
     "⑥": (["B07_ESD_USB_D_3PIN", "B08_ESD_USB_D_NEAR", "B09_ESD_USB_D_MINUS"], []),
+    # ★★ISS-437 · 2026-11-30 (hw-lead): 加 ⑧~⑫ (★对应 9 条板侧动作 B34~B42★) ★★
+    #   ★ ⑧ = Δ1~Δ4 四条新板侧动作 (B34/B35/B36/B37)
+    #   ★ ⑨ = 老账1 (B38) · ⑩ = 老账2 (B39) · ⑪ = 老账3+老账4 (B40/B41) · ⑫ = 老账5 (B42)
+    #   ★**额外覆盖令牌** = 那些【不带下划线/不自动抽得出】的专用串 (F.SilkS / TPS22991RAA /
+    #     UQFN-4 / TPS7A20 / CSD16406Q3 / BQ2970 / TPS3808G01DBVR / TPS7A2028DQNR / BAT_GATE 共网)
+    #     ⇒ ★它们必须逐个在绑定的 item 里找得到 (★找得到才算覆盖·不是摆设★) ★
+    "⑧": (["B34_ID_DETECT_ENC", "B35_LIGHT_5V_SOURCE",
+           "B36_LED_G_ESCAPE", "B37_TP_CSI_RELOC"], []),
+    "⑨": (["B38_SOM_PIN1_SILK"], ["F.SilkS"]),
+    "⑩": (["B39_LOADSW_UQFN4_LAND"], ["TPS22991RAA", "UQFN-4"]),
+    "⑪": (["B40_FP_5REF_SWAP", "B41_FP_TPS7A20_FAMILY"],
+           ["TPS7A20", "CSD16406Q3", "BQ2970", "TPS3808G01DBVR", "TPS7A2028DQNR"]),
+    "⑫": (["B42_Q1Q2_PADNET"], ["CSD16406Q3", "BQ2970", "BAT_GATE 共网"]),
 }
 
 # ★零板改项 (★【不进】板侧项全集★): 排除理由必须写清 (★出处 = pm.yaml 同一 key★)
@@ -262,7 +309,9 @@ WP02_ZERO_BOARD_CHANGE = {
     "⑦": "★E-2 = 零板改 (★pm.yaml key main_e1_e2_board_side_rulings_20261117 · decision 原文: E-2 = 零板改, 清死参数, 圆角不并进那一趟★) ⇒ ★它【不碰板 md5】⇒ 【不进】板侧项全集★",
 }
 
-WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩"
+# ★★ISS-437 · 2026-11-30 (hw-lead): 扩到 ⑫ (★原来只到 ⑩ ⇒ 作业包就算写了 12 项, 加严块也只会数出 10 项★)
+#   ★**只加成员·一个都不减** ★★ (★先例: ISS-343 / ISS-283 均为「只加」★)
+WP02_ORDINALS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
 
 
 def workpacket_path():
@@ -653,10 +702,12 @@ def run_selftest(checklist_path):
         #   ★沙盒纪律: ★真件闸脚本一个字节都不许动★ ⇒ 改的是【副本】(★副本里还把 HERE/PROJ 指向真盘★) ★
         gate_copy = os.path.join(tmpd, "gate_without_iss290.py")
         gsrc = read_text(os.path.join(PROJ, "HW", "check_onepass_preflight_coverage.py"))
-        # ★只删 SOURCES 集合末尾那一个成员 (★不许误伤本文件里别的 ISS-290 字样★)
-        pat290 = re.compile(r'\n[ \t]*"ISS-290"([ \t]*\})')
+        # ★只删 SOURCES 集合里那一个成员 (★不许误伤本文件里别的 ISS-290 字样★
+        #   ★★ISS-437: SOURCES 里 ISS-290 后面又加了 5 个成员 ⇒ 不再是「集合末尾那一个」★
+        #     ⇒ 老正则 `\n\s*"ISS-290"(\s*\})` 已经咬不到了 ⇒ 改成按【带引号的成员 + 逗号】删★)
+        pat290 = re.compile('"ISS-2' + '90",\\s*')
         n_iss290 = len(pat290.findall(gsrc))
-        gsrc2 = pat290.sub(r'\1', gsrc, count=1)
+        gsrc2 = pat290.sub('', gsrc, count=1)
         gsrc2 = gsrc2.replace("HERE = os.path.dirname(os.path.abspath(__file__))",
                               "HERE = %r" % os.path.join(PROJ, "HW"))
         gsrc2 = gsrc2.replace("PROJ = os.path.dirname(HERE)", "PROJ = %r" % PROJ)
@@ -694,6 +745,54 @@ def run_selftest(checklist_path):
         # ★基线: 真盘必须全绿 (否则上面那些红没意义)
         ok0, _ = evaluate(checklist_path)
         cases.append(("★基线: 真盘 P1~P6 全绿", ok0 is True))
+
+        # ★★ISS-437 · ⑪ 从 SOURCES 删掉一个新来源单 (ISS-427) ⇒ P4 红 (★证明 5 个新来源单一个都不能少★) ★★
+        #   ★同样只改【副本闸脚本】(★真件零动·沙盒纪律不变★) ★
+        gate_copy11 = os.path.join(tmpd, "gate_without_iss427.py")
+        pat427 = re.compile('"ISS-42' + '7",\\s*')
+        n_iss427 = len(pat427.findall(gsrc))
+        gsrc11 = pat427.sub('', gsrc, count=1)
+        gsrc11 = gsrc11.replace("HERE = os.path.dirname(os.path.abspath(__file__))",
+                                "HERE = %r" % os.path.join(PROJ, "HW"))
+        gsrc11 = gsrc11.replace("PROJ = os.path.dirname(HERE)", "PROJ = %r" % PROJ)
+        open(gate_copy11, "w", encoding="utf-8").write(gsrc11)
+        rr11 = subprocess.run([sys.executable, gate_copy11, "--checklist", checklist_path],
+                              cwd=PROJ, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
+        gout11 = (rr11.stdout or b"").decode("utf-8", "replace")
+        src_line11 = next((l.strip() for l in gout11.split("\n") if "来源不明" in l), "")
+        cases.append(("⑪ ★ISS-437★ 把 SOURCES 里的 ISS-427 去掉 ⇒ P4 红 (★证明 5 个新来源单一个都不能少★)",
+                      (rr11.returncode != 0) and ("FAIL  P4" in gout11) and ("来源不明" in gout11) and n_iss427 == 1,
+                      "★自证改动★: 副本闸脚本里从 SOURCES 集合删掉 %d 处成员 (★真件零动★) · rc=%d · %s"
+                      % (n_iss427, rr11.returncode, src_line11 or "★没抓到来源不明行★")))
+
+        # ★★ISS-437 · ⑫ 清单页里删掉承载【专属 marker】的那一条 ⇒ P4 红且点名那个 marker ★★
+        #   ★**注意口径**: ★从 MARKERS 常量里删一个 marker 只会让本闸【变弱】(它只要求「每个 marker 都要在清单里」)
+        #     ⇒ 那样【不会红】★ ⇒ 真正能判红的是【把那个 marker 的载体从清单页删掉】⇒ ★本用例走的就是这一条★
+        #     (★「MARKERS 成员数」的判红在落地闸 T2 ⇒ 见 `HW/check_onepass_patch_landing_gate.py` 的 R2/R14★)
+        p12 = os.path.join(tmpd, "v12.md")
+        write_variant(checklist_path, p12, lambda d: d["items"].remove(
+            next(i for i in d["items"] if i["id"] == "B37_TP_CSI_RELOC")))
+        ok12, lines12 = evaluate(p12, only="P4")
+        named12 = [l for l in lines12 if "TP_CSI_D0_N" in l and "找不到" in l]
+        cases.append(("⑫ ★ISS-437★ 清单页里删掉承载专属 marker 的 B37_TP_CSI_RELOC ⇒ P4 红且点名 "
+                      "「板侧标记 TP_CSI_D0_N 在清单里找不到」",
+                      ok12 is False and len(named12) >= 1,
+                      "★自证改动★: 副本清单页 md5 %s → %s (★真件零动★) · 判红行: %s"
+                      % (md5(checklist_path)[:8], md5(p12)[:8],
+                         named12[0].strip() if named12 else "★没抓到点名行★")))
+
+        # ★★ISS-437 · ⑬ 从清单页删掉任一新条目 (B42_Q1Q2_PADNET) ⇒ P4 红且点名「⑫ 缺对应 item」★★
+        p13 = os.path.join(tmpd, "v13.md")
+        write_variant(checklist_path, p13, lambda d: d["items"].remove(
+            next(i for i in d["items"] if i["id"] == "B42_Q1Q2_PADNET")))
+        ok13, lines13 = evaluate(p13, only="P4")
+        named13 = [l for l in lines13 if "缺对应 item" in l and "⑫" in l]
+        cases.append(("⑬ ★ISS-437★ 清单页里删掉 B42_Q1Q2_PADNET ⇒ P4 红且点名「⑫ 缺对应 item」"
+                      " (★证明 9 条一条都不能少★)",
+                      ok13 is False and len(named13) >= 1,
+                      "★自证改动★: 副本清单页 md5 %s → %s (★真件零动★) · 判红行: %s"
+                      % (md5(checklist_path)[:8], md5(p13)[:8],
+                         named13[0].strip() if named13 else "★没抓到点名行★")))
 
         # ── ★★ISS-297 · ⑯ 「合法改板」通道的反向用例 (★沙盒跑·真盘零写·判决源 = 落表台账链头★) ──
         #   ★机制: `HW/board_reboard.py` 的 CASES (★照 ISS-284 已跑通的口径·不许自创★) ★
