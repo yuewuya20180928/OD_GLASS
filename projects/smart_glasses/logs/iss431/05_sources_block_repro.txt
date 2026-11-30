@@ -1,0 +1,28 @@
+
+==============================================================================
+  §4 沙盒复现: 副本1 = 加一条 source_iss=ISS-427 的 item (★SOURCES 里没有 ISS-427★)
+==============================================================================
+★命令: python3 HW/check_onepass_preflight_coverage.py --checklist /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss431/sb_sources/preflight_with_iss427_item.md
+★真 rc = 1
+   ISS-277 · 板侧漏项覆盖度闸 (★P1 清单 / P2 归属步 / P3 判据真命令 / P4 覆盖度 / P5 现状 / P6 受保护 ★)
+   每条 criterion 的脚本文件都在盘上: ❌
+   ❌ id=B34_ID_DETECT_ENC 的 criterion 里认不出命令: '沙盒'
+   FAIL  P4
+   覆盖度: 26 个标记全部在清单里: ❌
+   ❌ id=B34_ID_DETECT_ENC 的 source_iss='ISS-427' 不在来源单全集里 ⇒ 来源不明
+   ❌ rc=1: ★★有板侧项漏在清单外, 或清单现状已过期 ⇒ 那一趟会漏做 ★★
+
+==============================================================================
+  §4 沙盒复现: 副本2 = 加一条 source_iss=ISS-430 的 item (★SOURCES 里没有 ISS-430★)
+==============================================================================
+★命令: python3 HW/check_onepass_preflight_coverage.py --checklist /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss431/sb_sources/preflight_with_iss430_item.md
+★真 rc = 1
+   ISS-277 · 板侧漏项覆盖度闸 (★P1 清单 / P2 归属步 / P3 判据真命令 / P4 覆盖度 / P5 现状 / P6 受保护 ★)
+   每条 criterion 的脚本文件都在盘上: ❌
+   ❌ id=B35_TP_CSI_RELOC 的 criterion 里认不出命令: '沙盒'
+   FAIL  P4
+   覆盖度: 26 个标记全部在清单里: ❌
+   ❌ id=B35_TP_CSI_RELOC 的 source_iss='ISS-430' 不在来源单全集里 ⇒ 来源不明
+   ❌ rc=1: ★★有板侧项漏在清单外, 或清单现状已过期 ⇒ 那一趟会漏做 ★★
+
+★★ 结论: rc(ISS-427副本)=1  rc(ISS-430副本)=1 ⇒ 两者都判红 = 『来源不明』结构性阻塞坐实★★

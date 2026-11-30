@@ -1,0 +1,64 @@
+LED_G_D          segs = 0
+CSI_D0_CK_P      segs = 233
+CSI_D0_CK_N      segs = 200
+CSI_D0_D0_P      segs = 169
+CSI_D0_D0_N      segs = 0
+ID_DETECT_0      segs = 44
+ID_DETECT_1      segs = 20
+LIGHT_5V         segs = 1
+LED_G            segs = 13
+LED_B            segs = 171
+--- ID_DETECT carriers ---
+R_PU_ID1 value='10k ±1%' pos=(93.30,17.50) [('1', 'ID_DETECT_1'), ('2', 'VDD_3V3_IO')]
+R_PU_ID0 value='10k ±1%' pos=(83.70,17.50) [('1', 'ID_DETECT_0'), ('2', 'VDD_3V3_IO')]
+TP_ID value='测试点' pos=(75.70,17.50) [('1', 'ID_DETECT_0')]
+R_ID_JMP0 value='0Ω (跳线位)' pos=(78.90,17.50) [('1', 'ID_DETECT_0'), ('2', 'GND')]
+R_ID_JMP1 value='0Ω (跳线位)' pos=(88.50,17.50) [('1', 'ID_DETECT_1'), ('2', 'GND')]
+--- LIGHT_5V pads ---
+   D_ESD_LIGHT.1 ESD 阵列 [待选型] at (89.85,56.80)
+   CONN_CAM.30 GND at (86.80,52.80)
+   CONN_CAM.31 GND at (86.80,52.80)
+--- D_ESD_LIGHT ---
+   ESD 阵列 [待选型] [('1', 'LIGHT_5V'), ('2', 'GND')]
+--- J_SOM_P4 LED_G/LED_B pads ---
+   19 LED_G x[31.1000..31.3000] center=31.2000
+   21 LED_B x[30.7000..30.9000] center=30.8000
+--- TP_CSI_* ---
+   TP_CSI_D0_P 测试点 (58.70,55.30) [('1', 'CSI_D0_D0_P')]
+   TP_CSI_CK_N 测试点 (44.30,55.30) [('1', 'CSI_D0_CK_N')]
+   TP_CSI_D0_N 测试点 (63.50,55.30) [('1', 'CSI_D0_D0_N')]
+   TP_CSI_CK_P 测试点 (39.50,55.30) [('1', 'CSI_D0_CK_P')]
+--- U_EN_SW / U_PWR_SW ---
+   U_PWR_SW value='VIN (输入)' pads=4 bbox=4.10x5.10 fp=
+      pad list: [('1', 'BAT_SW', '0.60x0.90'), ('2', 'PWR_ON', '0.60x0.90'), ('3', 'SYS', '0.60x0.90'), ('4', 'GND', '0.60x0.90')]
+   U_EN_SW value='EN 输入 (高=放行底板)' pads=4 bbox=4.10x5.10 fp=
+      pad list: [('1', 'RAIL_DEMO_5V', '0.60x0.90'), ('2', 'CARRIER_BOARD_EN', '0.60x0.90'), ('3', 'RAIL_BOARD_5V', '0.60x0.90'), ('4', 'GND', '0.60x0.90')]
+--- J_SOM_P1..P4 silk count ---
+   J_SOM_P4 F_SilkS items = 0
+   J_SOM_P1 F_SilkS items = 0
+   J_SOM_P2 F_SilkS items = 0
+   J_SOM_P3 F_SilkS items = 0
+--- Q1/Q2 U_BATPROT U_LDO_S28 U_SUPV fp ---
+   U_SUPV CT 脚 (阈值/延时选择)  pads=4
+      pad->net: [('1', 'RESET_N'), ('4', 'SUPV_CT'), ('5', 'SUPV_SENSE'), ('6', 'VDD_1V8_IO')]
+   U_BATPROT BQ2970  pads=6
+      pad->net: [('2', 'BAT_COUT'), ('3', 'BAT_DOUT'), ('4', 'BAT'), ('5', 'BAT_PROT_CELL2'), ('6', 'BAT_CELL_N'), ('7', 'BAT_SW')]
+   U_LDO_S28 GND (pin2)  pads=4
+      pad->net: [('1', 'SENSOR_AVDD'), ('2', 'GND'), ('4', 'SYS_PCB'), ('5', 'GND')]
+   Q1 [待选型] N-MOS  pads=5
+      pad->net: [('2', 'BAT_GATE'), ('3', 'BAT_CELL_P'), ('4', 'BAT_PROT_CELL'), ('5', 'BAT_DOUT'), ('6', 'GND')]
+   Q2 [待选型] N-MOS  pads=5
+      pad->net: [('2', 'BAT_GATE'), ('3', 'BAT_PROT_CELL'), ('4', 'BAT_PROT_CELL2'), ('5', 'BAT_COUT'), ('6', 'GND')]
+--- TPS7A20 family U_LDO_* ---
+   U_LDO_IO18 EN (pin3) 
+   U_LDO_S28 GND (pin2) 
+   U_LDO_L18 EN (pin3) 
+   U_LDO_S12 EN (pin3) 
+   U_LDO_IO33 EN (pin3) 
+   U_LDO_S18B EN (pin3) 
+   U_LDO_L33 EN (pin3) 
+--- R_LED_G / D_LED_G LED_G_D ---
+   R_LED_G 1k ±1% [('1', 'LED_G'), ('2', 'LED_G_D')]
+   R_LED_B 1k ±1% [('1', 'LED_B'), ('2', 'LED_B_D')]
+   D_LED_B LED (待选型) [('1', 'LED_B_D'), ('2', 'GND')]
+   D_LED_G LED (待选型) [('1', 'LED_G_D'), ('2', 'GND')]

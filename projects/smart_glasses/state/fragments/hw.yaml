@@ -3,12 +3,11 @@ role: 硬件总工
 updated_at: '2026-11-24'
 updated_by: hw-lead
 status:
-  phase: iss417-交卷完成
+  phase: 交卷完成
   progress_pct: 100
-  health: 真相页+新闸+作业包
-  summary: 'ISS-417 S8 开臂前几何体检闸: 查明 S8 六个作业面里 SOM 承载区这条几何硬约束一处都没有 (SOM_AREA/承载区 命中全 0) 且开臂前无闸 ⇒ 已补真相页
-    + 新闸 HW/check_s8_arm_geometry_prescreen.py (裸跑 rc=1 红的是现状: 盘上 7 个配方全部撞 T4 x 红线 73.45 + J2/J3; 官方板自测
-    0 阻塞⇒判据没过紧) + 作业包 SOP (步0 先跑闸 rc≠0 不许开臂) + 交卷页 B1~B7; 零写板/零落表/零挂链/零开臂/零外发/不代拍/不自签'
+  health: 绿 - 板三证零写板
+  summary: 'ISS-431 交卷: 板侧项全集增量差集 = 4 条 (ISS-427 出 3 条 + ISS-430 出 1 条) 全在三处承载之外; 新闸 selftest 15/15 ALL
+    TESTS PASS 裸跑 rc=1 红=现状; 真相页 + 交卷页 + 6 件 artifact + 8 条 need + 5 条 interface_claims 在盘; 零写板/零落表/零改既有闸/零改既有页/零挂链/零落补丁'
   updated_at: '2026-11-25'
 artifacts:
 - path: HW/HARDWARE_BREAKDOWN.md
@@ -2594,6 +2593,61 @@ artifacts:
   version: '1.0'
   updated_at: '2026-10-25'
   summary: 名单制闸 --self-test 复核 rc=0 末行 ALL TESTS PASS
+- path: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md
+  kind: truth_page
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-431 真相页 - 板侧项全集增量差集审计 (§0 结论 / §1 基线复现 / §2 增量差集主表 4 条 / §3 ISS-412 老 5 条复核 / §4 SOURCES
+    结构性阻塞实跑复现 / §5 给 main 补丁建议 P1-P6 / §6 问句 Q1-Q8 / §7 证据分级+边界自证+板三证 / §8 机器块) 60104B
+- path: HW/check_onepass_boardside_universe_delta.py
+  kind: gate
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-431 新闸 - 板侧项全集增量差集闸 (T1 台账实读来源面 fail-closed / T2 增量差集命门 / T3 ISS-412 老 5 条反向覆盖 / T4 来源单闭合
+    / T5 板指纹 / T6 零挂链 / T7 判据脚本) selftest 15/15 ALL TESTS PASS 裸跑 rc=1 红=现状 47062B 零挂链
+- path: HANDOFF/2026-11-30_hw-lead_ISS431_板侧项全集增量差集.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-431 交卷页 (Q1 六块 B1-B6) 31618B
+- path: tmp/iss431
+  kind: sandbox
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-431 沙盒 (只写项目盘) - probe_tp_csi_copper / probe_id_detect / probe_id_detect2 / probe_light5v_ledg
+    / probe_tp_frame / probe_legacy5 / repro_sources_block + drc 沙盒 DRC 副本 + sb_sources 两个沙盒清单页副本
+- path: logs/iss431
+  kind: evidence
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ISS-431 留证 - 01_gate_bare (裸跑 rc=1 逐条判红) / 02_gate_selftest (15/15 ALL TESTS PASS) / 05_sources_block_repro
+    (§4 沙盒 rc=1 x2) / 06_iss412_gate_bare (老闸 rc=1 未被本单碰过)
+- path: HW/PCB/demo_mainboard.kicad_pcb
+  kind: invariant
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 板三证零写板自证 - md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime=2026-11-06 07:07:17.362193413
+    - 本单零写板
+- path: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md
+  kind: truth-page
+  version: ISS-435
+  updated_at: '2026-11-30'
+  summary: '★ISS-435 真相页: 9 条板侧动作差集 (Δ1~Δ4 + 老账 5 条) 逐条 8 字段可执行规格 (动作名/载体/source_iss/落进步/板md5会不会变+为什么/判据命令+期望读数/前置依赖/验收判据+期望读数)
+    + §2 前置依赖链机器判据 + §3 不许偷改别的保护判据 + §4 证据分级 + §5 边界自证 + §6 给 main 的 8 条问句 + §7 老账 5 条逐条销账结论 + §8 机器块
+    JSON + §9 复现命令'
+- path: HW/check_onepass_boardside_action_spec.py
+  kind: gate
+  version: ISS-435
+  updated_at: '2026-11-30'
+  summary: '★ISS-435 新机器闸 (零挂链): T1 9 条逐条 8 字段齐 / T2 source_iss 必须在覆盖度闸 SOURCES 里 (今天 9 条全红 = 前置依赖未解)
+    / T3 板md5声明+判据命令+验收判据三样齐 / T4 载体必须解析得到 (空壳条/假位号/假网名必须打红) / T5 板三证+三张真源表+零挂链+沙盒只落项目盘; --selftest 17
+    条反向用例 末行 ALL TESTS PASS; 裸跑 rc=1 = 现状红'
+- path: HANDOFF/2026-11-30_hw-lead_ISS435_板侧动作可执行规格化.md
+  kind: handoff
+  version: ISS-435
+  updated_at: '2026-11-30'
+  summary: '★ISS-435 交卷页 (B1~B6 六块齐): 结论摘要+交付物清单 / 验收标准自评+逐条机器读数 / 证据分级+8 条问句+新闸挂不挂建议 / interface_claims
+    5 条+自有分片登记 / 未决项 10 条+边界自证 / 自证复现命令+未完成项 8 条如实登记'
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5298,6 +5352,73 @@ needs_from:
   item: '★ISS-417 问句1b (2026-11-30 复核): 盘上 8 个配方里, 配方 #3 (state/iss420_s8_official_anchor_arm.sh · ISS-420
     官方锚点臂 · 2026-11-29 新增) 阻塞冲突 = 0, 20 个 lane 端子 x 全部 >= 75.70 ⇒ 盘上已有 1 组几何上合法的 lane 钉位; 闸裸跑仍 rc=1 (其余
     7 个配方仍红) ⇒ 这组钉位用不用 / 什么时候用 / 要不要连 ISS-420 的 unc 层结论一起收, 谁拍? (本单不代拍; 判据一字未改, 变的是盘)'
+- key: iss431_q1_patch_landing
+  to: main
+  item: §5 的 6 处补丁 (清单页 +4 条 item / 作业包 §0.2 ③ 加第 8 子项 / MARKERS 加 4 个 / SOURCES 加 3 个 / WP02_BINDING
+    加 ⑧) 落不落? 什么时候落? 不落则板那一趟按现状执行必漏 4 条新 + 5 条老 = 9 条 ⇒ 板 md5 变第二次 (2-4 周 + 一批板的钱 + 一轮留证链作废)
+  since: '2026-11-30'
+- key: iss431_q2_patch_order
+  to: main
+  item: '落盘顺序要不要严格按 SOURCES → 清单页 items → §0.2 ③ → WP02_BINDING → MARKERS? 中间任一步反过来 ⇒ 覆盖度闸 P4 假红 ⇒ 卡住整条链
+    (P1 是前置依赖: 不加 SOURCES 成员 ⇒ B34~B37 落不进清单页)'
+  since: '2026-11-30'
+- key: iss431_q3_id_detect_topology
+  to: main
+  item: Δ1 (ID_DETECT_0/1 编码网络) 的编码方案怎么定? 4 个电压码需要几颗电阻? 上拉电源域走 VDD_1V8_IO 还是别的? 本单只查到「现在错在哪」(3.3V 上拉打进
+    1.8V 域 ADC = 过压 + 只有 2 态), 「该改成什么」要落表才能定 ⇒ 不定则过压上板
+  since: '2026-11-30'
+- key: iss431_q4_light_5v_source
+  to: main
+  item: Δ2 (LIGHT_5V 相机 VCC5V) 的 5V 源用哪颗? 落哪个位号? 还是改成「相机由铰链另一侧供电」? ISS-427 交卷页明写「若改『相机由铰链另一侧供电』⇒ 终点要重写
+    ⇒ 桶退回不可判」⇒ 两条路差别很大 ⇒ 不定则相机 VCC5V 无源上板
+  since: '2026-11-30'
+- key: iss431_q5_led_g_escape
+  to: main
+  item: 'Δ3 (LED_G 逃逸) 的三选一 (换层 / 换过孔 / LED_B 改道) 拍哪个? LED_G_D 那 93.492727 mm 段长是认还是改? main 2026-11-25
+    已锁死 D_LED_G 位置 (假设 B) ⇒ 改段长就得推翻那个裁决 ⇒ 不定则 LED_G/LED_G_D 两网断点 #28/#37 归不了零 ⇒ S8 归零做不到'
+  since: '2026-11-30'
+- key: iss431_q6_tp_csi_reloc
+  to: main
+  item: Δ4 (TP_CSI_* 四只落位) 挪不挪? 若挪, TP_CSI_D0_N 是否作首个验证 (自身网零铜 = 零额外代价)? 框右沿那 3 只 (TP_DSI_D3_P / TP_ID
+    / TP_PG_VCORE, 距框边 0.010 mm) 是否同批? 注意 TP_ID 同时挂在 ID_DETECT_0 上 ⇒ Δ1 与 Δ4 有交集, 同批更省趟
+  since: '2026-11-30'
+- key: iss431_q7_ledger_boardside_field
+  to: main
+  item: '台账要不要加一个字段标明「本单带出了板侧动作」? 本单实读: 增量窗口 14 个签收单里只有 2 个带出新板侧动作, 但台账字段全集里【没有任何字段能区分它们】⇒ 本闸 T1 只能自己启发式判
+    ⇒ main 若加 boardside_actions 字段, T1 就能从启发式升级成字段级 fail-closed'
+  since: '2026-11-30'
+- key: iss431_q8_gate_hook
+  to: main
+  item: '本单的新闸 HW/check_onepass_boardside_universe_delta.py 挂不挂进 state/gate_check.py? 本单按纪律零挂链 (现状 grep
+    -c = 0, 与 ISS-412 那道闸同款) ⇒ 但提醒: 不挂则每天巡检链跑不到它 ⇒ 漏项不会被任何人发现; 另: 挂进去今天就恒红 (裸跑 rc=1 红的是现状) ⇒ 恒红的闸不传递信息反而淹没真红
+    ⇒ 建议: 落完 §5 补丁后再挂'
+  since: '2026-11-30'
+- key: iss435_sources_add_members
+  to: main
+  item: '★ISS-435 请求: 覆盖度闸 HW/check_onepass_preflight_coverage.py 的 SOURCES 一次加 3 个成员 (ISS-354 + ISS-427
+    + ISS-430, 11→14) ★只加成员·不放宽任何判据·顺序硬依赖 (必须先于清单页加 item)。理由: 不加 ⇒ 9 条差集的 source_iss 全部『来源不明』⇒ 一条都落不进清单页
+    ⇒ 板那一趟必然漏做 ⇒ 板 md5 变第二次 (2-4 周 + 一批板的钱 + 一轮留证链作废)。机器读数: 新闸 T2 红并逐条点名 9 条'
+  since: '2026-11-30'
+- key: iss435_markers_add
+  to: main
+  item: '★ISS-435 请求: 覆盖度闸 MARKERS 加位号 (R_PU_ID0 / D_ESD_LIGHT / TP_CSI_D0_N / U_PWR_SW / Q1 / Q2 / U_BATPROT,
+    建议同批 R_PU_ID1 / R_ID_JMP0 / R_ID_JMP1) + 另加两类通道: 『网名标记』(LIGHT_5V / LED_G_D 不是位号, 位号标记法天然抓不到) + 『非位号类标记』(老账1
+    的 SoM 座 pin-1 丝印不带任何位号)。只加成员·一个都不许减。机器读数: 现状 MARKERS 26 个里一个都没有 ⇒ Δ2/Δ3/Δ4 + 老账1/2/3/5 在覆盖度闸里零敏感'
+  since: '2026-11-30'
+- key: iss435_id_collision_decide
+  to: main
+  item: '★ISS-435 请求: 清单条目 id 撞号要拍板。ISS-412 §7.1-P4 建议老账 5 条用 B34~B38, ISS-431 §5-1 建议新 4 条用 B34~B37 ⇒
+    撞号 ⇒ 若两套都照抄, 清单页 items 出现重复 id ⇒ 覆盖度闸 items 解析炸 (fail-closed) ⇒ 必有一套落不进去。本单给的映射表 (真相页 §1-3): 新 4 条
+    = B34_ID_DETECT_ENC / B35_LIGHT_5V_SOURCE / B36_LED_G_ESCAPE / B37_TP_CSI_RELOC, 老账 5 条顺延 = B38_SOM_PIN1_SILK
+    / B39_LOADSW_UQFN4_LAND / B40_FP_5REF_SWAP / B41_FP_TPS7A20_FAMILY / B42_Q1Q2_PADNET。编号是 main 地界,
+    本单不代拍'
+  since: '2026-11-30'
+- key: iss435_gate_hang_decide
+  to: main
+  item: '★ISS-435 请求: 新闸 HW/check_onepass_boardside_action_spec.py 挂不挂进 state/gate_check.py。本单零挂链 (grep
+    -c = 0)。建议: 挂, 但只挂在『板只改一次』那一趟的开工前置位, 不挂日常 cron 位 (它今天裸跑 rc=1, 挂日常位会天天红 = 天天被忽略)。挂链前必须先做 3 步: ① SOURCES
+    加 3 个成员 ② 9 条落进清单页 + 作业包 §0.2 ③ ③ 复跑新闸确认 rc=0。挂链改动量 = EXTRA_GATES 加 1 个三元组 (约 3 行)'
+  since: '2026-11-30'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -9717,6 +9838,65 @@ interface_claims:
   note: '★[实测] 改动前后各跑一遍: 旧指纹版 (04:25:25) ISS-417 selftest rc=0 + 新闸 selftest rc=0 + 裸跑 rc=1; 新指纹版 (04:27:12)
     同样 rc=0 / rc=0 / rc=1 ⇒ 判决对这次改动不敏感; ★给 main: 引用 ISS-417 闸结论的页面 (含本页 §B2-5 第 5 条与真相页 §1-2 指纹表) 复现时要按当前指纹核'
   ref: HANDOFF/2026-11-29_hw-lead_ISS420_官方锚点臂可布通性预演.md §B10-C
+- key: iss431_boardside_universe_delta_table
+  value: 板侧项全集的增量差集 = 4 条 (D1_ID_DETECT_ENC / D2_LIGHT_5V_SOURCE / D3_LED_G_ESCAPE / D4_TP_CSI_RELOC),
+    分别出自 ISS-427 (3 条) 与 ISS-430 (1 条); 每条该进哪一处承载 (清单页 items / 作业包 §0.2 ③ / MARKERS / SOURCES) 已在真相页 §2-1
+    主表逐条给出; 本单零落盘, 补丁由 main 拍
+  note: '[实测] 三处承载 (清单页 33 items / §0.2 ③ 7 子项 / 26 MARKERS) 命中数全 0; 增量窗口 = ISS-412 签收后 14 个签收单, 带出新板侧动作的只有
+    ISS-427 与 ISS-430'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §1-5 + §2-1 + §2-2 + §8
+- key: iss431_id_detect_enc_boardside_action
+  value: 'ID_DETECT_0/ID_DETECT_1 编码网络重做归属 hw-lead (网表/BOM 活): 板面实读 R_PU_ID0/R_PU_ID1 = 10k 上拉到 VDD_3V3_IO
+    (3.3V) ⇒ 打进 1.8V 域 SARADC 过压 + 只有 2 态 ⇒ 须改 0~1.8V 内分压码; 网表语义须从「GPIO 编码 (2 位) / 电平 3.3V」改成「ADC 电压码
+    / 1.8V 域」; 具体拓扑未拍 ⇒ 归 main/boss'
+  note: '[实测]+[官网] pcbnew 现读 pad2=VDD_3V3_IO + RK3572 datasheet §3.10 Table 3-16 逐字 Anglog Input Range
+    AIN AVSS18 NA AVDD18 V; 两网已部分布铜 (ID_DETECT_0=42 段 / ID_DETECT_1=20 段) ⇒ 改电阻要重跑 S8'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §2-1 Δ1 + §2-3
+- key: iss431_tp_csi_reloc_boardside_action
+  value: 'TP_CSI_* 四只 TP 落位挪出 SOM_AREA 承载区归属 hw-lead: 四只全在 y=55.300 且整条焊盘带在框内 (距框下沿 0.35 mm), 距 J_SOM_P2
+    真铜 0.360 mm (< CRIT 0.60) ⇒ 探针够不到; 挪动要连带重布 3 个已布铜网 (CSI_D0_CK_P 229 段 / CSI_D0_CK_N 198 段 / CSI_D0_D0_P
+    165 段); TP_CSI_D0_N 自身网零铜 ⇒ 零额外代价 (本单自己复算)'
+  note: '[实测] pcbnew 逐网计数 + DRC JSON 命中 3 条 unconnected (含 Pad 1 [CSI_D0_D0_N] of TP_CSI_D0_N); 是否挪/挪的顺序归
+    main/boss'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §2-1 Δ4 + §2-3 + 交卷页 B2-8
+- key: iss431_light_5v_source_boardside_action
+  value: 'LIGHT_5V 相机 VCC5V 板面补 5V 源归属 hw-lead (本单实读发现·题面未列): 整网只有 3 个焊盘 (D_ESD_LIGHT.1 / CONN_CAM.30
+    / CONN_CAM.31) + 1 段铜 ⇒ 板上没有任何一颗 5V 源器件的焊盘挂在这张网上 ⇒ 相机 VCC5V 无源; 选型与「是否改成铰链另一侧供电」归 main/boss'
+  note: '[实测] pcbnew 现读; [推算] 补源方案; [0数据] 器件选型未查官网故不编型号'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §2-1 Δ2 + §2-3
+- key: iss431_led_g_escape_boardside_action
+  value: 'LED_G/LED_G_D 逃逸策略归属 hw-lead (本单实读发现·题面未列): J_SOM_P4 0.40 mm 针距把 LED_G 掐到 0.200 mm 边缘净距 ⇒ 挪
+    D_LED_G 解不了 ⇒ 须换层/换过孔/LED_B 改道; LED_G_D 铜段数 = 0 ⇒ 段长 93.492727 mm (本单未独立复算段长, 标 [推算]); 方式三选一归 main/boss'
+  note: '[实测] pcbnew 现读 pad19/pad21 中心距 0.4000 mm / 边缘净距 0.2000 mm + DRC 断点 #28/#37; 与既有 B16_LED_G_OPTO
+    是同位号不同动作 ⇒ 判为差集'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md §2-1 Δ3 + §2-2 + §2-3
+- key: iss435_boardside_action_spec_9
+  value: 板侧项全集的 9 条差集 (Δ1~Δ4 + 老账 5 条) 已全部写成 8 字段齐全、机器可判的动作规格; 载体逐个在板面解析得到; 每条判据命令本机实跑过; 板 md5 会不会变 +
+    理由逐条写明; 前置依赖逐条写明; 验收判据逐条写明 (回读命令 + 期望读数)
+  note: ★ISS-435 · hw-lead · 2026-11-30 · 零落表 (只登记结论与依据, 不改网表/脚表/BOM) · 真相页 HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md
+    §1 + §8 机器块 · 闸 HW/check_onepass_boardside_action_spec.py (selftest ALL TESTS PASS rc=0)
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md
+- key: iss435_sources_blocker
+  value: '9 条落不进清单页的唯一前置依赖 = 覆盖度闸 SOURCES 一次加 3 个成员: ISS-354 (老账 5 条) + ISS-427 (Δ1/Δ2/Δ3) + ISS-430 (Δ4);
+    只加成员·不放宽任何判据; 顺序硬依赖: SOURCES 必须先于清单页加 item'
+  note: '★ISS-435 · hw-lead · 2026-11-30 · 机器读数: 新闸 T2 红并逐条点名 (9 条全部『来源不明』) · 零落表'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md §2-1 + §2-3
+- key: iss435_legacy5_closure
+  value: '老账 5 条 (ISS-354 的 V-1-② / V-3-① / V-3-② / V-3b / V-3c) 至今一条未销; 结构性销不掉的原因不是忘了而是它们落不进清单页; 逐条销账结论:
+    仍在不在全集 / 为什么没销 / 谁做什么 / 有没有被别的单覆盖 (全部没有被覆盖)'
+  note: '★ISS-435 · hw-lead · 2026-11-30 · 机器读数: tmp/iss435/probe_legacy5.py 5 条『动作判别 token』覆盖度全 False
+    + 真相页 §7-1 逐条表 · 零落表'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md §7
+- key: iss435_id_numbering_collision
+  value: 'ISS-412 与 ISS-431 两套建议的清单条目 id 在 B34~B37 撞号 (撞号 = items 解析炸 = fail-closed); 本单给统一映射: 新 4 条 =
+    B34~B37, 老账 5 条顺延 = B38~B42; 编号归属是 main 地界, 本单只给映射表不代拍'
+  note: '★ISS-435 · hw-lead · 2026-11-30 · 机器读数: 清单页现状 B34~B78 命中 0 · 映射表见真相页 §1-3 · 零落表'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md §1-3
+- key: iss435_probe_token_false_positive
+  value: ISS-412 真相页机器块的 probe_tokens 混了纯位号 token, 朴素命中会把【同位号 · 不同动作】的 item 误判成已覆盖 (实测 GAP-1 被 B32_V2_NET_RENAME
+    误命中); 『老账 5 条一条未销』这个结论成立, 但判定方法必须用动作判别 token; 本单新闸 T4 用【动作判别 + 板面载体实存】双判据
+  note: '★ISS-435 · hw-lead · 2026-11-30 · 机器读数: tmp/iss435/probe_legacy5.py 的假阳性告警行 · 零落表'
+  ref: HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md §7-0b
 open_questions:
 - id: HW-Q1
   to: main
@@ -9727,6 +9907,43 @@ open_questions:
     R_SER_USB_D_P ⇒ 一个 2 脚电阻落在 3~4 个网上, 且 J_SOM_P1 pin92 (SoM D+) 与 J_USB_C A6+B6 (Type-C D+) 被放在同一个网
     USB_D_P_SRC ⇒ **22Ω 源端串阻被旁路 + ESD 阵列不在信号路径上**。★这是内容缺陷(改连接关系)且要同步重生成 demo_mainboard.kicad_pcb ⇒ ISS-153
     未自行改, 请拍板 + 派单'
+- id: HW-Q3
+  to: main
+  text: '★ISS-435 Q1: 编号撞号 —— ISS-412 §7.1-P4 建议老账 5 条用 B34~B38, ISS-431 §5-1 建议新 4 条用 B34~B37 ⇒ 撞号 ⇒
+    两套都照抄会让清单页 items 出现重复 id ⇒ 覆盖度闸 items 解析炸 (fail-closed) ⇒ 必有一套落不进去。★本单给的映射表 (真相页 §1-3): 新 4 条 B34~B37
+    + 老账 5 条顺延 B38~B42。★编号是 main 地界, 本单不代拍'
+- id: HW-Q4
+  to: main
+  text: '★ISS-435 Q2: 覆盖度闸 SOURCES 一次加 ISS-354 + ISS-427 + ISS-430 (11→14) 批不批? ★只加成员·不放宽判据·顺序硬依赖 (必须先于清单页加
+    item)。★机器读数: 新闸 T2 红并逐条点名 9 条『来源不明』。★不加 ⇒ 9 条一条都落不进清单页 ⇒ 板那一趟必然漏做 ⇒ 板 md5 变第二次'
+- id: HW-Q5
+  to: main
+  text: '★ISS-435 Q3: 覆盖度闸 MARKERS 加哪些? 本单建议 8 个位号 (R_PU_ID0 / D_ESD_LIGHT / TP_CSI_D0_N / U_PWR_SW /
+    Q1 / Q2 / U_BATPROT + 建议同批 R_PU_ID1 / R_ID_JMP0 / R_ID_JMP1)。★但 LIGHT_5V 与 LED_G_D 是【网名】不是位号 ⇒ 位号标记法天然抓不到;
+    老账1 的 SoM 座 pin-1 丝印【不带任何位号】⇒ 要不要给覆盖度闸加『网名标记』与『非位号类标记』两个通道 = 机制决定 ⇒ 本单不代拍'
+- id: HW-Q6
+  to: main
+  text: '★ISS-435 Q4: WP02_BINDING 加 ⑧ 键把 9 条绑进作业包 §0.2 ③ (7 项 → 16 项) 批不批? ★这是 ISS-343 加严块的自然延伸; 不加 ⇒
+    9 条进了 §2 逐条表也没有绑定约束'
+- id: HW-Q7
+  to: main
+  text: '★ISS-435 Q5: 新闸 HW/check_onepass_boardside_action_spec.py 挂不挂进 state/gate_check.py? ★本单零挂链。★建议挂『板只改一次』那一趟的开工前置位,
+    不挂日常 cron 位 (今天裸跑 rc=1, 挂日常位会天天红 = 天天被忽略)。★挂链前必须先做 3 步: ① SOURCES 加 3 个成员 ② 9 条落进清单页 + 作业包 §0.2 ③
+    ③ 复跑新闸确认 rc=0。★挂链改动量 = EXTRA_GATES 加 1 个三元组 (约 3 行)'
+- id: HW-Q8
+  to: main
+  text: '★ISS-435 Q6: Δ2 的 5V 源器件 (型号/封装/电流) 谁拍? ★板面 LIGHT_5V 整网只有 3 个焊盘 + 1 段铜 ⇒ 相机 VCC5V 无源; D_ESD_LIGHT
+    现为『ESD 阵列 [待选型]』2 脚 DNP 件。★本单只登记『必须有一颗真 5V 源器件』这个事实, 不选型 (★不代拍★)。★不拍 ⇒ 相机不出图 ⇒ 端到端 <60ms 测量无对象'
+- id: HW-Q9
+  to: main
+  text: '★ISS-435 Q7: Δ3 的逃逸三选一 (换层 / 换过孔 / LED_B 改道) + Δ4 的三修法 (改框 / 挪板 / 记已知偏差) 谁拍? ★Δ3: J_SOM_P4 0.40mm
+    针距把 LED_G 掐到 0.2000mm 边缘净距 (零裕量), 挪 D_LED_G 解不了 (ISS-427 Q-5)。★Δ4: 4 只 TP_CSI_* 全在 SOM_AREA 框内, 距
+    J_SOM_P2 真铜 0.360mm < CRIT 0.60 (ISS-430 Q1)。★不拍 ⇒ 这两条落不下去 ⇒ S8 的 45→0 归不了零'
+- id: HW-Q10
+  to: main
+  text: '★ISS-435 Q8: 老账3 (5 个 ref 换真封装) 与老账4 (同族 6 只 TPS7A20 封装几何) 是不是必须同一趟做? ★本单登记的倾向 = 必须 (ISS-354
+    V-3-② 逐字: 只改 5 个 ref 会留下 100+ 个占位封装 ⇒ 板 md5 变第二次) ⇒ 建议把这两条绑成清单页里的同一个 step (S6) 并在作业包 §0.2 ③ 里写成同一子项。★另:
+    ISS-412 真相页机器块里 probe_tokens 的假阳性 (GAP-1 被 B32_V2_NET_RENAME 误命中) 要不要修 = 既有页正文 = main 地界'
 risks:
 - id: R-hw-display-chain
   text: 若既无 DSI TX 也无 DP TX, 则不是加颗桥芯片的事, 而是显示链不成立

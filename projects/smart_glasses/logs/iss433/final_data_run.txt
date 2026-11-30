@@ -1,0 +1,66 @@
+== 指纹 ==
+  HW/PCB/demo_mainboard.kicad_pcb                      md5=611b869e13518c3c023fb178f91a0075 size=4940213
+  tmp/iss420/clrfix/clrfix_final.kicad_pcb             md5=03f4c002cea63bf4f9b38e28a6e43ad1 size=3652265
+  tmp/iss420/iss420_official_anchor_R.kicad_pcb        md5=ee1264457db6e3e89b4bd2edf7934b6e size=3364282
+
+== 官方板 ==
+  段总数=18092 · 零铜网(≥2焊盘)=24
+  零铜网: CAM_RESET_N, CSI_D0_D0_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D1_P, CSI_D0_D2_N, CSI_D0_D2_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, DSI_D0_D3_N_SRC, FSIN_OUT, JTAG_TDI, LED_G_D, SPI_MISO_BOOT, SPI_MOSI_BOOT, SPI_SCLK_BOOT, UART_RX, USB_CC2
+
+== 臂板 ==
+  段总数=4947 · 零铜网=12 · unc 网名=28
+  零铜网: CAM_RESET_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK_SRC, DSI_D0_D0_N_SRC, DSI_D0_D3_N_SRC, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX
+
+== gain 集 (官方零铜 ⇒ 臂有铜) = 13 ==
+  CSI_D0_D0_N, CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, FSIN_OUT, JTAG_TDI, LED_G_D, SPI_SCLK_BOOT, USB_CC2
+
+== 差分配对表 (22 对) ==
+
+== T3 宽口径 (不可布 ∧ 臂里已连通) = 12 ==
+   #3   CSI_D0_D1_P        官方段=0     臂段=11    gain=True 
+   #13  CSI_D0_D3_N        官方段=0     臂段=26    gain=True 
+   #22  DSI_D0_D1_P_SRC    官方段=0     臂段=22    gain=True 
+   #23  DSI_D0_D1_P        官方段=311   臂段=51    gain=False
+   #24  DSI_D0_D0_P_SRC    官方段=0     臂段=16    gain=True 
+   #25  DSI_D0_D0_P        官方段=300   臂段=51    gain=False
+   #30  CSI_D0_D3_N_SRC    官方段=0     臂段=12    gain=True 
+   #33  DSI_D0_CK_P        官方段=299   臂段=64    gain=False
+   #35  DSI_D0_D2_N        官方段=608   臂段=84    gain=False
+   #37  LED_G_D            官方段=0     臂段=53    gain=True 
+   #38  DSI_D0_D2_N_SRC    官方段=0     臂段=52    gain=True 
+   #39  DSI_D0_D1_N_SRC    官方段=0     臂段=21    gain=True 
+== T3 窄口径 (gain ∧ 已连通) = 8 ==
+   CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D0_P_SRC, CSI_D0_D3_N_SRC, LED_G_D, DSI_D0_D2_N_SRC, DSI_D0_D1_N_SRC
+   宽-窄 差集 = DSI_D0_D1_P, DSI_D0_D0_P, DSI_D0_CK_P, DSI_D0_D2_N
+== T4 宽口径 (可布 ∧ 臂里仍不可连) = 8 ==
+   #5   PWR_GOOD           官方段=446   臂段=53    臂unc=2
+   #8   ID_DETECT_1        官方段=20    臂段=7     臂unc=2
+   #17  I2C_A_SCL          官方段=56    臂段=22    臂unc=2
+   #18  CAM_RESET_N        官方段=0     臂段=0     臂unc=2
+   #19  I2C_B_SCL          官方段=3     臂段=3     臂unc=4
+   #20  I2C_B_SCL          官方段=3     臂段=3     臂unc=4
+   #44  UART_RX            官方段=0     臂段=0     臂unc=2
+   #45  DSI_D0_D3_N_SRC    官方段=0     臂段=0     臂unc=2
+== T4 窄口径 (gain ∧ 仍不可连) = 0 ==
+
+== T3 逐条的【差分配对腿】在臂里的状态 (★单边连 = 半死腿) ==
+   #3   CSI_D0_D1_P        配对腿 CSI_D0_D1_N        臂段=0     臂unc=2   ⇒ ★配对腿仍不可连 ⇒ 单边/半死腿
+   #13  CSI_D0_D3_N        配对腿 CSI_D0_D3_P        臂段=21    臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+   #22  DSI_D0_D1_P_SRC    配对腿 DSI_D0_D1_N_SRC    臂段=21    臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+   #23  DSI_D0_D1_P        配对腿 DSI_D0_D1_N        臂段=60    臂unc=2   ⇒ ★配对腿仍不可连 ⇒ 单边/半死腿
+   #24  DSI_D0_D0_P_SRC    配对腿 DSI_D0_D0_N_SRC    臂段=0     臂unc=2   ⇒ ★配对腿仍不可连 ⇒ 单边/半死腿
+   #25  DSI_D0_D0_P        配对腿 DSI_D0_D0_N        臂段=84    臂unc=2   ⇒ ★配对腿仍不可连 ⇒ 单边/半死腿
+   #30  CSI_D0_D3_N_SRC    配对腿 CSI_D0_D3_P_SRC    臂段=8     臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+   #33  DSI_D0_CK_P        配对腿 DSI_D0_CK_N        臂段=90    臂unc=2   ⇒ ★配对腿仍不可连 ⇒ 单边/半死腿
+   #35  DSI_D0_D2_N        配对腿 DSI_D0_D2_P        臂段=60    臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+   #37  LED_G_D            (无配对腿)
+   #38  DSI_D0_D2_N_SRC    配对腿 DSI_D0_D2_P_SRC    臂段=32    臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+   #39  DSI_D0_D1_N_SRC    配对腿 DSI_D0_D1_P_SRC    臂段=22    臂unc=0   ⇒ 配对腿也连通 ⇒ 全对通
+
+== ISS-420 臂底板 R vs 官方板 ==
+  官方 ref=1 · R ref=1 · 同名=1 · 坐标不同=1
+  R 有而官方无: []
+  官方有而 R 无: []
+  R vs 臂成品: 坐标不同 = 1 ⇒ 臂成品动过钉位
+
+[written] logs/iss433/final_data.json

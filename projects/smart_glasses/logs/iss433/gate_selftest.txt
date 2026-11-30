@@ -1,0 +1,23 @@
+==============================================================================
+  ISS-433 闸 · --selftest (★反向用例 · 每条必须真能打红★)
+==============================================================================
+  ✅ (a) 删掉两行的 geometry_version ⇒ T1 必须红 — T1 ok=False msg=45/45 行缺 `geometry_version` ⇒ 缺行 idx = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 
+  ✅ (b) 写一个编造的 geometry_version ⇒ T2 必须红 — T2 ok=False msg=45 行取值不在白名单 ⇒ #1 LIGHT_3V3='G1'; #2 LIGHT_5V='G1'; #3 CSI_D0_D1_P='deadbeef-not-a-real-geometry'; #4 I2C_A_SDA
+  ✅ (c) 白名单期望指纹被改错 ⇒ T2 必须红 (白名单必须可重算核对) — T2 ok=False msg=白名单自身 1 条核不过 ⇒ G1 (HW/PCB/demo_mainboard.kicad_pcb): 重算指纹 5357485266f0 ≠ 白名单 000000000000
+  ✅ (d) C4 判不可布 但臂里已连通 ⇒ T3 必须红 (★今天现状就红★) — T3 ok=False msg=12 行冲突 (★C4 判不可布 但臂里已连通★) ⇒ CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D1_P, DSI_D0_D0_P_SRC, DSI_D0_D0
+  ✅ (e) 把一条「可布但臂里没连」改成「不可布」⇒ T3 必须红 — T3 ok=False msg=12 行冲突 (★C4 判不可布 但臂里已连通★) ⇒ CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D1_P, DSI_D0_D0_P_SRC, DSI_D0_D0
+  ✅ (f) 沙盒副本板 md5 与真板不同 — 真板 611b869e1351 / 副本 90b79d22f68a
+  ✅ (f) 板 md5 改掉 ⇒ T5 必须红 — T5 ok=False msg=板 md5 90b79d22f68a ≠ 期望 611b869e1351 | 板 size 4940277 ≠ 期望 4940213 | 板 mtime 2026-11-30_08:49:42 ≠ 期望 2026-11-
+  ✅ (f) 真板三证在 selftest 后逐字未变 — md5=611b869e1351 size=4940213 mtime=2026-11-06_07:07:17
+  ✅ (g) 本闸被挂进 gate_check.py ⇒ T5 必须红 — T5 ok=False msg=本闸在 state/gate_check.py 里出现 1 次 ⇒ 零挂链被破坏
+  ✅ (h) 端到端: 变异表落盘 ⇒ 闸 rc≠0 — rc=1 (期望非 0)
+  ✅ (i) 端到端: 沙盒副本板 ⇒ 闸 rc≠0 — rc=1 (期望非 0)
+  ✅ (j) 现状基线: T1 红 (表里没有 geometry_version 这一列) — T1 ok=False
+  ✅ (j) 现状基线: T3 红 (C4 判不可布 但臂里已连通 ≠ 0) — T3 ok=False · 12 行冲突 (★C4 判不可布 但臂里已连通★) ⇒ CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D1
+------------------------------------------------------------------------------
+  现状裸跑读数 (★给交卷页用★):
+    T1 45/45 行缺 `geometry_version` ⇒ 缺行 idx = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 
+    T3 12 行冲突 (★C4 判不可布 但臂里已连通★) ⇒ CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D1_P, DSI_D0_D0_P_SRC, DSI_D0_D0_P, CSI_D0_D3_N_SRC, DSI_D0_CK_P, DSI_D0
+    T4 8 行 (★C4 判可布 但臂里仍不可连★ ⇒ 臂这版没做到, 不等于桶错★) ⇒ PWR_GOOD, ID_DETECT_1, I2C_A_SCL, CAM_RESET_N, I2C_B_SCL, I2C_B_SCL, UART_RX, DSI_D0_D3_N_SRC
+------------------------------------------------------------------------------
+ALL TESTS PASS

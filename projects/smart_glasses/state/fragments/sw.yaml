@@ -7,12 +7,15 @@ status:
   progress_pct: 100
   health: green
   updated_at: '2026-11-30'
-  summary: '★ISS-398 cont3 (2026-11-30) 独立复核趟交卷: 上一趟三件交付物全部在盘且全部复现 (--selftest 7/7·rc=0·末行 ALL TESTS PASS
-    · 判据段前缀 md5 3111dfb2 逐字未变⇒判据零改 · 裸跑仍红 rc=1 且仍逐字点名 SW_MD5 @ SW/BOARD_ONEPASS_LEGB_SW_IMPACT.md:453)★
-    · ★本趟唯一的技术动作 = 决定性证伪: 拿改前原件跑当前真盘 ⇒ 同样 22 条真患 + FAIL 段逐字相同 ⇒ 裸跑真患 4→22 是他人 11-25/11-29/11-30 改 SW/*.md
-    造成的盘上漂移·与本单零关系★ · ★另三条新发现: ① SW_MUSTCHANGE_FACE_IMPACT.md:119 里躺着 ISS-332 的三个测试 token (各占一条真患) ② B5-1
-    口径表代价数字全部作废 (今天不抬基线的任何一条口径都回不了绿) ③ 沙盒不保真 (C6 失效 ⇒ 绝对值虚高 11·只能用 Δ) · ★merge.py rc=0 + gate_check.py
-    rc=0 + Q1 18/18 + 板四项指纹未动 + 零挂链★ · 全部零应用·口径归 main 拍★'
+  summary: '★ISS-433 (2026-11-30) C4 45 行表【几何前提过期】审计交卷 · ★核心结论: 那 24 条『不可布』的几何前提【没过期】(官方板 P/N 翻转 47/17
+    今天探针 rc=0 逐字复现·板 24 天未动) ⇒ 真正过期的是【桶值没记自己算在哪一版几何上】⇒ ★且错的是【从「P/N 顺序翻转」推到「不可布」那一步的推理链】(臂几何 G2 上 22 条前提
+    22/22 仍成立 却有 11 条被臂连上) 不是几何 · ★★本单推翻题面三处读数: ① 交叉核对宽口径 12 ≠ 题面 8 (题面 8 = 窄口径 gain∩已连通) ② 臂的几何 ≠ 官方板
+    (70 器件坐标不同·186→185 ref) ③ 臂的 P/N 翻转 19 > 官方板 17 (多 DSI_D0_D3 那族 2 处) ★ · ★★交给 main 的一句话动作: 「C4 表每行加一列
+    geometry_version (载体 = 几何指纹 sha256 不用板 md5 · 三块同几何臂板 md5 各异而指纹相同) 且生成器不许写死」★ · ★『老板认哪一版几何』现在无解 (板框甲/乙未拍
+    ⇒ C3 几何不存在) ⇒ 只交选项 + 建议默认值 G1 + 置信度 中 + 条件式 · 一件不代拍★ · ★交付: 真相页 SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md
+    + 新闸 SW/tools/check_c4_geometry_premise.py (自测 rc=0 末行 ALL TESTS PASS · 裸跑 rc=1 现状红·设计意图 · dump rc=0)
+    + 本交卷页 · 板三证 md5 611b869e13518c3c023fb178f91a0075 与三张真源表逐字未变 · 零挂链 grep-c=0 · 零落表 · 零改既有闸判据 · 零改既有页正文
+    · 零外发 · 不自签台账★'
 artifacts:
 - path: SW/SW_REQUIREMENTS.md
   kind: requirements
@@ -2338,6 +2341,36 @@ artifacts:
     round4_gates.log (闸健康度闸 4/6) · round4_gates2.log (链覆盖率闸 + 准出闸) · sbx2_probe.log (★本趟新做的沙盒实测 S0~S6·★在【真患
     22】的新真盘上重跑四条口径的代价★) · round4_final.log (merge.py rc=0 + gate_check.py rc=0 + Q1 18/18 原样输出) · tmp/iss398/round4_prefixcopy_bare.log
     (★改前副本跑当前真盘 = 22 条真患·★证明那 18 条增量不是本单引入★) ★
+- path: SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md
+  kind: truth-page
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: '★ISS-433 (2026-11-30) C4 45 行表【几何前提过期】审计真相页 (新建) · §0 题面基线 (45 行 / 43 网名 / 可布 17·不可布 24·不可判
+    4 / c4_disposition 45 行全空 / ★零个几何版本戳字段★) · §1 「22 条 P/N 死因」来源链 (硬编码 FLIP_FAMS / CSI_FLIP=True + 四个底稿全仓各
+    0 命中 + ★底稿虽不在盘但 /tmp/_pcb_drc_demo_mainboard.kicad_pcb.json 还在 ⇒ 行集来源今天仍可复现★ + 探针 rc=0 ⇒ 47/17 与常量注释逐字吻合)
+    · §2 ★45 行逐行交叉核对表 (本单核心) + ★★推翻题面三处读数★★ (① 交叉核对宽口径 12 ≠ 题面 8 [题面 8 = 窄口径 gain∩已连通] ② 臂的几何 ≠ 官方板 [70
+    器件坐标不同·旋转 0 处·186→185 ref·官方有而臂无 = C_VBUS_GND] ③ 臂的 P/N 翻转 19 > 官方板 17 [多出 DSI_D0_D3 那族 2 处]) · §3
+    三候选 C1/C2/C3 逐个给证据 + ★三段式判决口径 (桶仍成立 12 / 推论被推翻 11 / 前提已过期 0)★★ + 建议默认值 G1 (置信度 中·条件式) + 一件不代拍 · §4
+    「桶值必须带几何版本戳」T1~T5 机器判据规格 (★载体 = 几何指纹 sha256 不用板 md5★·T3 宽口径 12·T4 只报不判红·T5 边界) · §5 证据分级 (实测/推算/0数据
+    逐条) · §6 边界自证 10 条 · §7 给 main 的 7 条问句 · §8 复现命令 · §9 未完成项 5 条 · ★核心结论: 前提【没过期】(官方板 47/17 今天仍复现) ⇒
+    错的是【从「P/N 顺序翻转」推到「不可布」那一步】(臂几何上 11 条前提仍成立却被连上) ⇒ 真缺陷 = 桶值无几何版本戳★'
+- path: SW/tools/check_c4_geometry_premise.py
+  kind: tooling
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: ★ISS-433 新机器闸 (新建·零挂链·不替老板拍板) · T1 每行必须带 geometry_version (缺⇒红并点名缺行·今天 45/45 缺⇒红) · T2 取值必须是盘上真实存在的几何
+    (白名单 3 版 G1/G2/G3 ★每版都要能重算出同样指纹·不许写死★) · T3 交叉核对 C4 判不可布但臂里已连通必须=0 (★今天实测 12⇒红★) · T4 反向 C4 判可布但臂里仍不可连必须报出来
+    (★今天 8⇒只报不判红★) · T5 边界 (板三证+三张真源表 md5 前后逐字未变·零挂链 grep-c=0·沙盒只落项目盘) · ★★--selftest 13 条反向用例 (a~j·含白名单可核对性
+    / 端到端 rc≠0 / 现状基线 T1+T3 红) 末行逐字 ALL TESTS PASS rc=0★ · ★裸跑 rc=1 是设计意图 (红的是现状不是闸坏了)★ · --dump 打印 45
+    行机器块供真相页现跑复核 (rc=0) · ★decision_taken_here = not_decided_here★
+- path: HANDOFF/2026-11-30_sw-lead_ISS433_C4几何前提过期审计.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: '★ISS-433 交卷页 (Q1 六关键词标题 · B1 结论摘要+交付物清单 / B2 验收标准自评 22 条+机器读数 / B3 证据分级+§0 结论+7 条问句 / B4 interface_claims
+    10 条+自有分片登记 / B5 未决项 7 条+边界自证 10 条 / B6 自证复现命令+未完成项 8 条) · ★一句话: C4 那 24 条『不可布』的几何前提【没过期】(官方板 47/17
+    今天仍复现) ⇒ 真正过期的是【桶值没记自己算在哪一版几何上】⇒ 动作 = 每行加 geometry_version (几何指纹 sha256·不用板 md5) 且生成器不许写死; 而『老板认哪一版』现在无解
+    (板框甲/乙未拍) ⇒ 只交选项+建议默认值 G1+条件式, 一件不代拍★'
 blockers:
 - id: SW-B1
   desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
@@ -3479,6 +3512,27 @@ needs_from:
     (22 → 21 仍 > 3)⇒ 照旧表拍会拍出一条说回绿但回不了绿的方案★ · 建议默认值: 按交卷页 B7-5 新表重拍 + 建议主口径仍是 C (唯一不留漏检窗口 · S6 实证)· ★另附:
     闸健康度闸 改前 2/6 → 改后 4/6 (H2/H3 回绿是别人改文档带来的·H0 点名的病闸清单改前改后都是同样那 2 道·没变长)★'
   since: '2026-11-30'
+- key: iss433_need_c4_geometry_version_field
+  to: main
+  item: '请派活改 SW/tools/build_c4_bucket_table.py: C4 表每行加一列 geometry_version (取值 = 当前板的规范化钉位清单 sha256 ·
+    不许常量·不许手抄·不许留空) + 重算桶值 (建议与板框甲/乙同批) · 本单硬边界 #3 零改既有闸判据 ⇒ 本单只交判据规格 (真相页 §4) 不改生成器'
+  since: '2026-10-25'
+- key: iss433_need_board_frame_first_question
+  to: main
+  item: '请老板拍板框第一问 (甲 = 160x100 台架板 / 乙 = 60x30 · 60x15 产品内板) · 本单实测: 甲/乙未拍 ⇒ 「板那一趟真正要用的那一版几何」C3 现在不存在
+    ⇒ 45 行终稿无法产出 · Q-G 逐字: 若拍乙 ⇒ 整块板换框 ⇒ 45 条全部作废 ⇒ C4 清单要重做 · 降级方案: 真相页 §4 的 T1/T2 判据不依赖 C3 明天就能交'
+  since: '2026-10-25'
+- key: iss433_need_c4_disposition_adjudication
+  to: main
+  item: 请老板拍 C4 表 45 行的 c4_disposition (现在 45/45 全空 = 刻意留白) · 本单已交逐条判决 (桶仍成立 12 条 / 推论被推翻 11 条 / 另案 2
+    条) + 建议默认值 (G1) + 置信度 (中) + 条件式 · 本单一件不代拍
+  since: '2026-10-25'
+- key: iss433_need_gate_hookup_decision
+  to: main
+  item: '请拍新闸挂不挂进 state/gate_check.py · 本单建议暂不挂 (T1/T3 今天注定红 ⇒ 恒红的闸不传递信息 · 同款理由 = ISS-419 / ISS-421 B9
+    Q6 / check_sw_unc45_fw_usage.py 已写死零挂链) · 等 C4 表加戳 + 桶值重算完 (T1/T3 转绿) 再挂 · 挂上去约 5 分钟 · 本单零挂链自证: grep
+    -c check_c4_geometry_premise state/gate_check.py = 0'
+  since: '2026-10-25'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -4283,6 +4337,18 @@ answers:
     main 的地界 ⇒ 等 main 拍.'
   ref: SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md §8 + HANDOFF/2026-11-25_sw-lead_ISS411_SW必改面影响面清账与闸.md
     §B1'~§B7'
+- key: iss433_answer_c4_geometry_cross_check
+  to: main
+  value: '宽口径 12 行 / 窄口径 8 行 · 本单取 12 · 并纠正题面三处: (a) 题面 8 是窄口径 (gain∩已连通) ⇒ 宽口径 12 · (b) 臂是另一版几何 (70 器件坐标不同)
+    ⇒ 不是官方板换个布线 · (c) 臂的 P/N 翻转 19 > 官方板 17 ⇒ 错的是【从「P/N 顺序翻转」推到「不可布」那一步】不是【前提过期】(前提 22/22 仍成立 · 11 条被推翻
+    · 0 条前提过期)'
+  ref: SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md §2-3 / §2-4 / §2-5 / §2-6
+- key: iss433_answer_qd_which_geometry
+  to: main
+  value: '「老板认哪一版几何」现在无解 (板框第一问甲/乙未拍 ⇒ C3 几何不存在 ⇒ 连指纹都算不出来) · 但【C4 表把 C1 当现状】这件事本身可机器抓 ⇒ 建议先拍【版本戳机制】(每行加
+    geometry_version = 几何指纹 sha256 · 不用板 md5) · 桶值暂按 G1 (官方板现行几何 · 官方板 24 天未动 ⇒ C1 的几何事实今天仍成立) 保留并加戳 ·
+    等甲/乙拍完整体重算 · 置信度 中 · 条件式: 甲 ⇒ G1 继续有效 / 乙 ⇒ 整表作废重算 · 本单一件不代拍'
+  ref: SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md §3-4 / §7
 interface_claims:
 - key: latency_budget
   value: 口径A:55.7/67.0/83.7ms,口径C:42.3/50.3ms
@@ -6918,6 +6984,51 @@ interface_claims:
   note: '★方法论修正 (★D9★): 沙盒只拷 SW/*.md 没拷 SW/tools/*.py ⇒ v2 的 C6 判据 (盘上某 .py 把它当环境变量键用) 在沙盒里失效 ⇒ 11 个 token
     从 DOC_INTERNAL 掉到 DESIGNATOR_MISSING ⇒ ★沙盒绝对值比真盘多 11 条·只可用同一沙盒内的 Δ·不许拿绝对值回真盘★ ⇒ ★上一趟 B5-1 里真患 6→5
     ⇒ 回绿 这类绝对值推论作废·但口径 C 不留漏检窗口 (S6 同名真位号照样被抓) 的方向本趟已复现★ [实测]★'
+  ref: ''
+- key: iss433_c4_geometry_premise_verdict
+  value: premise_not_expired_inference_refuted
+  note: '本单实测: 22 条 P/N 死因的前提在臂几何下 22/22 成立 · 11 条推论被推翻 · 0 条前提过期 (依据 SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md
+    §2-6)'
+  ref: ''
+- key: iss433_c4_t3_conflict_count
+  value: '12'
+  note: 宽口径 (C4 判不可布 ∧ 臂里已连通) · 窄口径 (gain∩已连通) = 8 · 闸 T3 取宽口径 (依据真相页 §2-3)
+  ref: ''
+- key: iss433_c4_t4_list_count
+  value: '8'
+  note: '反向: C4 判可布 ∧ 臂里仍不可连 ⇒ 只报不判红 (依据真相页 §2-2)'
+  ref: ''
+- key: iss433_geometry_fingerprint_g1_official
+  value: 5357485266f02bcdd03dbe7d4523084612f67d0e00d60d35c13165ff4e5f580b
+  note: G1 = 官方板现行几何 · 规范化钉位清单 sha256 · 板 md5 611b869e13518c3c023fb178f91a0075 时成立 (依据真相页 §3-0)
+  ref: ''
+- key: iss433_geometry_fingerprint_g2_iss420_arm
+  value: 375ef8572a36967df7b682f94b30c5469bba7dbe4361da76c210df83a6fa1f82
+  note: G2 = ISS-420 官方锚点臂那一版几何 · 臂底板/chain/clrfix 三块板同指纹 (依据真相页 §3-0)
+  ref: ''
+- key: iss433_geometry_fingerprint_g3_best_unc23
+  value: 249e20308e18a13eeb83fa2f7bb0d9985d098e1d58699fa858352b51aa5eb34f
+  note: G3 = best_unc23 那一版几何 · P/N 翻转只 5 处 (依据真相页 §3-0)
+  ref: ''
+- key: iss433_c4_geometry_version_field_required
+  value: geometry_version
+  note: 每行必填 · 取值 = 几何指纹 sha256 · 不许自由文本 · 不许空 (判据 T1/T2 · 依据真相页 §4)
+  ref: ''
+- key: iss433_c4_geometry_version_carrier
+  value: geometry_sha256_not_board_md5
+  note: '实测: 三块同几何的臂板 板 md5 三各不相同 而 几何指纹完全相同 ⇒ 板 md5 会把同一版几何误判成三版 (依据真相页 §3-0)'
+  ref: ''
+- key: iss433_c4_arm_geometry_differs_from_official
+  value: 70_footprints_moved
+  note: '臂 vs 官方板: 70 个器件坐标不同 · 旋转 0 处不同 · 186→185 ref · 且臂的 P/N 翻转 19 > 官方板 17 (依据真相页 §2-4/§2-5)'
+  ref: ''
+- key: iss433_decision_taken_here
+  value: not_decided_here
+  note: '本单硬边界 #7 · 一件不代拍 · 老板认哪一版几何是老板的事'
+  ref: ''
+- key: iss433_c4_bucket_values
+  value: not_declared
+  note: 留给老板的 c4_disposition (45 行全空 = 刻意留白) · 本单只交选项 + 建议默认值 + 置信度 + 条件式
   ref: ''
 open_questions:
 - id: SW-Q1
