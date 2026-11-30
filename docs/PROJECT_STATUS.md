@@ -1,5 +1,5 @@
 # 项目状态快照 (自动生成)
-> 生成时间: **2026-11-30 20:55** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
+> 生成时间: **2026-12-01 00:18** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
 > 本文件由脚本生成, **数字与真源一致** (不是手写)。
 ## 1. 一屏总览
 ```
@@ -78,7 +78,7 @@
 ==========================================================================
 登记问题 439 条 | 状态: closed=97 deferred=15 verified=302 open=16 fixed=6 fixing=3
   ├─ 内部可自行推进: 408 条 | 外部依赖 (等老板/原厂/JBD): 31 条
-  ├─ 逾期未闭环: 21 条
+  ├─ 逾期未闭环: 22 条
   └─ 未闭环 blocker 级: 10 条
 
 【问题清单】(按 severity + 逾期排)
@@ -688,8 +688,6 @@
        ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-120  verified  owner=sw-lead    due=2026-11-30  
        ★S2 救砖链路板端实测 (量产一票否决项) —— 方案+自检已闭环 (ISS-080), 待 EVT 有板后真跑 (EVT-8/B
-  🟠 ISS-347  fixed     owner=main       due=2026-11-30  
-       ★★[★主线·派活/门禁机制侧·内部活·零写板] ★★【`state/advance.py --apply` 的落盘路径一直是坏的:
   🟠 ISS-420  verified  owner=hw-lead    due=2026-12-01  
        ★★[★新主线·PCB 线·HW 侧·纯分析+新建机器闸+沙盒预演·零写板·零落表] 「板那一趟」S8 布线归零 (unc 45→0
   🟠 ISS-421  verified  owner=mech-lead  due=2026-12-01  
@@ -786,6 +784,9 @@
   🟠 ISS-155  open      owner=main       due=2026-11-27   ⏰逾期
        ★★★★[demo 头号卡点] rk3572 不是 rknn-toolkit2 合法 target ⇒ 用 rk3576 targe
        ❌ ★逾期★ due=2026-11-27 已过, 仍 open
+  🟠 ISS-347  fixed     owner=main       due=2026-11-30   ⏰逾期
+       ★★[★主线·派活/门禁机制侧·内部活·零写板] ★★【`state/advance.py --apply` 的落盘路径一直是坏的:
+       ❌ ★逾期★ due=2026-11-30 已过, 仍 fixed
   🟡 ISS-020  closed    owner=main       due=2026-10-28  
        PRD 补完: REQ/REQUIREMENTS.md 还是草稿 (子模块需求待填/验收标准待填)
   🟡 ISS-031  closed    owner=main       due=2026-10-28  
@@ -986,7 +987,7 @@
   🟡 ISS-360  verified  owner=mech-lead  due=2026-11-25  
        ★★[★主线内·口径订正类·文档一行·零写板] ★★【`MECH/BOARD_FRAME_FREEZE_DECISION_PACK.
 
-❌ 违规 24 条
+❌ 违规 25 条
 ```
 ## 4. 阶段门 (G0-G4)
 ```
@@ -1161,10 +1162,13 @@
 
 【F 三层守卫】✅ 8/8 通过
 
-【G 运行时能力】✅ 14/14 通过
+【G 运行时能力】❌ 13/14 通过
+   ❌ cron 巡检/推进任务在位 (≥3) —— ★探针失败, 未测到
+        探针失败 (openclaw cron list --json 返回 rc≠0 或 JSON 解析失败) ⇒ ★**未测到, 不等于没有**
+        → 修法: ★重跑 `python3 state/agent_config_check.py` 即可 (★瞬时抖动自愈); ★**不要把这一条当成『巡检 cron 没了』来决策**
 
-✅ 结论: **81/81 项配置全部满足开工条件**
-   4 个 agent 可正常 spawn / 读 skill / 写分片 / 跑门禁; 三层守卫在位; 巡检与推进 cron 在位。
+❌ 结论: **有 1 项配置不满足开工条件** —— 先修上面标 ❌ 的, 否则开工会卡
+   · G 运行时能力 / cron 巡检/推进任务在位 (≥3) —— ★探针失败, 未测到 → ★重跑 `python3 state/agent_config_check.py` 即可 (★瞬时抖动自愈); ★**不要把这一条当成『巡检 cron 没了』来决策**
 ==============================================================================
 ```
 ## 7. 决策与需求账
