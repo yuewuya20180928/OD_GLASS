@@ -697,6 +697,8 @@ needs_from:
     不给 = 型号轴原样保住, ★故型号归老板拍★) ② W-2 = D− 侧要不要补 ESD (★补 ⇒ 要换封装 + 板侧多两个焊盘 + 贴近 J_USB_C ≤3.0mm ⇒ 属板那一趟★) ⇒
     ★**D− 侧现状 (实测)**: `USB_D_N_SRC` / `NET_USB_D_N_TYPEC` 上没有任何 ESD 位号 ⇒ D− 裸奔★'
   since: '2026-11-17'
+  decision: "★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**W-2 = 补** (★USB D− 侧补 ESD ⇒ 架构轴 arch=2 = 3脚双通道: pin1=D+ / pin2=D− / pin3=GND★) ★ + ★**W-1c = C1 = `TPD2EUSB30DRTR`** (★D+ 那颗 ESD 的真 OPN·候选 C2 `TPD2E2U06DCKR` / C3 `ESD752DCKR` / C4 `CM1218-02S7`★)★ ⇒ ★**网表侧已落 (V-2=1 / --v2-arch 2 / --v2-model TPD2EUSB30DRTR / evidence [官网] · 单号 ISS-307 · 凭据「2026-12-01 A3 = 1/arch=2/model=TPD2EUSB30DRTR」)★** ⇒ ★**板侧 B-3 (换封装) / B-4 (挪到 J_USB_C 旁 ≤3.0mm) / B-5 (D− 补 ESD) 仍在「板只改一次」那一趟 ⇒ 板一个字节都没碰**★ ⇒ 项目总工代录"
+  decided_at: "2026-12-01T09:19+08:00"
 - key: boss_dled_g_expose_decision_20261117
   to: main
   waiting_on: boss
@@ -749,6 +751,8 @@ needs_from:
   item: ★★【决策页 §A-补8④ 旧表的 A4 / A5 = 【关机语义 (建议 C + A)】+ 【负载开关选型追认 (`TPS22991RAA` 已落, 只等一句追认)】★★】★★ ★★⚠
     这两个 A 码与【落表器新映射 A4=V-5 / A5=V-6】不是一回事 ⇒ ★**这两条【仍未拍】, 且是 G1a-8 现在红的那两条** ★★
   since: '2026-11-17'
+  decision: "★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**SD-1 = 关机语义签收 C + A** ★ (★demo 档 = 口径 C: 不装电池 · 深睡即终点; 整机档 = 口径 A: 真断电★) ★ + ★**LS-1 = 负载开关 `TPS22991RAA` 追认** ★ (★= 「负载开关选型已决」; 无 RCB 那条仍是事实, 只是不再【待追认】★)★ ⇒ ★**签收块已追加进 `HW/POWER_SHUTDOWN_V3.md` (追加式)★** ⇒ ★**ISS-097 由 `fixed` → `verified` (verify_by=boss · 2026-12-01)★** ⇒ ★**网表/BOM 的 value 串已从「⇒ 选型口径待 A5 追认」改成「⇒ 选型口径已追认 (2026-12-01 老板 LS-1: 负载开关选型已决)」(随 V-2 落表同批重生成)★** ⇒ 项目总工代录"
+  decided_at: "2026-12-01T09:19+08:00"
 - key: boss_state_value_acceptance_drift_20261117
   to: main
   item: '★★【⚠ 动板那趟的验收目标已被三次合法落表打漂 ⇒ 老板需要知道一件事: 作业包 §3-S7 的「DNP 43 全标」现已过期 (真值 40)★】★ ★★**这不是文档洁癖, 是「板只改一次」那趟的验收陷阱**:
@@ -954,6 +958,8 @@ needs_from:
   main_rerouted_to_main: ★**本条由 main 于 2026-11-29 22:5x 新登记** (★不是 agent 登记的 ⇒ 所以它此前不在 39 条清单里, 老板在一页纸上【看不见】⇒
     也回不了★) ⇒ 落点 = main 自己的 pm.yaml needs_from · to=boss · waiting_on=boss ⇒ ★**已同步登记进 `state/board_decision_reply_mapper.py`
     的 ITEMS (码 = need key 本身) ⇒ 老板可回函** ★
+  decision: "★**老板 2026-12-01 09:19 逐字「A组3选择C4」** ⇒ ★**SC = C4** ★ (★方案 C 第四档: ★**不归零 · 按「可布 / 不可布 / 不可判」分级放行 + 遗留清单显式登记投板**★)★ ⇒ ★**代价已一并认**: 带未布线投板 ⇒ 必须在 Gerber 评审页显式登记, 不许默默带过 (★`HW/PCB/LAYOUT_FIX_SPEC.md` §方案 C·C4 行★)★ ⇒ ★**45 行 `c4_disposition` 仍留空 = 几何版本未定 (甲/乙 未拍 ⇒ 现在填=整表作废)⇒ 待 A组① 拍完再落**★ ⇒ 项目总工代录"
+  decided_at: "2026-12-01T09:19+08:00"
 - key: iss428_brief_b_block_naming_vs_q1_contract
   to: main
   waiting_on: main
@@ -3047,6 +3053,36 @@ answers:
     `LIGHT_5V` 网 3 个焊盘 (★`D_ESD_LIGHT.1` + `CONN_CAM.pin30/31`·★无 5V 源焊盘★) · `logs/iss322/scripts/build_table45.py`
     L83~L93 (★硬编码 `PENDING` 字典★) · ★**承接单**: ISS-428 (①·sw-lead) / ISS-429 (③④·mech-lead) · ★**板侧清单落点**:
     `HW/PCB/BOARD_ONEPASS_PREFLIGHT.md` (★②⑤ 那一趟的板侧项全集★) ★'
+- key: iss389_oi2_b33_scope_window
+  to: mech-lead
+  value: ★**OI-2 = `contains_juart`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1
+    建议默认值 (★建议·非已决定·· main 同链裁决★)
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (OI-2) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+- key: iss389_oi5_clearance_x_tier_window
+  to: mech-lead
+  value: ★**OI-5 = `4.8100`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1 建议默认值
+    (★建议·非已决定·· main 同链裁决★)
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (OI-5) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+- key: iss389_oi12_cover_criterion_window
+  to: mech-lead
+  value: ★**OI-12 = `path_A_criterion_unchanged`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+    §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (OI-12) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+- key: iss389_oi13_y_zero_margin_window
+  to: mech-lead
+  value: ★**OI-13 = `path_B_widen_5.8000`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+    §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (OI-13) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+- key: iss389_oi14_dp1_correction_window
+  to: mech-lead
+  value: ★**OI-14 = `correct_4.0700_new_page_only`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+    §A-1 建议默认值 (★建议·非已决定·· main 同链裁决★)
+  ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+    (OI-14) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
 interface_claims:
 - key: display_frame_rate
   value: 60fps

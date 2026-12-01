@@ -1082,10 +1082,17 @@ def selftest(root: str) -> int:
         say("✅ RT-3: selected 填了不在选项集合里的值 ⇒ T1 判红 ✔")
 
     # —— RT-4: OI-12 / OI-14 只填一个 ⇒ T4 红 ——
+    # ★★2026-12-01 09:2x (main): ★**夹具修 (★只改夹具·判据一字未动★)** ★★
+    #   原写法 = 「把 OI-12 填成 PATH_A」⇒ ★**隐含假设【真实决策记录里 OI-14 是空的】** ★
+    #   ⇒ ★**2026-12-01 老板拍板后真实记录里 OI-14 也已填 ⇒ 这条反向用例变成【两个都填】⇒ T4 抓不到 ⇒ 用例红 (rc=2)★**
+    #   ⇒ ★**这是【夹具状态依赖】, 不是判据坏了** (T4 的 `bool(s12) != bool(s14)` 判据本身逐字未动★)
+    #   ⇒ 修法 = ★**用例自己显式把 OI-14 清空** ⇒ 用例与真实记录的状态解耦 (★任何时刻都测同一条判据★)
     def _one_of_pair(d):
         for q in d["questions"]:
             if q["key"] == K_OI12:
                 q["selected"] = PATH_A
+            if q["key"] == K_OI14:
+                q["selected"] = ""          # ★★夹具: 显式清空 ⇒ 保证【只填一个】★★
     write_decision(sbx, _one_of_pair)
     doc, _ = load_decision(sbx)
     ok4, _l, bad4 = check_t4(doc)

@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-01T05:24:46+08:00'
+  generated_at: '2026-12-01T10:28:25+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -14,14 +14,14 @@ meta:
       mtime_ns: 1796034091885305832
     mech-lead:
       file: mech.yaml
-      size: 955881
-      sha1: 2829cab0b412
-      mtime_ns: 1796033424703416204
+      size: 956960
+      sha1: 8cd243230aa8
+      mtime_ns: 1796087312454598219
     main:
       file: pm.yaml
-      size: 384884
-      sha1: 22b67b338705
-      mtime_ns: 1795977013296064486
+      size: 389296
+      sha1: 1106e73398a2
+      mtime_ns: 1796089633942836787
     sw-lead:
       file: sw.yaml
       size: 913809
@@ -1339,14 +1339,26 @@ domains:
         不给 = 型号轴原样保住, ★故型号归老板拍★) ② W-2 = D− 侧要不要补 ESD (★补 ⇒ 要换封装 + 板侧多两个焊盘 + 贴近 J_USB_C ≤3.0mm ⇒ 属板那一趟★)
         ⇒ ★**D− 侧现状 (实测)**: `USB_D_N_SRC` / `NET_USB_D_N_TYPEC` 上没有任何 ESD 位号 ⇒ D− 裸奔★'
       since: '2026-11-17'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**W-2 = 补** (★USB D− 侧补 ESD ⇒ 架构轴 arch=2
+        = 3脚双通道: pin1=D+ / pin2=D− / pin3=GND★) ★ + ★**W-1c = C1 = `TPD2EUSB30DRTR`** (★D+ 那颗 ESD 的真 OPN·候选
+        C2 `TPD2E2U06DCKR` / C3 `ESD752DCKR` / C4 `CM1218-02S7`★)★ ⇒ ★**网表侧已落 (V-2=1 / --v2-arch 2 / --v2-model
+        TPD2EUSB30DRTR / evidence [官网] · 单号 ISS-307 · 凭据「2026-12-01 A3 = 1/arch=2/model=TPD2EUSB30DRTR」)★**
+        ⇒ ★**板侧 B-3 (换封装) / B-4 (挪到 J_USB_C 旁 ≤3.0mm) / B-5 (D− 补 ESD) 仍在「板只改一次」那一趟 ⇒ 板一个字节都没碰**★ ⇒ 项目总工代录'
+      decided_at: 2026-12-01T09:19+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**W-2 = 补** (★USB D− 侧补 ESD ⇒ 架构轴 arch=2
+          = 3脚双通道: pin1=D+ / pin2=D− / pin3=GND★) ★ + ★**W-1c = C1 = `TPD2EUSB30DRTR`** (★D+ 那颗 ESD 的真
+          OPN·候选 C2 `TPD2E2U06DCKR` / C3 `ESD752DCKR` / C4 `CM1218-02S7`★)★ ⇒ ★**网表侧已落 (V-2=1 / --v2-arch
+          2 / --v2-model TPD2EUSB30DRTR / evidence [官网] · 单号 ISS-307 · 凭据「2026-12-01 A3 = 1/arch=2/model=TPD2EUSB30DRTR」)★**
+          ⇒ ★**板侧 B-3 (换封装) / B-4 (挪到 J_USB_C 旁 ≤3.0mm) / B-5 (D− 补 ESD) 仍在「板只改一次」那一趟 ⇒ 板一个字节都没碰**★ ⇒
+          项目总工代录'
+        ref: 老板决策 2026-12-01T09:19+08:00 (项目总工代录)
       foreign_answers: []
     - key: boss_dled_g_expose_decision_20261117
       to: main
@@ -1442,14 +1454,25 @@ domains:
       item: ★★【决策页 §A-补8④ 旧表的 A4 / A5 = 【关机语义 (建议 C + A)】+ 【负载开关选型追认 (`TPS22991RAA` 已落, 只等一句追认)】★★】★★
         ★★⚠ 这两个 A 码与【落表器新映射 A4=V-5 / A5=V-6】不是一回事 ⇒ ★**这两条【仍未拍】, 且是 G1a-8 现在红的那两条** ★★
       since: '2026-11-17'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**SD-1 = 关机语义签收 C + A** ★ (★demo 档 = 口径
+        C: 不装电池 · 深睡即终点; 整机档 = 口径 A: 真断电★) ★ + ★**LS-1 = 负载开关 `TPS22991RAA` 追认** ★ (★= 「负载开关选型已决」; 无 RCB
+        那条仍是事实, 只是不再【待追认】★)★ ⇒ ★**签收块已追加进 `HW/POWER_SHUTDOWN_V3.md` (追加式)★** ⇒ ★**ISS-097 由 `fixed` →
+        `verified` (verify_by=boss · 2026-12-01)★** ⇒ ★**网表/BOM 的 value 串已从「⇒ 选型口径待 A5 追认」改成「⇒ 选型口径已追认
+        (2026-12-01 老板 LS-1: 负载开关选型已决)」(随 V-2 落表同批重生成)★** ⇒ 项目总工代录'
+      decided_at: 2026-12-01T09:19+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 09:19 逐字「A组4按建议的默认值设置」** ⇒ ★**SD-1 = 关机语义签收 C + A** ★ (★demo 档 = 口径 C:
+          不装电池 · 深睡即终点; 整机档 = 口径 A: 真断电★) ★ + ★**LS-1 = 负载开关 `TPS22991RAA` 追认** ★ (★= 「负载开关选型已决」; 无 RCB
+          那条仍是事实, 只是不再【待追认】★)★ ⇒ ★**签收块已追加进 `HW/POWER_SHUTDOWN_V3.md` (追加式)★** ⇒ ★**ISS-097 由 `fixed`
+          → `verified` (verify_by=boss · 2026-12-01)★** ⇒ ★**网表/BOM 的 value 串已从「⇒ 选型口径待 A5 追认」改成「⇒ 选型口径已追认
+          (2026-12-01 老板 LS-1: 负载开关选型已决)」(随 V-2 落表同批重生成)★** ⇒ 项目总工代录'
+        ref: 老板决策 2026-12-01T09:19+08:00 (项目总工代录)
       foreign_answers: []
     - key: boss_state_value_acceptance_drift_20261117
       to: main
@@ -1790,14 +1813,21 @@ domains:
         \ (★main 2026-11-29 22:5x 核对★)**: ★**上位问题 (甲=160×100 台架板 / 乙=60×30 产品内板) 决定的是【画哪块板】; 本条决定的是【这一趟的验收目标是\
         \ unc=0 还是分级放行】⇒ ★**两条正交, 都要老板答** ⇒ ★**建议先答上位问题 (它是所有落点坐标的前提) 再答本条** ★"
       since: '2026-11-29'
-      state: waiting_external
+      state: answered
       target_missing: false
       waiting_on: boss
       due: '2026-11-30'
-      overdue: true
-      decision: null
-      decided_at: null
-      answers: []
+      overdue: false
+      decision: '★**老板 2026-12-01 09:19 逐字「A组3选择C4」** ⇒ ★**SC = C4** ★ (★方案 C 第四档: ★**不归零 · 按「可布 / 不可布
+        / 不可判」分级放行 + 遗留清单显式登记投板**★)★ ⇒ ★**代价已一并认**: 带未布线投板 ⇒ 必须在 Gerber 评审页显式登记, 不许默默带过 (★`HW/PCB/LAYOUT_FIX_SPEC.md`
+        §方案 C·C4 行★)★ ⇒ ★**45 行 `c4_disposition` 仍留空 = 几何版本未定 (甲/乙 未拍 ⇒ 现在填=整表作废)⇒ 待 A组① 拍完再落**★ ⇒ 项目总工代录'
+      decided_at: 2026-12-01T09:19+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 09:19 逐字「A组3选择C4」** ⇒ ★**SC = C4** ★ (★方案 C 第四档: ★**不归零 · 按「可布 / 不可布
+          / 不可判」分级放行 + 遗留清单显式登记投板**★)★ ⇒ ★**代价已一并认**: 带未布线投板 ⇒ 必须在 Gerber 评审页显式登记, 不许默默带过 (★`HW/PCB/LAYOUT_FIX_SPEC.md`
+          §方案 C·C4 行★)★ ⇒ ★**45 行 `c4_disposition` 仍留空 = 几何版本未定 (甲/乙 未拍 ⇒ 现在填=整表作废)⇒ 待 A组① 拍完再落**★ ⇒ 项目总工代录'
+        ref: 老板决策 2026-12-01T09:19+08:00 (项目总工代录)
       foreign_answers: []
     - key: iss428_brief_b_block_naming_vs_q1_contract
       to: main
@@ -3972,6 +4002,36 @@ domains:
         `LIGHT_5V` 网 3 个焊盘 (★`D_ESD_LIGHT.1` + `CONN_CAM.pin30/31`·★无 5V 源焊盘★) · `logs/iss322/scripts/build_table45.py`
         L83~L93 (★硬编码 `PENDING` 字典★) · ★**承接单**: ISS-428 (①·sw-lead) / ISS-429 (③④·mech-lead) · ★**板侧清单落点**:
         `HW/PCB/BOARD_ONEPASS_PREFLIGHT.md` (★②⑤ 那一趟的板侧项全集★) ★'
+    - key: iss389_oi2_b33_scope_window
+      to: mech-lead
+      value: ★**OI-2 = `contains_juart`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 (★建议·非已决定·· main 同链裁决★)
+      ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+        (OI-2) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+    - key: iss389_oi5_clearance_x_tier_window
+      to: mech-lead
+      value: ★**OI-5 = `4.8100`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1
+        建议默认值 (★建议·非已决定·· main 同链裁决★)
+      ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+        (OI-5) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+    - key: iss389_oi12_cover_criterion_window
+      to: mech-lead
+      value: ★**OI-12 = `path_A_criterion_unchanged`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+      ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+        (OI-12) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+    - key: iss389_oi13_y_zero_margin_window
+      to: mech-lead
+      value: ★**OI-13 = `path_B_widen_5.8000`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+      ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+        (OI-13) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
+    - key: iss389_oi14_dp1_correction_window
+      to: mech-lead
+      value: ★**OI-14 = `correct_4.0700_new_page_only`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 (★建议·非已决定·· main 同链裁决★)
+      ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+        (OI-14) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
     open_questions:
     - id: PM-Q1
       to: sw-lead
@@ -10465,14 +10525,17 @@ domains:
         ESD752DCKR | C4 CM1218-02S7); W-1b 由 W-2 唯一确定 (补⇒2/不补⇒1, 可不写). ★建议默认值 (建议非决定): W-2=补, W-1c=C1.
         ★不拍 ⇒ S4/B-3 换不了封装 + G1a-4 (R4) 永远红 + 板 md5 变两次 ⇒ Gerber/投产包/留证链/盖章/发布全作废重做★'
       since: '2026-11-18'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: boss
+        value: (老板决策, 跨分片同 key)
+        ref: 老板决策 (项目总工代录, 跨分片同 key)
       foreign_answers: []
     - key: iss297_board_reboard_day_must_verify_6_gates_sources
       to: main
@@ -27312,14 +27375,20 @@ domains:
       item: 'OI-11: `J_DEBUG` / `J_UART` 座体真实高 h = [0数据] ⇒ 本单按 Z 向保守上界 4.70 参数化 (与 ISS-380 §3.3-② 同源);
         X 向判决与 h 完全无关 ⇒ 不阻塞 OI-5; Y 向判决随 h 变 (h=0.90 红 / h=2.54 红 / h=4.00 绿但开口 Y 恰好卡阈)。请 boss 定: h 走三档参数化还是定版锁死。'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-11 = `lock_4.0000`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★) ★本条 = ISS-386 期 OI-11 的旧登记名 ⇒ 同一决定 (去重登记, 非新增拍板)★'
+      decided_at: 2026-12-01T08:56+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-11 = `lock_4.0000`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★) ★本条 = ISS-386 期 OI-11 的旧登记名 ⇒ 同一决定 (去重登记,
+          非新增拍板)★'
+        ref: 老板决策 2026-12-01T08:56+08:00 (项目总工代录)
       foreign_answers: []
     - key: iss386_oi12_cover_criterion_too_strict
       to: main
@@ -27418,14 +27487,19 @@ domains:
         1.27mm 实物排针仍落不进 0.50mm pitch 的自绘占位 land (差 0.77) 即结构件零返工不等于实物装得上. 不答的后果: 与 OI-3 耦合 若先定落点 C2 再定范围
         结构件要返工第二次. 答复窗口: 与板框上位问题 boss_u1_upper_axis_board_trip_physical_product 同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: main
+        value: ★**OI-2 = `contains_juart`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 (★建议·非已决定·· main 同链裁决★)
+        ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+          (OI-2) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
       foreign_answers: []
     - key: iss389_oi3_juart_landing_window
       to: main
@@ -27449,14 +27523,19 @@ domains:
         = 6.6100 所以选哪档只改返工幅度不改这一趟结构件要不要动 (三档全红); 结构件总宽增量分别 +4.8350 / +2.5250 / +1.8000 (三档差 3.0350). 不答的后果:
         返工工时 工装 镜脚内腔尺寸不能在 OI-5 定之前冻结 (但改件要求单可先照 6.6100 写). 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: main
+        value: ★**OI-5 = `4.8100`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1
+          建议默认值 (★建议·非已决定·· main 同链裁决★)
+        ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+          (OI-5) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
       foreign_answers: []
     - key: iss389_oi11_seat_height_window
       to: boss
@@ -27465,14 +27544,19 @@ domains:
         (与 OI-13 同解). 不答的后果: Z 向只能沿用现行模型档 2.5400 且 Y 向零余量与 C2 死结解不开 (降级方案 DP-5 按 Z 向保守上界出件 加 1 台样件实测).
         答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-11 = `lock_4.0000`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★)'
+      decided_at: 2026-12-01T08:56+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-11 = `lock_4.0000`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★)'
+        ref: 老板决策 2026-12-01T08:56+08:00 (项目总工代录)
       foreign_answers: []
     - key: iss389_oi12_cover_criterion_window
       to: main
@@ -27482,14 +27566,19 @@ domains:
         6.0900 还小 0.0800 且 FDM 每边 ±0.3000 制造公差不再被扣除 装配后实际余量只剩 0.3000. 不答的后果: 口径一改 本单 1 到 4 节全部余量与三档代价要重算
         结构件出件前必须定; 且与 OI-14 是同一个决定的两面 分开拍会得到互相矛盾的两个数. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: main
+        value: ★**OI-12 = `path_A_criterion_unchanged`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+        ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+          (OI-12) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
       foreign_answers: []
     - key: iss389_oi13_y_zero_margin_window
       to: main
@@ -27498,14 +27587,19 @@ domains:
         (物理上不产生干涉 风险落在手工对位不落在尺寸); 路 B 开口 Y 放大 delta 0.5000 得 5.6000 或 delta 0.6000 得 5.8000 代价是罩外观缝 防水防尘
         镜脚壁厚同批重做 两件同批. 不答的后果: 结构件开模前必须定 否则开口开出来不可回头. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: main
+        value: ★**OI-13 = `path_B_widen_5.8000`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 (★建议·非已决定·· ★**老板 2026-12-01 08:56 授权「A组2 按建议」★**★)
+        ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+          (OI-13) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
       foreign_answers: []
     - key: iss389_oi14_dp1_correction_window
       to: main
@@ -27514,14 +27608,19 @@ domains:
         老页是已签收件 本单零改老页 订正块只写在新页与机器块里. 不答的后果: 老页与新页两个数长期并存 下次还会再拍一次矛盾; 且若 OI-12 同时选路 B 则 3.4700 反而对 订正动作要撤销
         两条必须一起拍. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: main
+        value: ★**OI-14 = `correct_4.0700_new_page_only`** ★ ⇒ ★依据 = `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 (★建议·非已决定·· main 同链裁决★)
+        ref: MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md §A-1 · MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION.json
+          (OI-14) · 复算闸 MECH/check_onepass_seat_caliber_decision.py
       foreign_answers: []
     - key: iss389_oi1_housing_width_window
       to: boss
@@ -27529,14 +27628,19 @@ domains:
         铜箔 2.2700 加 2x0.9000) 且与 OI-14 同源. 不答的后果: 结构件与板上 BOM 与网表写的 1.27mm 实物排针对不上号; 若 OI-12 选路 B 则 3.4700
         反而对 必须与 OI-14 一起拍否则互相矛盾. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)'
       since: '2026-11-24'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-1 = `4.0700`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+        §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★)'
+      decided_at: 2026-12-01T08:56+08:00
+      answers:
+      - by: boss
+        value: '★**老板 2026-12-01 08:56 原话「A组2 按照你的建议来」** ⇒ ★**OI-1 = `4.0700`** ★ (★按 `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md`
+          §A-1 建议默认值 ★)★ ⇒ 项目总工代录 (★通道③: 老板决策不走 agent 间配对★)'
+        ref: 老板决策 2026-12-01T08:56+08:00 (项目总工代录)
       foreign_answers: []
     - key: iss390_correction_landing
       to: main
@@ -48350,22 +48454,6 @@ needs_matrix:
     since: '2026-11-17'
     _by: main
     state: pending
-  - key: boss_esd_model_axis_pending_20261117
-    to: boss
-    item: '★★【2026-11-17 09:49 老板只拍了 ESD 的【架构轴】(= ① 2脚单通道) ⇒ 【型号轴】+ 【D− 侧补不补】仍待拍★★】★ ★**架构轴已拍 (A3 = V-2
-      = 1)★** ⇒ ★**剩两件**: ① W-1b/W-1c = D+ 那颗的【真 OPN 型号】(★落表器实测: `state/land_v_values.py` 的 `--v2-model`
-      不给 = 型号轴原样保住, ★故型号归老板拍★) ② W-2 = D− 侧要不要补 ESD (★补 ⇒ 要换封装 + 板侧多两个焊盘 + 贴近 J_USB_C ≤3.0mm ⇒ 属板那一趟★)
-      ⇒ ★**D− 侧现状 (实测)**: `USB_D_N_SRC` / `NET_USB_D_N_TYPEC` 上没有任何 ESD 位号 ⇒ D− 裸奔★'
-    since: '2026-11-17'
-    _by: main
-    state: pending
-  - key: boss_shutdown_semantics_and_loadswitch_20261117
-    to: boss
-    item: ★★【决策页 §A-补8④ 旧表的 A4 / A5 = 【关机语义 (建议 C + A)】+ 【负载开关选型追认 (`TPS22991RAA` 已落, 只等一句追认)】★★】★★ ★★⚠
-      这两个 A 码与【落表器新映射 A4=V-5 / A5=V-6】不是一回事 ⇒ ★**这两条【仍未拍】, 且是 G1a-8 现在红的那两条** ★★
-    since: '2026-11-17'
-    _by: main
-    state: pending
   - key: boss_c_vbus_gnd_reserve_pad_20261117
     to: boss
     item: '★★【C_VBUS_GND 这个预留位: 留还是不留? ★老板/PM 域, main 不代拍】★★ ★**事实 (★main 2026-11-17 16:0x 本机实读, 不抄交卷报告★)**:
@@ -49876,15 +49964,6 @@ needs_matrix:
       是并列硬件(L458) / 收 4 组 CSI 每组 4 ID(L464+L465) / VICAP 可不经过 ISP 处理核直达 Encoder·3A(L484+L522-523) / 虚拟通道+降帧(L445+L468+L477)。★它将来会变
       demo 选型硬判据 ⇒ 宽版会误杀可行多摄方案 ⇒ high。★ISP 能否多摄并发本身 = [0数据] ⇒ 要官方 TRM/产品页(自己查, 老板 11-12 02:02 口径「不再发信」)或板端实测(ISS-210)
       ⇒ hw-lead 不替老板拍板'
-    since: '2026-11-18'
-    _by: hw-lead
-    state: pending
-  - key: boss_esd_model_axis_pending_20261117
-    to: boss
-    item: 'iss307 交回 need key + 决策码 (★不回裸字母★): W-2 = D− 侧补不补 ESD (补|不补; 补⇒架构档 arch=2 3脚双通道, 不补⇒arch=1
-      + R4 判据口径必须显式改, 草案 A 已交); W-1c = D_ESD_USB_D 的真 OPN (C1 TPD2EUSB30DRTR | C2 TPD2E2U06DCKR | C3 ESD752DCKR
-      | C4 CM1218-02S7); W-1b 由 W-2 唯一确定 (补⇒2/不补⇒1, 可不写). ★建议默认值 (建议非决定): W-2=补, W-1c=C1. ★不拍 ⇒ S4/B-3
-      换不了封装 + G1a-4 (R4) 永远红 + 板 md5 变两次 ⇒ Gerber/投产包/留证链/盖章/发布全作废重做★'
     since: '2026-11-18'
     _by: hw-lead
     state: pending
@@ -52974,82 +53053,12 @@ needs_matrix:
     since: '2026-11-24'
     _by: mech-lead
     state: pending
-  - key: iss386_oi11_seat_height_h
-    to: boss
-    item: 'OI-11: `J_DEBUG` / `J_UART` 座体真实高 h = [0数据] ⇒ 本单按 Z 向保守上界 4.70 参数化 (与 ISS-380 §3.3-② 同源); X
-      向判决与 h 完全无关 ⇒ 不阻塞 OI-5; Y 向判决随 h 变 (h=0.90 红 / h=2.54 红 / h=4.00 绿但开口 Y 恰好卡阈)。请 boss 定: h 走三档参数化还是定版锁死。'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi2_b33_scope_window
-    to: main
-    item: 'ISS-389 OI-2 要 main 回答: 那一趟 B33_PIN_LAND_1P27 的范围含不含 J_UART? 代价两条腿结构侧已算死: 含则 J_UART 结构件同批返工
-      (清空区 2.5400x2.5400 改 4.0700x2.8000 中心随落点移 -0.9250/+0.1450/+0.0450) 且罩开口 Y 只有落点 C1/C3 不动 C2 要改到含
-      66.1000..70.7000; 不含则 J_UART 结构件零返工 但板上 BOM (HW/BOM_v1.csv:77) 与网表 (HW/netlist_v1.csv:399) 写的 1.27mm
-      实物排针仍落不进 0.50mm pitch 的自绘占位 land (差 0.77) 即结构件零返工不等于实物装得上. 不答的后果: 与 OI-3 耦合 若先定落点 C2 再定范围 结构件要返工第二次.
-      答复窗口: 与板框上位问题 boss_u1_upper_axis_board_trip_physical_product 同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
   - key: iss389_oi3_juart_landing_window
     to: main
     item: 'ISS-389 OI-3 要 main 回答: J_UART 落点三选一 定哪个 (C1 rot 270 / C2 rot 90 / C3 rot 90)? 结构侧已实算 (沙盒 feas2.py):
       三候选 X 向全可行; Y 向 C1 与 C3 可行 但铜箔中心允许偏心 0.0000; C2 内缩只有 1.6000 差 0.2000 不可行. 不答的后果: 座体清空区中心定不下来 (三候选差
       -0.9250/+0.1450/+0.0450) 结构件开不了模; 且若定 C2 而没同时改罩开口 Y 要第二次返工. 注意 落点裁决已被 ISS-379 挂起 本单不重复开 只把 C2 死结量化出来.
       答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi5_clearance_x_tier_window
-    to: main
-    item: 'ISS-389 OI-5 要 main 回答: J_DEBUG 的必须清空区 X 宽以 1.7750 / 4.0850 / 4.8100 哪个为准? 结构侧只摆代价不裁决: 三档目标值完全相同
-      = 6.6100 所以选哪档只改返工幅度不改这一趟结构件要不要动 (三档全红); 结构件总宽增量分别 +4.8350 / +2.5250 / +1.8000 (三档差 3.0350). 不答的后果:
-      返工工时 工装 镜脚内腔尺寸不能在 OI-5 定之前冻结 (但改件要求单可先照 6.6100 写). 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi11_seat_height_window
-    to: boss
-    item: 'ISS-389 OI-11 要 boss 回答: 座体真实高 h 是 0数据 无实物依据 走三档参数化 0.90/2.54/4.00 还是定版一个值锁死? 结构侧已算: X 向判决与
-      h 无关 所以 OI-11 不阻塞 OI-5; 若 h 定 4.0000 则清空区 Y 变 4.0000 罩开口 Y 必需 5.8000 一次改动可顺带解掉落点 C2 的 0.2000 死结
-      (与 OI-13 同解). 不答的后果: Z 向只能沿用现行模型档 2.5400 且 Y 向零余量与 C2 死结解不开 (降级方案 DP-5 按 Z 向保守上界出件 加 1 台样件实测). 答复窗口:
-      与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi12_cover_criterion_window
-    to: main
-    item: 'ISS-389 OI-12 要 main 加 boss 回答: 5 号罩住判据 (座体必须清空区必须罩住铜箔 每边 >= CRIT) 对 THT 排针是不是过严 要不要改口径? 结构侧已给硬差额与两条路:
-      差额每边 0.2600 总宽 0.5200 (6.6100 减 6.0900 与 4.0700 减 3.5500); 路 A 判据不动 清空区需求 6.6100/4.0700 结构件每边多让
-      0.7650/0.7150 不改任何既有判据页; 路 B 改名义余量口径 需求 6.0100/3.4700 每边多让 0.4650/0.4150 但 6.0100 比 courtyard 6.0900
-      还小 0.0800 且 FDM 每边 ±0.3000 制造公差不再被扣除 装配后实际余量只剩 0.3000. 不答的后果: 口径一改 本单 1 到 4 节全部余量与三档代价要重算 结构件出件前必须定;
-      且与 OI-14 是同一个决定的两面 分开拍会得到互相矛盾的两个数. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi13_y_zero_margin_window
-    to: main
-    item: 'ISS-389 OI-13 要 main 加 boss 回答: Y 向零制造余量接受吗 (铜箔中心允许偏心 0.0000 偏 1 微米就装不下)? 结构侧已给两条硬事实与两条路: 罩开口
-      Y 4.6000 只容清空区 Y 2.8000 每边 0.9000 最坏 0.6000 恰好等于 CRIT 一点不多; 路 A 接受零余量 开口零改动 代价是装配零容错全靠人工对位 (物理上不产生干涉
-      风险落在手工对位不落在尺寸); 路 B 开口 Y 放大 delta 0.5000 得 5.6000 或 delta 0.6000 得 5.8000 代价是罩外观缝 防水防尘 镜脚壁厚同批重做
-      两件同批. 不答的后果: 结构件开模前必须定 否则开口开出来不可回头. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi14_dp1_correction_window
-    to: main
-    item: 'ISS-389 OI-14 要 main 回答: ISS-377 第 3.2 节 DP-1 给的 J_UART 清空区 3.4700 要不要订正为 4.0700 订正块往老页落不落?
-      结构侧已自答: 现行判据链下 3.4700 不够差 0.6000 (最坏余量 0.3000 小于 CRIT 0.6000) 那一趟会再判红 所以本单改件要求单必须按 4.0700 写 结构侧不再有技术问题;
-      老页是已签收件 本单零改老页 订正块只写在新页与机器块里. 不答的后果: 老页与新页两个数长期并存 下次还会再拍一次矛盾; 且若 OI-12 同时选路 B 则 3.4700 反而对 订正动作要撤销
-      两条必须一起拍. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前'
-    since: '2026-11-24'
-    _by: mech-lead
-    state: pending
-  - key: iss389_oi1_housing_width_window
-    to: boss
-    item: 'ISS-389 OI-1 要 boss 回答 (结构口径): J_UART 座体必须清空区按 2.5400 还是 3.4700 出件? 结构侧已把数推到 4.0700 (现行判据链
-      铜箔 2.2700 加 2x0.9000) 且与 OI-14 同源. 不答的后果: 结构件与板上 BOM 与网表写的 1.27mm 实物排针对不上号; 若 OI-12 选路 B 则 3.4700
-      反而对 必须与 OI-14 一起拍否则互相矛盾. 答复窗口: 与板框上位问题同一窗口 即板那一趟开工前 (结构件开模下单后不可回头)'
     since: '2026-11-24'
     _by: mech-lead
     state: pending
@@ -53881,7 +53890,7 @@ needs_matrix:
     waiting_on: agent
     _by: mech-lead
     state: pending
-  answered_count: 296
+  answered_count: 307
   total: 864
 blockers:
 - id: PM-B1
@@ -60946,8 +60955,8 @@ summary:
   artifacts: 1050
   blockers: 43
   high_blockers: 33
-  open_needs: 568
-  waiting_external_needs: 27
+  open_needs: 557
+  waiting_external_needs: 26
   overdue_needs: 0
   target_missing_needs: 0
   conflicts: 0
