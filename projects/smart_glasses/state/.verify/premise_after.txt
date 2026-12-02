@@ -1,0 +1,19 @@
+==============================================================================
+  ISS-433 闸 · C4 45 行表的【几何前提】审计 (★新闸·零挂链·不替老板拍板★)
+==============================================================================
+  C4 表      : logs/iss428/c4_bucket_table_45.json (45 行)
+  臂板       : tmp/iss420/clrfix/clrfix_final.kicad_pcb
+  臂读数     : violations=1 · unc 条目=29 · 零铜网=12
+  官方板     : md5=611b869e13518c3c023fb178f91a0075 · size=4940213 · mtime=2026-11-06_07:07:17
+  零挂链     : grep -c check_c4_geometry_premise state/gate_check.py = 0
+------------------------------------------------------------------------------
+  ✅ T1 每行带 geometry_version — 45/45 行都带 `geometry_version`
+  ✅ T2 取值是盘上真实存在的几何 — 白名单 3 版几何全部重算命中; 45 行的取值全部合法
+  ❌ T3 不可布 vs 臂实测 — 12 行冲突 (★C4 判不可布 但臂里已连通★) ⇒ CSI_D0_D1_P, CSI_D0_D3_N, DSI_D0_D1_P_SRC, DSI_D0_D1_P, DSI_D0_D0_P_SRC, DSI_D0_D0_P, CSI_D0_D3_N_SRC, DSI_D0_CK_P, DSI_D0_D2_N, LED_G_D, DSI_D0_D2_N_SRC, DSI_D0_D1_N_SRC
+  ✅ T4 反向: 可布 vs 臂实测(只报) — 8 行 (★C4 判可布 但臂里仍不可连★ ⇒ 臂这版没做到, 不等于桶错★) ⇒ PWR_GOOD, ID_DETECT_1, I2C_A_SCL, CAM_RESET_N, I2C_B_SCL, I2C_B_SCL, UART_RX, DSI_D0_D3_N_SRC
+  ✅ T5 边界自证 — 板三证逐字未变 (md5 611b869e1351 / size 4940213 / mtime 2026-11-06_07:07:17) · 三张真源表 md5 逐字未变 · state/gate_check.py 命中 0 次 (零挂链) · 沙盒只落 tmp/iss433/ + logs/iss433/
+------------------------------------------------------------------------------
+  ★裸跑 rc 口径: 0 = 全绿 · 1 = 现状红 (★红的是现状, 不是闸坏了★)
+  ★今天 T1/T3 注定红 (★表里没有 geometry_version 列·T3 实测 12 行冲突★)
+  ★decision_taken_here = not_decided_here (★老板认哪一版几何 = 老板的事★)
+❌ 不通过 1 项 (★T1 = 表缺几何版本戳·T3 = 桶值与臂实测冲突★)

@@ -2829,6 +2829,8 @@ needs_from:
   since: '2026-10-25'
   item: Q3 模型/rootfs 怎么存(只ADB push是否接受外挂 SPI-NOR ≥128 MiB (1 Gbit) 起 —— ★**该档板侧零动作 · 不改板宽 · 不重出板**★; ★**板宽
     12→15 mm 只在【eMMC 档】成立**★) + 音频到底做不做(tracker全文无音频条目, 我不擅自加也不擅自排除)
+  decision: "★**老板 2026-12-02 09:47 原话「B组按建议默认值全过」** ⇒ ★**Q3 存储 = 按分档落 (★两档都不卡板那一趟★)** ★ ⇒ ★**默认档 ① 只 ADB push** (★demo 台架板档 = 板侧零动作·不改板宽·不重出板★) ⇒ ★**同批开放 ② 外挂 SPI-NOR ≥128 MiB (1 Gbit) 起** (★J_BOOT1 焊盘位已在板 (6 pad @126.3,58) + 4 条 0Ω 串阻位必装 ⇒ ★**PCB 层零动作**★ ⇒ 不锁死, 后续要换档不用改板) ⇒ ★**音频 = 先不做** (★麦不进 BOM/网表·只保留「磁铁-麦互不影响」结论 + 选型硬判据 M-1~M-5 + 台架复测 4 步★) ⇒ ★**依据 = `state/board_decision_reply_mapper.py` 的 Q3 项建议默认值 (分档·两者都不卡) + `pm.yaml` answers `iss346_q3_storage_tier_verdict_20261123` (ISS-346 签收判决: 只 ADB push 档与 SPI-NOR 档 板侧零动作·零代价) ★** ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: vendor_ars45_paper_q11_q16
   to: main
   due: '2026-10-29'
@@ -3884,6 +3886,8 @@ needs_from:
     现状 TPD1E05U06DPYR (TI 单通道 ESD · X1SON-2 · Cd 0.42pF · VRWM 5.5V) = ISS-241 矩阵 ③ 的推荐项 [官网] ★ ★**换架构
     ⇒ 必须同时换型号 ⇒ 两轴必须一起拍** ⇒ 落表器侧已做成机器化保证: 凭据不写全两轴就 rc=2 拒绝执行★ ⇒ 依据: HANDOFF/2026-11-16_hw-lead_ISS260_V2落表路径修复与A3冲突.md
     §B4'
+  decision: "★**老板 2026-12-01 09:19 原话「A组4按建议的默认值设置」** ⇒ ★**本条两轴已同时拍完 (★回写既有决定·不是新增拍板★)** ★ ⇒ ★**架构轴 = ② 3 脚双通道** (★pin1=D+ / pin2=D− / pin3=GND·电气上唯一不新增位号就护住 D− 的路·代价 = 占位 2 焊盘落不下 ⇒ 必须改 footprint + 布线重跑 ⇒ 投板风险最高★) ⇒ ★**型号轴 = C1 = `TPD2EUSB30DRTR`** (★★注意: 换架构必须同时换型号 ⇒ 两轴一起拍·本轮一并落★★) ⇒ ★**板侧 B-3 (换封装) / B-4 (挪到 J_USB_C 旁 ≤3.0mm) / B-5 (D− 补 ESD) 仍在「板只改一次」那一趟 ⇒ 板一个字节都没碰** ⇒ ★**网表侧机械落表 (`state/land_v_values.py` V-2 路径) 排在「板那一趟 第 1 步」** (★命令已备好·随那一趟跑·不用重写★) ⇒ ★**★订正一条 (★自曝★)**: `state/board_decision_reply_mapper.py` 里本条的 sugg 仍写「架构轴 = ①2脚单通道」⇒ ★**那是 11-30 02:44 的旧建议, 已被老板 12-01 的 A组④ 拍掉** ⇒ ★**本条按老板实拍落·不按旧 sugg 落** ★ ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: iss260_h1_reanchor_after_v2_land
   to: sw-lead
   since: '2026-11-16'
@@ -4699,6 +4703,8 @@ needs_from:
     下板⇒ 进板那一趟); (2) Q_PG pad1/pad3 的 PWR_GOOD/PWR_ON 归属 (与 W-4 的 .3 极性合看)。★D_ESD_USB_D pad1 随 ESD 架构轴
     A3/W-2 走, 另拍。'
   since: '2026-10-25'
+  decision: "★**老板 2026-12-02 09:47 原话「B组按建议默认值全过」** ⇒ ★**C 桶 2 条 = ① `C_VBUS_GND` pad1/pad2 下板** (★= `C_VBUS_GND` 同一件事·同一决定★) ⇒ ★**② `Q_PG` pad1/pad3 的 PWR_GOOD/PWR_ON 归属 = 写法 A** (★★老板 2026-11-17 09:49 已拍并已落表 (V-5) ⇒ ★**本轮不重拍·只把口径对齐到已有决定**★) ⇒ ★**`D_ESD_USB_D` pad1 随 ESD 架构轴走 (★老板 2026-12-01 A组④ 已拍 = 3 脚双通道 ⇒ 见本轮 `iss260_boss_a3_arch_and_model` / `iss364_k2_d_esd_usb_d_2v3_pin` 两条回写★) ⇒ ★**依据 = `state/board_decision_reply_mapper.py` 的建议默认值 ★** ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: iss356_netlist_4rows_gnd_fix
   to: 落表批次
   item: '★ISS-356 D1 根因 (落表批次地界, 本单零落表)★: HW/netlist_v1.csv 里 C_KEY_PWR / C_KEY_VM / C_KEY_VP / R_BAT_DET_2
@@ -4789,6 +4795,8 @@ needs_from:
     沙盒实测 C1/C2/C3 全绿; 3 脚档 Package_TO_SOT_SMD:SOT-23-3 (md5 2cbbd67323e26100c49cafb6a9a881db) 沙盒实测 C3
     红『板 3 脚 / 网表 2 脚』须脚表+网表补第 3 脚。★两档候选都已实测在盘, 本单只登记不代拍'
   since: '2026-11-23'
+  decision: "★**老板 2026-12-01 09:19 原话「A组4按建议的默认值设置」** ⇒ ★**`D_ESD_USB_D` = 3 脚档** (★`Package_TO_SOT_SMD:SOT-23-3` · md5 `2cbbd67323e26100c49cafb6a9a881db`·★与 W-2 (arch=2) / W-1c (C1 `TPD2EUSB30DRTR`) 同链·三处必须一致★) ⇒ ★**代价已认**: 沙盒实测 3 脚档 C3 红「板 3 脚 / 网表 2 脚」⇒ ★**脚表 + 网表必须补第 3 脚** ⇒ ★**随「板那一趟 第 1 步」与 V-2 落表同批** ⇒ ★**本轮板面零改动** ⇒ ★**依据 = 老板 12-01 A组④ 的同一链决定 (非新增拍板)★** ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: iss364_k3_button_3n_vs_1p5n
   to: boss
   item: '5 只按键 (SW_BOOT/SW_KEY_PWR/SW_KEY_VM/SW_KEY_VP/SW_RST) 的 3N vs 1.5N: (a) 网表给这 5 只加 2 个具名脚 (脚表+网表两处都要动,
@@ -4796,11 +4804,15 @@ needs_from:
     / SW_SPST_CK_KXT3 md5 bed9b3b110e52e4ffcdc18240ef7a47c, 板 2 land ⇒ C3 绿, 代价 = 按动力度 3N→1.5N 误触风险上升)。★沙盒量化:
     走 (a) 而网表不补脚 ⇒ C3 红 3 件; 走 (b) ⇒ C3 绿 0 件。★本单只给两条路 + 代价, 不代拍'
   since: '2026-11-23'
+  decision: "★**老板 2026-12-02 09:47 原话「B组按建议默认值全过」** ⇒ ★**两轴分开拍, 两轴都走 ①** ★ ⇒ ★**① 脚数 = 给这 5 只按键 (SW_BOOT / SW_KEY_PWR / SW_KEY_VM / SW_KEY_VP / SW_RST) 加 2 个具名脚** (★脚表 + 网表两处都动·板 4 land ⇒ C3 绿·功能不缺★) ⇒ ★**① 力度 = 维持 3N** (★不降误触风险★) ⇒ ★**不走 ② (改选 2 焊盘按键封装)**: ② 虽 C3 绿 0 件, 但按动力度 3N→1.5N 误触风险上升 ★ ⇒ ★**落表分工 (★与「板只改一次」纪律一致★)**: 决策层本轮落 ⇒ ★**板 4 land 随「板那一趟」** ⇒ ★**网表/脚表补 2 个具名脚随「板那一趟 第 1 步」与 V-2 落表同批** (★网表写 4 脚而板仍 2 脚 = 中间态 ⇒ 不许先落★) ⇒ ★**依据 = `state/board_decision_reply_mapper.py` 的建议默认值 (脚数走①·力度走①) + `hw.yaml` 该 need 原文的沙盒量化★** ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: iss364_c_vbus_gnd_keep_or_drop
   to: boss
   item: 'C_VBUS_GND 的 2 个多余焊盘 (BOM dnp=DNP · 镜框充电板) 留位还是下板: 沙盒实测做完腿A+腿B 它仍是 C1 的『多 2』⇒ 换 land 与具名脚都够不着它
     ⇒ 只能靠本项拍板。★不在 90 件清单 (77+13) 里, 也不进 C4 的 MAIN_PCB 口径'
   since: '2026-11-23'
+  decision: "★**老板 2026-12-02 09:47 原话「B组按建议默认值全过」** ⇒ ★**`C_VBUS_GND` = 下板** ★ (★这 2 个多余焊盘随「板那一趟」去掉·换 land 与具名脚都够不着它⇒ 只能靠本项拍板★) ⇒ ★**代价已认**: 收工 185 件 (不是 186) ⇒ 失去一个 π 滤波电容的预留焊盘 (★demo 板 Type-C 供电·不装电池·充电板不在本板 ⇒ 这颗电容在 demo 上本来就没用★) ⇒ ★**依据 = `state/board_decision_reply_mapper.py` 的建议默认值 (下板·非已决定) + `pm.yaml` need `boss_c_vbus_gnd_reserve_pad_20261117` 同一事实★** ⇒ 项目总工代录 (★通道③★)"
+  decided_at: "2026-12-02T09:47+08:00"
 - key: iss364_fb_demo_into_land_list
   to: main
   item: '把 FB_DEMO 并进『板那一趟』的 land 重画清单: 实测 HW/PCB/BOARD_ONEPASS_WORKPACKET.md 与 HW/PCB/BOARD_ONEPASS_PREFLIGHT.md
