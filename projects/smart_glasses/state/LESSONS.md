@@ -766,3 +766,12 @@ L-30 取号前必须扫已用号 ⇒ ★**★共性 (第 7 条了) = 【凡是�
 ★★ ⇒ ★**通则 (★与 L-63 / L-35 同族★)★**: ★**闸的读数分两层 = 【哪条判据红】(机器判) + 【这闸今天为什么红】(写死的说明)★ ⇒ 只有前者会随状态变, 后者不会 ⇒ 判红只认前者** ★
 ★★ ⇒ ★**修法**: ★**不改签收闸的正文 (★那不是 main 的地界★) ⇒ 改在【会被读到的那一页】就地追加订正块** (★本轮 = `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md` 追加块 + 本条 LESSONS★) ★ ★
 ★★ ⇒ ★**附带一条 (★接 L-48★)★**: ★**复核一个生成器 ⇒ 那个生成器有【写盘副作用】** ⇒ ★**本轮跑 `build_c4_bucket_table.py` 一律带 `--out-dir tmp/…` 在沙盒里跑, 绝不落在它默认的 `logs/iss428/`** ★ ★
+
+
+## ★L-65 · ★★【★引用标准号必须核到【标准原文】那一行 ⇒ 仓内转抄的标准号可能是错的★】★★
+★★**实测 (★2026-12-03 01:5x, main 本机实跑★)★**: ★**`MECH/MECH_NEEDS_TRIAGE.md:135 / :140` 两条 need 的建议路径都写「授权结构侧按 **ISO 12845** 提建议值」** ★
+★★**⇒ ★**本机实查: 那个标准号是错的** ★** ⇒ 真正的标准是 **`ISO 12870:2016` (Spectacle frames — General requirements and test methods)**, 它的 **Annex A.6 "Contact areas"** 逐字写: "In the case of pads and nasal bearing areas, it is recommended that the total area be the following: a) at least 200 mm² for a spectacle frame weighing up to 25 g; b) at least 250 mm² for a spectacle frame weighing over 25 g." ★
+★★ ⇒ ★**如果照 triage 页的「ISO 12845」去查, 查不到任何鼻托面积条款 ⇒ 就会落到「无依据 ⇒ 拍脑袋给数」⇒ 这正是这 7 个判据本来会变成 [0数据] 的原因** ★
+★★ ⇒ ★**通则**: ★**凡是要写进判据的外部标准, 必须核到【原文里那一行】(★编号 + 条款号 + 逐字原文★), 不能凭仓内转抄 / 凭标题搜 / 凭记忆** ★ ⇒ ★**核不到的 ⇒ 该判据老实标 [0数据], 不许编数** ★
+★★ ⇒ ★**附带一条正证据**: ★**ISO 12870 强制镜架材料符合 ISO 10993-1 的生物安全原则** ⇒ ★**与老板 12-03 01:43 刚拍的 A4 组「涂层件必须带 ISO 10993 声明」同向** ⇒ ★**标准背书 ⇒ 那条拍板不是拍脑袋** ★
+★★ ⇒ ★**配套 (★修法纪律★)**: ★**triage 页是 mech-lead 地界 ⇒ main 不代改正文 ⇒ 只在【会被读到的那一页 / 草案 / LESSONS】就地标注订正** ★ ★
