@@ -65,6 +65,14 @@ ROOT = os.path.dirname(HERE)
 # —— 交付物 (新建) ——
 DECISION_REL = os.path.join("MECH", "BOARD_ONEPASS_SEAT_CALIBER_DECISION.json")
 GATE_NAME = "check_onepass_seat_caliber_decision"
+# ★★2026-12-04 04:4x main: 加【挂链状态由台账登记】判据 (★照 HW/check_onepass_boardside_universe_delta.py 的 T6 范式★)
+#   ★**为什么**: 本闸 T5 原写死「零挂链 ⇒ state/gate_check.py 里本闸名必须 0 次」⇒ main 一旦把它挂进链, 本闸自己红
+#   ★**⇒ 挂了闸 = 链上多一道红** ⇒ ★**挂链被永久堵死** ⇒ 改成【状态由登记册登记】⇒ 挂了绿 · 被人偷删挂链立刻红
+#   ★**判据方向未松**: 「待 main 挂链 ⇒ 必须 0 次」这条期望一字未动, 只是它的成立与否改由登记册说了算
+GATE_REL = "MECH/check_onepass_seat_caliber_decision.py"
+HOOK_LEDGER_REL = "HW/PCB/BOARD_ONEPASS_GATE_HOOK_LEDGER.json"
+HOOK_PENDING = "待 main 挂链"
+HOOK_HOOKED = "已挂链"
 SANDBOX_REL = os.path.join("tmp", "iss439")
 
 # —— 判据源 (★唯一阈值源★) ——
@@ -740,6 +748,23 @@ def check_t4(doc):
 # ==================================================================================================
 # T5 · 边界自证
 # ==================================================================================================
+def read_hook_status(root: str, gate_rel: str):
+    """★挂链状态由台账登记 ⇒ (status, note) ★★status=None ⇒ 未登记 / 读不到 ⇒ fail-closed★★"""
+    p = os.path.join(root, HOOK_LEDGER_REL)
+    txt = read_text(p)
+    if txt is None:
+        return None, ("★挂链状态登记册读不到: %s ⇒ fail-closed" % os.path.basename(p))
+    try:
+        led = json.loads(txt)
+    except Exception as e:  # noqa: BLE001
+        return None, ("★挂链状态登记册解析失败: %s ⇒ fail-closed" % e)
+    reg = led.get("hook_status_registry") or {}
+    ent = reg.get(gate_rel)
+    if not isinstance(ent, dict) or not str(ent.get("hook_status") or "").strip():
+        return None, ("★本闸未在登记册 hook_status_registry 里登记 ⇒ 无法自证挂链状态 ⇒ fail-closed")
+    return str(ent.get("hook_status")).strip(), "登记册 hook_status=%s" % ent.get("hook_status")
+
+
 def check_t5(root: str, sandbox: str):
     lines, bad = [], []
     p = os.path.join(root, BOARD_REL)
@@ -761,14 +786,25 @@ def check_t5(root: str, sandbox: str):
             bad.append("%s md5 ≠ 落表台账登记值" % rel)
     gc = os.path.join(root, "state", "gate_check.py")
     hook = read_text(gc).count(GATE_NAME) if os.path.isfile(gc) else -1
-    if hook != 0:
-        bad.append("★零挂链破了: state/gate_check.py 里出现本闸 %d 次★" % hook)
+    # ★★2026-12-04 04:4x main: 「零挂链」⇒ 【挂链状态由登记册登记】(★照 universe_delta 的 T6 范式★)
+    #   登记册写「待 main 挂链」⇒ 期望链上命中 0 次 ; 写「已挂链」⇒ 期望 ≥1 次 ; 未登记 ⇒ fail-closed
+    hstatus, hnote = read_hook_status(root, GATE_REL)
+    if hstatus is None:
+        bad.append("★%s★" % hnote)
+    elif hstatus == HOOK_PENDING:
+        if hook != 0:
+            bad.append("★零挂链破了: 登记册状态=「待 main 挂链」⇒ state/gate_check.py 里出现本闸 %d 次 (★期望 0 次★)" % hook)
+    elif hstatus == HOOK_HOOKED:
+        if hook < 1:
+            bad.append("★挂链被偷删: 登记册状态=「已挂链」⇒ state/gate_check.py 里出现本闸 %d 次 (★期望 ≥1 次★)" % hook)
+    else:
+        bad.append("★登记册 hook_status=%r 非法 (★合法值只有「待 main 挂链」/「已挂链」★)" % hstatus)
     sb = os.path.abspath(sandbox)
     if not sb.startswith(os.path.abspath(root) + os.sep):
         bad.append("★沙盒不在项目盘内★")
     if bad:
         return False, ["★T5 红: 边界破了: %s★" % "; ".join(bad)]
-    lines.append("✅ T5: 板三证 md5/size/mtime 逐字等于基线 · 三张真源表 md5 未变 · 零挂链 (grep 计数 = %d) · 沙盒在项目盘内" % hook)
+    lines.append("✅ T5: 板三证 md5/size/mtime 逐字等于基线 · 三张真源表 md5 未变 · %s · 链上命中计数 = %d · 沙盒在项目盘内" % (hnote, hook))
     lines.append("   · 板 md5 = %s · size = %d" % (BOARD_MD5, BOARD_SIZE))
     return True, lines
 
@@ -1226,13 +1262,63 @@ def selftest(root: str) -> int:
         reds = [l for l in xlines2 if l.startswith("★")]
         say("✅ RT-11: 源页数值漂移 ⇒ 交叉校验判红 (%s) ✔" % (reds[0] if reds else xlines2[0])[:80])
 
+    # —— RT-12/13/14: T5 的【挂链状态由登记册登记】三个分支 (★2026-12-04 04:4x main★)——
+    #   ★**为什么要有这三条**: T5 原写死「零挂链 ⇒ 链上命中必须 0 次」⇒ main 一旦把它挂进链, 本闸自己红
+    #   ⇒ 改成【状态由登记册登记】⇒ 但★**判据换了就得被审**★ ⇒ 三条分别测: 前提不成立 ⇒ 红 / 前提成立且已挂 ⇒ 绿 / 未登记 ⇒ fail-closed
+    def _sandbox_hook_fixture(status, with_name):
+        """★在沙盒里构造【挂链状态登记册】+【gate_check 副本】⇒ T5 三个分支各自可测
+           ★★注意: 沙盒里的 state/gate_check.py 是【符号链接】⇒ 必须先 unlink 再写·★绝不许穿过符号链接写回真文件★★"""
+        lp = os.path.join(sbx, HOOK_LEDGER_REL)
+        os.makedirs(os.path.dirname(lp), exist_ok=True)
+        if os.path.lexists(lp):
+            os.unlink(lp)
+        led = json.loads(read_text(os.path.join(root, HOOK_LEDGER_REL)))
+        reg = led.setdefault("hook_status_registry", {})
+        if status is None:
+            reg.pop(GATE_REL, None)
+        else:
+            reg[GATE_REL] = {"hook_status": status, "by": "selftest",
+                              "note": "★selftest 夹具·★", "flip_rule": "★selftest 夹具·★"}
+        with open(lp, "w", encoding="utf-8") as f:
+            json.dump(led, f, ensure_ascii=False, indent=1)
+        gp = os.path.join(sbx, "state", "gate_check.py")
+        if os.path.lexists(gp):
+            os.unlink(gp)                      # ★★先 unlink 符号链接·★否则会写穿到真文件★★
+        gtxt = read_text(os.path.join(root, "state", "gate_check.py")) or ""
+        if with_name:
+            gtxt = gtxt + "\n# %s\n" % GATE_NAME
+        os.makedirs(os.path.dirname(gp), exist_ok=True)
+        with open(gp, "w", encoding="utf-8") as f:
+            f.write(gtxt)
+
+    _sandbox_hook_fixture(HOOK_PENDING, True)
+    ok12, l12 = check_t5(sbx, os.path.join(sbx, SANDBOX_REL))
+    if ok12:
+        fails.append("RT-12 (零挂链被破): T5 没抓到")
+    else:
+        say("✅ RT-12: 登记册写「待 main 挂链」+ 链上已有本闸 ⇒ T5 判红 (%s) ✔" % l12[0][:76])
+
+    _sandbox_hook_fixture(HOOK_HOOKED, True)
+    ok13, l13 = check_t5(sbx, os.path.join(sbx, SANDBOX_REL))
+    if not ok13:
+        fails.append("RT-13 (已挂链): T5 误判红 (%s)" % (l13[0][:70] if l13 else ""))
+    else:
+        say("✅ RT-13: 登记册写「已挂链」+ 链上确实有本闸 ⇒ T5 判绿 (★挂了不红·★) ✔")
+
+    _sandbox_hook_fixture(None, True)
+    ok14, l14 = check_t5(sbx, os.path.join(sbx, SANDBOX_REL))
+    if ok14:
+        fails.append("RT-14 (未登记): T5 没 fail-closed")
+    else:
+        say("✅ RT-14: 登记册里没有本闸 ⇒ T5 fail-closed 判红 (%s) ✔" % l14[0][:76])
+
     print("=" * 100)
     if fails:
         print("[反向用例] ❌ 不一致 (⇒ rc=2):")
         for f in fails:
             print("   ❌ %s" % f)
     else:
-        print("[反向用例] ✅ 一致 —— 11 条反向用例全抓到 (★RT-1..RT-11★)")
+        print("[反向用例] ✅ 一致 —— 14 条反向用例全抓到 (★RT-1..RT-14★)")
     print("=" * 100)
     return 0 if not fails else 2
 

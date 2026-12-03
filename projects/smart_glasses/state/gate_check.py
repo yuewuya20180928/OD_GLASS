@@ -209,6 +209,13 @@ def run_hw_pinout_gate() -> dict:
 #   ★**以前谁都不跑 ⇒ 它们的判据形同虚设** ⇒ ★**门禁链缺它 = 判据漂移无人拦 (ISS-136 同款根因)** ★
 #   ★**语义与 HW pinout 闸完全一致**: 脚本不存在 / 跑不起来 / 超时 ⇒ 一律算【闸红】, 绝不「没跑就当过」★
 EXTRA_GATES = [
+    # ★★2026-12-04 04:5x main 挂链 (★绿闸 + 已加【挂链状态由登记册登记】分支⇒挂了不会自己红★)★★
+    #   ★**为什么必须挂**: 本闸判的是【座体口径 8 条全拍 + 余量重算】⇒ 板那一趟的 B15 (拆调试口/UART 两个开口)
+    #     与 B33 (排针 land 1.27mm) 都吃它的结论 ⇒ 不挂 = 又一个没人跑的闸 (ISS-388 病)
+    #   ★**挂之前先给它加分支**: 它 T5 原写死「零挂链 ⇒ 链上命中必须 0 次」⇒ 直接挂上去它自己红
+    #     ⇒ 已按 universe_delta 的 T6 范式改成【状态由登记册登记】(★自测 RT-12/13/14 三条反向用例全过★)
+    (os.path.join(PROJ, "MECH", "check_onepass_seat_caliber_decision.py"), "MECH 座体口径拍板闸 (★座体 8 条全拍 + 余量重算 + 挂链状态自证★)", ()),
+
     # ★2026-12-03 22:3x main 挂链 (★绿闸 + 无自断言零挂链⇒挂了不会自己红★·★页判据页缺口收口★)
     (os.path.join(PROJ, "HW/check_optionc_c3_som_shift_geometry.py"), "optionC C3 SoM 下移几何闸 (★读 OPTIONC_C3_SOM_SHIFT_GEOMETRY / S8 预筛 等 3 页★)", ()),
 

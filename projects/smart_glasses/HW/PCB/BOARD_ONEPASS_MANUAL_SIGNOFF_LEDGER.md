@@ -12,16 +12,16 @@
 
 | 页名 | 闸名 | 页 md5 | 判据读数 | 签字人 | 签字时间 | 备注 |
 |---|---|---|---|---|---|---|
-| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_board_frame_caliber.py | ec8c847dbad33754a7b2006ff0d9bbd9 | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_board_frame_caliber.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
+| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_board_frame_caliber.py | 3799970fc5b043ac2ce3321db24882f9 | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_board_frame_caliber.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
 | HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md | HW/check_board_frame_caliber.py | 106ba9e041123e08bf22bac4a91dd356 | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_iss354_manufacturability.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_iss354_mfg_closure.py | ec8c847dbad33754a7b2006ff0d9bbd9 | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_iss354_mfg_closure.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_onepass_s10_manifest.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_part_selection_matrix.py | ec8c847dbad33754a7b2006ff0d9bbd9 | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_part_selection_matrix.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_pcb_generator_defaults.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_step1_parts_spec.py | ec8c847dbad33754a7b2006ff0d9bbd9 | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | MECH/check_onepass_mech_sync.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
-| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | MECH/check_onepass_struct_crosscheck.py | 607a88ae52ad60493a7292c66cec64db | rc=0 (★2026-12-03 实跑★) | main | 2026-12-03 | ★当天实跑过·★页 md5 一变即失效★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_iss354_manufacturability.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_iss354_mfg_closure.py | 3799970fc5b043ac2ce3321db24882f9 | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_iss354_mfg_closure.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_onepass_s10_manifest.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_part_selection_matrix.py | 3799970fc5b043ac2ce3321db24882f9 | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_part_selection_matrix.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | HW/check_pcb_generator_defaults.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_PREFLIGHT.md | HW/check_step1_parts_spec.py | 3799970fc5b043ac2ce3321db24882f9 | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | MECH/check_onepass_mech_sync.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |
+| HW/PCB/BOARD_ONEPASS_WORKPACKET.md | MECH/check_onepass_struct_crosscheck.py | 7ef7f969164813fcacb82baaa8387f4d | rc=0 (★2026-12-04 重跑·页订正后★) | main | 2026-12-04 | ★2026-12-04 页被 O1/O2 订正后重生成 ⇒ 旧签核按设计失效 ⇒ 9 道闸本轮实跑全 rc=0 ⇒ 重签·★ |

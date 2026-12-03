@@ -1,0 +1,422 @@
+[
+ {
+  "id": "B01_REF_SUFFIX",
+  "source_iss": "ISS-266",
+  "title": "186 个封装位号加 _1 数字后缀 (KiCad 问号根因)",
+  "step": "S1",
+  "blocked_by": "-",
+  "current_state": "[实测] 板文件 186 个封装位号零后缀 ⇒ KiCad 判「未标注」⇒ 218 处问号 (HW/PCB/KICAD_REF_QUESTIONMARK_ROOTCAUSE.md §0/§2/§4)",
+  "criterion": "python3 HW/check_step1_parts_spec.py ⇒ rc=0 (问号行数=0 · 218 位号两两不重名)",
+  "rest": []
+ },
+ {
+  "id": "B02_C_VBUS_GND",
+  "source_iss": "ISS-266",
+  "title": "C_VBUS_GND 从 demo 主 PCB 拿掉 (B-1)",
+  "step": "S2",
+  "blocked_by": "-",
+  "current_state": "[实测] 板上仍在, 且它当下两个带网焊盘挂的是: C_VBUS_GND pad1 = GND / C_VBUS_GND pad2 = VBUS_5V_CHG ⇒ 焊盘级多余 2",
+  "criterion": "bash state/pcbnew_py.sh state/check_pcb_nets.py ⇒ C1 缺失 0 · 多余 0 (现状: 多余 2)",
+  "rest": []
+ },
+ {
+  "id": "B03_ULDO_S28_PAD3",
+  "source_iss": "ISS-239",
+  "title": "U_LDO_S28 缺 pin3(EN) ⇒ 若走 A 案板须补 pad3",
+  "step": "S2",
+  "blocked_by": "老板/PM 拍 A/B 案 (ISS-239 §4.2)",
+  "current_state": "[实测] 脚表 15 条缺陷 = 15 条脚表功能缺陷 (14 串号 + 1 缺脚) + 0 条 md5 台账对账 ; U_LDO_S28 无 pin3 行 ⇒ 板侧无 pad3 ⇒ 焊盘级恰 1 颗不等价",
+  "criterion": "python3 HW/check_pin_function_labels.py --expect-known ⇒ rc=0 (现状: 15 条缺陷 = 15 脚表功能 (14 串号 + 1 缺脚) + 0 md5 台账对账; 脚表功能缺陷本批未变, md5 台账对账 0 条 (基线已重锚到最新落表·无过期基线·ISS-299·2026-11-17))",
+  "rest": []
+ },
+ {
+  "id": "B04_R_SUPV_DIV_DNP",
+  "source_iss": "ISS-244",
+  "title": "R_SUPV_DIV1/2 = 0Ω 且 dnp=必装, 而 U_SUPV dnp=DNP ⇒ 装 0Ω 等于把 V_SOC_IO 短到地",
+  "step": "S2",
+  "blocked_by": "落表批次 (V-3 归老板 A1)",
+  "current_state": "[实测] 网表: R_SUPV_DIV1 / R_SUPV_DIV2 的 dnp=必装 且 value=0Ω 跳线; U_SUPV 三行 dnp=DNP",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ rc=1 且条数不增 (现状 18 条)",
+  "rest": []
+ },
+ {
+  "id": "B05_U_EN_SW_VALUE",
+  "source_iss": "ISS-269",
+  "title": "板封装 U_EN_SW 的 Value 属性陈旧 (B-2)",
+  "step": "S3",
+  "blocked_by": "-",
+  "current_state": "[实测] 板封装 Value = 'EN 输入 (高=放行底板)' (脚功能串, 不是器件身份)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([f.GetValue() for f in b.GetFootprints() if f.GetReference()=='U_EN_SW'])\" ⇒ 值含 TPS22991RAA",
+  "rest": []
+ },
+ {
+  "id": "B06_TPS7A20_VALUE",
+  "source_iss": "ISS-239",
+  "title": "7 颗 TPS7A20 的板封装 Value 同为脚功能串 (与 B05 同根因)",
+  "step": "S3",
+  "blocked_by": "-",
+  "current_state": "[实测] 板上 7 颗 LDO 的 Value = 'EN (pin3)' / 'GND (pin2)' ⇒ 贴片程序里没有 TPS7A20-33 这个料号",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([f.GetValue() for f in b.GetFootprints() if f.GetReference().startswith('U_LDO_')])\" ⇒ 7 颗都含 TPS7A20",
+  "rest": []
+ },
+ {
+  "id": "B07_ESD_USB_D_3PIN",
+  "source_iss": "ISS-266",
+  "title": "D_ESD_USB_D 从 2 脚换 3 脚封装 (B-3)",
+  "step": "S4",
+  "blocked_by": "W-1/W-2 (老板: 一颗双通道 vs 两颗单通道)",
+  "current_state": "[实测] 板上是 2 脚占位 (pad1 / pad2)",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ R4: D_ESD_USB_D 焊盘数 = 3",
+  "rest": []
+ },
+ {
+  "id": "B08_ESD_USB_D_NEAR",
+  "source_iss": "ISS-266",
+  "title": "D_ESD_USB_D 距 J_USB_C 47.99 mm (B-4)",
+  "step": "S4",
+  "blocked_by": "W-1/W-2 (老板)",
+  "current_state": "[实测] D_ESD_USB_D @ (94.95, 21.8) · J_USB_C @ (140.00, 5.25) ⇒ 中心距 47.99 mm (要求 ≤ 3.0 mm)",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ R9: D_ESD_USB_D ↔ J_USB_C 中心距 ≤ 3.0 mm",
+  "rest": []
+ },
+ {
+  "id": "B09_ESD_USB_D_MINUS",
+  "source_iss": "ISS-266",
+  "title": "USB D− 那条路没有 ESD (B-5)",
+  "step": "S4",
+  "blocked_by": "落表侧另派 (B-5 两条路都要改网表)",
+  "current_state": "[实测] 板上挂 USB_D_N_SRC / NET_USB_D_N_TYPEC 的 ESD 位号数 = 0",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ R4: D− 两张网的 ESD 位号数 ≥ 1",
+  "rest": []
+ },
+ {
+  "id": "B32_V2_NET_RENAME",
+  "source_iss": "ISS-283",
+  "title": "V-2 网改名 (D_ESD_USB_D pad1: USB_D_P_SRC → NET_USB_D_P_TYPEC) ⇒ 板面 3 处焊盘网名必须同趟改 (§③-1)",
+  "step": "S4",
+  "blocked_by": "板只改一次那一趟 (本单零写板)",
+  "current_state": "[实测] 网表 L417 已落 NET_USB_D_P_TYPEC (台账 §16.2 链头 L1353 · ISS-283 · 12:16:08); 板面仍挂旧网名 USB_D_P_SRC 的焊盘 3 处: D_ESD_USB_D.pad1 / R_SER_USB_D_P 一端 / J_SOM_P1 的 USB_D_P 脚 ⇒ 网表与板对不上",
+  "criterion": "python3 HW/check_board_frame_caliber.py ⇒ C6 绿 (盘上 md5 == 落表台账登记)",
+  "rest": []
+ },
+ {
+  "id": "B10_Q_AND_LAND",
+  "source_iss": "ISS-244",
+  "title": "Q_AND 占位 land 的 pad↔pin 与器件引脚序对不上 (硬件 AND 门不成立)",
+  "step": "S6",
+  "blocked_by": "落表批次 (AO3400A 已落)",
+  "current_state": "[实测] 板: pad1=RESET_N(D) / pad2=GND(S) / pad3=PG_AND(G) = D/S/G; AO3400A 引脚序 = 1=G / 2=S / 3=D ⇒ 装上去 = 栅极接 RESET_N、漏极接 PG_AND",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([(p.GetNumber(),p.GetNetname()) for p in [f for f in b.GetFootprints() if f.GetReference()=='Q_AND'][0].Pads()])\" ⇒ pad1 挂 PG_AND / pad3 挂 RESET_N",
+  "rest": []
+ },
+ {
+  "id": "B11_Q_PG_LAND",
+  "source_iss": "ISS-244",
+  "title": "Q_PG 占位 land 序错 (开不了机) 网表 note 已落写法A (ISS-283·12:30:23) ⇒ 只剩板那一趟重画 land (§③-2)",
+  "step": "S6",
+  "blocked_by": "写法A 已拍 (老板 2026-11-17 09:49) + 网表 note 已落表 (台账 §16.2 链头 L1353·12:30:23) ⇒ 只剩板那一趟重画这 3 根线",
+  "current_state": "[实测] 板: pad1=PWR_ON(S) / pad2=BAT_SW(D) / pad3=PWR_GOOD(G) = S/D/G; DMP3098L 引脚序 = 1=G / 2=S / 3=D ⇒ 板上 land 仍是旧接法 ⇒ 写法B ⇒ Vgs=0 不导通, PG 高时 Vgs=+3.3V 反偏 ⇒ 开机路径彻底不通; 网表 note 已落写法A: pad1=PWR_GOOD(G) / pad2=BAT_SW(S) / pad3=PWR_ON(D) ⇒ 板面与网表对不上",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([(p.GetNumber(),p.GetNetname()) for p in [f for f in b.GetFootprints() if f.GetReference()=='Q_PG'][0].Pads()])\" ⇒ pad1 挂 PWR_GOOD / pad3 挂 PWR_ON",
+  "rest": []
+ },
+ {
+  "id": "B12_Q_ENVC_LAND",
+  "source_iss": "ISS-241",
+  "title": "Q_ENVC 占位 land 序 (天然对上, 但必须核一遍)",
+  "step": "S6",
+  "blocked_by": "-",
+  "current_state": "[实测] 板: pad1=PG_AND(G) / pad2=GND(S) / pad3=EN_VCORE(D) = G/S/D ⇒ 与 SOT-23 库序一致 (三件 MOS 里唯一天然对上的)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([(p.GetNumber(),p.GetNetname()) for p in [f for f in b.GetFootprints() if f.GetReference()=='Q_ENVC'][0].Pads()])\" ⇒ pad1=PG_AND / pad2=GND / pad3=EN_VCORE",
+  "rest": []
+ },
+ {
+  "id": "B13_ESD_CAM_PAD",
+  "source_iss": "ISS-244",
+  "title": "D_ESD_CAM 的 pad 序与单向件相反 (ESD 不工作 + CSI 负摆幅被钳到地)",
+  "step": "S6",
+  "blocked_by": "-",
+  "current_state": "[实测] 板: pad1=GND / pad2=CSI_D0_CK_P; TPD1E05U06DPYR pin1=I/O / pin2=GND ⇒ 正好相反 (另两件 ESD 是 pad1=信号/pad2=GND)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print([(p.GetNumber(),p.GetNetname()) for p in [f for f in b.GetFootprints() if f.GetReference()=='D_ESD_CAM'][0].Pads()])\" ⇒ pad1 挂 CSI_D0_CK_P",
+  "rest": []
+ },
+ {
+  "id": "B14_S6_20_COORDS",
+  "source_iss": "ISS-274",
+  "title": "S6 的 20 个坐标固化钉位 (原文「21 个」是重复计数)",
+  "step": "S6",
+  "blocked_by": "-",
+  "current_state": "[实测] 20 个 distinct 坐标 (10×R_SEL_ + 10×TP_DSI_); 其中 19 个现值已等于目标 (固化钉位), 真实位移只有 R_SEL_D3_P 一处 (78.90, 9.50 → 122.30, 5.50)",
+  "criterion": "python3 HW/check_board_frame_caliber.py ⇒ rc=0 (帧 id B160x100 · 20 个坐标逐个一致 ±0.01 mm)",
+  "rest": []
+ },
+ {
+  "id": "B15_SVC_PORT_SPLIT",
+  "source_iss": "ISS-276",
+  "title": "检修口/调试口开口必须拆成两个独立窗口 (合并不可行)",
+  "step": "S6",
+  "blocked_by": "P7 (老板) + MECH 侧 [0数据] 座体高度",
+  "current_state": "[实测] 合并窗口跨 J_UART 罩 X 17.620..20.160 与 J_DEBUG 罩 X 142.063..143.838 ⇒ 并集宽 126.218 mm 装不下; 座体真实高度 [0数据]",
+  "criterion": "python3 MECH/board_port_opening_s6_check.py ⇒ rc=0 (属 MECH 域, 本单只登记不跑改 )",
+  "rest": []
+ },
+ {
+  "id": "B16_LED_G_OPTO",
+  "source_iss": "ISS-276",
+  "title": "D_LED_G 落位与 R_LED_G 分居板两端 (LED_G_D 走线 93.49 mm 横跨全板)",
+  "step": "S6",
+  "blocked_by": "MECH [0数据] 光孔 + P7",
+  "current_state": "[实测] 排版器按「功能排」落位 ⇒ D_LED_G 进 Y=56.80 的 LED 行 · R_LED_G 进 X=5.90 的 I2C 上拉列 ⇒ LED_G_D 走线 93.49 mm; 光孔 [0数据]",
+  "criterion": "python3 MECH/board_port_opening_s6_check.py ⇒ rc=0",
+  "rest": []
+ },
+ {
+  "id": "B17_DNP_43",
+  "source_iss": "ISS-269",
+  "title": "43 颗 DNP 位号在板上零标记 (R3 的 F3)",
+  "step": "S7",
+  "blocked_by": "-",
+  "current_state": "[实测] R3-A4: MAIN_PCB且DNP 51 颗 · 在板上 40 颗 · 零标记 40 颗 (2026-11-17 09:58:16 落表 V-3=E 删了 3 行 DNP ⇒ 54/43/43 → 51/40/40, 本条 3 个数全部随落表变, 变的是颗数不是性质)",
+  "criterion": "python3 HW/check_netlist_contradiction_r3.py ⇒ R3-A4 零标记 = 0 颗 (⇒ findings 只剩 F2)",
+  "rest": []
+ },
+ {
+  "id": "B18_J_CHG_DISAMB",
+  "source_iss": "ISS-247",
+  "title": "J_CHG 位号双义 + 板侧封装块不可装配 (R3 的 F2)",
+  "step": "S7",
+  "blocked_by": "落表批次",
+  "current_state": "[实测] R3-A3 命中 1 ⇒ F2 在; 板上 J_CHG 是 2 脚封装, 而实物是框侧座 + 脚侧座一对 (位号双义)",
+  "criterion": "python3 HW/check_netlist_contradiction_r3.py ⇒ findings 只剩 F3 (随 B17 一起转绿)",
+  "rest": []
+ },
+ {
+  "id": "B19_BAT_DET",
+  "source_iss": "ISS-266",
+  "title": "R_BAT_DET_1/2 的封装与阻值 (B-8, 条件步)",
+  "step": "S5",
+  "blocked_by": "落表批次 (阻值归老板 A1)",
+  "current_state": "[实测] 现值 1M ±1% @ (102.9, 17.5) / (107.7, 17.5); 分压链未落表 (V-3 归老板 A1)",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ R8 消失 (现状: R8 在)",
+  "rest": []
+ },
+ {
+  "id": "B20_LAND_8ROWS",
+  "source_iss": "ISS-244",
+  "title": "8 行落表残项的 land 必须同批重画",
+  "step": "S10",
+  "blocked_by": "落表批次",
+  "current_state": "[实测] 落表残项 8 行: D_CHG_LED / D_LED_G / D_LED_R / SW_BOOT / SW_KEY_PWR / SW_KEY_VM / SW_KEY_VP / SW_RST ⇒ 其中 4 键 + 2 LED 的 land 必须同批重画",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ rc=1 且条数不增 (现状 18 条)",
+  "rest": []
+ },
+ {
+  "id": "B21_C_REGN_4U7",
+  "source_iss": "ISS-241",
+  "title": "C_REGN 判据错: BOM 写 1µF, TI 手册 pin22 要求 4.7µF / 10V",
+  "step": "S10",
+  "blocked_by": "落表批次",
+  "current_state": "[实测] BOM value = 1µF; TI BQ25896 pin22 REGN 明写 Connect a 4.7 uF (10 V rating) ceramic capacitor",
+  "criterion": "python3 HW/check_part_selection_matrix.py ⇒ rc=0 (8/8)",
+  "rest": []
+ },
+ {
+  "id": "B22_CHG_BOARD_FP",
+  "source_iss": "ISS-241",
+  "title": "6 件充电板器件的 footprint 待定 (不在本板, 但会顶到本板那一趟)",
+  "step": "S10",
+  "blocked_by": "充电板那一趟 (不在本板)",
+  "current_state": "[实测] D_ESD_TC / FB_VBUS / D_TVS_VBUS / Q_CHG_LED / D_CHG_LED / C_REGN 六件 footprint = 待定 (板文件里查无此位号)",
+  "criterion": "python3 HW/check_step1_parts_spec.py ⇒ rc=0",
+  "rest": []
+ },
+ {
+  "id": "B23_ESD_TC_4PAD",
+  "source_iss": "ISS-244",
+  "title": "D_ESD_TC 落了 3 通道件却只接 1 通道 ⇒ Type-C 的 D+/D− 仍裸奔",
+  "step": "S10",
+  "blocked_by": "老板 (ESD 架构: 单通道 vs 双通道)",
+  "current_state": "[实测] D_ESD_TC = SP0503BAHT (3 通道) 而网表只接 USB_VBUS_RAW + GND ⇒ 另 2 通道闲置",
+  "criterion": "python3 HW/check_part_selection_matrix.py ⇒ rc=0",
+  "rest": []
+ },
+ {
+  "id": "B24_Q_PG_PART",
+  "source_iss": "ISS-241",
+  "title": "Q_PG 选漏电档还是栅压耐压档 (影响落料, 不影响 land 目标)",
+  "step": "S10",
+  "blocked_by": "main/PM (ISS-241 Q-C)",
+  "current_state": "[实测] 候选 DMP3098L (IDSS ≤800 nA, VGS 绝对最大手册未见 [0数据]) vs AO3407A (VGS ±20 V 明写, 高温 IDSS ≤5 µA 差 6 倍)",
+  "criterion": "python3 HW/check_part_selection_matrix.py ⇒ rc=0",
+  "rest": []
+ },
+ {
+  "id": "B25_UNCONNECTED",
+  "source_iss": "ISS-266",
+  "title": "unconnected 分级放行 (C4 口径: 21 条必须布通全通 + 24 条逐条进遗留清单·不再要求归零)",
+  "step": "S8",
+  "blocked_by": "W-1/W-2/W-4 + A1",
+  "current_state": "[实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线)",
+  "criterion": "C4 口径: python3 state/check_pcb_nets.py ⇒ 未连网逐条 ⊆ C4 遗留清单 (24 条: logs/iss428/c4_legacy_list_45.json) ∧ 「必须布通」21 条一条都不许未连网 (logs/iss428/c4_disposition_landing_45.json) · python3 state/check_pcb_drc.py ⇒ DRC 违规 = 0",
+  "rest": []
+ },
+ {
+  "id": "B26_BASELINE",
+  "source_iss": "ISS-266",
+  "title": "换基线 (旧 md5 → 新 md5)",
+  "step": "S9",
+  "blocked_by": "-",
+  "current_state": "[实测] 现行基线: 板 611b869e… / .kicad_pro 3e504d2b… / 网表 e06c1dd6… / 脚表 287e7861… / BOM 94642d07…",
+  "criterion": "md5sum HW/PCB/demo_mainboard.kicad_pcb HW/PCB/demo_mainboard.kicad_pro HW/netlist_v1.csv HW/netlist_v1_pins.csv HW/BOM_v1.csv ⇒ 与新基线逐条一致",
+  "rest": []
+ },
+ {
+  "id": "B27_CHAINGATE",
+  "source_iss": "ISS-266",
+  "title": "投产包准入闸 chain_gate 转绿",
+  "step": "S11",
+  "blocked_by": "S1~S10",
+  "current_state": "[实测] chain_gate rc=1 (③ PCB 准入红「板与网表不等价」 + ⑤ 投产资料包红)",
+  "criterion": "python3 state/chain_gate.py ⇒ rc=0",
+  "rest": []
+ },
+ {
+  "id": "B28_RELEASE",
+  "source_iss": "ISS-266",
+  "title": "留证链 + 盖章 + 发布闸",
+  "step": "S12",
+  "blocked_by": "S10",
+  "current_state": "[实测] Gerber 32 个齐 (C6 通过); 留证链与盖章闸属 S12",
+  "criterion": "python3 state/check_pcb_drc.py ⇒ C6 生产文件齐 · rc=0",
+  "rest": []
+ },
+ {
+  "id": "B29_WRITEBACK",
+  "source_iss": "ISS-266",
+  "title": "回写台账 + 决策页 + 分片",
+  "step": "S13",
+  "blocked_by": "S9~S12",
+  "current_state": "[实测] 落表台账 / 决策页 / 分片 三处待回写 (板级结论必须落决策页 )",
+  "criterion": "python3 state/merge.py ⇒ rc=0 && python3 state/gate_check.py ⇒ rc=0 (Q1 18/18)",
+  "rest": []
+ },
+ {
+  "id": "B30_LED_BRIGHTNESS",
+  "source_iss": "ISS-271",
+  "title": "LED 亮度档 G-5 已拍 = 20mA 档 (R_LED_R 68Ω / R_LED_G 55Ω) 已落表 (ISS-283·12:30:23) ⇒ 板那一趟只须重出 BOM (footprint 不变 ⇒ 不构成额外板改)",
+  "step": "S6",
+  "blocked_by": "已拍 (老板 2026-11-17 09:49·A5 = 20mA) ⇒ 剩【IEC 62471 分级重算】登记给 main (不代拍)",
+  "current_state": "[实测] G-5 已拍「选项 ② = 改 R 到 20 mA 档」⇒ 已落表: R_LED_R = 68Ω ±1% / R_LED_G = 55Ω ±1% ⇒ 单颗 ~20 mA · 功耗 2.2 mW→66 mW (两颗 ≈ 0.13 W 进电池账) · 亮度 ×14 ⇒ IEC 62471 分级要重算 (已登记 need·不代拍); 旧 1kΩ + 3.3V ⇒ 1.10 mA ⇒ KP-2012SGC 仅 0.7~0.9 mcd ⇒ 白天看不见 (已被 20 mA 档取代)",
+  "criterion": "python3 HW/check_netlist_selfconsistency.py --expect-resolved ⇒ rc=1 且条数不变 (20mA 档已落表; 板侧项归 §③-1~§③-3)",
+  "rest": []
+ },
+ {
+  "id": "B31_P7_TARGET",
+  "source_iss": "ISS-266",
+  "title": "P7: 画哪一块板 (160×100 台架板 vs 产品板)",
+  "step": "S6",
+  "blocked_by": "老板 (P7)",
+  "current_state": "[实测] 现役板 = 160×100 台架板 (8 铜层 / 186 封装 / 160.10×100.10); 产品板 = 60×30 套A (另一坐标帧 F30A, 数不可混用 )",
+  "criterion": "python3 HW/check_board_frame_caliber.py ⇒ rc=0 (三条帧 id B160x100 / F30A / P60x15 互不混用)",
+  "rest": []
+ },
+ {
+  "id": "B33_PIN_LAND_1P27",
+  "source_iss": "ISS-290",
+  "title": "J_DEBUG/J_UART 排针 land pitch 0.50→1.27mm + 钻孔 Ø0.65→Ø0.71mm (ISS-391·落 FTS 官方 Ø0.71 TYP·库件默认 0.65·不可只做 pitch) (E-1 · 实测排针落不进 · main 11-17 18:45 拍死)",
+  "step": "S6",
+  "blocked_by": "-",
+  "current_state": "[实测] 板读 (bash state/pcbnew_py.sh): J_DEBUG = pitch 0.50 / 4 脚 / 铜箔 X 142.0625..143.8375 × Y 56.1500..57.0500 (1.7750 × 0.9000); J_UART = pitch 0.50 / 2 脚 / 铜箔 X 18.5025..19.2775 × Y 68.1500..69.0500 (0.7750 × 0.9000); BOM/网表写 1.27mm (HW/BOM_v1.csv:71 = J_DEBUG / :77 = J_UART; 网表 P8 区同串·HW/netlist_v1.csv:396 / :399) ⇒ Δ pitch 0.77 ⇒ 实物 1.27mm 排针落不进; E-1 裁决原文记的原始 land pitch = 0.50mm (main 2026-11-17 18:45·state/fragments/pm.yaml key main_e1_e2_board_side_rulings_20261117·那个数是【改之前】的值·板那一趟做完它也不变); ISS-391 追加 [实测]: 现状板上 J_DEBUG/J_UART 是自绘 SMD land (焊盘 0.2750×0.9000 · 无钻孔 · pitch 0.50); E-1 那一趟换 THT 1.27mm 封装时, 若直接调用通用库件 Connector_PinHeader_1.27mm:PinHeader_1x0{4,2}_P1.27mm_Vertical, 新封装带来的钻孔是 (drill 0.65) ⇒ 比 Samtec 官方 Ø0.71 (TYP) 小 0.06 ⇒ 方针排针插不进 ⇒ 故孔径必须在换封装这一次动作里定成 0.71 ⇒ 与 pitch 同属 ③, 不可只做其一",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print('; '.join('%s land pitch = %.2f'%(r,(lambda c:c[1]-c[0])(sorted(set(round(pcbnew.ToMM(p.GetPosition().x),4) for p in [f for f in b.GetFootprints() if f.GetReference()==r][0].Pads())))) for r in ('J_DEBUG','J_UART')))\" ⇒ 期望读数: J_DEBUG land pitch = 1.27 / J_UART land pitch = 1.27; bash state/pcbnew_py.sh -c \"import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb');print('; '.join('%s drill = %.2f'%(f.GetReference(), pcbnew.ToMM(p.GetDrillSize().x)) for f in b.GetFootprints() if f.GetReference() in ('J_DEBUG','J_UART') for p in f.Pads()))\" ⇒ 期望读数: J_DEBUG drill = 0.71 / J_UART drill = 0.71",
+  "rest": []
+ },
+ {
+  "id": "B34_ID_DETECT_ENC",
+  "source_iss": "ISS-427",
+  "title": "ID_DETECT_0 / ID_DETECT_1 编码网络重做: 10k 上拉到 VDD_3V3_IO 打进 1.8V 域 SARADC = 过压 + 只有 2 态 ⇒ 改成 0~1.8V 内分压码",
+  "step": "S6",
+  "blocked_by": "编码档位表 (几档 / 每档电压) 未拍 ⇒ 老板 + SW 侧 (ISS-427 只给了「0~1.8V 分压码」方向) · SOURCES 扩容 (ISS-427) 已由 ISS-437 落 ⇒ 本条只等档位表",
+  "current_state": "[实测] R_PU_ID0/R_PU_ID1 value='10k ±1%' 且 pad2 net='VDD_3V3_IO' (3.3V) · R_ID_JMP0/R_ID_JMP1 value='0Ω (跳线位)' ⇒ 编码只有 2 态 · TP_ID pad1 net='ID_DETECT_0' · pad→net 全读数: R_PU_ID0 1=ID_DETECT_0/2=VDD_3V3_IO · R_PU_ID1 1=ID_DETECT_1/2=VDD_3V3_IO · R_ID_JMP0 1=ID_DETECT_0/2=GND · R_ID_JMP1 1=ID_DETECT_1/2=GND · TP_ID 1=ID_DETECT_0 · 终点焊盘 J_SOM_P1.pad32=ID_DETECT_0 / J_SOM_P1.pad36=ID_DETECT_1",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue(), [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]) for f in b.GetFootprints() if f.GetReference() in ('R_PU_ID0','R_PU_ID1','R_ID_JMP0','R_ID_JMP1','TP_ID')])\" ⇒ 现状: 两只 R_PU_ 的 pad2 都挂 VDD_3V3_IO + 编码只有 2 态 · 收工: 4 只器件的 pad net 全在 1.8V 域 (无 VDD_3V3_IO) + 编码态 ≥3 档 + 最高档 ≤1.8V + TP_ID 仍在 ID_DETECT_0 上",
+  "rest": []
+ },
+ {
+  "id": "B35_LIGHT_5V_SOURCE",
+  "source_iss": "ISS-427",
+  "title": "LIGHT_5V 相机 VCC5V 板面无源: 整网只有 3 个焊盘 + 1 段铜 ⇒ 补一颗真 5V 源器件 + 走线重画 + D_ESD_LIGHT 选型",
+  "step": "S6",
+  "blocked_by": "5V 源器件选型 (型号 / 封装 / 输出电流 / 压差) 未拍 ⇒ 老板 + main (本单只登记「必须有一颗真 5V 源器件」这个事实, 不选型) · D_ESD_LIGHT 的 ESD 阵列选型未拍 ⇒ 老板 · 网表 + BOM 两张真源表落表归落表那一趟 (本单零落表)",
+  "current_state": "[实测] LIGHT_5V 全网 3 个焊盘 = D_ESD_LIGHT.1 / CONN_CAM.30 / CONN_CAM.31 · LIGHT_5V segs = 1 · D_ESD_LIGHT value = 'ESD 阵列 [待选型]' (D_ESD_LIGHT pad2 = GND ⇒ 2 脚对地件, 不能当过路件) · 板面没有任何一颗 5V 源器件的焊盘挂在这张网上",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference()+'.'+p.GetNumber(), p.GetNetname()) for f in b.GetFootprints() for p in f.Pads() if p.GetNetname()=='LIGHT_5V']); print('LIGHT_5V segs =', sum(1 for t in b.GetTracks() if t.GetNetname()=='LIGHT_5V')); print('D_ESD_LIGHT value =', [f.GetValue() for f in b.GetFootprints() if f.GetReference()=='D_ESD_LIGHT'])\" ⇒ 现状: 3 焊盘 (D_ESD_LIGHT.1 / CONN_CAM.30 / CONN_CAM.31) + segs = 1 + D_ESD_LIGHT value='ESD 阵列 [待选型]' ⇒ 无源 · 收工: ≥4 焊盘 (含一颗 5V 源器件的输出焊盘) + segs ≥ 3 + D_ESD_LIGHT 已定型 + DRC unconnected #2 消失",
+  "rest": []
+ },
+ {
+  "id": "B36_LED_G_ESCAPE",
+  "source_iss": "ISS-427",
+  "title": "LED_G 逃逸策略: J_SOM_P4 0.40mm 针距把 LED_G 掐到 0.2000mm 边缘净距 (零裕量) ⇒ 换层 / 换过孔 / 让 LED_B 改道; 连带 LED_G_D 铜段数 = 0",
+  "step": "S6",
+  "blocked_by": "逃逸三选一 (换层 / 换过孔 / LED_B 改道) 未拍 ⇒ 老板 + main · D_LED_G 落位被 main 锁死「假设 B = 位置不动」⇒ 若推翻该假设, 93.492727mm 段长要重算",
+  "current_state": "[实测] J_SOM_P4.pad19 (LED_G) x[31.1000..31.3000] / J_SOM_P4.pad21 (LED_B) x[30.7000..30.9000] ⇒ 中心距 0.4000 · 边缘净距 0.2000 (= DRC 最小净距阈值 ⇒ 零裕量, 但 DRC violations = 0) · LED_G segs = 13 · LED_G_D segs = 0 · R_LED_G pad1=LED_G/pad2=LED_G_D · D_LED_G pad1=LED_G_D · R_LED_B pad1=LED_B/pad2=LED_B_D · D_LED_B pad1=LED_B_D",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(p.GetNumber(), p.GetNetname(), round(p.GetBoundingBox().GetLeft()/1e6,4), round(p.GetBoundingBox().GetRight()/1e6,4)) for f in b.GetFootprints() if f.GetReference()=='J_SOM_P4' for p in f.Pads() if p.GetNumber() in ('19','21')]); print('LED_G segs =', sum(1 for t in b.GetTracks() if t.GetNetname()=='LED_G')); print('LED_G_D segs =', sum(1 for t in b.GetTracks() if t.GetNetname()=='LED_G_D'))\" ⇒ 现状: pad19 x[31.1000..31.3000] / pad21 x[30.7000..30.9000] ⇒ 中心距 0.4000 / 边缘净距 0.2000 (零裕量) + LED_G segs = 13 + LED_G_D segs = 0 · 收工: LED_G_D segs ≥ 1 (R_LED_G.2 与 D_LED_G.1 接通) + DRC unconnected #28 与 #37 消失 + LED_G/LED_B 边缘净距 > 0.2000mm",
+  "rest": []
+ },
+ {
+  "id": "B37_TP_CSI_RELOC",
+  "source_iss": "ISS-430",
+  "title": "TP_CSI_ 四只测试点落位挪出 SOM_AREA 承载区 (框外, 净空 ≥ CRIT 0.60mm) + 3 个已布铜网重布 (CSI_D0_D0_N 自身网 0 铜 ⇒ 零额外代价)",
+  "step": "S6",
+  "blocked_by": "三修法 (① 改真源框 / ② 挪板 / ③ 记已知偏差) 未拍 ⇒ 老板 (ISS-430 Q1 已登记, 本单不代拍) · 生成器 TP 落位候选表要改 ⇒ 属真源, 改动归 main 排期 · 是否先动 TP_CSI_D0_N (自身网 0 铜) 作首个验证 ⇒ main/老板裁",
+  "current_state": "[实测] 四只 TP_CSI_CK_P(39.50,55.30) / TP_CSI_CK_N(44.30,55.30) / TP_CSI_D0_P(58.70,55.30) / TP_CSI_D0_N(63.50,55.30) · 焊盘带 x[39.610..63.790] y[54.750..55.650] 全在 SOM_AREA 真源框 x[8..76] y[6..56] 内 · pad→net: TP_CSI_CK_P=CSI_D0_CK_P / TP_CSI_CK_N=CSI_D0_CK_N / TP_CSI_D0_P=CSI_D0_D0_P / TP_CSI_D0_N=CSI_D0_D0_N · check_som_area_overlap.py rc=1 (C4 真铜净空 0.360 < CRIT 0.60)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), round(f.GetPosition().x/1e6,2), round(f.GetPosition().y/1e6,2)) for f in b.GetFootprints() if f.GetReference().startswith('TP_CSI')])\" && python3 HW/check_som_area_overlap.py ⇒ 现状: 四只 y=55.30 (x=39.50/44.30/58.70/63.50) 全在框内 + python3 HW/check_som_area_overlap.py rc=1 (C4 0.360 < 0.60) · 收工: 四只全部落在 SOM_AREA 框外 (或净空 ≥ 0.60mm) + python3 HW/check_som_area_overlap.py rc=0 (C4 转绿)",
+  "rest": []
+ },
+ {
+  "id": "B38_SOM_PIN1_SILK",
+  "source_iss": "ISS-354",
+  "title": "4 个 SoM 座 (J_SOM_P1..P4) 加 pin-1 极性丝印/缺口标注 (F.SilkS) —— 母座无防呆, 装反 = 101 处 GND 接到带电信号 = 硬短",
+  "step": "S7",
+  "blocked_by": "丝印图形选哪一套 (极性三角 / 缺口 / 极性字符) 未拍 ⇒ 老板 + main · 排归属 (V-1-①) 未定案 ⇒ 若定案结果是「本板两排反」本条要跟着改 (条件性)",
+  "current_state": "[实测] 板面 4 个座 F.SilkS 图元数各 = 0 (J_SOM_P1 = 0 / J_SOM_P2 = 0 / J_SOM_P3 = 0 / J_SOM_P4 = 0) ⇒ 丝印层零极性标注 · 丝印类动作不带网名 ⇒ 26 个位号标记法天然抓不到 (位号标记法盲区)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), len([g for g in f.GraphicalItems() if g.GetLayer()==pcbnew.F_SilkS])) for f in b.GetFootprints() if f.GetReference().startswith('J_SOM_')])\" ⇒ 现状: J_SOM_P1/P2/P3/P4 的 F.SilkS 图元数各 = 0 · 收工: 4 个座各 ≥ 1 个 F.SilkS 图元 (且图形能区分 pin-1 那一排)",
+  "rest": []
+ },
+ {
+  "id": "B39_LOADSW_UQFN4_LAND",
+  "source_iss": "ISS-354",
+  "title": "两只【必装】负载开关 U_EN_SW / U_PWR_SW 的 land 还是通用模板 (4 pad 0.6x0.9mm 双排 1.27mm · bbox 4.10x5.10mm) ⇒ 换 UQFN-4 (RAA) 真 land (4 脚单排 @0.4mm pitch · 0.85x0.75mm)",
+  "step": "S6",
+  "blocked_by": "最终 OPN 确认 (TI TPS22991RAA / UQFN-4) ⇒ 官网可查, 但【是不是这一只】是老板拍 · check_part_selection_matrix.py 的 OUT_OF_SCOPE 与 check_iss354_mfg_closure.py 的 REFS 要不要动 ⇒ main 地界",
+  "current_state": "[实测] 板面两只都 pads=4 · bbox 4.10x5.10 · pad 0.60x0.90 (双排 1.27mm) · U_EN_SW pad1/2/3/4 = RAIL_DEMO_5V / CARRIER_BOARD_EN / RAIL_BOARD_5V / GND · U_PWR_SW pad1/2/3/4 = BAT_SW / PWR_ON / SYS / GND · 两只都是必装 (dnp=必装)",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), len(list(f.Pads())), round(pcbnew.ToMM(f.GetBoundingBox().GetWidth()),2), round(pcbnew.ToMM(f.GetBoundingBox().GetHeight()),2)) for f in b.GetFootprints() if f.GetReference() in ('U_EN_SW','U_PWR_SW')])\" ⇒ 现状: 两只都 pads=4 · bbox 4.10x5.10 · pad 0.60x0.90 (双排 1.27mm) · 收工: 两只都 pads=4 · bbox 0.85x0.75 · 4 pad 单排 @0.4mm pitch · pad net 逐字对上",
+  "rest": []
+ },
+ {
+  "id": "B40_FP_5REF_SWAP",
+  "source_iss": "ISS-354",
+  "title": "5 个 ref 换最终 OPN 的真封装: Q1/Q2 → VSON-8 3.3x3.3 · U_BATPROT → WSON-6 1.5x1.5 (DSE) · U_LDO_S28 → X2SON/DQN 1.0x1.0 · U_SUPV → SOT-23-6 (DBV)",
+  "step": "S6",
+  "blocked_by": "最终 OPN 与封装映射表 (iss354 闸 C2 里有 [0数据] 名单) ⇒ 老板拍 + 落表 · 符号脚数要跟到 (Q1/Q2 补 8 脚见 B42) ⇒ 落表那一趟 · 收工验收不能只看 check_iss354_mfg_closure.py rc=0 —— 它不判板面, 必须加本条的 pcbnew 读数",
+  "current_state": "[实测] 板面 5 个 FPID 全为空 ⇒ 全是通用模板封装 · Q1 pads=5 value='[待选型] N-MOS' (2=BAT_GATE/3=BAT_CELL_P/4=BAT_PROT_CELL/5=BAT_DOUT/6=GND) · Q2 pads=5 value='[待选型] N-MOS' (2=BAT_GATE/3=BAT_PROT_CELL/4=BAT_PROT_CELL2/5=BAT_COUT/6=GND) · U_BATPROT pads=6 value='BQ2970' (2=BAT_COUT/3=BAT_DOUT/4=BAT/5=BAT_PROT_CELL2/6=BAT_CELL_N/7=BAT_SW) · U_LDO_S28 pads=4 value='GND (pin2)' (1=SENSOR_AVDD/2=GND/4=SYS_PCB/5=GND) · U_SUPV pads=4 value='CT 脚 (阈值/延时选择)' (1=RESET_N/4=SUPV_CT/5=SUPV_SENSE/6=VDD_1V8_IO) · python3 HW/check_iss354_mfg_closure.py rc=0 (它只查「改项清单在不在文档里」, 不查板面换没换封装 ⇒ 闸绿但活没干)",
+  "criterion": "python3 HW/check_iss354_mfg_closure.py && bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue(), f.GetFPIDAsString(), len(list(f.Pads()))) for f in b.GetFootprints() if f.GetReference() in ('Q1','Q2','U_BATPROT','U_LDO_S28','U_SUPV')])\" ⇒ 现状: python3 HW/check_iss354_mfg_closure.py rc=0 (它不判板面封装几何) + 板面 Q1/Q2 各 5 pad · U_BATPROT 6 pad · U_LDO_S28 4 pad · U_SUPV 4 pad + 5 个 FPID 全空 · 收工: 5 个 ref 的封装 ID / pad 数 / 几何 与最终 OPN 的真封装逐条对上 (Q1/Q2 各 8 脚 + 中心 EP; U_BATPROT 6; U_LDO_S28 X2SON 1.0x1.0; U_SUPV SOT-23-6)",
+  "rest": []
+ },
+ {
+  "id": "B41_FP_TPS7A20_FAMILY",
+  "source_iss": "ISS-354",
+  "title": "同族 6 只 TPS7A20 LDO (U_LDO_IO18/U_LDO_L18/U_LDO_S12/U_LDO_IO33/U_LDO_S18B/U_LDO_L33) 的封装几何一并改正 —— 只改 5 个 ref 会留下 100+ 个占位封装 ⇒ 板 md5 变第二次",
+  "step": "S6",
+  "blocked_by": "最终 OPN 的封装映射 (TPS7A20 系列有多种封装) ⇒ 老板拍 · 必须与 B40_FP_5REF_SWAP 同趟做 (拆开 = 板 md5 变第二次)",
+  "current_state": "[实测] 板面 U_LDO_ 共 7 只, FPID 全为空 (占位封装) · pads 数 = U_LDO_S28=4 / 其余 6 只 (U_LDO_IO18 / U_LDO_L18 / U_LDO_S12 / U_LDO_IO33 / U_LDO_S18B / U_LDO_L33) = 5 · value 串 = U_LDO_IO18/U_LDO_L18/U_LDO_S12/U_LDO_IO33/U_LDO_S18B/U_LDO_L33 全是 'EN (pin3)' · U_LDO_S28 那只在 B40 承载, 本条承载其余 6 只",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue(), f.GetFPIDAsString(), len(list(f.Pads()))) for f in b.GetFootprints() if f.GetReference().startswith('U_LDO_')])\" ⇒ 现状: 7 只 U_LDO_ 的 FPID 全为空 (占位封装) · pads 数 = U_LDO_S28:4 / 其余 6 只:5 · 收工: 6 只本条承载的 LDO 封装几何与 TPS7A20 真封装对上 (X2SON/DQN 1.0x1.0) + 7 只 U_LDO_ 里零占位封装残留",
+  "rest": []
+ },
+ {
+  "id": "B42_Q1Q2_PADNET",
+  "source_iss": "ISS-354",
+  "title": "Q1/Q2 板面 pad→net 按真实脚号重排 (pad2=G/pad3=S/pad4=G/pad5-8=D) + 拆 BAT_GATE 共网 + 符号补 8 脚",
+  "step": "S6",
+  "blocked_by": "Q1/Q2 最终 OPN (CSD16406Q3 / BQ2970) ⇒ 老板拍 · 符号补 8 脚 ⇒ 网表 + 脚表两张真源表落表 (三张真源表本单零落表) · §2 逐条表全文 BAT_GATE/CSD16406Q3/BQ2970 命中数 = 0 ⇒ 落清单时必须是新 id",
+  "current_state": "[实测] Q1 pad→net = 2:BAT_GATE / 3:BAT_CELL_P / 4:BAT_PROT_CELL / 5:BAT_DOUT / 6:GND (5 pad) · Q2 pad→net = 2:BAT_GATE / 3:BAT_PROT_CELL / 4:BAT_PROT_CELL2 / 5:BAT_COUT / 6:GND (5 pad) ⇒ 两颗共挂 BAT_GATE · grep -c 'BAT_GATE' HW/netlist_v1.csv = 1",
+  "criterion": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]) for f in b.GetFootprints() if f.GetReference() in ('Q1','Q2')])\" && grep -c 'BAT_GATE' HW/netlist_v1.csv ⇒ 现状: Q1/Q2 各 5 pad 且 pad2 都挂 BAT_GATE (共网) + grep 计数 = 1 · 收工: 两只各 8 pad (pad2=G / pad3=S / pad4=G / pad5-8=D) + 零焊盘挂 BAT_GATE + python3 HW/check_netlist_selfconsistency.py --expect-resolved rc=0",
+  "rest": []
+ }
+]

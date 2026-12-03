@@ -910,18 +910,39 @@ def run_selftest():
         shutil.copy2(PCB, base_paths["pcb"])
 
         # ────────────────────────────────────────────────────────────────────
-        # ⑤ 反向用例: 故意把本闸挂进 gate_check.py ⇒ T6 必须红
+        # ⑤ 反向用例: 故意把本闸名挂进 gate_check.py 副本 ⇒ 「零挂链」的前提被打破 ⇒ T6 必须红
+        #   ★★2026-12-04 02:3x main 修【夹具】(★前提变了·★不是判据漏·★)★★
+        #   ★原用例沿用真登记册跑 ⇒ ★真登记册已从「待 main 挂链」变成「已挂链」(2026-12-03 挂链范式 + main 真挂了★)
+        #     ⇒ 「零挂链」那一行根本不会出现 (★T6 只在 status=待挂链 时才打那一行★) ⇒ 期望抓不到 ⇒ 用例静默失效
+        #   ⇒ 现在: 登记册副本写「待 main 挂链」+ gate_check 副本里加上本闸名 ⇒ 「命中 0 次」的期望不成立 ⇒ 必须红
         def mut_hook(text):
             return text + "\n# %s\n" % GATE_NAME
         p_hook = _write_variant_text(base_paths["gate_check"],
                                      os.path.join(tmpd, "gc_hook.py"), mut_hook)
-        rc_h6, out_h6 = _probe(tmpd, dict(base_paths, gate_check=p_hook))
+        def mut_status_pending(text):
+            d = json.loads(text)
+            d.setdefault("hook_status_registry", {})[GATE_REL] = {"hook_status": HOOK_PENDING}
+            return json.dumps(d, ensure_ascii=False, indent=1)
+        p_hl_pending = _write_variant_text(base_paths["hook_ledger"],
+                                            os.path.join(tmpd, "hl_pending.json"),
+                                            mut_status_pending)
+        rc_h6, out_h6 = _probe(tmpd, dict(base_paths, gate_check=p_hook,
+                                          hook_ledger=p_hl_pending))
         h6_line = [l for l in out_h6.split("\n") if "零挂链" in l and "❌" in l]
-        cases.append(("★反向⑤· 故意把本闸名挂进 gate_check.py 副本 ⇒ T6 必须红",
+        cases.append(("★反向⑤· 把本闸名挂进 gate_check 副本 + 登记册写「待 main 挂链」⇒ 「零挂链」不成立 ⇒ T6 必须红",
                       bool(h6_line), (h6_line[0].strip() if h6_line else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────
         # ⑤b 反向用例: 登记册写「已挂链」但链上找不到本闸 ⇒ T6 必须红 (★挂了又被人偷删⇒当场红★)
+        #   ★★2026-12-04 02:3x main 修【夹具】(★前提变了·★不是判据漏·★)★★
+        #   ★原用例只改登记册不动链上副本 ⇒ ★而链上现在【真的有】本闸 (main 已挂·真 gate_check.py 命中 2 次★)
+        #     ⇒ n ≥ 1 ⇒ 「已挂链 ⇒ 期望命中 ≥1 次」成立 ⇒ T6 绿 ⇒ 用例抓不到 ⇒ 静默失效
+        #   ⇒ 现在: 登记册副本写「已挂链」+ gate_check 副本里把本闸名【删干净】⇒ n = 0 ⇒ 期望不成立 ⇒ 必须红
+        def mut_unhook(text):
+            return text.replace(GATE_REL, "HW/__removed_universe_delta__.py") \
+                       .replace(GATE_NAME, "__removed_universe_delta__")
+        p_unhook = _write_variant_text(base_paths["gate_check"],
+                                       os.path.join(tmpd, "gc_unhook.py"), mut_unhook)
         def mut_status_hookled(text):
             d = json.loads(text)
             d.setdefault("hook_status_registry", {})[GATE_REL] = {"hook_status": HOOK_HOOKED}
@@ -929,9 +950,10 @@ def run_selftest():
         p_hl_hookled = _write_variant_text(base_paths["hook_ledger"],
                                            os.path.join(tmpd, "hl_hookled.json"),
                                            mut_status_hookled)
-        rc_h6b, out_h6b = _probe(tmpd, dict(base_paths, hook_ledger=p_hl_hookled))
+        rc_h6b, out_h6b = _probe(tmpd, dict(base_paths, gate_check=p_unhook,
+                                            hook_ledger=p_hl_hookled))
         h6b_line = [l for l in out_h6b.split("\n") if "已挂链" in l and "❌" in l]
-        cases.append(("★反向⑤b· 登记册写「已挂链」但链上找不到本闸 ⇒ T6 必须红",
+        cases.append(("★反向⑤b· 登记册写「已挂链」+ gate_check 副本里删掉本闸名 ⇒ 链上找不到 ⇒ T6 必须红",
                       bool(h6b_line), (h6b_line[0].strip() if h6b_line else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────

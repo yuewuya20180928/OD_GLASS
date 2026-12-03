@@ -1,19 +1,19 @@
-# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-04 00:13)
+# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-04 05:07)
 
 > ★**这是 token 断电前的续传凭据**。会话被掐断后: 先读本文件 + `TASK_BOARD.md`, 再继续干活。
 > ★本文件由 `state/gen_progress_snapshot.py` 生成, **数字全部实时读, 不写死**。
 
 ## 一、当前状态
 
-- 阶段门: <Command './status.sh 2>/dev/null | sed -n '4p'' timed out after 120 seconds>
+- 阶段门: 【总体】 阶段门 G1 ⏸️ | 健康度 red | 距通过 G1 还差 1 项 | 未闭环高危 10 条 | 逾期 322 条
 - 交付质量门: 【Q1 交付齐备率】 18/18 个必填验收块齐全
 - 门禁: merge rc=0 · issue rc=1
-- 问题单: 共 440 条 · closed=101 · deferred=15 · fixed=5 · fixing=1 · open=12 · verified=306
-- GitHub 上次推送: 2026-12-03T20:29:51+08:00
+- 问题单: 共 440 条 · closed=101 · deferred=15 · fixed=5 · open=12 · verified=307
+- GitHub 上次推送: 2026-12-04T00:36:51+08:00
 
 ## 二、执行中 (谁在干什么)
 
-- **ISS-447** · hw-lead · ★[主线·PCB 线·沙盒预跑·纯查证+纯分析+新建机器闸·零写板·零落表] 「板那一趟」开工前·沙盒臂板【布局修正 → 布线】预跑可行性  · 派出于 2026-12-03 21:06
+- (无)
 
 ## 三、待办
 

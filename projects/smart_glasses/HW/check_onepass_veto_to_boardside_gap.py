@@ -839,11 +839,11 @@ def run_selftest():
         ("B39_LOADSW_UQFN4_LAND",
          "U_EN_SW / U_PWR_SW 的 land 换成 UQFN-4 (TI TPS22991RAA land = 4 脚单排 @0.4mm pitch)"),
         ("B40_FP_5REF_SWAP",
-         "Q1/Q2 = CSD16406Q3 / BQ2970 · U_BATPROT = TPS3808G01DBVR · U_LDO_S28 = TPS7A2028DQNR"),
+         "Q1/Q2 = CSD16406Q3 · U_BATPROT = BQ2970 · U_LDO_S28 = TPS7A2028DQNR · U_SUPV = TPS3808G01DBVR"),
         ("B41_FP_TPS7A20_FAMILY",
          "同族 6 只 TPS7A20 LDO 的 TPS7A20 封装几何一并改正 (U_LDO_IO18 / U_LDO_S18B ...)"),
         ("B42_Q1Q2_PADNET",
-         "Q1/Q2 板面 pad->net 重排 (pad2=G/pad3=S) + 拆 BAT_GATE 共网 + 符号补 8 脚 (CSD16406Q3)"),
+         "Q1/Q2 板面 pad->net 重排 (pad4=G/两源各挂各的) + 拆 BAT_GATE 共网 + 符号补 8 脚 (CSD16406Q3)"),
     ]
 
     def _iss437_preflight(drop=None):

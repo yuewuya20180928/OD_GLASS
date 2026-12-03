@@ -411,9 +411,9 @@ bash state/pcbnew_py.sh -c "import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainbo
   "netlist_md5": "6aee500e60ba0732f83a9cf557ba90ab",
   "pins_md5": "9174309df1ec9411ac8e8d9e80ee386a",
   "bom_md5": "5b9993992405904a60ac96a020b375d8",
-  "workpacket_md5": "00b0ea5bae70b7f663b55b9b80014d03",
-  "preflight_md5": "192873f6c977b376c28785824a82f9f1",
-  "coverage_gate_md5": "fc37ea0eee9cea6a1f2b91e3d2f581dc",
+  "workpacket_md5": "7ef7f969164813fcacb82baaa8387f4d",
+  "preflight_md5": "3799970fc5b043ac2ce3321db24882f9",
+  "coverage_gate_md5": "64415e2cd9849ecbc9ca1bb06cfb4d2b",
   "iss387_gate_md5": "5b9570fd23d6dd7125876c9110085506",
   "iss387_truth_md5": "a2f78e769bbe9c27c44e728539206c04"
  },
@@ -459,3 +459,30 @@ bash state/pcbnew_py.sh -c "import pcbnew;b=pcbnew.LoadBoard('HW/PCB/demo_mainbo
 | ★**#6** ★ | ★生成器 `build_pinland_item()` + `read_board_pin_land()` 加 `drill` 字段★ | ★**已落** (★现状钻孔现读板 · 不写死★)★ |
 
 ★**闸的判据一个字没动**: ★**D1~D7 的判据源码仍在 `HW/check_fts_land_drill_same_batch.py` 里逐字未改 (★md5 `dabc12000b6cecb1769bb16df09f1abb`★) ⇒ ★**变的只是它比对的两个基线值 (落地后的新值) ⇒ 闸仍然是同一道闸, 仍然是【改回去就红】** ★
+
+---
+
+## §9 · 追加式订正块 · main (★2026-12-04 06:0x★) · 零扰动基线刷新 3 枚 (★基线随合法落地刷新★)
+
+> ★**本块是【追加式】(★上面 §0~§8 与机器块除下表那 3 行外一个字没动★)** ★
+> ★**为什么必须动那 3 行**: ★**闸 `HW/check_fts_land_drill_same_batch.py` 的 D6 拿【真文件 md5】与机器块 `zero_perturbation_baseline` 里的键逐字比** ⇒ ★**这 3 枚基线对应的文件在 ISS-396 之后被【合法落地】改过 ⇒ 老基线必然过期 ⇒ 不刷新 ⇒ 闸永远红** ⇒ ★**与本页 §8 已经定下的口径「基线随合法落地刷新」同款** ★
+> ★**其余 6 键 (板 / 网表 / 脚表 / BOM / ISS-387 闸 / ISS-387 真相页) 一个字节不许动** ⇒ ★**板三项指纹逐字节未动 (★`611b869e…` / `6aee500e…` / `9174309d…` / `5b999399…`★)** ★
+> ★**这不是「擦红」**: ★**基线是随合法落地走的指针, 不是判据** ⇒ ★**下表逐键写出【旧值 → 新值 → 为什么变 → 出处】⇒ 历史仍可逐条审计** ★
+
+| 键 | 旧值 (基线过期时的值) | 新值 (盘面现值) | 为什么变 | 出处 |
+|---|---|---|---|---|
+| ★**`workpacket_md5`** ★ | ★`00b0ea5bae70b7f663b55b9b80014d03` ★ | ★`7ef7f969164813fcacb82baaa8387f4d` ★ | ★**第 0 步 (O1/O2 订正)**: 作业包 §0.2 ⑫ 追加「B40 的 OPN 串错 + B42 的 pad→net 目标写错」两条订正 (★追加式·老字一字未删★) ⇒ 页自己变 ★ | ★`state/ROUND_LOG_main_2026-12-04_0205_boardtrip_step0_o1_o2.md` + `state/_apply_20261204_0210_main_step0_docs.py`★ ★ |
+| ★**`preflight_md5`** ★ | ★`192873f6c977b376c28785824a82f9f1` ★ | ★`3799970fc5b043ac2ce3321db24882f9` ★ | ★**第 0 步 (O1/O2 订正)**: 改【产生点】`state/_iss277_build_preflight.py` (B40 action + B42 title/action/criterion/blocked_by) ⇒ 重跑生成器 ⇒ 页自己重出 (★页里没手写一个字★) ★ | ★`state/ROUND_LOG_main_2026-12-04_0205_boardtrip_step0_o1_o2.md` + `state/_apply_20261204_0210_main_step0_docs.py`★ ★ |
+| ★**`coverage_gate_md5`** ★ | ★`fc37ea0eee9cea6a1f2b91e3d2f581dc` ★ | ★`64415e2cd9849ecbc9ca1bb06cfb4d2b` ★ | ★**ISS-442 补登 (2026-12-03 21:5x)**: 覆盖度闸的 `SOURCES` 加 ISS-442 (16→17) ⇒ 闸源文件变 (★真值同步·不是放宽判据★) ★ | ★`state/ROUND_LOG_main_2026-12-03_2120_pretrip_two_gates.md`★ ★ |
+
+| 键 | 基线 | 盘面现值 | 状态 | 备注 |
+|---|---|---|---|---|
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+| ★**`%s`** ★ | ★`%s` ★ | ★`%s` ★ | ★**未变** ★ |★基线与盘面逐字相同 ⇒ 本单没碰它★ ★
+
+★**闸的判据一个字没动**: ★**D1~D7 的判据源码仍在 `HW/check_fts_land_drill_same_batch.py` 里逐字未改 (★md5 `131f7edd39ecedec55a61917896a3c98`★) ⇒ ★**沙盒件 `HW/check_fts_land_drill_same_batch_sbx.py` 也逐字未改 (★md5 `60e0b87e3eb2391b77387587360bbe03`★)** ⇒ ★**变的只是它比对的 3 枚基线值 (落地后的新值) ⇒ 闸仍然是同一道闸, 仍然是【把基线改回旧值就红】** ★
+★**本块不含任何拍板**: ★**7 条 D1~D7 仍挂 boss 名下 (★`advance.py --json` 实读 decisions=7 · decision 字段全空·due 2026-12-05★) ⇒ 本块只刷新【指纹基线】, 一个字都不碰【板面内容/拍板面】 ★

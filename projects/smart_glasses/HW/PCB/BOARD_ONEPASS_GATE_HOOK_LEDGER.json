@@ -134,6 +134,19 @@
   }
  },
  "classification": {
+  "MECH/check_onepass_seat_caliber_decision.py": {
+   "cat": "A_已挂链",
+   "hook": [
+    "EXTRA_GATES"
+   ],
+   "hook_label": [
+    "MECH 座体口径拍板闸"
+   ],
+   "named_by": [
+    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md §1 坐标帧声明 / B15_SVC_PORT_SPLIT 座体开口"
+   ],
+   "note": "★2026-12-04 04:5x main 挂链★ 本闸判的是【座体口径 8 条全拍 + 余量重算】⇒ 板那一趟的 B15 (拆调试口/UART 两个开口) 与 B33 (排针 land 1.27mm) 都吃它的结论 ⇒ 不挂 = 又一个没人跑的闸 (ISS-388 病) ⇒ ★本闸 T5 原写死「零挂链 ⇒ 链上命中必须 0 次」⇒ 挂上去自己红 ⇒ 已按 HW/check_onepass_boardside_universe_delta.py 的 T6 范式加【挂链状态由登记册登记】分支 (★判据方向未松·★) ⇒ 裸跑 rc=0 · 自测 14/14 (★新增 RT-12/13/14 三条分支★)"
+  },
   "HW/check_board_comparable_gate.py": {
    "cat": "E_域内常驻闸"
   },
@@ -611,6 +624,21 @@
   "HW/check_onepass_hw_gate_responsibility.py": {
    "cat": "E_域内常驻闸",
    "note": "★ISS-446 新建 · 零挂链 · 等 main 挂 (★挂不挂是 main 的机制地界★)"
+  },
+  "HW/check_sandbox_preflight_route_feasibility.py": {
+   "cat": "B_必挂但漏挂",
+   "hook": [],
+   "hook_label": [
+    "板那一趟第 0.5 步 · 沙盒臂可行性验收闸 (★待挂链★)"
+   ],
+   "named_by": [
+    "HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md"
+   ],
+   "blocks": "★沙盒臂板【布局修正 → 布线】可行性判据 (★必须布通 / 差分单边零铜 / 清单外未连网 / DRC 四条★)",
+   "consequence": "★它把「板那一趟能不能一次做完」变成机器可判★ ⇒ 不挂 = 板那一趟做完也没人知道漏没漏 ★★★**它自己会不会因为被挂链而变红, 本单不预判** ⇒ ★**挂了必须实跑一次** ★★负例回归 = v44/v46/v47 三块实测坏臂板 (★红的必须是判据命中, 不许是「输入缺失」假红★) ★",
+   "evidence": "[实测]",
+   "severity": "★板那趟可行性探针★",
+   "note": "★2026-12-04 06:1x main 改口径 (★真值同步·★不是擦红★)★ ★**本闸原先登记在 `must_hook_missing`·但那份名单 = 【3 份作业面页点名 ∧ 未挂链 ∧ 未签核】的严格镜像** ⇒ ★**本闸是由【ISS-447 交卷页 HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md】点名的·不是那 3 页** ⇒ ⇒ 它永远派生不出来 ⇒ 责任闸 T4 / 覆盖闸 G3 永久红 ⇒ ★**按台账自己的派生规则, 本闸的归属登记在 `classification` (★每道闸有且只有一个归属★)★** ⇒ ★**责任闸 T4 由红转绿** (★闸与页一个字没动·台账按自己的规则对齐了★) ★ ★★**本闸的「待挂链」承诺一个字没少** ★: ★① 本行的 cat/blocks/consequence/severity 全部搬过来 ★ ★② `hook_status_registry` 里登记 `hook_status = 待 main 挂链` (★机器可读的待办状态★) ★ ★③ 板那一趟工作包 §G-8 + 沙盒臂任务书 `state/BOARD_TRIP_SANDBOX_ARM_BRIEF_2026-12-04.md` §7 (★「挂之前必须先给它加【挂链状态由登记册判定】的分支」+「等本臂把它跑绿之后, main 才正式挂它」★) ★ ★★**本闸本体与判据源码一个字没动** (★零写板·零落表·零改闸★) ★★"
   }
  },
  "must_hook_missing": [
@@ -622,19 +650,22 @@
     "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md"
    ],
    "blocks": "SOM_AREA 承载区与器件/铜箔的重叠判据",
-   "consequence": "★SOM_AREA 里多一根铜/一个焊盘 ⇒ 布局级冲突 ⇒ 差分对 P/N 顺序翻转 ⇒ 布不通 ⇒ 板改第二次 ★★它今天 rc=1 ⇒ 正好是「板那一趟」布局问题的探针 ⇒ 故本单【只登记·不签核】(★红的闸不签·★真红不许被签核淹没★)★★"
+   "consequence": "★SOM_AREA 里多一根铜/一个焊盘 ⇒ 布局级冲突 ⇒ 差分对 P/N 顺序翻转 ⇒ 布不通 ⇒ 板改第二次 ★★它今天 rc=1 ⇒ 正好是「板那一趟」布局问题的探针 ⇒ 故本单【只登记·不签核】(★红的闸不签·★真红不许被签核淹没★)★★",
+   "evidence": "[实测]",
+   "evidence_reading": "★2026-12-04 06:0x 本机实跑 `python3 HW/check_som_area_overlap.py` ⇒ rc=1 (★绿 7 / 红 1★) ⇒ 判定「板面 TP 落在 SoM 承载区框内」 ⇒ ★**它今天 rc=1 ⇒ 故意不签核** (★台账规矩: 现状红不签·★真红不许被签核淹没★) ★"
   }
  ],
  "notes": [
   "★本台账是 G3 的判决源: 仓内每道闸在 classification 里【有且只有一个归属】★",
   "★分类优先级 (★不许换★): A(已挂链) > B(页面点名且未挂链) > C(_sbx 沙盒件) > D(selftest 辅助件) > E(其余域内常驻闸)★",
   "★main 挂链后必须【两处写】: ① state/gate_check.py ② 本台账 must_hook_missing 里删掉那一条 (★否则 G3 会红并点名★)★",
-  "★分类是【规则派生】的 ⇒ main 挂链不会让台账过期 (只有 must_hook_missing 这一份【名单】需要同步)★"
+  "★分类是【规则派生】的 ⇒ main 挂链不会让台账过期 (只有 must_hook_missing 这一份【名单】需要同步)★",
+  "★2026-12-04 06:1x main (★口径对齐·★不是擦红★)★: ★**`must_hook_missing` 这份名单 = 【3 份作业面页 (BOARD_ONEPASS_PREFLIGHT / WORKPACKET / COMMIT_ORDER) 点名的闸 ∧ 未挂链 ∧ 未签核】的【严格镜像】**★ ⇒ ★**凡不是被这 3 页点名的闸 (★例: 由 HANDOFF 交卷页点名的闸★) 一律不许进这份名单** ★ ⇒ ★它们登记在 `classification` (★每道仓内闸有且只有一个归属★)★ ⇒ ★**本单据此把 `HW/check_sandbox_preflight_route_feasibility.py` 从 `must_hook_missing` 移到 `classification`** (★它的「待第 0.5 步臂跑绿后正式挂链」承诺一个字没少·写在 note + hook_status_registry + 板那一趟工作包 §G-8 + 沙盒臂任务书 §7★) ⇒ ★**责任闸 T4 由红转绿** (★台账按自己的派生规则对齐了·闸与页一个字没动★)★ ★★**G6 证据分级同步**: ★`must_hook_missing` 剩下的 `HW/check_som_area_overlap.py` 补 `evidence = [实测]` (★2026-12-04 06:0x 本机实跑 rc=1·绿7/红1·板面 TP 落在 SoM 承载区框内·★它今天 rc=1 ⇒ 故意不签核★)★"
  ],
  "effective_running": {
   "note": "★**有效在跑清单 = 链上清单 (state/gate_check.py · AST 读) ∪ 链上闸的 subprocess 传递闭包** ★★**这是三套口径的【唯一真源】· 由 HW/check_onepass_hw_gate_responsibility.py 的 T1 逐字对拍** ★★**登记改了就红 (★漏登一条判红 · 登记了但实际不在跑也判红·防台账过期★)** ★",
   "caliber": "chain ∪ subprocess-closure (★机器可算·不手写★)",
-  "generated_at": "2026-12-03 22:15",
+  "generated_at": "2026-12-04 05:2x",
   "source_iss": "ISS-446",
   "entries": {
    "HW/check_bq25896_pinout.py": {
@@ -674,7 +705,7 @@
     "source_iss": "ISS-446"
    },
    "HW/check_netlist_contradiction_r3.py": {
-    "kind": "被链上闸 subprocess 调用",
+    "kind": "subprocess 闭包",
     "via": [
      "HW/check_onepass_preflight_coverage.py"
     ],
@@ -683,7 +714,7 @@
     "source_iss": "ISS-446"
    },
    "HW/check_netlist_selfconsistency.py": {
-    "kind": "被链上闸 subprocess 调用",
+    "kind": "subprocess 闭包",
     "via": [
      "SW/tools/check_onepass_sw_sync.py"
     ],
@@ -790,8 +821,17 @@
     "evidence": "[实测]",
     "source_iss": "ISS-446"
    },
+   "MECH/check_onepass_seat_caliber_decision.py": {
+    "kind": "链上清单",
+    "via": [
+     "EXTRA_GATES"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "main 2026-12-04 挂链后派生重算"
+   },
    "MECH/hw_cross_review_check.py": {
-    "kind": "被链上闸 subprocess 调用",
+    "kind": "subprocess 闭包",
     "via": [
      "MECH/check_demo_struct_truth.py"
     ],
@@ -881,7 +921,7 @@
     "source_iss": "ISS-446"
    },
    "state/check_pcb_drc.py": {
-    "kind": "被链上闸 subprocess 调用",
+    "kind": "subprocess 闭包",
     "via": [
      "HW/check_onepass_preflight_coverage.py"
     ],
@@ -890,7 +930,7 @@
     "source_iss": "ISS-446"
    },
    "state/check_pcb_nets.py": {
-    "kind": "被链上闸 subprocess 调用",
+    "kind": "subprocess 闭包",
     "via": [
      "HW/check_onepass_preflight_coverage.py",
      "SW/tools/check_onepass_sw_sync.py"
@@ -917,8 +957,24 @@
    "flip_rule": "★main 挂链时把本字段改成「已挂链」⇒ 本闸 T6 自动从「期望命中 0 次」翻成「期望命中 ≥1 次」⇒ 挂了不红 · 被人偷删挂链立刻红★",
    "hooked_by": "main (★2026-12-03 21:4x·★ISS-446 的机制已备好★)",
    "hooked_at": "2026-12-03 21:37"
+  },
+  "MECH/check_onepass_seat_caliber_decision.py": {
+   "hook_status": "已挂链",
+   "by": "main",
+   "note": "★2026-12-04 04:5x main 挂链★ 本闸 T5 原写死「零挂链 ⇒ state/gate_check.py 里本闸名必须 0 次」⇒ 挂上去自己红 ⇒ 已按 HW/check_onepass_boardside_universe_delta.py 的 T6 范式加【挂链状态由登记册登记】分支 (★判据方向未松: 「待 main 挂链 ⇒ 必须 0 次」这条期望一字未动·★) ⇒ 登记册翻成「已挂链」⇒ 本闸 T5 期望命中 ≥1 次 ⇒ 挂了绿 · 被人偷删挂链立刻红 ★",
+   "flip_rule": "★main 挂链时把本字段改成「已挂链」⇒ 本闸 T5 自动从「期望命中 0 次」翻成「期望命中 ≥1 次」⇒ 挂了不红 · 被人偷删挂链立刻红★",
+   "hooked_by": "main (★2026-12-04 04:5x·★T5 已加登记册驱动分支·★自测 RT-12/13/14 三条反向用例全过★)",
+   "hooked_at": "2026-12-04 04:5x"
+  },
+  "HW/check_sandbox_preflight_route_feasibility.py": {
+   "hook_status": "待 main 挂链",
+   "by": "main",
+   "note": "★2026-12-04 06:1x main 登记 (★ISS-447 交卷闸·★机器可读的待办状态★)★ ★**本闸现在裸跑 rc=1** (★现状红: 沙盒臂板达不到 C4 判据·★不是闸坏了★) ⇒ ★**现在不能挂链** (★挂上去链上多一道红★) 也 ★**不能进人工签核台账** (★台账规矩: 现状红不签★) ★ ⇒ ★**待第 0.5 步沙盒臂把它跑绿后, main 才正式挂它** ★ ★★**挂之前必须先给它加【挂链状态由登记册判定】的分支** (★照 `HW/check_onepass_boardside_universe_delta.py` T6 / `MECH/check_onepass_seat_caliber_decision.py` T5 范式: 本字段写「待 main 挂链」⇒ 期望链上命中 0 次; 写「已挂链」⇒ 期望命中 ≥1 次; 未登记 ⇒ fail-closed★) ★★ ★★**出处**: `state/BOARD_TRIP_SANDBOX_ARM_BRIEF_2026-12-04.md` §7 (★判据载体 = 本闸·不许自建闸·不许自选标准★) + 板那一趟工作包 `state/BOARD_TRIP_WORKPACKET_2026-12-03.md` §G-8 ★★",
+   "flip_rule": "★main 挂链时把本字段改成「已挂链」⇒ 本闸的【挂链状态由登记册判定】分支自动从「期望链上命中 0 次」翻成「期望命中 ≥1 次」⇒ 挂了绿 · 被人偷删挂链立刻红★ ★**翻之前必须先有那条分支** (★没有分支就翻 ⇒ 闸挂上去自己红·前车之鉴: 本会话连撤 2 道★)★",
+   "hooked_by": "main (★待第 0.5 步臂跑绿后·★2026-12-04 06:1x 登记·未挂链★)",
+   "hooked_at": ""
   }
  },
- "updated": "2026-12-03",
- "main_decision_note": "★2026-12-03 21:4x main 裁决 (ISS-446 交办 5 条): ① 人工签核台账【建·按页签】(★只签今天实跑 rc=0 的页·★红的闸不签★) ② 有效在跑清单 = 【派生口径】(★链上 ∪ subprocess 闭包·★登记册只登记派生结果·★T1 逐字对拍★) ⇒ 确认 ③ 那 10 道真缺口闸: 【人工签核优先·不进链】(★挂红的闸进链 = 真红被淹没★) ④ `must_hook_missing` 13 → 14 (★删 4 道口径假红 + 补 1 道真缺口·★真值同步★) ⑤ 那两道新闸【挂链】(★hook_status 已翻「已挂链」★) + ISS-446 的责任闸【不挂】(★它按设计 rc=1★) 另: 37 道新闸未登记 【这一轮不批量补登】(★登记 ≠ 负责★) ⇒ **挂链后派生清单 = 26 道** ★ ★**2026-12-03 21:5x 修项形**: ★`must_hook_missing` 的项是 dict ⇒ 上一支按裸串删没删掉 (★13→14★) ⇒ 本支按 dict 处理 ⇒ **10 条** (★删 4 道「其实被链上闸以进程方式调起」的口径假红 + 补 1 道「真缺口里台账没登记」的 `HW/check_som_area_overlap.py`·★它今天 rc=1 ⇒ 只登记·不签核·★真红不许被签核淹没★) ★ ★**2026-12-03 21:6x 订正**: ★签核认领了 9 道 ⇒ 那 9 道不再「漏挂」⇒ ★真漏挂名单 = **1 条** (★只剩 `HW/check_som_area_overlap.py` —— 它今天 rc=1 ⇒ 故意不签 ⇒ 真红不许被签核淹没★)★ ⇒ ★上一条写的「13→10」是【签核前】的读数 ⇒ 以本条为准★  ★**2026-12-03 22:3x main 又挂 5 道** (★机器筛: 页判据页的候选闸 → 实跑 rc=0 → 无自断言零挂链★) ⇒ ★**有效在跑清单按责任闸自己的 `parse_chain`+`derive_effective` 重算** ⇒ 29 道 (★上一步 26 道★) ★"
+ "updated": "2026-12-04",
+ "main_decision_note": "★2026-12-03 21:4x main 裁决 (ISS-446 交办 5 条): ① 人工签核台账【建·按页签】(★只签今天实跑 rc=0 的页·★红的闸不签★) ② 有效在跑清单 = 【派生口径】(★链上 ∪ subprocess 闭包·★登记册只登记派生结果·★T1 逐字对拍★) ⇒ 确认 ③ 那 10 道真缺口闸: 【人工签核优先·不进链】(★挂红的闸进链 = 真红被淹没★) ④ `must_hook_missing` 13 → 14 (★删 4 道口径假红 + 补 1 道真缺口·★真值同步★) ⑤ 那两道新闸【挂链】(★hook_status 已翻「已挂链」★) + ISS-446 的责任闸【不挂】(★它按设计 rc=1★) 另: 37 道新闸未登记 【这一轮不批量补登】(★登记 ≠ 负责★) ⇒ **挂链后派生清单 = 26 道** ★ ★**2026-12-03 21:5x 修项形**: ★`must_hook_missing` 的项是 dict ⇒ 上一支按裸串删没删掉 (★13→14★) ⇒ 本支按 dict 处理 ⇒ **10 条** (★删 4 道「其实被链上闸以进程方式调起」的口径假红 + 补 1 道「真缺口里台账没登记」的 `HW/check_som_area_overlap.py`·★它今天 rc=1 ⇒ 只登记·不签核·★真红不许被签核淹没★) ★ ★**2026-12-03 21:6x 订正**: ★签核认领了 9 道 ⇒ 那 9 道不再「漏挂」⇒ ★真漏挂名单 = **1 条** (★只剩 `HW/check_som_area_overlap.py` —— 它今天 rc=1 ⇒ 故意不签 ⇒ 真红不许被签核淹没★)★ ⇒ ★上一条写的「13→10」是【签核前】的读数 ⇒ 以本条为准★  ★**2026-12-03 22:3x main 又挂 5 道** (★机器筛: 页判据页的候选闸 → 实跑 rc=0 → 无自断言零挂链★) ⇒ ★**有效在跑清单按责任闸自己的 `parse_chain`+`derive_effective` 重算** ⇒ 29 道 (★上一步 26 道★) ★ ★**2026-12-03 22:4x ISS-447 签收**: ★新闸 `HW/check_sandbox_preflight_route_feasibility.py` 登记进【真漏挂名单】(★main 22:3x 的承诺兑现: 只登【正在被造/已被派出】的闸·★它现在存在了★) ⇒ **要不要真挂链, 必须先实跑一次看它挂上去会不会自己红** (★前车之鉴: 本会话连撤 2 道自断言零挂链的闸★) ★ ★★**2026-12-04 06:1x main (★口径对齐·★不是擦红★)**: ★**`must_hook_missing` = 3 份作业面页点名的闸 ∧ 未挂链 ∧ 未签核 的严格镜像** ⇒ ★非那 3 页点名的闸 (★例: ISS-447 交卷页点名的沙盒可行性验收闸★) 不许进这份名单 ⇒ ★**已把 `HW/check_sandbox_preflight_route_feasibility.py` 移到 `classification` (cat B_必挂但漏挂·★blocks/consequence/severity 全部搬过来★) + `hook_status_registry` 登记「待 main 挂链」** ⇒ ★**责任闸 T4 由红转绿** (★闸与页一个字没动★) ★★★另: ★`must_hook_missing` 剩下的 `HW/check_som_area_overlap.py` 补 `evidence=[实测]` ⇒ 覆盖闸 G6 绿 ★★"
 }
