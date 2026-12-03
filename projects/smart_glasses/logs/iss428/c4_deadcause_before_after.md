@@ -7,11 +7,11 @@
 
 | 口径 | 条数 | 网名 |
 |---|---:|---|
-| ★**A 真死因 (待外部拍板)** | 4 | `SPI_SCLK_BOOT` `SPI_MOSI_BOOT` `SPI_MISO_BOOT` `KEY_CAM` |
+| ★**A 真死因 (待外部拍板)** | 0 |  |
 | B 几何/板面死因 (不可布) | 24 | `CSI_D0_D1_P` `CSI_D0_D0_N` `CSI_D0_D0_N` `CSI_D0_D3_N` `CSI_D0_D2_N` `CSI_D0_D2_P` `CSI_D0_D1_N` `DSI_D0_D1_P_SRC` `DSI_D0_D1_P` `DSI_D0_D0_P_SRC` `DSI_D0_D0_P` `LED_G` `CSI_D0_D3_N_SRC` `DSI_D0_D1_N` `DSI_D0_CK_N` `DSI_D0_CK_P` `DSI_D0_D0_N` `DSI_D0_D2_N` `LED_G_D` `DSI_D0_D2_N_SRC` `DSI_D0_D1_N_SRC` `DSI_D0_D0_N_SRC` `CSI_D0_D0_N_SRC` `CSI_D0_D1_N_SRC` |
 | C 死因已收口 (SW 侧可收) | 4 | `PWR_GOOD` `ID_DETECT_1` `ID_DETECT_0` `BAT_DET` |
 | D 板面缺源 (转 hw-lead 侧) | 1 | `LIGHT_5V` |
-| E 无死因 (算法可解) | 12 | `LIGHT_3V3` `I2C_A_SDA` `I2C_A_SCL` `CAM_RESET_N` `I2C_B_SCL` `I2C_B_SCL` `I2C_B_SDA` `FSIN_OUT` `JTAG_TDI` `USB_CC2` `UART_RX` `DSI_D0_D3_N_SRC` |
+| E 无死因 (算法可解) | 16 | `LIGHT_3V3` `I2C_A_SDA` `SPI_SCLK_BOOT` `SPI_MOSI_BOOT` `SPI_MISO_BOOT` `I2C_A_SCL` `CAM_RESET_N` `I2C_B_SCL` `I2C_B_SCL` `I2C_B_SDA` `FSIN_OUT` `KEY_CAM` `JTAG_TDI` `USB_CC2` `UART_RX` `DSI_D0_D3_N_SRC` |
 
 ## 逐条 (★45 行·全列★)
 
@@ -25,9 +25,9 @@
 | 6 | `CSI_D0_D0_N` | 不可布 | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | hw / 布线器 侧 |
 | 7 | `CSI_D0_D0_N` | 不可布 | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | hw / 布线器 侧 |
 | 8 | `ID_DETECT_1` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **C** | 本单自研究已收; 剩余 = 编码网络要改成 0~1.8V 分压码 (hw-lead) | SW 侧可收 |
-| 9 | `SPI_SCLK_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **不可判** | **A** | q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期) | 老板待拍 |
-| 10 | `SPI_MOSI_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **不可判** | **A** | q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期) | 老板待拍 |
-| 11 | `SPI_MISO_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **不可判** | **A** | q3_storage_and_audio (hw.yaml, to=boss, due 2026-10-27 已逾期) | 老板待拍 |
+| 9 | `SPI_SCLK_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **E** | ★**已由老板 2026-12-02 09:47 拍定** (Q3 = 分档落 · 默认档① 只 ADB push + 同批开放② 外挂 SPI-NOR) ⇒ 原死因「q3_storage_and_audio 待老板拍」已消 ★ | 布线器侧 (算法自解) |
+| 10 | `SPI_MOSI_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **E** | ★**已由老板 2026-12-02 09:47 拍定** (Q3 = 分档落 · 默认档① 只 ADB push + 同批开放② 外挂 SPI-NOR) ⇒ 原死因「q3_storage_and_audio 待老板拍」已消 ★ | 布线器侧 (算法自解) |
+| 11 | `SPI_MISO_BOOT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **E** | ★**已由老板 2026-12-02 09:47 拍定** (Q3 = 分档落 · 默认档① 只 ADB push + 同批开放② 外挂 SPI-NOR) ⇒ 原死因「q3_storage_and_audio 待老板拍」已消 ★ | 布线器侧 (算法自解) |
 | 12 | `ID_DETECT_0` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **C** | 本单自研究已收 (ISS-424 的「零数据 · 要不要问原厂」已不成立); 剩余 = 编码网络要改成 0~1.8V 分压码 (hw-lead) | SW 侧可收 |
 | 13 | `CSI_D0_D3_N` | 不可布 | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | hw / 布线器 侧 |
 | 14 | `CSI_D0_D2_N` | 不可布 | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | hw / 布线器 侧 |
@@ -45,7 +45,7 @@
 | 26 | `FSIN_OUT` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **E** | 算法可解 — 端点可出 + 走廊中段被堵 | 布线器侧 (算法自解) |
 | 27 | `BAT_DET` | 不可判 | 口径未定 (ISS-322 作业包 §3-S8 已登记 5 条死因) | **可布** | **C** | A1=V-3 已拍 E (100k+60k+100nF) 并已落表 ⇒ ISS-322 的「A1 终点未定义」已过期 | SW 侧可收 |
 | 28 | `LED_G` | 不可判 | 口径未定 (ISS-322 作业包 §3-S8 已登记 5 条死因) | **不可布** | **B** | J_SOM_P4 0.40mm 针距 ⇒ LED_G/LED_B 边缘净距 0.200mm ⇒ 挪 D_LED_G 解不了 ⇒ 归 hw-lead 逃逸策略 (不是 MECH) | hw-lead 侧 |
-| 29 | `KEY_CAM` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **不可判** | **A** | ISS-424 §6 Q-F 已问过 (产品做不做 CAM 键) | 产品决策 |
+| 29 | `KEY_CAM` | 可布 | 算法可解 — 端点可出 + 走廊中段被堵 | **可布** | **E** | ★**已由老板 2026-12-02 09:47 拍定** (CAM 键 = 做) ⇒ 原死因「产品做不做 CAM 键」已消 ⇒ ★**剩余 = `SW_KEY_CAM` 型号仍待定 (★落表侧的事·随「板那一趟」同批★)** ★ | 布线器侧 (算法自解) |
 | 30 | `CSI_D0_D3_N_SRC` | 不可布 | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — CSI 连接器侧 P/N 顺序翻转 | hw / 布线器 侧 |
 | 31 | `DSI_D0_D1_N` | 不可布 | 几何不可布 (布局级) — DSI lane 段内 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — DSI lane 段内 P/N 顺序翻转 | hw / 布线器 侧 |
 | 32 | `DSI_D0_CK_N` | 不可布 | 几何不可布 (布局级) — DSI lane 段内 P/N 顺序翻转 | **不可布** | **B** | 几何不可布 (布局级) — DSI lane 段内 P/N 顺序翻转 | hw / 布线器 侧 |

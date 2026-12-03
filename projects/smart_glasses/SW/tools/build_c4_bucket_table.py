@@ -24,7 +24,12 @@ build_c4_bucket_table.py — ISS-428 · C4 45 行表生成器 (★死因源去�
   · ★**零写板** ★**零落表** (网表 / 脚表 / BOM 三 md5 与板三证逐字不动) ★
   · ★**零改既有闸判据** (本脚本只【生成一张表】, 不改任何闸) ★
   · ★**零改已签收页正文** (ISS-424 页 / ISS-427 页一律只读) ★
-  · ★**零代拍** (`c4_disposition` 永远留空; 桶值一律标「建议」) ★
+  · ★**零代拍** (`c4_disposition` 本脚本自己一个字都不判; 桶值一律标「建议」) ★
+    ★**★ 2026-12-03 起: 老板已拍 C4 (「A组3选择C4」⇒ SC = C4) ⇒ 新增一层【落地层】** ★
+    ★**落地层 = `logs/iss428/c4_disposition_landing_45.json` (★老板决定的盖章层·在盘上·可核★)** ★
+    ★**→ 本脚本只把落地层里【已落表的老板决定】原样盖到表上 (盖章 ≠ 判断) ★**
+    ★**→ 落地层不在盘上 ⇒ 行为与 2026-12-03 之前逐字相同 (45 行全空) ★**
+    ★**→ 落地层引用的裁决原文核不到 ⇒ 当场红 (fail-closed·无据不盖章) ★**
   · ★**沙盒落项目盘** (`tmp/iss428/` + `logs/iss428/`) ⇒ ★**一个字节不许落系统 `/tmp`★ ★
 ═══════════════════════════════════════════════════════════════════════════════
 用法:
@@ -80,6 +85,31 @@ CAUSE_CATS = {
     "C": "C · 死因已收口 (SW 侧可收)",
     "D": "D · 板面缺源 (转 hw-lead 侧 · 桶可布)",
     "E": "E · 无死因 (算法可解)",
+}
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ★★C4 放行处置【落地层】 (★2026-12-03 起 · 老板已拍 C4 ⇒ 处置按【已落表的老板决定】盖章★)
+# ═══════════════════════════════════════════════════════════════════════════
+# ★**为什么有这一层** (★2026-12-03 实况★):
+#   ★**老板 2026-12-01 09:19 逐字「A组3选择C4」⇒ SC = C4 (不归零 · 三桶分级放行 + 遗留清单显式登记投板)** ★
+#   ★**⇒ `c4_disposition` 的前提「老板未拍」已不成立 ⇒ 那 45 行不再能留空** ★
+#   ★**且挂起条件同批全解除**: ★几何版本 = 甲 (老板 2026-12-02 09:47「A组1按甲方案走」) ★
+#     · ★Q3 启动存储档 = 分档落 (老板 2026-12-02 09:47「B组按建议默认值全过」) ★
+#     · ★CAM 键 = 做 (同上一句) ★
+# ★**这一层是【盖章层】, 不是【判断层】** (★纪律★):
+#   ★**生成器自己不判任何一行的处置** ⇒ ★**它只把落地文件里【已落表的老板决定】原样盖到表上** ★
+#   ★**落地文件不在盘上 ⇒ 行为与 2026-12-03 之前逐字相同 (45 行全空 · 零代拍)** ★
+# ★**盖的前提 = 落地文件引用的老板裁决文本必须能在盘上核到** (★fail-closed★)
+LANDING_REL = "logs/iss428/c4_disposition_landing_45.json"
+
+# ★**处置词汇表 (★逐条出自 `SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md` §4-1 的 per-bucket 处置列·零自创★)**
+DISPOSITIONS = {
+    "必须布通": dict(bucket="可布", legacy=False,
+                     rule="§4-1 可布行「C4 放行的前提是它必须布通」⇒ 不进遗留清单"),
+    "接受不布通·进遗留清单": dict(bucket="不可布", legacy=True,
+                                  rule="§4-1 不可布行「接受不布通」⇒ 进遗留清单 + 必须附固件侧后果"),
+    "不许默默带过·须先拍板": dict(bucket="不可判", legacy=False,
+                                  rule="§4-1 不可判行「不许默默带过」⇒ 必须先拍板 / 先补数据, 再定"),
 }
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -225,13 +255,17 @@ def segment_len(board_refs, net, ref_a, pad_a, ref_b, pad_b):
 # ═════════════════════════════════════════════════════════════════════════════
 # 45 行终稿表装配
 # ═════════════════════════════════════════════════════════════════════════════
-def build_table(sources=None):
-    """生成 45 行终稿表 (★死因来源 = 已落表状态★)"""
+def build_table(sources=None, landing=None):
+    """生成 45 行终稿表 (★死因来源 = 已落表状态★)
+
+    ★**`landing` = 落地层 (★老板决定的盖章层★)** ⇒ 传 None ⇒ 零代拍 (45 行全空)
+    """
     s = sources or load_sources()
     rows424 = s["block424"]["rows"]
     closure = {r["net"]: r for r in s["block427"]["rows"]}
     closure_order = [r for r in s["block427"]["rows"]]
     append = {r["net"]: r for r in s["blockappend"]["rows"]}
+    lrows = (landing or {}).get("rows_by_idx") or {}
 
     # ★★ISS-434 (2026-11-30): 几何版本戳【现算】一次 (★零硬编码·不许写死★)
     #   ★**为什么现算而不是抄常量**: 板的几何一改, 指纹就变 ⇒ 抄的常量【自动对不上】⇒ 闸当场红 ★
@@ -240,6 +274,7 @@ def build_table(sources=None):
     geo_version = _geo.geometry_version_of(p(BOARD_PCB))["geometry_version"]
 
     out = []
+    computed_layer = {}
     for r in rows424:
         net = r["net"]
         probe = probe_state(s["netlist"], s["bom"], s["board"], s["frags"], r)
@@ -280,6 +315,17 @@ def build_table(sources=None):
             rec["bucket_status"] = "建议"
             rec["c4_disposition"] = ""
             rec["cause_source"] = "已签收真相页 (ISS-424 45 行表 · 本表非死因登记行)"
+
+        # ---- ★★C4 放行处置【落地层】 (★盖章·不判断★) ----
+        # ★**盖章在死因分类之前** ⇒ 分类看的是【盖完的桶】 ⇒ 死因类别跟着决定走 ★
+        computed_layer[r["idx"]] = dict(bucket_c4=rec["bucket_c4"], fw_verdict=rec["fw_verdict"])
+        lrow = lrows.get(r["idx"])
+        if lrow:
+            rec["bucket_c4"] = lrow["bucket_c4"]
+            rec["fw_verdict"] = lrow["fw_verdict"]
+            rec["death_cause"] = lrow.get("death_cause_after") or rec["death_cause"]
+            rec["death_cause_owner"] = lrow.get("death_cause_owner_after") or rec["death_cause_owner"]
+            rec["c4_disposition"] = lrow["c4_disposition"]
 
         # ---- 死因类别 (A/B/C/D/E) ← ★由【已落表状态】机器判出来★ ----
         rec["cause_cat"] = classify(rec, probe, s)
@@ -332,10 +378,66 @@ def build_table(sources=None):
             problems.append("#%s %s bucket_c4=%r 不在三桶内" % (r["idx"], r["net"], r["bucket_c4"]))
         if r["fw_verdict"] not in VERDICTS:
             problems.append("#%s %s fw_verdict=%r 不在判定集内" % (r["idx"], r["net"], r["fw_verdict"]))
-        if r["c4_disposition"]:
-            problems.append("#%s %s c4_disposition 非空 (老板未拍 ⇒ 必须留空)" % (r["idx"], r["net"]))
+        if landing is None:
+            if r["c4_disposition"]:
+                problems.append("#%s %s c4_disposition 非空 (老板未拍 ⇒ 必须留空)" % (r["idx"], r["net"]))
+        else:
+            lrow = lrows.get(r["idx"])
+            if not lrow:
+                problems.append("#%s %s 落地文件缺这一行 (★落地必须盖满 45/45·缺一条就是漏盖★)"
+                                % (r["idx"], r["net"]))
+            else:
+                if r["c4_disposition"] != lrow["c4_disposition"]:
+                    problems.append("#%s %s c4_disposition=%r ≠ 落地文件 %r (★盖章必须逐字一致★)"
+                                    % (r["idx"], r["net"], r["c4_disposition"], lrow["c4_disposition"]))
+                if r["bucket_c4"] != lrow["bucket_c4"]:
+                    problems.append("#%s %s bucket_c4=%r ≠ 落地文件 %r" % (r["idx"], r["net"],
+                                                                        r["bucket_c4"], lrow["bucket_c4"]))
+                if r["fw_verdict"] != lrow["fw_verdict"]:
+                    problems.append("#%s %s fw_verdict=%r ≠ 落地文件 %r" % (r["idx"], r["net"],
+                                                                        r["fw_verdict"], lrow["fw_verdict"]))
+                # ★**漂移检测**: 落地文件记的【现算层】必须与今天的现算逐字相同 ⇒
+                #   ★**真源 (ISS-424/ISS-427 追加块 / 已落表状态) 变了 ⇒ 落地层失效 ⇒ 必须重落** ★
+                cl = computed_layer.get(r["idx"]) or {}
+                if lrow.get("bucket_c4_computed") != cl.get("bucket_c4") or \
+                        lrow.get("fw_verdict_computed") != cl.get("fw_verdict"):
+                    problems.append("#%s %s 落地层的现算层 (%r/%r) ≠ 今天现算 (%r/%r) ⇒ 落地层漂移 ⇒ 必须重落"
+                                    % (r["idx"], r["net"], lrow.get("bucket_c4_computed"),
+                                       lrow.get("fw_verdict_computed"),
+                                       cl.get("bucket_c4"), cl.get("fw_verdict")))
         if r["bucket_status"] != "建议":
             problems.append("#%s %s bucket_status=%r ≠ 建议 (未代拍自守)" % (r["idx"], r["net"], r["bucket_status"]))
+
+    # ═══ ★**落地层自身的自检 (★fail-closed·盖章也得有据★)** ═══
+    if landing is not None:
+        if len(lrows) != 45:
+            problems.append("落地文件 %d 行 ≠ 45 (★落地必须盖满 45 行★)" % len(lrows))
+        extra = sorted(set(lrows) - set(r["idx"] for r in rows424))
+        if extra:
+            problems.append("落地文件里有表上不存在的行号: %s" % " ".join(str(x) for x in extra))
+        for lrow in (landing.get("rows") or []):
+            net = lrow.get("net") or ("#%s" % lrow.get("idx"))
+            disp = lrow.get("c4_disposition") or ""
+            if disp not in DISPOSITIONS:
+                problems.append("落地文件 %s 的 c4_disposition=%r 不在处置词汇表内 (★零自创词★)"
+                                % (net, disp))
+                continue
+            spec = DISPOSITIONS[disp]
+            if lrow.get("bucket_c4") != spec["bucket"]:
+                problems.append("落地文件 %s 桶=%r 与处置 %r 的桶 (%r) 不匹配" % (
+                    net, lrow.get("bucket_c4"), disp, spec["bucket"]))
+            if bool(lrow.get("legacy")) != bool(spec["legacy"]):
+                problems.append("落地文件 %s 的 legacy 标记与处置 %r 的口径不匹配" % (net, disp))
+        # ★**老板裁决原文必须在盘上核得到** ⇒ 核不到 ⇒ 落地层无据 ⇒ 红 ★
+        for gd in (landing.get("governing_decisions") or []):
+            key = gd.get("key") or ""
+            phrase = gd.get("must_contain") or ""
+            if not key:
+                problems.append("落地文件的 governing_decisions 有条缺 key")
+                continue
+            if not decision_phrase_ok(s["frags"], key, phrase):
+                problems.append("★**落地文件引用的裁决 %s 在盘上核不到含 %r 的原文** ⇒ 落地层无据 ⇒ 必须红 ★"
+                                % (key, phrase))
     return out, problems, closure_order
 
 
@@ -429,7 +531,16 @@ def build_comparison(table, sources):
 # ═══════════════════════════════════════════════════════════════════════════
 def render_md(table, cmp_):
     L = []
-    L.append("# C4 45 行表 · 终稿 (★机器生成 · 零代拍 · c4_disposition 全空★)")
+    landed = sum(1 for r in table if (r.get("c4_disposition") or ""))
+    if landed:
+        L.append("# C4 45 行表 · 终稿 (★机器生成 · ★**已按老板 C4 决定盖落地章** · c4_disposition %d/45 已落★)"
+                 % landed)
+        L.append("")
+        L.append("> ★**落地层 (★盖章层·不判断★)**: `%s` ⇒ ★**老板 2026-12-01 09:19「A组3选择C4」⇒ SC = C4**"
+                 % LANDING_REL)
+        L.append("> ⇒ ★**处置词汇逐条出自 `SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md` §4-1 的 per-bucket 处置列** ★")
+    else:
+        L.append("# C4 45 行表 · 终稿 (★机器生成 · 零代拍 · c4_disposition 全空★)")
     L.append("")
     L.append("> 生成器: `SW/tools/build_c4_bucket_table.py` (★取代 `logs/iss322/scripts/build_table45.py` 的硬编码 `PENDING` 死因源★)")
     L.append("> 死因来源: ★**查已落表状态**★ (已落表网表行 / 已落表 BOM 行 / 已锁坐标 / 已拍裁决·待拍 / 已签收真相页) ★")
@@ -453,6 +564,15 @@ def render_md(table, cmp_):
         L.append("| 桶 `%s` | %d | %d |" % (b, cmp_["before_buckets"].get(b, 0), cmp_["after_buckets"].get(b, 0)))
     for k in sorted(CAUSE_CATS):
         L.append("| 死因类别 **%s** | %d | %d |" % (k, cmp_["before_cats"][k], cmp_["after_cats"][k]))
+    L.append("")
+    L.append("")
+    L.append("## c4_disposition 处置词汇 (★逐条出自 §4-1 的 per-bucket 处置列·零自创★)")
+    L.append("")
+    L.append("| 处置 | 桶 | 进遗留清单 | 依据 |")
+    L.append("|---|---|:--:|---|")
+    for disp, spec in DISPOSITIONS.items():
+        L.append("| `%s` | %s | %s | %s |" % (disp, spec["bucket"],
+                                               "是" if spec["legacy"] else "否", spec["rule"]))
     L.append("")
     L.append("★**逐条对比 (★45 行·全列★)**")
     L.append("")
@@ -497,6 +617,40 @@ def render_compare_md(cmp_):
             (r["after_cause"] or "").replace("|", "\\|"),
             (r["owner"] or "").replace("|", "\\|")))
     return "\n".join(L) + "\n"
+
+
+def load_landing(path=None):
+    """读【落地文件】(★老板决定盖章层★)
+
+    ★**不在盘上 ⇒ 返回 None** ⇒ 生成器行为与 2026-12-03 之前逐字相同 (45 行全空·零代拍) ★
+    ★**schema 不认 ⇒ 当场 SystemExit** (★fail-closed·不许默默当没这层★) ★
+    """
+    rel = path or LANDING_REL
+    fp = p(rel)
+    if not os.path.exists(fp):
+        return None
+    with open(fp, encoding="utf-8") as fh:
+        d = json.load(fh)
+    if d.get("schema") != "c4-disposition-landing/v1":
+        raise SystemExit("★[落地文件 schema 不认] %s ⇒ schema=%r" % (rel, d.get("schema")))
+    d["rows_by_idx"] = {r["idx"]: r for r in (d.get("rows") or [])}
+    return d
+
+
+def decision_phrase_ok(frags, key, phrase):
+    """★**在盘上的分片台账里找这条裁决的原文** ⇒ 找得到且含指定字串才算数 ★
+
+    ★**为什么**: 落地层引用的是【老板的裁决文本】⇒ 那个文本必须还核得到 (★fail-closed★)
+    ⇒ ★**核不到 ⇒ 落地层无据 ⇒ 生成器当场红** (★不是「找不到就算了」★) ★
+    """
+    for bucket in ("needs", "answers"):
+        for rec in frags.get(bucket) or []:
+            if (rec.get("key") or "") != key:
+                continue
+            blob = " ".join(str(v) for v in rec.values() if isinstance(v, str))
+            if phrase and phrase in blob:
+                return True
+    return False
 
 
 def load_sources():
@@ -631,6 +785,62 @@ def selftest():
           led["bucket_c4"] != "不可布" and any("冲突" in x for x in probs8),
           "LED_G 桶 = %s · 自检冲突 %d 条" % (led["bucket_c4"], len(probs8)))
 
+    # ── ★**C4 处置【落地层】 (★2026-12-03 起·老板已拍 C4★)** ──
+    def _disp_of(bucket):
+        return ("必须布通" if bucket == "可布" else
+                "接受不布通·进遗留清单" if bucket == "不可布" else "不许默默带过·须先拍板")
+
+    def _fake_landing(rows):
+        lrows = []
+        for r in rows:
+            b = r["bucket_c4"]
+            lrows.append(dict(idx=r["idx"], net=r["net"], bucket_c4=b, fw_verdict=r["fw_verdict"],
+                               bucket_c4_computed=b, fw_verdict_computed=r["fw_verdict"],
+                               c4_disposition=_disp_of(b), legacy=(b == "不可布")))
+        return dict(schema="c4-disposition-landing/v1", rows=lrows,
+                    rows_by_idx={r["idx"]: r for r in lrows},
+                    governing_decisions=[dict(key="q3_storage_and_audio",
+                                              must_contain="只 ADB push")])
+
+    lz = _fake_landing(table)
+    t9, probs9, _ = build_table(base, lz)
+    check("(9) 落地层存在 ⇒ 45 行逐行盖章 + 处置逐条在词汇表内 + 零自检问题",
+          (not probs9) and len(t9) == 45 and all(r["c4_disposition"] for r in t9),
+          "盖章 %d/45 · 自检问题 %d 条 %s" % (sum(1 for r in t9 if r["c4_disposition"]),
+                                          len(probs9), probs9[:2]))
+
+    lz_a = copy.deepcopy(lz)
+    lz_a["rows"][0]["c4_disposition"] = "★自造词★"
+    lz_a["rows_by_idx"] = {r["idx"]: r for r in lz_a["rows"]}
+    _, probs10a, _ = build_table(base, lz_a)
+    lz_b = copy.deepcopy(lz)
+    lz_b["rows"][1]["c4_disposition"] = ("必须布通" if lz_b["rows"][1]["bucket_c4"] == "不可布"
+                                     else "接受不布通·进遗留清单")
+    lz_b["rows_by_idx"] = {r["idx"]: r for r in lz_b["rows"]}
+    _, probs10b, _ = build_table(base, lz_b)
+    lz_c = copy.deepcopy(lz)
+    lz_c["rows"] = lz_c["rows"][:-1]
+    lz_c["rows_by_idx"] = {r["idx"]: r for r in lz_c["rows"]}
+    _, probs10c, _ = build_table(base, lz_c)
+    check("(10) 落地层被篡改 (自造处置词 / 桶与处置不匹配 / 少盖一行) ⇒ 三种都必须红",
+          any("词汇表" in x for x in probs10a) and any("不匹配" in x for x in probs10b)
+          and any("缺这一行" in x or "≠ 45" in x for x in probs10c),
+          "自造词 %d 条 / 不匹配 %d 条 / 覆盖 %d 条" % (len(probs10a), len(probs10b), len(probs10c)))
+
+    lz_d = copy.deepcopy(lz)
+    lz_d["rows"][0]["bucket_c4_computed"] = "★假的现算层★"
+    lz_d["rows_by_idx"] = {r["idx"]: r for r in lz_d["rows"]}
+    _, probs11, _ = build_table(base, lz_d)
+    check("(11) 落地层的现算层与今天现算不符 ⇒ 必须红 (★落地层漂移 ⇒ 真源变了★)",
+          any("漂移" in x for x in probs11), "自检问题 %d 条 %s" % (len(probs11), probs11[:2]))
+
+    lz_e = copy.deepcopy(lz)
+    lz_e["governing_decisions"] = [dict(key="q3_storage_and_audio",
+                                     must_contain="★盘上不存在的字串★")]
+    _, probs12, _ = build_table(base, lz_e)
+    check("(12) 落地层引用的老板裁决原文核不到 ⇒ 必须红 (★fail-closed·无据不盖章★)",
+          any("核不到" in x for x in probs12), "自检问题 %d 条 %s" % (len(probs12), probs12[:2]))
+
     print("-" * 78)
     if fails:
         print("❌ selftest 失败 %d 项: %s" % (len(fails), ", ".join(fails)))
@@ -656,7 +866,8 @@ def main(argv=None):
     os.makedirs(out_dir, exist_ok=True)
 
     src = load_sources()
-    table, problems, closure_rows = build_table(src)
+    landing = load_landing()
+    table, problems, closure_rows = build_table(src, landing)
     cmp_ = build_comparison(table, src)
 
     if problems:
@@ -708,7 +919,11 @@ def main(argv=None):
     print("  产物:")
     for fp in (md_path, cmp_path, js_path):
         print("    %s (%d B)" % (os.path.relpath(fp, PROJ), os.path.getsize(fp)))
-    print("  ★**c4_disposition 45 行全空 (老板未拍 · 一件不代拍) ★**")
+    if landing:
+        n = sum(1 for r in table if r.get("c4_disposition"))
+        print("  ★**c4_disposition 已盖落地章 %d/45 (来源 = %s · ★盖章层·不判断★) ★**" % (n, LANDING_REL))
+    else:
+        print("  ★**c4_disposition 45 行全空 (老板未拍 · 一件不代拍) ★**")
     print("OK 45 行表生成完毕")
     return 0
 

@@ -17,6 +17,9 @@ check_c4_geometry_version.py — ISS-434 · 「板那一趟」C4 45 行表的【
       T2b ★**生成器源码里不许出现任何 64 位指纹字面量** (★「不许写死」当场可抓★)
   T3  ★**加版本戳【不许动桶值】** ★
       T3a 45 行 `bucket_c4` 分布必须逐字 = 可布 17 / 不可布 24 / 不可判 4
+      ★**2026-12-03 起**: 老板 2026-12-01 09:19「A组3选择C4」⇒ ★**处置落地层 (`logs/iss428/c4_disposition_landing_45.json`) 在盘上** ★
+      ⇒ ★**有落地层时: 分布必须逐字等于【落地层】的分布, 且落地层的【现算层】必须逐字等于签收基线** ★
+      ⇒ ★**⇒ 桶值只可能被【已落表的老板裁决】动·别的路一条都不许** ★
       T3b ★**45 行【既有字段】必须与生成器现算结果逐字相同** (★除新增的 geometry_version 外★)
           ⇒ ★★这一条就是「桶值一个都没被偷偷改掉」的机器证据★★
   T4  ★**反向**: 有人把某个 `geometry_version` 改成【一个算不出来的串】 ⇒ 必须能把它打红
@@ -34,10 +37,10 @@ check_c4_geometry_version.py — ISS-434 · 「板那一趟」C4 45 行表的【
   0 = 全绿 (T1..T5 全 PASS)
   1 = 有不通过项 (★逐条打印★)
   2 = 用法错误 / 依赖缺失 / 关键读数算不出 (★fail-closed, 不许静默跳过★)
-★★**★ 今天裸跑 rc 必然 = 1 (★这是【现状红】, 不是闸坏了★)★★ ★★
-  ★**T1 今天必然红**: C4 45 行表【根本没有 `geometry_version` 这一列】⇒ 45 行全缺
-  ★**T2 今天必然红**: 45 行都没值 ⇒ 没有一行等于现算指纹
-  ★**T3 今天必然绿**: 桶分布逐字 = 可布 17 / 不可布 24 / 不可判 4
+★★**★ 今天裸跑 rc = 0 (★盖戳之后·现状全绿★)★★ ★★
+  ★**T1 现在绿**: C4 45 行表【已带 `geometry_version` 一列】(★2026-12-02 10:3x main 盖的戳★)
+  ★**T2 现在绿**: 每行取值 == 现算指纹 (★45/45 命中★)
+  ★**T3 现在绿**: 桶分布 == 落地层 (★21/24/0★) 且 落地层的现算层逐字 == 签收基线 (17/24/4)
       (★且 45 行既有字段与生成器现算结果逐字相同 ⇒ 本机实测 md5 两侧都是同一份★)
   ★**T4 今天必然绿**: 这是【闸的能力自检】⇒ 本条与表现状无关, 只与【闸能不能抓】有关
   ★**T5 今天必然绿**: 板三证与三张真源表跑前跑后逐字未变 + 零挂链 + 沙盒只落项目盘
@@ -80,6 +83,8 @@ sys.path.insert(0, HERE)          # ★让本闸能 import 同目录的生成器
 
 # ── 路径 (★一律相对项目根; 不写死任何指纹常量★) ──────────────────────────────
 C4_TABLE = "logs/iss428/c4_bucket_table_45.json"
+# ★**2026-12-03: C4 处置【落地层】(★老板 2026-12-01 09:19「A组3选择C4」⇒ 4 条条件行的桶可被回改★)**
+LANDING_REL = "logs/iss428/c4_disposition_landing_45.json"
 TABLE_GENERATOR = "SW/tools/build_c4_bucket_table.py"
 GEO_GENERATOR = "SW/tools/gen_geometry_version.py"
 GATE_CHECK = "state/gate_check.py"
@@ -150,6 +155,16 @@ def load_table(path):
 
 def _clone_table(table):
     return json.loads(json.dumps(table))
+
+
+def load_landing(path=None):
+    """★**读 C4 处置落地层** (★不在盘上 ⇒ None ⇒ 桶值必须逐字等于签收基线★)"""
+    rel = path or LANDING_REL
+    fp = rel if os.path.isabs(rel) else os.path.join(PROJ, rel)
+    if not os.path.exists(fp):
+        return None
+    with open(fp, encoding="utf-8") as f:
+        return json.load(f)
 
 
 # ── 生成器侧 (★单一真源: 口径与权威板都从生成器读, 不在本闸里复写★) ─────────
@@ -250,8 +265,23 @@ def run_checks(table, live_fp, ref_rows, lit_hits, board_before, board_after,
     # ── T3: 加版本戳不许动桶值 (T3a 分布 + T3b 逐行对拍) ─────────────────────
     import collections
     dist = dict(collections.Counter(r.get("bucket_c4") for r in table))
-    ok3a = dist == BUCKET_BASELINE
-    msg3a = ("桶分布 %s ⇒ %s" % (dist, "逐字等于基线" if ok3a else "≠ 基线 %s" % BUCKET_BASELINE))
+    # ★**2026-12-03: 老板已拍 C4 ⇒ 处置落地层在盘上 ⇒ 桶值可以【被落地层】动·但只能被它动★**
+    #   ★**纪律不变**: ★**没有落地层 ⇒ 分布必须逐字等于签收基线 (可布 17 / 不可布 24 / 不可判 4)** ★
+    #   ★**有落地层 ⇒ 分布必须逐字等于【落地层】的分布, 且落地层的【现算层】必须逐字等于签收基线** ★
+    #   ⇒ ★**⇒ 桶值只可能被【已落表的老板裁决】动·别的路一条都不许 (★悄悄改桶照样红★)** ★
+    landing = load_landing()
+    if landing is None:
+        expect = BUCKET_BASELINE
+        ok3a = dist == expect
+        msg3a = ("桶分布 %s ⇒ %s" % (dist, "逐字等于基线" if ok3a else "≠ 基线 %s" % expect))
+    else:
+        ldist = dict(collections.Counter(r.get("bucket_c4") for r in landing.get("rows") or []))
+        lbase = dict(collections.Counter(r.get("bucket_c4_computed") for r in landing.get("rows") or []))
+        ok3a = (dist == ldist) and (lbase == BUCKET_BASELINE)
+        msg3a = ("桶分布 %s ⇒ %s | 落地层现算层 %s ⇒ %s | 落地层桶分布 %s" % (
+            dist, "逐字等于落地层" if dist == ldist else "≠ 落地层 %s" % ldist,
+            lbase, "逐字等于签收基线" if lbase == BUCKET_BASELINE else "≠ 基线 %s" % BUCKET_BASELINE,
+            ldist))
 
     # T3b: 与生成器现算结果逐行对拍 (★除新增的 geometry_version 外, 既有字段必须逐字相同★)
     if ref_rows is None:
@@ -546,16 +576,17 @@ def selftest(a):
                                     (rc_good.stdout or "").strip().splitlines()[-1][:80]
                                     if rc_good.stdout else ""))
 
-    # (m) 现状基线: 今天 T1/T2 必然红 (★红的是现状不是闸坏了★)
+    # (m) 现状基线: ★**2026-12-02 10:3x main 把 geometry_version 盖上之后, 「表没有这一列」这个现状已经过去** ★
+    #     ⇒ ★**本用例的预期随现实翻转: T1/T2 现在必须绿** ★ (★原来写的是「必然红」·那是盖戳之前的现状·★12-02 之后这条用例就一直红★) ★
     rj = run(_clone_table(table))
     t1j = [x for x in rj if x[0] == "T1"][0]
     t2j = [x for x in rj if x[0] == "T2"][0]
     t3j = [x for x in rj if x[0] == "T3"][0]
     t4j = [x for x in rj if x[0] == "T4"][0]
     t5j2 = [x for x in rj if x[0] == "T5"][0]
-    check("(m) 现状基线: T1 红 (45 行全缺 geometry_version)", not t1j[2], "T1 ok=%s" % t1j[2])
-    check("(m) 现状基线: T2 红 (没一行等于现算指纹)", not t2j[2], "T2 ok=%s" % t2j[2])
-    check("(m) 现状基线: T3 绿 (桶分布 17/24/4 + 既有字段逐字未变)", t3j[2], "T3 ok=%s" % t3j[2])
+    check("(m) 现状基线: T1 绿 (45/45 带 geometry_version · ★12-02 10:3x 已盖戳★)", t1j[2], "T1 ok=%s" % t1j[2])
+    check("(m) 现状基线: T2 绿 (每行取值 == 现算指纹)", t2j[2], "T2 ok=%s" % t2j[2])
+    check("(m) 现状基线: T3 绿 (★桶分布 == 落地层 + 落地层现算层 == 签收基线★)", t3j[2], "T3 ok=%s" % t3j[2])
     check("(m) 现状基线: T4 绿 (闸能抓假戳)", t4j[2], "T4 ok=%s" % t4j[2])
     check("(m) 现状基线: T5 绿 (板三证/真源表/零挂链/沙盒)", t5j2[2], "T5 ok=%s" % t5j2[2])
 
