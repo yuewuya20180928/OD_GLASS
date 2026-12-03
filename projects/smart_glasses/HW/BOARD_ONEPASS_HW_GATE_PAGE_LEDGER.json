@@ -2,10 +2,10 @@
  "schema": "iss443.hw_gate_page_ledger.v1",
  "issue": "ISS-443",
  "agent": "hw-lead",
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "owner": "hw-lead (★登记册归 HW 侧维护·本单不代拍·挂不挂链归 main★)",
  "scope": "HW 域全部 BOARD_ONEPASS 页 (★实算口径: HW/BOARD_ONEPASS_*.md + HW/PCB/BOARD_ONEPASS_*.md★) ⇒ 一页一条·不许只登记判据页",
- "page_count": 34,
+ "page_count": 37,
  "kind_meaning": {
   "判据页": "页内主体是规范口径 / 契约 / 不变量 / 目标名单 ⇒ 可据此判对错 ⇒ 受 T2 双向闭环约束",
   "过程页": "页内主体是一次调查或一次审计的经过与读数",
@@ -74,36 +74,19 @@
  },
  "manual_ledger": {
   "path": "HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md",
-  "exists": false,
-  "claimed_pages": [],
-  "note": "★与 ISS-404 那道已签收闸的 G1 用的是同一个路径 ⇒ 两处口径一致★"
+  "exists": true,
+  "claimed_pages": [
+   "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md",
+   "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
+   "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
+  ],
+  "note": "★与 ISS-404 那道已签收闸的 G1 用的是同一个路径 ⇒ 两处口径一致★ · ★2026-12-03 21:4x main 建台账本体 (★ISS-446 交办①·★裁决: 建·按页签·★只签当天实跑 rc=0 的页★) ⇒ 认领 3 页 / 13 条签核★"
  },
  "hook_coverage": {
   "gate": "HW/check_onepass_gate_hook_coverage.py",
-  "read_at": "2026-11-30",
+  "read_at": "2026-12-03 22:15",
   "hook_rc": 1,
   "g1_gap_gates": [
-   {
-    "gate": "HW/check_board_frame_caliber.py",
-    "named_by": [
-     "BOARD_ONEPASS_PREFLIGHT.md",
-     "BOARD_ONEPASS_WORKPACKET.md",
-     "BOARD_ONEPASS_COMMIT_ORDER.md"
-    ]
-   },
-   {
-    "gate": "HW/check_iss354_manufacturability.py",
-    "named_by": [
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
-   {
-    "gate": "HW/check_iss354_mfg_closure.py",
-    "named_by": [
-     "BOARD_ONEPASS_PREFLIGHT.md",
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
    {
     "gate": "HW/check_netlist_contradiction_r3.py",
     "named_by": [
@@ -119,46 +102,9 @@
     ]
    },
    {
-    "gate": "HW/check_onepass_s10_manifest.py",
-    "named_by": [
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
-   {
-    "gate": "HW/check_part_selection_matrix.py",
-    "named_by": [
-     "BOARD_ONEPASS_PREFLIGHT.md",
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
-   {
-    "gate": "HW/check_pcb_generator_defaults.py",
-    "named_by": [
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
-   {
     "gate": "HW/check_som_area_overlap.py",
     "named_by": [
      "BOARD_ONEPASS_PREFLIGHT.md"
-    ]
-   },
-   {
-    "gate": "HW/check_step1_parts_spec.py",
-    "named_by": [
-     "BOARD_ONEPASS_PREFLIGHT.md"
-    ]
-   },
-   {
-    "gate": "MECH/check_onepass_mech_sync.py",
-    "named_by": [
-     "BOARD_ONEPASS_WORKPACKET.md"
-    ]
-   },
-   {
-    "gate": "MECH/check_onepass_struct_crosscheck.py",
-    "named_by": [
-     "BOARD_ONEPASS_WORKPACKET.md"
     ]
    },
    {
@@ -177,16 +123,17 @@
    }
   ],
   "g3_gap_items": [
-   "❌ ★台账登记的闸集合 ≠ 仓内实际闸集合 (★差 35 条·台账要更新★)",
+   "❌ ★台账登记的闸集合 ≠ 仓内实际闸集合 (★差 37 条·台账要更新★)",
    "❌ ★台账的「真漏挂名单」≠ 盘面派生值 (★台账过期 / 有新漏挂没登记★)"
   ],
   "g3_counts": {
-   "repo_not_ledger": 35,
+   "repo_not_ledger": 37,
    "ledger_not_repo": 0,
-   "derived_not_ledger": 1,
+   "derived_not_ledger": 4,
    "ledger_not_derived": 0
   },
-  "note": "★G1 / G3 两条红项逐条登记, 不改那道已签收闸的判据 (★只登记 + 给修法★)★"
+  "note": "★G1 / G3 两条红项逐条登记, 不改那道已签收闸的判据 (★只登记 + 给修法★)★ ★★2026-12-03 (ISS-446) 重同步: repo_not_ledger 35 → 37 ★差 2 道 = C4 盖章层闸 + ISS-447 沙盒预跑闸 (★都不是本单建的★); 本单新建的闸已登记进分类台账 ⇒ 不加★",
+  "hook_gate": "HW/check_onepass_gate_hook_coverage.py"
  },
  "chain": {
   "gate_check": "state/gate_check.py",
@@ -261,8 +208,8 @@
    "HW/check_onepass_gate_hook_coverage.py": "126d8f93f07f200a01e6d74a520f4b70",
    "HW/check_onepass_gate_teeth.py": "8e08cb1d2151eb69013b1c50022625dc",
    "HW/check_onepass_release_chain_teeth.py": "800b85fa5cad1ccda7e9465b42e7fd47",
-   "HW/check_onepass_preflight_coverage.py": "a385ac4c55f37fd04ec55e9c15c1b721",
-   "HW/check_onepass_boardside_universe_delta.py": "3231707e12f88f1277c6ac743e7d2578"
+   "HW/check_onepass_preflight_coverage.py": "64415e2cd9849ecbc9ca1bb06cfb4d2b",
+   "HW/check_onepass_boardside_universe_delta.py": "6550fb6245f2c656d6b346a42c61df85"
   },
   "evidence": "[实测]",
   "note": "★零写板 · 零落表 · 零改既有闸判据的自证基线 (★开工前实测·收工前复测★)"
@@ -408,16 +355,18 @@
   },
   {
    "path": "HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md",
-   "mtime": 1796010309.80181,
-   "md5": "d657cb2884d348de803746a93b2dcafb",
+   "mtime": 1796301026.7501051,
+   "md5": "70a6d3fa4c079eafbb8ff1119bd7e1d6",
    "kind": "判据页",
    "kind_reason": "页内主体 = 增量差集口径 (新动作 vs 旧全集的差 = 哪些必须进全集) ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_onepass_boardside_universe_delta.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "板那一趟落地以下 17 条板侧动作 id ⇒ 本页的判据面必须重算 ⇒ 本页过期: B01_REF_SUFFIX, B02_C_VBUS_GND, B03_ULDO_S28_PAD3, B16_LED_G_OPTO, B30_LED_BRIGHTNESS, B31_P7_TARGET, B32_V2_NET_RENAME, B33_PIN_LAND_1P27, B34_ID_DETECT_ENC, B35_LIGHT_5V_SOURCE, B36_LED_G_ESCAPE, B37_TP_CSI_RELOC, B38_SOM_PIN1_SILK, B39_LOADSW_UQFN4_LAND, B40_FP_5REF_SWAP, B41_FP_TPS7A20_FAMILY, B42_Q1Q2_PADNET",
    "evidence": "[实测]",
    "source_iss": "ISS-431",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_onepass_boardside_universe_delta.py"
+   ],
    "readers_any_source": [
     "HW/check_onepass_boardside_universe_delta.py"
    ],
@@ -442,7 +391,8 @@
    ],
    "gap_gates": [],
    "partial_coverage": false,
-   "manual_claimed": false
+   "manual_claimed": false,
+   "review_note": "★2026-12-03 22:3x main 重登: 本页内容变了 (★ISS-442 补登 5 条 D14~D18 进增量注册表·20:5x 本会改动·★台账 T1e 强制复审机制触发·★md5/mtime 已从盘面逐条重算·★页正文一字未删★)★"
   },
   {
    "path": "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md",
@@ -464,10 +414,8 @@
     "HW/check_onepass_gate_teeth.py"
    ],
    "board_action_ids": [],
-   "gap_gates": [
-    "HW/check_board_frame_caliber.py"
-   ],
-   "partial_coverage": true,
+   "gap_gates": [],
+   "partial_coverage": false,
    "manual_claimed": false
   },
   {
@@ -498,12 +446,14 @@
    "md5": "1a9ade1bde85530c09054e2fdb8d5adb",
    "kind": "判据页",
    "kind_reason": "页内主体 = 座体厂商型号 + 真实高度 + 厂商 keepout 图纸的真值 ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_debug_uart_seat_truth.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "[0数据] 本页通篇不出现 42 条板侧动作 id 中的任何一条 ⇒ 对齐口径查不到 ⇒ ★按内容推定([推算]): 板那一趟若换座体型号 (B33_PIN_LAND_1P27 一族), 本页的厂商型号/高度/keepout 真值就过期 ⇒ 本页过期★",
    "evidence": "[实测]",
    "source_iss": "ISS-380",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_debug_uart_seat_truth.py"
+   ],
    "readers_any_source": [
     "HW/check_debug_uart_seat_alignment.py",
     "HW/check_debug_uart_seat_truth.py",
@@ -637,6 +587,40 @@
    "manual_claimed": false
   },
   {
+   "path": "HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md",
+   "mtime": 1796302381.9129841,
+   "md5": "10073e4d0230b19fb611b1092183ee8e",
+   "kind": "台账页",
+   "kind_reason": "★页内主体 = 逐条追加的登记表 (★投板遗留清单 24 行 + 终态实际子集·★C4 的代价就是这一页★) ⇒ 台账页·不判对错 ⇒ 不受 T2 双向闭环约束★",
+   "runner": "无人跑",
+   "hook_state": "无闸读本页",
+   "expire_condition": "★板那一趟收工时填 `final_left_over_nets` + `rows[].routed_at_trip_end` ⇒ 本页才收口★ ⇒ ★**投板前本页没填 = 不许投板**★",
+   "evidence": "[实测]",
+   "source_iss": "ISS-431 / ISS-443",
+   "readers_running": [],
+   "readers_any_source": [],
+   "board_action_ids": [],
+   "gap_gates": [],
+   "partial_coverage": false
+  },
+  {
+   "path": "HW/PCB/BOARD_ONEPASS_HW_GATE_RESPONSIBILITY_CLOSURE.md",
+   "mtime": 1796304347.8340542,
+   "md5": "9e09175191b73c04708ca59b2691c025",
+   "kind": "判据页",
+   "kind_reason": "★页内主体 = 三套口径并排对照表 (★每道 HW 闸四格 + 今天有没有人在跑★) + 真缺口 10 条逐条 + ★人工签核台账的建台账规格 (★可照着建★) + 唯一真源的第三种修法 + 链外闸逐条 + 元闸红项逐条归因 ⇒ ★可据此判对错 ⇒ 受 T2 双向闭环约束★。★注意: 本页【自己也没人跑】(★本单新闸零挂链★) ⇒ ★这是「零挂链 = 没人跑」这条规律在本单自己身上的第 27 次自证★",
+   "runner": "无人跑",
+   "hook_state": "无闸读本页",
+   "expire_condition": "[0数据] 本页不绑定任何板侧动作 id (★页内主体 = 【闸/页/人工签核台账】三方责任口径·★不是板侧动作规格★) ⇒ ★板那一趟落地不直接让本页过期★; ★但三种情况会让它过期: ① 人工签核台账一旦建立 ⇒ §2-2 的规格变成实体 ⇒ §2-2 要改写; ② 任一闸的挂链状态变更 (★§2-4 的四格表要重出★); ③ 那 10 道真缺口的任一道进了链或被签核 ⇒ §2-1 要重出★",
+   "evidence": "[实测]",
+   "source_iss": "ISS-446",
+   "readers_running": [],
+   "readers_any_source": [],
+   "board_action_ids": [],
+   "gap_gates": [],
+   "partial_coverage": false
+  },
+  {
    "path": "HW/PCB/BOARD_ONEPASS_JDEBUG_LAND_FIT.md",
    "mtime": 1795458191.3588443,
    "md5": "5f805127ac1680af53e8727b83f2b735",
@@ -730,12 +714,14 @@
    "md5": "9356072a365de307599a3727ac74b00b",
    "kind": "判据页",
    "kind_reason": "页内主体 = 方案 C3 (SoM 下移) 的板面几何 / 布线可行域判据 ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_optionc_c3_som_shift_geometry.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "[0数据] 本页通篇不出现 42 条板侧动作 id 中的任何一条 ⇒ 对齐口径查不到 ⇒ ★按内容推定([推算]): 板那一趟一旦动 SoM 落位 (B37/B38 一族), 本页的可行域边界就要重算 ⇒ 本页过期★",
    "evidence": "[实测]",
    "source_iss": "ISS-425",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_optionc_c3_som_shift_geometry.py"
+   ],
    "readers_any_source": [
     "HW/check_optionc_c3_som_shift_geometry.py"
    ],
@@ -770,16 +756,17 @@
   },
   {
    "path": "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-   "mtime": 1796010172.9932306,
-   "md5": "ee7cb44f5bc174bb10854dd5d334f908",
+   "mtime": 1796302280.3430555,
+   "md5": "ec8c847dbad33754a7b2006ff0d9bbd9",
    "kind": "判据页",
    "kind_reason": "页内主体 = 42 条板侧动作的【全集】(板那一趟的施工单本体) ⇒ 规范",
-   "runner": "HW/check_onepass_preflight_coverage.py,HW/check_preflight_regen_idempotent.py,HW/check_workpack_state_values.py",
+   "runner": "HW/check_onepass_boardside_universe_delta.py,HW/check_onepass_preflight_coverage.py,HW/check_preflight_regen_idempotent.py,HW/check_workpack_state_values.py",
    "hook_state": "链上闸在跑",
    "expire_condition": "板那一趟落地以下 42 条板侧动作 id ⇒ 本页的判据面必须重算 ⇒ 本页过期: B01_REF_SUFFIX, B02_C_VBUS_GND, B03_ULDO_S28_PAD3, B04_R_SUPV_DIV_DNP, B05_U_EN_SW_VALUE, B06_TPS7A20_VALUE, B07_ESD_USB_D_3PIN, B08_ESD_USB_D_NEAR, B09_ESD_USB_D_MINUS, B10_Q_AND_LAND, B11_Q_PG_LAND, B12_Q_ENVC_LAND, B13_ESD_CAM_PAD, B14_S6_20_COORDS, B15_SVC_PORT_SPLIT, B16_LED_G_OPTO, B17_DNP_43, B18_J_CHG_DISAMB, B19_BAT_DET, B20_LAND_8ROWS, B21_C_REGN_4U7, B22_CHG_BOARD_FP, B23_ESD_TC_4PAD, B24_Q_PG_PART, B25_UNCONNECTED, B26_BASELINE, B27_CHAINGATE, B28_RELEASE, B29_WRITEBACK, B30_LED_BRIGHTNESS, B31_P7_TARGET, B32_V2_NET_RENAME, B33_PIN_LAND_1P27, B34_ID_DETECT_ENC, B35_LIGHT_5V_SOURCE, B36_LED_G_ESCAPE, B37_TP_CSI_RELOC, B38_SOM_PIN1_SILK, B39_LOADSW_UQFN4_LAND, B40_FP_5REF_SWAP, B41_FP_TPS7A20_FAMILY, B42_Q1Q2_PADNET",
    "evidence": "[实测]",
    "source_iss": "ISS-277",
    "readers_running": [
+    "HW/check_onepass_boardside_universe_delta.py",
     "HW/check_onepass_preflight_coverage.py",
     "HW/check_preflight_regen_idempotent.py",
     "HW/check_workpack_state_values.py"
@@ -848,18 +835,15 @@
     "B42_Q1Q2_PADNET"
    ],
    "gap_gates": [
-    "HW/check_board_frame_caliber.py",
-    "HW/check_iss354_mfg_closure.py",
     "HW/check_netlist_contradiction_r3.py",
     "HW/check_netlist_selfconsistency.py",
-    "HW/check_part_selection_matrix.py",
     "HW/check_som_area_overlap.py",
-    "HW/check_step1_parts_spec.py",
     "state/check_pcb_drc.py",
     "state/check_pcb_nets.py"
    ],
    "partial_coverage": true,
-   "manual_claimed": false
+   "manual_claimed": false,
+   "review_note": "★2026-12-03 21:6x main 重登: B25 的验收口径按 C4 改写 (★产生点 = 生成器 ITEMS_RAW·★页与 JSON 块同源重出★) + 作业包追加 C4 口径订正块 ⇒ 页 md5 变 ⇒ 台账 T1e 强制复审 ⇒ md5/mtime 已重登★)"
   },
   {
    "path": "HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md",
@@ -887,12 +871,14 @@
    "md5": "6563ea7f81482e9c57ce0548db6fe83c",
    "kind": "判据页",
    "kind_reason": "页内主体 = MANIFEST.md5 的【格式契约】(字段 + 排序 + 覆盖范围) ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_onepass_s10_manifest.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "[0数据] 本页通篇不出现 42 条板侧动作 id 中的任何一条 ⇒ 对齐口径查不到 ⇒ ★按内容推定([推算]): 板那一趟重出投产包 ⇒ 本页的 MANIFEST.md5 契约要按新产出物重出 ⇒ 本页过期★",
    "evidence": "[实测]",
    "source_iss": "ISS-281",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_onepass_s10_manifest.py"
+   ],
    "readers_any_source": [
     "HW/check_onepass_s10_manifest.py"
    ],
@@ -951,12 +937,15 @@
    "md5": "febe9f00cf37ab296c02ffdea88ff0e2",
    "kind": "判据页",
    "kind_reason": "页内主体 = 开臂前几何体检的判据 (三条带 + 一条 x 红线) ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_optionc_c3_som_shift_geometry.py,HW/check_s8_arm_geometry_prescreen.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "[0数据] 本页通篇不出现 42 条板侧动作 id 中的任何一条 ⇒ 对齐口径查不到 ⇒ ★按内容推定([推算]): 板那一趟开臂前按本页判三条带 + 一条 x 红线 ⇒ 板面一改, 本页的读数就要重出 ⇒ 本页过期★",
    "evidence": "[实测]",
    "source_iss": "ISS-417",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_optionc_c3_som_shift_geometry.py",
+    "HW/check_s8_arm_geometry_prescreen.py"
+   ],
    "readers_any_source": [
     "HW/check_optionc_c3_som_shift_geometry.py",
     "HW/check_s8_arm_geometry_prescreen.py"
@@ -990,12 +979,15 @@
    "md5": "ae5e46bee8cbddcf7b348a62f5868a7c",
    "kind": "判据页",
    "kind_reason": "页内主体 = 官方锚点臂 (方案 A) 可布通性的预演判据 (锚点/lane/名单/unc) ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_optionc_c3_som_shift_geometry.py,HW/check_s8_official_anchor_rehearsal.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "[0数据] 本页通篇不出现 42 条板侧动作 id 中的任何一条 ⇒ 对齐口径查不到 ⇒ ★按内容推定([推算]): 板那一趟动任何一条锚点/网名/落位 (B32/B33/B37 一族), 本页的预演结论就要重跑 ⇒ 本页过期★",
    "evidence": "[实测]",
    "source_iss": "ISS-420",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_optionc_c3_som_shift_geometry.py",
+    "HW/check_s8_official_anchor_rehearsal.py"
+   ],
    "readers_any_source": [
     "HW/check_optionc_c3_som_shift_geometry.py",
     "HW/check_s8_official_anchor_rehearsal.py"
@@ -1087,12 +1079,14 @@
    "md5": "f34d8f26415a10253e9f1a27ea2f5579",
    "kind": "判据页",
    "kind_reason": "页内主体 = 『否决项 → 板侧项全集』的漏项审计判据 ⇒ 规范",
-   "runner": "无人跑",
-   "hook_state": "闸在盘上未挂链",
+   "runner": "HW/check_onepass_boardside_universe_delta.py",
+   "hook_state": "链上闸在跑",
    "expire_condition": "板那一趟落地以下 33 条板侧动作 id ⇒ 本页的判据面必须重算 ⇒ 本页过期: B01_REF_SUFFIX, B02_C_VBUS_GND, B03_ULDO_S28_PAD3, B04_R_SUPV_DIV_DNP, B05_U_EN_SW_VALUE, B06_TPS7A20_VALUE, B07_ESD_USB_D_3PIN, B08_ESD_USB_D_NEAR, B09_ESD_USB_D_MINUS, B10_Q_AND_LAND, B11_Q_PG_LAND, B12_Q_ENVC_LAND, B13_ESD_CAM_PAD, B14_S6_20_COORDS, B15_SVC_PORT_SPLIT, B16_LED_G_OPTO, B17_DNP_43, B18_J_CHG_DISAMB, B19_BAT_DET, B20_LAND_8ROWS, B21_C_REGN_4U7, B22_CHG_BOARD_FP, B23_ESD_TC_4PAD, B24_Q_PG_PART, B25_UNCONNECTED, B26_BASELINE, B27_CHAINGATE, B28_RELEASE, B29_WRITEBACK, B30_LED_BRIGHTNESS, B31_P7_TARGET, B32_V2_NET_RENAME, B33_PIN_LAND_1P27",
    "evidence": "[实测]",
    "source_iss": "ISS-412",
-   "readers_running": [],
+   "readers_running": [
+    "HW/check_onepass_boardside_universe_delta.py"
+   ],
    "readers_any_source": [
     "HW/check_onepass_boardside_universe_delta.py",
     "HW/check_onepass_patch_landing_gate.py",
@@ -1139,17 +1133,18 @@
   },
   {
    "path": "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
-   "mtime": 1796009958.921633,
-   "md5": "c8094be7a989a4ace5ebd8d3cbeecb07",
+   "mtime": 1796302280.3521245,
+   "md5": "607a88ae52ad60493a7292c66cec64db",
    "kind": "判据页",
    "kind_reason": "页内主体 = 『板只改一次』作业包 v3 (逐条改法 + 落表 + 闸判据) ⇒ 规范",
-   "runner": "HW/check_fsin_rootcause.py,HW/check_onepass_commit_order.py,HW/check_onepass_preflight_coverage.py,HW/check_workpack_state_values.py",
+   "runner": "HW/check_fsin_rootcause.py,HW/check_onepass_boardside_universe_delta.py,HW/check_onepass_commit_order.py,HW/check_onepass_preflight_coverage.py,HW/check_workpack_state_values.py",
    "hook_state": "链上闸在跑",
    "expire_condition": "板那一趟落地以下 27 条板侧动作 id ⇒ 本页的判据面必须重算 ⇒ 本页过期: B01_REF_SUFFIX, B02_C_VBUS_GND, B03_ULDO_S28_PAD3, B04_R_SUPV_DIV_DNP, B05_U_EN_SW_VALUE, B06_TPS7A20_VALUE, B07_ESD_USB_D_3PIN, B08_ESD_USB_D_NEAR, B09_ESD_USB_D_MINUS, B10_Q_AND_LAND, B11_Q_PG_LAND, B12_Q_ENVC_LAND, B13_ESD_CAM_PAD, B14_S6_20_COORDS, B15_SVC_PORT_SPLIT, B16_LED_G_OPTO, B17_DNP_43, B18_J_CHG_DISAMB, B20_LAND_8ROWS, B21_C_REGN_4U7, B22_CHG_BOARD_FP, B23_ESD_TC_4PAD, B24_Q_PG_PART, B30_LED_BRIGHTNESS, B31_P7_TARGET, B32_V2_NET_RENAME, B33_PIN_LAND_1P27",
    "evidence": "[实测]",
    "source_iss": "ISS-266",
    "readers_running": [
     "HW/check_fsin_rootcause.py",
+    "HW/check_onepass_boardside_universe_delta.py",
     "HW/check_onepass_commit_order.py",
     "HW/check_onepass_preflight_coverage.py",
     "HW/check_workpack_state_values.py"
@@ -1202,21 +1197,34 @@
     "B33_PIN_LAND_1P27"
    ],
    "gap_gates": [
-    "HW/check_board_frame_caliber.py",
-    "HW/check_iss354_manufacturability.py",
-    "HW/check_iss354_mfg_closure.py",
     "HW/check_netlist_contradiction_r3.py",
     "HW/check_netlist_selfconsistency.py",
-    "HW/check_onepass_s10_manifest.py",
-    "HW/check_part_selection_matrix.py",
-    "HW/check_pcb_generator_defaults.py",
-    "MECH/check_onepass_mech_sync.py",
-    "MECH/check_onepass_struct_crosscheck.py",
     "state/check_pcb_drc.py",
     "state/check_pcb_nets.py"
    ],
    "partial_coverage": true,
-   "manual_claimed": false
+   "manual_claimed": false,
+   "review_note": "★2026-12-03 21:6x main 重登: B25 的验收口径按 C4 改写 (★产生点 = 生成器 ITEMS_RAW·★页与 JSON 块同源重出★) + 作业包追加 C4 口径订正块 ⇒ 页 md5 变 ⇒ 台账 T1e 强制复审 ⇒ md5/mtime 已重登★)"
+  },
+  {
+   "path": "HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md",
+   "mtime": 1796305366.00316,
+   "md5": "b6da1c86e5f670cd1ee1d9da967018b6",
+   "kind": "台账页",
+   "kind_reason": "★页内主体 = 逐条追加的签核登记表 (★按页签·★页 md5 一变即失效★) ⇒ 台账页·不判对错·不受 T2 双向闭环约束★",
+   "runner": "无人跑",
+   "hook_state": "闸在盘上未挂链",
+   "expire_condition": "★签核的页 md5 一变 ⇒ 该行自动失效 (★由 `HW/check_onepass_hw_gate_responsibility.py` 的 T3 判★)",
+   "evidence": "[实测]",
+   "source_iss": "ISS-446 (★2026-12-03 21:4x main 建·★ISS-446 交办①★)",
+   "readers_running": [],
+   "readers_any_source": [
+    "HW/check_onepass_hw_gate_responsibility.py"
+   ],
+   "board_action_ids": [],
+   "gap_gates": [],
+   "partial_coverage": false
   }
- ]
+ ],
+ "main_sync_note": "★2026-12-03 22:0x main 重同步 (★派生口径·★第 N 次连带义务★): ★① 人工签核台账建起后, 9 道闸已被【人工签核】认领 ⇒ ISS-404 挂链覆盖率闸的 G1 派生缺口集变了 (★14 道 ⇒ 5 道★) ⇒ 页登记册的 `hook_coverage.g1_gap_gates` / `g3_gap_items` / 逐页 `gap_gates` 全部按派生口径重同步 (★解析直接 import 台账闸自己的 `run_hook_gate` ⇒ 不手抄·不重写解析★) ⇒ ★**这不是擦红, 是事实变了登记册跟上** ★ ★**2026-12-03 22:2x 补齐逐页口径**: ★① 派生集的页名是【basename】⇒ 逐页 `gap_gates` 按 basename 反查 (★前一支我按全路径反查 ⇒ 匹配不上 ⇒ 全空·★自己抓到的★) ② `partial_coverage` = 「有人跑」AND「闸不全」(★前一支只算了后半段★) ⇒ 前半段用闸自己的 `parse_chain`+`running_gates` 算 (★复用·不重写★) ★ ★**2026-12-03 22:3x**: ★main 又挂 5 道闸 (★绿 + 无自断言零挂链★) ⇒ 派生集变了 ⇒ ★`g1_gap_gates` / `g3_gap_items` / 逐页 `gap_gates` / `partial_coverage` 按派生口径重同步 (★复用本闸自己的函数★) ★"
 }

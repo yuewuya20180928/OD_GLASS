@@ -53,7 +53,7 @@
 | ★**`B22_CHG_BOARD_FP`** ★ | ★ISS-241 ★ | 6 件充电板器件的 footprint 待定 (不在本板, 但会顶到本板那一趟) | ★**S10** ★ | 充电板那一趟 (不在本板) | [实测] D_ESD_TC / FB_VBUS / D_TVS_VBUS / Q_CHG_LED / D_CHG_LED / C_REGN 六件 footprint = 待定 (板文件里查无此位号) | `python3 HW/check_step1_parts_spec.py ⇒ rc=0` |
 | ★**`B23_ESD_TC_4PAD`** ★ | ★ISS-244 ★ | D_ESD_TC 落了 3 通道件却只接 1 通道 ⇒ Type-C 的 D+/D− 仍裸奔 | ★**S10** ★ | 老板 (ESD 架构: 单通道 vs 双通道) | [实测] D_ESD_TC = SP0503BAHT (3 通道) 而网表只接 USB_VBUS_RAW + GND ⇒ 另 2 通道闲置 | `python3 HW/check_part_selection_matrix.py ⇒ rc=0` |
 | ★**`B24_Q_PG_PART`** ★ | ★ISS-241 ★ | Q_PG 选漏电档还是栅压耐压档 (影响落料, 不影响 land 目标) | ★**S10** ★ | main/PM (ISS-241 Q-C) | [实测] 候选 DMP3098L (IDSS ≤800 nA, VGS 绝对最大手册未见 [0数据]) vs AO3407A (VGS ±20 V 明写, 高温 IDSS ≤5 µA 差 6 倍) | `python3 HW/check_part_selection_matrix.py ⇒ rc=0` |
-| ★**`B25_UNCONNECTED`** ★ | ★ISS-266 ★ | unconnected 归零 (45 → 0) | ★**S8** ★ | W-1/W-2/W-4 + A1 | [实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线) | `python3 state/check_pcb_drc.py ⇒ unconnected items = 0 · DRC 违规 = 0` |
+| ★**`B25_UNCONNECTED`** ★ | ★ISS-266 ★ | unconnected 分级放行 (★C4 口径: 21 条必须布通全通 + 24 条逐条进遗留清单·不再要求归零★) | ★**S8** ★ | W-1/W-2/W-4 + A1 | [实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线) | `★C4 口径★: `python3 state/check_pcb_nets.py` ⇒ 未连网逐条 ⊆ C4 遗留清单 (24 条: `logs/iss428/c4_legacy_list_45.json`) ∧ 「必须布通」21 条一条都不许未连网 (★`logs/iss428/c4_disposition_landing_45.json`★) · `python3 state/check_pcb_drc.py` ⇒ DRC 违规 = 0` |
 | ★**`B26_BASELINE`** ★ | ★ISS-266 ★ | 换基线 (旧 md5 → 新 md5) | ★**S9** ★ | - | [实测] 现行基线: 板 611b869e… / .kicad_pro 3e504d2b… / 网表 e06c1dd6… / 脚表 287e7861… / BOM 94642d07… | `md5sum HW/PCB/demo_mainboard.kicad_pcb HW/PCB/demo_mainboard.kicad_pro HW/netlist_v1.csv HW/netlist_v1_pins.csv HW/BOM_v1.csv ⇒ 与新基线逐条一致` |
 | ★**`B27_CHAINGATE`** ★ | ★ISS-266 ★ | 投产包准入闸 chain_gate 转绿 | ★**S11** ★ | S1~S10 | [实测] chain_gate rc=1 (③ PCB 准入红「板与网表不等价」 + ⑤ 投产资料包红) | `python3 state/chain_gate.py ⇒ rc=0` |
 | ★**`B28_RELEASE`** ★ | ★ISS-266 ★ | 留证链 + 盖章 + 发布闸 | ★**S12** ★ | S10 | [实测] Gerber 32 个齐 (C6 通过); 留证链与盖章闸属 S12 | `python3 state/check_pcb_drc.py ⇒ C6 生产文件齐 · rc=0` |
@@ -543,10 +543,10 @@ ISS-435
     {
       "id": "B25_UNCONNECTED",
       "source_iss": "ISS-266",
-      "title": "unconnected 归零 (45 → 0)",
+      "title": "unconnected 分级放行 (★C4 口径: 21 条必须布通全通 + 24 条逐条进遗留清单·不再要求归零★)",
       "current_state": "[实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线)",
-      "action": "布线归零 (S8); 死因见 ISS-265 §6 (A1 / W-1 / W-2 / W-4 / D_LED_G 位置 / FSIN_OUT)",
-      "criterion": "python3 state/check_pcb_drc.py ⇒ unconnected items = 0 · DRC 违规 = 0",
+      "action": "★布线分级放行 (S8)★; ★**C4 口径 (★老板 2026-12-01 09:19「A组3 选择 C4」⇒ 不归零·分级放行 + 遗留清单显式登记投板★)**: ① 「必须布通」21 条一条都要通 ② 「接受不布通」24 条逐条登记进 Gerber 评审页 (★遗留清单【只许变少】·变长 = 漏做 = 板改第二次★); 死因见 ISS-265 §6 (A1 / W-1 / W-2 / W-4 / D_LED_G 位置 / FSIN_OUT); ★**G1 判据已同批改写** (★`state/stage_gate.py` 2026-12-03 21:4x main·★未连网 ⊆ 遗留清单 24 ∧ 必须布通 21 全通 ∧ DRC=0★)",
+      "criterion": "★C4 口径★: `python3 state/check_pcb_nets.py` ⇒ 未连网逐条 ⊆ C4 遗留清单 (24 条: `logs/iss428/c4_legacy_list_45.json`) ∧ 「必须布通」21 条一条都不许未连网 (★`logs/iss428/c4_disposition_landing_45.json`★) · `python3 state/check_pcb_drc.py` ⇒ DRC 违规 = 0",
       "step": "S8",
       "blocked_by": "W-1/W-2/W-4 + A1",
       "evidence": "[实测]"

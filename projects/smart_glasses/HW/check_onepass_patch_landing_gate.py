@@ -83,7 +83,7 @@ TARGET_SOURCE = "ISS-354"
 #     ⇒ ★ISS-431 / ISS-435 也必须在 SOURCES 里: 增量差集闸的 T1 要求把它们登记进增量注册表,
 #       而该闸的 T4b 又要求注册表的 source_iss ∈ SOURCES ⇒ **不加这两个, T4b 就判红** ★
 #   ★**只许同步「目标计数」, 不许动任何一条判据的方向** ★★ (★没有 ⇒ 红 ⇒ 仍是红★) ★★
-TARGET_SOURCES_COUNT = 16
+TARGET_SOURCES_COUNT = 17  # ★2026-12-03 20:5x main: 16 -> 17 (★ISS-442 补登·真值同步·不是放宽判据·★同款先例: ISS-437 同步到真值 11 -> 16★)
 # §7.1-P2: MARKERS 加 "U_PWR_SW" (26 -> 27)
 TARGET_MARKER = "U_PWR_SW"
 # ★★ISS-437: 真值 = 87 (★不是 27★): 26 (既有) + 28 (9 条动作的【位号载体】去重后新增)

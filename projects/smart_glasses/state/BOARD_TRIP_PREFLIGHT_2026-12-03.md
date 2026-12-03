@@ -73,3 +73,23 @@
 - ★**零改既有闸判据 / 零改既有页正文 / 零挂链 / 零外发 / 未代老板拍板** ★
 - ★**零改 `MECH/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json` / 零改 `HW/check_onepass_preflight_coverage.py`** (★本页只给规格·落地是另一刀★) ★
 - ★**本机实跑读数 (★本轮现跑·零抄报告★)★**: ★`MECH/check_onepass_boardside_mech_delta.py` rc=1 (★7 条 pending·claimed 18 / exempt 17★) · ★`HW/check_onepass_boardside_universe_delta.py` rc=1 (★T1 来源面自洽 ❌·ISS-442 未登记★) · ★`HW/check_onepass_patch_landing_gate.py` rc=0 (★P1~P5 全落·全绿★) · ★`MECH/check_onepass_seat_caliber_decision.py` 裸跑判决「★全拍 (8/8)★」 · ★`state/merge.py` rc=0 · ★`state/gate_check.py` rc=0 (★Q1 18/18·Q7 10/10★) ★
+
+---
+
+## ★★2026-12-03 20:3x~20:4x · ★★A / B 两条红闸已同批清掉 (★main 本机实跑验收★)★★
+
+| 闸 | 落前 | 落后 | 落法 |
+|---|:--:|:--:|---|
+| ★**A** ★ `MECH/check_onepass_boardside_mech_delta.py` | rc=1 (★7 条 pending★) | ★**rc=0** ★ | ★**main 依 ISS-442 的移交裁定 7 条 (claimed 6 / exempt 1)** ⇒ 登记册 42 条: **claimed 24 / exempt 18 / pending 0** · `--selftest` 9/9 `ALL TESTS PASS` ★ |
+| ★**B** ★ `HW/check_onepass_boardside_universe_delta.py` | rc=1 (★T1 来源面自洽 ❌★) | ★**rc=0** ★ | ★**ISS-442 补登 5 条 (D14~D18)** 进增量注册表 (★同款先例 = D5~D13 的 ISS-431/ISS-435 补登★) + `SOURCES` 加 `ISS-442` (★16→17★) + 补丁落地闸 `TARGET_SOURCES_COUNT` 16→17 (★真值同步·不是放宽判据★) ⇒ T1~T7 全绿 ★ |
+
+★**7 条裁定摘要 (★判据载体逐条给出·★理由栏已落进登记册★)★**:
+- ★**claimed 6 条** (★结构侧有活要干 ⇒ 认领★): B35 `LIGHT_5V_SOURCE` (新 5V 器件占位进落位表 + led_space) · B36 `LED_G_ESCAPE` (LED 落位规格 + ONETRIP 坐标随逃逸方案变) · B37 `TP_CSI_RELOC` (C2/C3 页重判 + led_space) · B39 `LOADSW_UQFN4_LAND` (led_space 1992→1946) · B40 `FP_5REF_SWAP` (led_space + courtyard 前提) · B41 `FP_TPS7A20_FAMILY` (led_space + `cross_review_check.py:555` 口径)
+- ★**exempt 1 条**: B38 `SOM_PIN1_SILK` (★纯丝印层动作·不动任何结构件几何量⇒ 结构侧零判据过期★; 认领句 C-SEAT-5/6 补 pin-1 极性 = 已签收页正文 ⇒ main 地界)
+
+★**⚠️ 留给结构侧的后续活 (★认领 ≠ 活干完了★)★**: ★**led_space 障碍集重算 + S10 LED 规格页更新 + C2/C3 页重判 + cross_review 口径重判** ⇒ ★**这些必须随「板那一趟」同批做** ⇒ ★**不许单独擦** (★单独做 = 闸转绿但页过期 = 下一个审计单把它翻出来★) ★
+
+★**⚠️ 同时改了结构侧差集闸的一处断言 (★写清楚·免得以后被当放宽判据★)★**: ★`--selftest` 的 **R1 基准断言** 从「★基准必须红★」改成 ★**三方一致断言** (★闸点名的红项集合 = 登记册 pending 集合 · 桶数 claimed/exempt/pending 相等 · 板侧条数 = 清单页条数★) ⇒ ★**理由**: ★闸自己的文档写着「★结构侧把 pending 裁成 claimed/exempt ⇒ 本闸自己转绿★」⇒ 「转绿」才是本闸的正常终态 ⇒ 「必须红」= 断言「必须永远没裁完」= 过期断言 ⇒ ★**判据 T1~T6 一个字没动** ★
+
+★**落盘后本机实跑终验 (★全绿★)★**: ★差集闸 rc=0 (T1~T7 全绿) · 补丁落地闸 rc=0 (P1~P6) · 覆盖度闸 rc=0 · 结构侧差集闸 rc=0 + selftest `ALL TESTS PASS` · 板三证 `611b869e…`/4,940,213 B/`2026-11-06 07:07:17.362193413` 逐字未动 · 三张真源表 md5 未变 · `merge.py` rc=0 · `gate_check.py` rc=0 (Q1 18/18 · Q7 10/10) ★
+★**备份**: `state/BOARD_ONEPASS_MECH_BOARDSIDE_CLAIM_REGISTRY.json.bak_20261203_202736_45971_main_adjudicate_7claims` · `state/check_onepass_boardside_mech_delta.py.bak_20261203_202736_45971_main_adjudicate_7claims` · `state/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md.bak_20261203_203026_46885_main_register_iss442` · `state/check_onepass_preflight_coverage.py.bak_20261203_203026_46885_main_register_iss442` · `state/check_onepass_patch_landing_gate.py.bak_20261203_203026_46885_main_register_iss442` ★

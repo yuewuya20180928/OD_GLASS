@@ -128,10 +128,14 @@ MARKERS = ["D_ESD_CAM", "Q_AND", "Q_PG", "D_ESD_TC", "U_LDO_S28", "J_CHG",
 #   ★      ⇒ 该闸的 T4b 反向要求登记表的 source_iss 必须在 SOURCES 里 ⇒ ★**不加它 T4b 就判红**★)
 #   ★ ⑤ ISS-435 = 【板侧动作规格化单】本身 (★它把 9 条 (含老账 5 条) 规格化带出 ⇒ 同上·T1+T4b★)
 #   ★★⇒ 真值 = 16 (★不是 14: brief §0-3 写 14 是因为它没算上 delta 闸 T1↔T4b 这一对耦合★) ★★
+#   ★ ⑥ ISS-442 = 【结构侧跨域差集单】(★它把同 5 条板侧动作从台账侧目录化带出 ⇒
+#   ★      ⇒ `HW/check_onepass_boardside_universe_delta.py` 的 T1 要求把它登记进增量注册表
+#   ★      ⇒ 该闸的 T4b 反向要求登记表的 source_iss 必须在 SOURCES 里 ⇒ ★**不加它 T4b 就判红**★)
+#   ★★⇒ 真值 = 17 (★2026-12-03 20:5x main: 16 -> 17·★ISS-442 补登·★只加不减·不放宽方向★) ★★
 SOURCES = {"ISS-239", "ISS-241", "ISS-244", "ISS-247", "ISS-266",
            "ISS-269", "ISS-271", "ISS-274", "ISS-276", "ISS-283",
            "ISS-290", "ISS-354", "ISS-427", "ISS-430", "ISS-431",
-           "ISS-435"}
+           "ISS-435", "ISS-442"}
 
 # ★P5 现状探针 (★item_id → (命令, 抽取正则, 必须在该条 current_state 里出现的串 ★)
 PROBES = {

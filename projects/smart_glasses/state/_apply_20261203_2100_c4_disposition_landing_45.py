@@ -60,6 +60,28 @@ LEGACY_MD_REL = "logs/iss428/c4_legacy_list_45.md"
 TABLE_REL = "logs/iss428/c4_bucket_table_45.json"
 BOARD_REL = "HW/PCB/demo_mainboard.kicad_pcb"
 TAG = "bak_20261203_2100_c4_disposition_landing_45"
+# ★**ISS-433 真相页 (★已签收★) · 它的逐行表里有【臂里已连通】那一列 ★**
+PREMISE_REL = "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md"
+
+
+def arm_routable_set():
+    """★**从 ISS-433 真相页的逐行表里读出「臂里已连通 = 是」的网名** (★机器读·零手抄★)
+
+    ★**为什么要读它**: ★**那 24 条「不可布」里有 12 条, 官方锚点臂实测是连上的** ⇒
+    ★**⇒「不可布」这个推论被推翻** ⇒ ★**板那一趟布的时候先试这 12 条 · 布通则从遗留清单划掉** ★
+    ★**但桶值重算是老板那一栏 (ISS-433 §7) ⇒ 本趟【不代拍重算】⇒ 只把冲突逐条带进清单** ★
+    """
+    import re as _re
+    out = {}
+    with open(os.path.join(ROOT, PREMISE_REL), encoding="utf-8") as fh:
+        for i, line in enumerate(fh, 1):
+            m = _re.match(r"^\|\s*(\d+)\s*\|\s*`([A-Za-z0-9_]+)`\s*\|\s*\*\*(\S+?)\*\*\s*\|", line)
+            if not m:
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) > 5 and cells[5].strip("* ") == "是":
+                out[m.group(2)] = dict(line=i, idx=int(m.group(1)))
+    return out
 
 
 def board_fp():
@@ -213,6 +235,7 @@ def main():
         print("★[退出] 现算层 %d 行 ≠ 45" % len(table))
         return 1
     impact = {r["net"]: r for r in src["block424"]["rows"]}
+    arm = arm_routable_set()
 
     # ---- 3.3 逐行落处置 ----
     rows = []
@@ -226,8 +249,17 @@ def main():
         if legacy and not imp.strip():
             print("★[退出] #%s %s 落遗留清单但没有固件侧后果 (★R2: 不可布必须写后果★)" % (idx, net))
             return 1
+        arm_flag = bool(bucket == "不可布" and net in arm)
+        arm_ref = ("%s:%d · 机器闸 `SW/tools/check_c4_geometry_premise.py` T3"
+                   % (PREMISE_REL, arm[net]["line"])) if arm_flag else ""
         rows.append(dict(
             idx=idx, net=net,
+            arm_routable_conflict=arm_flag,
+            arm_conflict_ref=arm_ref,
+            arm_conflict_note=("★**官方锚点臂实测已连通 ⇒ 「不可布」这个推论被推翻** ⇒ "
+                               "★**板那一趟先试布 · 布通则从遗留清单划掉** ★ "
+                               "★**桶值重算是老板那一栏 (ISS-433 §7) ⇒ 本趟按 ISS-428 落桶真源落 · 不代拍重算** ★"
+                               if arm_flag else ""),
             bucket_c4_computed=r["bucket_c4"], fw_verdict_computed=r["fw_verdict"],
             bucket_c4=bucket, fw_verdict=fw,
             c4_disposition=disp, legacy=legacy, basis=rule,
@@ -306,8 +338,17 @@ def main():
                    highspeed=r["highspeed"], death_cause=r["death_cause"],
                    owner=r["death_cause_owner"], fw_impact=r["fw_impact"],
                    c4_disposition=r["c4_disposition"], confidence=r["confidence"],
-                   conditional=r["conditional"])
+                   conditional=r["conditional"],
+                   arm_routable_conflict=r["arm_routable_conflict"],
+                   arm_conflict_ref=r["arm_conflict_ref"],
+                   arm_conflict_note=r["arm_conflict_note"])
               for r in legacy_rows],
+        arm_routable_conflict_count=sum(1 for r in legacy_rows if r["arm_routable_conflict"]),
+        arm_routable_conflict_note=("★**这 %d 条在「官方锚点臂」实测里是连上的** ⇒ 「不可布」这个推论被推翻 "
+                                     "(★ISS-433 真相页逐行表的「臂里已连通」列·机器读★) ⇒ "
+                                     "★**板那一趟布的时候先试它们 · 布通则从本清单划掉** ★ "
+                                     "★**但桶值重算是老板那一栏 (ISS-433 §7) ⇒ 本清单按 ISS-428 落桶真源落 · 不代拍重算** ★"
+                                     % sum(1 for r in legacy_rows if r["arm_routable_conflict"])),
     )
     atomic_write(LEGACY_JSON_REL, json.dumps(legacy_doc, ensure_ascii=False, indent=1) + "\n")
 
@@ -326,16 +367,26 @@ def main():
     L.append("")
     L.append("## 逐条清单 (★%d 条·每条都带固件侧后果★)" % len(legacy_rows))
     L.append("")
-    L.append("| # | 网名 | 端点 | 域 | 高速 | 死因 (不可布) | 固件侧后果 (不布通缺什么) | 归属 | 置信度 | 处置 |")
-    L.append("|---:|---|---|---|:--:|---|---|---|---|---|")
+    L.append("| # | 网名 | 端点 | 域 | 高速 | 死因 (不可布) | 固件侧后果 (不布通缺什么) | 归属 | 置信度 | 处置 | 臂里已连通 (ISS-433) |")
+    L.append("|---:|---|---|---|:--:|---|---|---|---|---|---|")
     for r in legacy_rows:
-        L.append("| %s | `%s` | `%s` | %s | %s | %s | %s | %s | %s | %s |" % (
+        L.append("| %s | `%s` | `%s` | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             r["idx"], r["net"], (r["endpoints"] or "").replace("|", "\\|"),
             (r["domain"] or "").replace("|", "\\|"), "是" if r["highspeed"] else "",
             (r["death_cause"] or "").replace("|", "\\|"),
             (r["fw_impact"] or "").replace("|", "\\|"),
             (r["death_cause_owner"] or "").replace("|", "\\|"),
-            r["confidence"] or "", r["c4_disposition"]))
+            r["confidence"] or "", r["c4_disposition"],
+            ("★**是** ⇒ 先试布" if r["arm_routable_conflict"] else "否")))
+    L.append("")
+    L.append("## ★★一条必须一起带过去的既有发现 (★ISS-433·逐条机器读·零手抄★)★★")
+    L.append("")
+    L.append("★**这 %d 条在「官方锚点臂」实测里是连上的** ⇒ ★**「不可布」这个推论被推翻** ⇒ "
+             "★**板那一趟布的时候先试它们 · 布通则从本清单划掉** ★" % sum(1 for r in legacy_rows if r["arm_routable_conflict"]))
+    L.append("")
+    L.append("- ★**出处**: `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md` 逐行表的「臂里已连通」列 "
+             "(★机器闸 `SW/tools/check_c4_geometry_premise.py` T3 同口径·今天仍红·12 行·宽口径★)")
+    L.append("- ★**本清单的桶值按 ISS-428 落桶真源落** ⇒ ★**桶值重算是老板那一栏 (ISS-433 §7) ⇒ 本趟不代拍重算** ★")
     L.append("")
     L.append("## 遗留清单之外的 %d 条 (★桶 = 可布 ⇒ 处置 = 必须布通 ⇒ 不进本清单★)"
              % (len(rows) - len(legacy_rows)))

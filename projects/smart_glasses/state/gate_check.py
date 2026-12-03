@@ -209,6 +209,26 @@ def run_hw_pinout_gate() -> dict:
 #   ★**以前谁都不跑 ⇒ 它们的判据形同虚设** ⇒ ★**门禁链缺它 = 判据漂移无人拦 (ISS-136 同款根因)** ★
 #   ★**语义与 HW pinout 闸完全一致**: 脚本不存在 / 跑不起来 / 超时 ⇒ 一律算【闸红】, 绝不「没跑就当过」★
 EXTRA_GATES = [
+    # ★2026-12-03 22:3x main 挂链 (★绿闸 + 无自断言零挂链⇒挂了不会自己红★·★页判据页缺口收口★)
+    (os.path.join(PROJ, "HW/check_optionc_c3_som_shift_geometry.py"), "optionC C3 SoM 下移几何闸 (★读 OPTIONC_C3_SOM_SHIFT_GEOMETRY / S8 预筛 等 3 页★)", ()),
+
+    # ★2026-12-03 22:3x main 挂链 (★绿闸 + 无自断言零挂链⇒挂了不会自己红★·★页判据页缺口收口★)
+    (os.path.join(PROJ, "HW/check_onepass_s10_manifest.py"), "S10 换件清单闸 (★读 S10_MANIFEST_SPEC 页★)", ()),
+
+
+
+    # ★2026-12-03 22:3x main 挂链 (★绿闸 + 无自断言零挂链⇒挂了不会自己红★·★页判据页缺口收口★)
+    (os.path.join(PROJ, "HW/check_debug_uart_seat_truth.py"), "调试串口座体真值闸 (★J_UART 座体真值·★读 DEBUG_UART_SEAT_TRUTH 页★)", ()),
+
+    # ★2026-12-03 21:4x main 正式挂链 (★ISS-446 把挂链状态改成【由登记册声明】·★登记册 hook_status=「已挂链」⇒ 本闸 T6 期望命中 ≥1 次⇒ 挂上去绿·被人偷删立刻红★)★
+    (os.path.join(PROJ, "SW/tools/check_c4_disposition_landing.py"), "C4 45 行盖章层闸 (★老板 4 条裁决在盘 + 处置列没被重跑抹掉★)", ()),
+
+    # ★2026-12-03 21:4x main 正式挂链 (★ISS-446 把挂链状态改成【由登记册声明】·★登记册 hook_status=「已挂链」⇒ 本闸 T6 期望命中 ≥1 次⇒ 挂上去绿·被人偷删立刻红★)★
+    (os.path.join(PROJ, "HW/check_onepass_boardside_universe_delta.py"), "板侧项全集增量差集闸 (★板那一趟工作包完整性★)", ()),
+
+    # ★★2026-12-03 22:1x main 挂链★: ★它守的是【老板 12-01/12-02 的 C4 裁决还在盘上 + 45 行处置列没被一次重跑抹掉】⇒ 不挂 = 又一个没人跑的闸 (ISS-388 病) ⇒ 裸跑 rc=0 6/6 · 8.3s★
+    # ★★2026-12-03 22:1x main 挂链★: ★它守的是【台账窗口内带出板侧动作的签收单都被登记进全集】⇒ 漏一条 = 板那一趟漏做 = 板 md5 变第二次 ⇒ ★2026-12-03 20:5x 本会修绿 (ISS-442 补登) 后 rc=0★ · 零挂链 ⇒ 必须挂★
+
     (os.path.join(PROJ, "MECH", "check_mech_verdict_freshness.py"), "MECH 结构结论防漂闸 (ISS-295)", ()),
     (os.path.join(PROJ, "SW", "tools", "check_onepass_sw_sync.py"), "SW 侧板侧输入/合法改板闸 (ISS-298)", ()),
     # ★★2026-11-18 10:5x (main): 把 ISS-318 的 SW 侧五道闸挂进门禁链 (★sw-lead 交卷页 §B4-1 逐字写法★

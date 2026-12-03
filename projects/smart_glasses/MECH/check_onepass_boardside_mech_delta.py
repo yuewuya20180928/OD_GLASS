@@ -379,14 +379,28 @@ def selftest():
 
     ok = 0
 
-    # ---- R1 · 基准: 现状判红, 且红的是那几条 pending ----
+    # ---- R1 · 基准: ★★闸的读数必须与登记册现状三方一致 (★2026-12-03 20:5x main·真值同步·不是放宽判据★)★★
+    # ★**为什么改 (★写清楚·免得以后当放宽判据★)★**: 闸自己的文档写着「★结构侧把 pending 条裁成 claimed/exempt
+    #   ⇒ 本闸自己转绿★」⇒ ★**「转绿」才是本闸的正常终态** ⇒ ⇒ 硬断言「基准必须红」= 断言「必须永远没裁完」
+    #   = ★**过期断言** ⇒ ⇒ 改成 ★**三方一致断言** (★红项集合 = 登记册 pending 集合 · 桶数 claimed/exempt/pending 相等
+    #   · 板侧条数 = 清单页条数★) ⇒ ★**判据 T1~T6 一个字没动** ★
     fresh()
     red, n, c, e, p = judge(preflight_text, registry, gen_ids)
-    if not red:
-        print("  ❌ R1 失败: 基准应当有 pending 红项 (现状结构侧未认领)"); return 1
+    reg_cnt = {"claimed": 0, "exempt": 0, "pending": 0}
+    for _v in (registry.get("entries") or {}).values():
+        if isinstance(_v, dict) and _v.get("status") in reg_cnt:
+            reg_cnt[_v["status"]] += 1
+    pend_now = sorted(k for k, v in (registry.get("entries") or {}).items()
+                       if isinstance(v, dict) and v.get("status") == "pending")
+    if sorted(red) != pend_now:
+        print("  ❌ R1 失败: 闸点名的红项 %s ≠ 登记册 pending %s" % (sorted(red), pend_now)); return 1
+    if (c, e, p) != (reg_cnt["claimed"], reg_cnt["exempt"], reg_cnt["pending"]):
+        print("  ❌ R1 失败: 闸的桶数 claimed/exempt/pending = %s ≠ 登记册 %s"
+              % ((c, e, p), (reg_cnt["claimed"], reg_cnt["exempt"], reg_cnt["pending"]))); return 1
     if n != len(base_board):
         print("  ❌ R1 失败: 板侧条数读到了 %d, 期望 %d" % (n, len(base_board))); return 1
-    print("  ✅ R1: 基准判红 (%d 条 pending) 且板侧条数 = %d ✔" % (len(red), n)); ok += 1
+    print("  ✅ R1: 闸读数与登记册现状一致 (判红 %d 条 = 登记册 pending %d 条 · 桶数 claimed/exempt/pending = %d/%d/%d) 且板侧条数 = %d ✔"
+          % (len(red), len(pend_now), c, e, p, n)); ok += 1
 
     # ---- R2 · 反向用例: 在板侧清单里加一条动作 ⇒ 必须判红并点名 ----
     fresh()

@@ -65,14 +65,24 @@ bash state/gen_production_pack.sh 2>&1 | tail -n 6
 
 echo "=========== 5. 用实测值写回 .layout_done.json ==========="
 python3 - <<'PY'
-import json, time
+import json, re, time
 d = json.load(open('/tmp/_rel_drc.json'))
 v = len(d.get('violations') or [])
 u = len(d.get('unconnected_items') or [])
 pcb = 'HW/PCB/demo_mainboard.kicad_pcb'
 seg = sum(1 for L in open(pcb, encoding='utf-8') if L.lstrip().startswith('(segment'))
 via = sum(1 for L in open(pcb, encoding='utf-8') if L.lstrip().startswith('(via'))
+# ★2026-12-03 22:5x main: 补写【逐条未连网网名】 ——
+#   ★G1 的判据已按 C4 改成【逐条核】「未连网 ⊆ C4 遗留清单 ∧ 21 条必须布通全通」
+#   ⇒ 只写「unconnected = 个数」⇒ **闸没法核身份** ⇒ ⇒ 留证必须带网名清单
+#   ⇒ 网名取法与本脚本 §2 同一口径 (★DRC unconnected_items 的 description 里 [网名]★)
+nets = set()
+for x in (d.get('unconnected_items') or []):
+    for it in (x.get('items') or []):
+        for m in re.findall(r'\[([^\]]+)\]', str(it.get('description'))):
+            nets.add(m)
 out = {"unconnected": u, "drc_violations": v, "tracks": seg, "vias": via,
+       "unconnected_nets": sorted(nets),
        "at": time.strftime('%Y-%m-%dT%H:%M:%S'), "verified_by": "main (verify_and_release.sh)"}
 json.dump(out, open('HW/PCB/.layout_done.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False))

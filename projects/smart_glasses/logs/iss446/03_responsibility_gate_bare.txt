@@ -1,0 +1,40 @@
+==============================================================================
+  ISS-446 「板那一趟」HW 侧闸责任三方闭环闸 (★2026-12-03·新建·零挂链★)
+==============================================================================
+  OK   T1  有效在跑清单必须完整 (★派生 = 链上清单 ∪ subprocess 闭包★)
+          ✔ 有效在跑清单 = 派生 24 道 ∩ 登记 24 道 ⇒ 逐字相同
+          ℹ️ 链上清单 19 道 · subprocess 闭包新带出 5 道
+  FAIL T2  页面点名的闸必须有人负责 (★有效在跑 ∪ 人工签核台账★)
+          ❌ ★HW/check_board_frame_caliber.py 点名页 BOARD_ONEPASS_PREFLIGHT.md,BOARD_ONEPASS_WORKPACKET.md,BOARD_ONEPASS_COMMIT_ORDER.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_iss354_manufacturability.py 点名页 BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_iss354_mfg_closure.py 点名页 BOARD_ONEPASS_PREFLIGHT.md,BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_onepass_s10_manifest.py 点名页 BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_part_selection_matrix.py 点名页 BOARD_ONEPASS_PREFLIGHT.md,BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_pcb_generator_defaults.py 点名页 BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_som_area_overlap.py 点名页 BOARD_ONEPASS_PREFLIGHT.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★HW/check_step1_parts_spec.py 点名页 BOARD_ONEPASS_PREFLIGHT.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★MECH/check_onepass_mech_sync.py 点名页 BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★MECH/check_onepass_struct_crosscheck.py 点名页 BOARD_ONEPASS_WORKPACKET.md · 既不在有效在跑清单、也不在人工签核台账 ⇒ ★漏跑时没有任何机器会响★
+          ❌ ★10 道页面点名的闸【既没人跑、也没人签核】★
+          ℹ️ 页面点名 20 道 · 其中 4 道其实被链上闸以进程方式调起 (★口径假红·不是真缺口★)
+  FAIL T3  人工签核台账存在性 + 一致性 (★文件不存在 ⇒ 判红·fail-closed★)
+          ❌ ★人工签核台账不存在: HW/PCB/BOARD_ONEPASS_MANUAL_SIGNOFF_LEDGER.md ⇒ 判红 (★不许因为「文件没有就当没人要签」而判绿★)
+          ℹ️ ⇒ 「板那一趟」当天, 页面点名但没人在跑的闸 ⇒ 【连人工签核这条路都没有】
+  FAIL T4  三套口径的差集必须为空 (★分类台账真漏挂名单 Δ 派生真缺口★)
+          ❌ ★分类台账的「真漏挂名单」里有 4 道【其实有人在跑】⇒ 口径假红★:
+             ❌ HW/check_netlist_contradiction_r3.py (★被 HW/check_onepass_preflight_coverage.py 以进程方式调起 ⇒ 不是漏挂★)
+             ❌ HW/check_netlist_selfconsistency.py (★被 SW/tools/check_onepass_sw_sync.py 以进程方式调起 ⇒ 不是漏挂★)
+             ❌ state/check_pcb_drc.py (★被 HW/check_onepass_preflight_coverage.py 以进程方式调起 ⇒ 不是漏挂★)
+             ❌ state/check_pcb_nets.py (★被 HW/check_onepass_preflight_coverage.py/SW/tools/check_onepass_sw_sync.py 以进程方式调起 ⇒ 不是漏挂★)
+          ❌ ★真缺口里有 1 道【分类台账没登记】⇒ 台账过期★:
+             ❌ HW/check_som_area_overlap.py
+  OK   T5  fail-closed + 零写板 + 零落表 + 零挂链自证
+          ✔ 板 md5 未变 (611b869e13518c3c023fb178f91a0075)
+          ✔ HW/netlist_v1.csv md5 未变
+          ✔ HW/netlist_v1_pins.csv md5 未变
+          ✔ HW/BOM_v1.csv md5 未变
+          ✔ 本闸名在 state/gate_check.py 里出现 0 次 (★零挂链·挂不挂是 main 的地界★)
+------------------------------------------------------------------------------
+  读数: 链上清单 19 道 | 仓内闸 145 道 | 有效在跑 24 道 | 页面点名 20 道 | 真缺口 10 道 | 人工签核台账 不存在
+★判决: ★红★ ⇒ 红的项: T2, T3, T4
+★**红的是现状, 不是闸坏了** ★

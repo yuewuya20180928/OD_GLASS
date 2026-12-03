@@ -958,6 +958,160 @@ stat -c '%s %y' HW/PCB/demo_mainboard.kicad_pcb
    "step": "S6",
    "changes_board_md5": true,
    "covered_by_item": null
+  },
+  {
+   "id": "D14_ISS442_CATALOG_D2",
+   "delta_ref": "Δ2",
+   "source_iss": "ISS-442",
+   "boardside_action": "LIGHT_5V 相机 VCC5V 板面无源 (全网 3 焊盘 + 1 铜段) ⇒ 补一颗真 5V 源器件 + 走线重画 (★ISS-442 侧同款登记·现已落进清单页 B35_LIGHT_5V_SOURCE★)",
+   "probe_tokens": [
+    "LIGHT_5V",
+    "D_ESD_LIGHT"
+   ],
+   "refdes": [
+    "D_ESD_LIGHT"
+   ],
+   "nets": [
+    "LIGHT_5V"
+   ],
+   "kind": "missing_power_source",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); n='LIGHT_5V'; print([(f.GetReference(), p.GetNumber()) for f in b.GetFootprints() for p in f.Pads() if p.GetNetname()==n]); print('segs =', sum(1 for t in b.GetTracks() if t.GetNetname()==n))\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]+[推算]",
+   "covered_by_item": "B35_LIGHT_5V_SOURCE",
+   "delta": "ISS-442 目录化登记 (Δ2 (LIGHT_5V 板面无源))",
+   "origin": "★ISS-442 = 【结构侧跨域差集单】(它把同 5 条板侧动作从台账侧目录化带出·★与 ISS-431 / ISS-435 同型·★所以同样要补登进增量注册表·否则差集闸 T1 判红⇒ 板那一趟会漏做⇒ 板 md5 变第二次★)★"
+  },
+  {
+   "id": "D15_ISS442_CATALOG_D3",
+   "delta_ref": "Δ3",
+   "source_iss": "ISS-442",
+   "boardside_action": "LED_G 逃逸策略: J_SOM_P4 0.40mm 针距 ⇒ 0.200mm 边缘净距 ⇒ 挪 D_LED_G 解不了 ⇒ 换层/换过孔/LED_B 改道; 连带 LED_G_D 段长 93.492727mm (★ISS-442 侧同款登记·现已落进清单页 B36_LED_G_ESCAPE★)",
+   "probe_tokens": [
+    "LED_G_D",
+    "J_SOM_P4"
+   ],
+   "refdes": [
+    "J_SOM_P4",
+    "R_LED_G",
+    "D_LED_G",
+    "D_LED_B"
+   ],
+   "nets": [
+    "LED_G",
+    "LED_B",
+    "LED_G_D"
+   ],
+   "kind": "routing_escape_strategy",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(p.GetNumber(), p.GetNetname(), round(p.GetBoundingBox().GetLeft()/1e6,4), round(p.GetBoundingBox().GetRight()/1e6,4)) for f in b.GetFootprints() if f.GetReference()=='J_SOM_P4' for p in f.Pads() if p.GetNumber() in ('19','21')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]+[推算]",
+   "covered_by_item": "B36_LED_G_ESCAPE",
+   "delta": "ISS-442 目录化登记 (Δ3 (LED_G 逃逸策略))",
+   "origin": "★ISS-442 = 【结构侧跨域差集单】(它把同 5 条板侧动作从台账侧目录化带出·★与 ISS-431 / ISS-435 同型·★所以同样要补登进增量注册表·否则差集闸 T1 判红⇒ 板那一趟会漏做⇒ 板 md5 变第二次★)★"
+  },
+  {
+   "id": "D16_ISS442_CATALOG_D4",
+   "delta_ref": "Δ4",
+   "source_iss": "ISS-442",
+   "boardside_action": "TP_CSI_* 四只 TP 落位挪出 SOM_AREA 承载区 (框外净空 >= 0.60mm) + 3 个已布铜网重布 (★ISS-442 侧同款登记·现已落进清单页 B37_TP_CSI_RELOC★)",
+   "probe_tokens": [
+    "TP_CSI_D0_N",
+    "SOM_AREA"
+   ],
+   "refdes": [
+    "TP_CSI_CK_P",
+    "TP_CSI_CK_N",
+    "TP_CSI_D0_P",
+    "TP_CSI_D0_N"
+   ],
+   "nets": [
+    "CSI_D0_CK_P",
+    "CSI_D0_CK_N",
+    "CSI_D0_D0_P",
+    "CSI_D0_D0_N"
+   ],
+   "kind": "placement_relocation",
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetPosition().x/1e6, f.GetPosition().y/1e6) for f in b.GetFootprints() if f.GetReference().startswith('TP_CSI')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh",
+    "HW/check_som_area_overlap.py"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "evidence": "[实测]",
+   "covered_by_item": "B37_TP_CSI_RELOC",
+   "delta": "ISS-442 目录化登记 (Δ4 (TP_CSI_* 挪出 SOM_AREA))",
+   "origin": "★ISS-442 = 【结构侧跨域差集单】(它把同 5 条板侧动作从台账侧目录化带出·★与 ISS-431 / ISS-435 同型·★所以同样要补登进增量注册表·否则差集闸 T1 判红⇒ 板那一趟会漏做⇒ 板 md5 变第二次★)★"
+  },
+  {
+   "id": "D17_ISS442_CATALOG_D1",
+   "source_iss": "ISS-442",
+   "delta": "ISS-442 目录化登记 (Δ1 (ID_DETECT 编码网络重做))",
+   "origin": "★ISS-442 = 【结构侧跨域差集单】(它把同 5 条板侧动作从台账侧目录化带出·★与 ISS-431 / ISS-435 同型·★所以同样要补登进增量注册表·否则差集闸 T1 判红⇒ 板那一趟会漏做⇒ 板 md5 变第二次★)★",
+   "boardside_action": "ID_DETECT_0 / ID_DETECT_1 编码网络重做 (★ISS-431 带出·现已落进清单页 B34_ID_DETECT_ENC★) (★ISS-442 侧同款登记·现已落进清单页 B34_ID_DETECT_ENC★)",
+   "nets": [
+    "ID_DETECT_0",
+    "ID_DETECT_1"
+   ],
+   "refdes": [
+    "R_PU_ID0",
+    "R_PU_ID1"
+   ],
+   "probe_tokens": [
+    "ID_DETECT_0",
+    "R_PU_ID0"
+   ],
+   "kind": "net_reshape",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), f.GetValue()) for f in b.GetFootprints() if f.GetReference() in ('R_PU_ID0','R_PU_ID1')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": "B34_ID_DETECT_ENC"
+  },
+  {
+   "id": "D18_ISS442_CATALOG_OLDB2",
+   "source_iss": "ISS-442",
+   "delta": "ISS-442 目录化登记 (老账2 (负载开关换 UQFN-4))",
+   "origin": "★ISS-442 = 【结构侧跨域差集单】(它把同 5 条板侧动作从台账侧目录化带出·★与 ISS-431 / ISS-435 同型·★所以同样要补登进增量注册表·否则差集闸 T1 判红⇒ 板那一趟会漏做⇒ 板 md5 变第二次★)★",
+   "boardside_action": "U_EN_SW / U_PWR_SW 的 land 换 UQFN-4 (★现已落进清单页 B39_LOADSW_UQFN4_LAND★) (★ISS-442 侧同款登记·现已落进清单页 B39_LOADSW_UQFN4_LAND★)",
+   "nets": [
+    "BAT_SW",
+    "PWR_ON"
+   ],
+   "refdes": [
+    "U_EN_SW",
+    "U_PWR_SW"
+   ],
+   "probe_tokens": [
+    "U_PWR_SW",
+    "UQFN-4",
+    "TPS22991RAA land"
+   ],
+   "kind": "footprint_swap",
+   "blind_class": [
+    "same_marker_different_action"
+   ],
+   "criterion_cmd": "bash state/pcbnew_py.sh -c \"import pcbnew; b=pcbnew.LoadBoard('HW/PCB/demo_mainboard.kicad_pcb'); print([(f.GetReference(), len(list(f.Pads()))) for f in b.GetFootprints() if f.GetReference() in ('U_EN_SW','U_PWR_SW')])\"",
+   "criterion_scripts": [
+    "state/pcbnew_py.sh"
+   ],
+   "step": "S6",
+   "changes_board_md5": true,
+   "covered_by_item": "B39_LOADSW_UQFN4_LAND"
   }
  ],
  "legacy_gap_source": {
@@ -1012,6 +1166,14 @@ stat -c '%s %y' HW/PCB/demo_mainboard.kicad_pcb
    "change": "★本单不挂链; 是否挂进 state/gate_check.py 由 main 拍 (建议: 落完 P1~P5 后再挂, 挂进去今天恒红)★",
    "why": "挂链是 main 的地界; 本单零挂链",
    "risk_if_not_done": "增量差集继续无人盯"
+  },
+  {
+   "id": "P6",
+   "target": "HW/check_onepass_preflight_coverage.py",
+   "line_hint": "SOURCES (16 -> 17)",
+   "change": "SOURCES 加 ISS-442 (★ISS-442 = 结构侧跨域差集单·它把 5 条板侧动作目录化带出 ⇒ 差集闸 T1 要求登记 ⇒ T4b 反向要求 source_iss ∈ SOURCES★)",
+   "why": "★不加 ⇒ 差集闸 T1/T4b 判红 ⇒ 板那一趟照 §2+§0.2③ 做会漏做 ⇒ 板 md5 变第二次★",
+   "risk_if_not_done": "★板 md5 变第二次★"
   }
  ],
  "closure_iss437": {
@@ -1040,6 +1202,12 @@ stat -c '%s %y' HW/PCB/demo_mainboard.kicad_pcb
    "board_size": 4940213
   },
   "note_on_baselines": "★`baselines` 那一块是【ISS-431 交卷时的快照】(33 条 / 26 markers / 11 sources / 7 子项) ⇒ ★**保持原样不删不改** (★那是历史记录★) ⇒ 收口后的真值看 `post_closure_truth`★"
+ },
+ "main_catalog_addition": {
+  "at": "2026-12-03 20:30",
+  "by": "main",
+  "what": "★ISS-442 补登 5 条 (D14~D18) + SOURCES 加 ISS-442 (16->17) + 补丁落地闸 TARGET_SOURCES_COUNT 16->17★",
+  "why": "★差集闸 T1 判红 (ISS-442 带出板侧动作但没登记) ⇒ 板那一趟开工前硬条件★"
  }
 }
 ```

@@ -690,10 +690,14 @@ ITEMS_RAW = [
   "python3 HW/check_part_selection_matrix.py ⇒ rc=0",
   "S10", "main/PM (ISS-241 Q-C)", "[官网]+[0数据]"),
  ("B25_UNCONNECTED", "ISS-266",
-  "unconnected 归零 (45 → 0)",
+  "unconnected 分级放行 (★C4 口径: 21 条必须布通全通 + 24 条逐条进遗留清单·不再要求归零★)",
   "[实测] unconnected items = 45 · DRC 违规 = 0 (骨架阶段允许未布线)",
-  "布线归零 (S8); 死因见 ISS-265 §6 (A1 / W-1 / W-2 / W-4 / D_LED_G 位置 / FSIN_OUT)",
-  "python3 state/check_pcb_drc.py ⇒ unconnected items = 0 · DRC 违规 = 0",
+  "★布线分级放行 (S8)★; ★**C4 口径 (★老板 2026-12-01 09:19「A组3 选择 C4」⇒ 不归零·分级放行 + 遗留清单显式登记投板★)**: "
+  "① 「必须布通」21 条一条都要通 ② 「接受不布通」24 条逐条登记进 Gerber 评审页 (★遗留清单【只许变少】·变长 = 漏做 = 板改第二次★); "
+  "死因见 ISS-265 §6 (A1 / W-1 / W-2 / W-4 / D_LED_G 位置 / FSIN_OUT); "
+  "★**G1 判据已同批改写** (★`state/stage_gate.py` 2026-12-03 21:4x main·★未连网 ⊆ 遗留清单 24 ∧ 必须布通 21 全通 ∧ DRC=0★)",
+  "★C4 口径★: `python3 state/check_pcb_nets.py` ⇒ 未连网逐条 ⊆ C4 遗留清单 (24 条: `logs/iss428/c4_legacy_list_45.json`) "
+  "∧ 「必须布通」21 条一条都不许未连网 (★`logs/iss428/c4_disposition_landing_45.json`★) · `python3 state/check_pcb_drc.py` ⇒ DRC 违规 = 0",
   "S8", "W-1/W-2/W-4 + A1", "[实测]"),
  ("B26_BASELINE", "ISS-266",
   "换基线 (旧 md5 → 新 md5)",

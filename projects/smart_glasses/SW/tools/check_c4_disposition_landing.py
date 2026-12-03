@@ -47,6 +47,18 @@ LEGACY_REL = "logs/iss428/c4_legacy_list_45.json"
 BOARD_REL = "HW/PCB/demo_mainboard.kicad_pcb"
 TABLES_REL = ("HW/netlist_v1.csv", "HW/netlist_v1_pins.csv", "HW/BOM_v1.csv")
 FRAG_DIR = "state/fragments"
+# ★**ISS-433 真相页 (★已签收★) · 逐行表里的「臂里已连通」列 ★**
+PREMISE_REL = "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md"
+# ★★2026-12-03 (ISS-446 · hw-lead) · 挂链状态由台账登记 ★★
+#   ★**为什么改**: 本闸 T6 原写死「零挂链 (gate_check.py 命中 0 次)」⇒
+#   ★**main 一旦把它挂进链, 这句话当场变假 (★且以后谁挂谁把它说成假话★)** ★
+#   ★**改法 (★照 HW/check_onepass_hw_gate_page_ledger.py 的 chain.self.hook_status 范式★)**:
+#   ★**挂链状态由【挂链状态登记册】声明** ⇒ 登记「待 main 挂链」⇒ 期望命中 0 次;
+#   ★**登记「已挂链」⇒ 期望命中 ≥1 次** ⇒ 挂了不红 · 被人偷删挂链 ⇒ 立刻红 ★★
+HOOK_LEDGER_REL = "HW/PCB/BOARD_ONEPASS_GATE_HOOK_LEDGER.json"
+GATE_REL = "SW/tools/check_c4_disposition_landing.py"
+HOOK_PENDING = "待 main 挂链"
+HOOK_HOOKED = "已挂链"
 
 # ★**处置词 → 桶 → 是否进遗留清单 (★逐条抄真相页 §4-1 的 per-bucket 处置列·零自创★)**
 DISP_SPEC = {
@@ -88,6 +100,21 @@ def frag_blob(key):
 def load_json(rel):
     with open(p(rel), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def arm_routable_set():
+    """★**从 ISS-433 真相页逐行表读「臂里已连通 = 是」的网名** (★机器读·零手抄★)"""
+    import re as _re
+    out = set()
+    with open(p(PREMISE_REL), encoding="utf-8") as fh:
+        for line in fh:
+            m = _re.match(r"^\|\s*(\d+)\s*\|\s*`([A-Za-z0-9_]+)`\s*\|\s*\*\*(\S+?)\*\*\s*\|", line)
+            if not m:
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) > 5 and cells[5].strip("* ") == "是":
+                out.add(m.group(2))
+    return out
 
 
 def run_checks(table=None, landing=None, legacy=None, computed=None):
@@ -162,8 +189,26 @@ def run_checks(table=None, landing=None, legacy=None, computed=None):
         n_unj = sum(1 for l in (landing.get("rows") or []) if l.get("bucket_c4") == "不可判")
         if n_unj:
             bad.append("落完还有 %d 条「不可判」⇒ 必须先拍板 / 先补数据" % n_unj)
+        # ★**T3b: 「臂里已连通」标记必须逐条等于 ISS-433 真相页的「臂里已连通」列** ★
+        #   ★**为什么**: 那 24 条不可布里有一部分臂实测连得上 ⇒ 清单必须逐条带着这个冲突投板 ★
+        #   ⇒ ★**标记与真相页对不上 ⇒ 有人在手改标记 ⇒ 红** ★
+        arm = arm_routable_set()
+        n_flag = 0
+        for l in landing.get("rows") or []:
+            net = l.get("net") or ("#%s" % l.get("idx"))
+            want = bool(l.get("bucket_c4") == "不可布" and l.get("net") in arm)
+            got = bool(l.get("arm_routable_conflict"))
+            if want != got:
+                bad.append("%s 的 arm_routable_conflict=%r ≠ 真相页算出的 %r" % (net, got, want))
+            if got:
+                n_flag += 1
+                if not (l.get("arm_conflict_ref") or "").strip():
+                    bad.append("%s 标了臂里已连通但没有出处" % net)
+        if landing is not None and n_flag != len([n for n in arm if n in
+                                                 set(l.get("net") for l in (landing.get("rows") or []))]):
+            bad.append("臂里已连通的条数 (%d) 与真相页对不上" % n_flag)
     out.append(("T3", not bad,
-                "★**处置逐条在 §4-1 口径内 + 不可布必有后果 + 不可判 = 0 条**%s"
+                "★**处置逐条在 §4-1 口径内 + 不可布必有后果 + 不可判 = 0 条 + 「臂里已连通」标记逐条等于 ISS-433 真相页**%s"
                 % ("" if not bad else " ⇒ ❌ " + "; ".join(bad[:6]))))
 
     # ---------- T4 无据不盖章 ----------
@@ -207,21 +252,58 @@ def run_checks(table=None, landing=None, legacy=None, computed=None):
     return out
 
 
+def read_hook_status(ledger_rel=GATE_REL, ledger_path=None):
+    """★挂链状态由台账登记 ⇒ (status, note) ★★status=None ⇒ 未登记/读不到 ⇒ fail-closed★★"""
+    lp = ledger_path or p(HOOK_LEDGER_REL)
+    if not os.path.exists(lp):
+        return None, ("★挂链状态登记册不存在: %s ⇒ fail-closed" % HOOK_LEDGER_REL)
+    try:
+        with open(lp, encoding="utf-8") as fh:
+            led = json.load(fh)
+    except Exception as e:  # noqa: BLE001
+        return None, "★挂链状态登记册解析失败: %s ⇒ fail-closed" % e
+    reg = led.get("hook_status_registry") or {}
+    ent = reg.get(ledger_rel)
+    if not isinstance(ent, dict) or not str(ent.get("hook_status") or "").strip():
+        return None, ("★本闸未在登记册 hook_status_registry 里登记 ⇒ 无法自证挂链状态 ⇒ fail-closed")
+    return str(ent.get("hook_status")).strip(), "登记册 hook_status=%s" % ent.get("hook_status")
+
+
+def hook_consistency(gate_check_text, ledger_rel=GATE_REL, ledger_path=None):
+    """★挂链状态 vs 实际命中 ⇒ (ok, 说明) ★★照 chain.self.hook_status 范式★★"""
+    n = (gate_check_text or "").count("check_c4_disposition_landing")
+    status, note = read_hook_status(ledger_rel, ledger_path)
+    if status is None:
+        return False, note
+    if status == HOOK_PENDING:
+        ok = (n == 0)
+        return ok, ("零挂链: 登记册状态=「待 main 挂链」⇒ 期望 gate_check.py 命中 0 次 ★实 %d 次★%s"
+                    % (n, " ✔" if ok else " ❌"))
+    if status == HOOK_HOOKED:
+        ok = (n >= 1)
+        return ok, ("已挂链: 登记册状态=「已挂链」⇒ 期望 gate_check.py 命中 ≥1 次 ★实 %d 次★%s"
+                    % (n, " ✔" if ok else " ❌"))
+    return False, "★登记册 hook_status=%r 非法 (★合法值只有「待 main 挂链」/「已挂链」★)" % status
+
+
 def run_boundary():
-    """★**T6 边界自证** (★板三证跑前跑后逐字未动 + 三张真源表未变 + 零挂链★)"""
+    """★**T6 边界自证** (★板三证跑前跑后逐字未动 + 三张真源表未变 + 挂链状态与台账登记一致★)"""
     fp1 = board_fp()
     t1 = dict((rel, md5(rel)) for rel in TABLES_REL)
-    hook = 0
     gcp = p("state/gate_check.py")
+    gtxt = ""
     if os.path.exists(gcp):
-        hook = open(gcp, encoding="utf-8").read().count("check_c4_disposition_landing")
+        with open(gcp, encoding="utf-8") as fh:
+            gtxt = fh.read()
+    hook = gtxt.count("check_c4_disposition_landing")
+    hook_ok, hook_msg = hook_consistency(gtxt)
     fp2 = board_fp()
     t2 = dict((rel, md5(rel)) for rel in TABLES_REL)
-    ok = (fp1 == fp2) and (t1 == t2)
+    ok = (fp1 == fp2) and (t1 == t2) and hook_ok
     return ("T6", ok,
-            "★**边界自证** — 板三证跑前跑后逐字未变 (md5 %s / %s B / mtime %s) · 三张真源表 md5 未变 · "
-            "零挂链 (gate_check.py 命中 %d 次) · 沙盒只落项目盘"
-            % (fp2["md5"], fp2["size"], fp2["mtime_ns"], hook))
+            "★**边界自证** — 板三证跑前跑后逐字未动 (md5 %s / %s B / mtime %s) · 三张真源表 md5 未变 · "
+            "挂链状态与台账登记一致 (gate_check.py 命中 %d 次 · %s) · 沙盒只落项目盘"
+            % (fp2["md5"], fp2["size"], fp2["mtime_ns"], hook, hook_msg))
 
 
 def main(argv=None):
@@ -338,6 +420,38 @@ def selftest():
     check("(9) 落地文件不在盘上 ⇒ T1/T3 必须红 (★老板已拍 ⇒ 必须有落地层★)",
           not [ok for n, ok, _ in r if n == "T1"][0] and not [ok for n, ok, _ in r if n == "T3"][0],
           "T1/T3 红项数 %d" % len([1 for n, ok, _ in r if not ok]))
+
+    r = red(lambda t, l, g, c: [x.__setitem__("arm_routable_conflict", False) for x in l["rows"]
+                                if x.get("arm_routable_conflict")][:1])
+    check("(10) 手改「臂里已连通」标记 ⇒ T3 必须红 (★标记必须逐条等于 ISS-433 真相页★)",
+          not [ok for n, ok, _ in r if n == "T3"][0],
+          [m for n, ok, m in r if n == "T3"][0][:110])
+
+    # ── (11)~(15) 挂链状态一致性 (★ISS-446 2026-12-03 新增·照 chain.self.hook_status 范式★)
+    sbx = os.path.join(PROJ, "tmp", "c4_landing_sbx")
+    os.makedirs(sbx, exist_ok=True)
+    hl = os.path.join(sbx, "hook_ledger.json")
+
+    def _ledger(status):
+        d = {"hook_status_registry": {GATE_REL: {"hook_status": status}}}
+        with open(hl, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False)
+
+    _ledger(HOOK_PENDING)
+    ok11, msg11 = hook_consistency("irrelevant", ledger_path=hl)
+    check("(11) 登记「待 main 挂链」+ 链上无本闸 ⇒ 必须绿", ok11, msg11[:110])
+    ok12, msg12 = hook_consistency("check_c4_disposition_landing", ledger_path=hl)
+    check("(12) 登记「待 main 挂链」+ 链上已有本闸 ⇒ 必须红 (★挂上去自己红★)", not ok12, msg12[:110])
+    _ledger(HOOK_HOOKED)
+    ok13, msg13 = hook_consistency("check_c4_disposition_landing", ledger_path=hl)
+    check("(13) 登记「已挂链」+ 链上确有本闸 ⇒ 必须绿 (★挂了不红★)", ok13, msg13[:110])
+    ok14, msg14 = hook_consistency("", ledger_path=hl)
+    check("(14) 登记「已挂链」+ 链上被偷删 ⇒ 必须红 (★偷删挂链当场红★)", not ok14, msg14[:110])
+    with open(hl, "w", encoding="utf-8") as fh:
+        fh.write("{ broken json")
+    ok15, msg15 = hook_consistency("", ledger_path=hl)
+    check("(15) 登记册写坏 ⇒ 必须 fail-closed 判红 (★读不到 ≠ 算过★)", not ok15, msg15[:110])
+    os.remove(hl)
 
     shutil.rmtree(sb, ignore_errors=True)
     print("-" * 78)

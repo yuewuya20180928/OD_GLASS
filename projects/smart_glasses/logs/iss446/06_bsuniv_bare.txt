@@ -1,0 +1,41 @@
+==============================================================================
+  ISS-431 · 板侧项全集【增量差集】闸 (★红 = 现状有漏项·不是闸坏了★)
+==============================================================================
+
+【T1 来源面自洽 (★台账实读·不许手抄来源清单·fail-closed★)】
+     增量窗口 (verify_date > 2026-11-25 06:40 的签收单): 26 单 ⇒ 其中【结构化字段】带出板侧动作的: 5 单 ⇒ ISS-427,ISS-430,ISS-431,ISS-435,ISS-442
+     来源面自洽 (台账实读·不许手抄来源清单): ✔
+     ✔ 来源单 ISS-427 在台账里且已签收 (status=verified · verify_date=2026-11-30) ⇒ 带出 D1_ID_DETECT_ENC,D2_LIGHT_5V_SOURCE,D3_LED_G_ESCAPE
+     ✔ 来源单 ISS-430 在台账里且已签收 (status=verified · verify_date=2026-11-30) ⇒ 带出 D4_TP_CSI_RELOC
+     ✔ 来源单 ISS-431 在台账里且已签收 (status=verified · verify_date=2026-11-30) ⇒ 带出 D5_ISS431_CATALOG_D1,D6_ISS431_CATALOG_D2,D7_ISS431_CATALOG_D3,D8_ISS431_CATALOG_D4
+     ✔ 来源单 ISS-435 在台账里且已签收 (status=verified · verify_date=2026-11-30) ⇒ 带出 D9_ISS435_CATALOG_OLDB1,D10_ISS435_CATALOG_OLDB2,D11_ISS435_CATALOG_OLDB3,D12_ISS435_CATALOG_OLDB4,D13_ISS435_CATALOG_OLDB5
+     ✔ 来源单 ISS-442 在台账里且已签收 (status=verified · verify_date=2026-11-30) ⇒ 带出 D14_ISS442_CATALOG_D2,D15_ISS442_CATALOG_D3,D16_ISS442_CATALOG_D4,D17_ISS442_CATALOG_D1,D18_ISS442_CATALOG_OLDB2
+     ✔ 台账窗口内 ISS-427 带出的板侧动作已被登记 (命中 ID_DETECT,LED_G,LIGHT_5V)
+     ✔ 台账窗口内 ISS-430 带出的板侧动作已被登记 (命中 TP_CSI)
+     ✔ 台账窗口内 ISS-431 带出的板侧动作已被登记 (命中 ID_DETECT,SARADC,TP_CSI)
+     ✔ 台账窗口内 ISS-435 带出的板侧动作已被登记 (命中 LIGHT_5V,R_PU_ID,U_PWR_SW)
+     ✔ 台账窗口内 ISS-442 带出的板侧动作已被登记 (命中 ID_DETECT,LED_G,LIGHT_5V,TP_CSI,UQFN-4)
+     ⚠ advisory (★散文里【提及】但结构化字段未声明 ⇒ 不判红, 交 main 人工判读★): ISS-097=U_PWR_SW; ISS-414=U_PWR_SW; ISS-424=ID_DETECT,LED_G,LIGHT_5V; ISS-426=TP_CSI; ISS-428=LED_G; ISS-429=LED_G,TP_CSI; ISS-433=LED_G; ISS-434=ID_DETECT,LED_G; ISS-437=ID_DETECT,LED_G,LIGHT_5V,TP_CSI,UQFN-4,pin-1
+
+【T2 增量差集判红 (★命门★)】
+     增量差集: 0 条新板侧动作没进全集 (★红 = 现状有漏项★): ✔
+
+【T3 反向覆盖 (★ISS-412 老 5 条一并纳入·不许放过老账★)】
+     老账复核 (ISS-412 那 5 条差集·实读自 ISS-412 真相页机器块): 仍未进全集 0 条: ✔
+
+【T4 来源单闭合 (★结构性阻塞·本闸自己判·不依赖覆盖度闸★)】
+     来源单闭合 (每条 item 的 source_iss ∈ SOURCES): ✔
+     注册表需要的来源单 ISS-427,ISS-430,ISS-431,ISS-435,ISS-442 在 SOURCES 里: ✔
+
+【T5 板指纹自证 (★零写板★)】
+     板指纹: md5=611b869e13518c3c023fb178f91a0075 size=4940213 (★与基线一致 = 本单零写板★): ✔
+
+【T6 挂链状态一致性自证 (★状态由台账登记·照 chain.self.hook_status 范式★)】
+     挂链状态自证: 登记册 hook_status=待 main 挂链 · 零挂链: 登记册状态=「待 main 挂链」⇒ 期望 gate_check.py 命中 0 次 ★实 0 次★ ✔
+
+【T7 判据脚本在盘上存在】
+     判据脚本在盘上存在: ✔
+------------------------------------------------------------------------------
+  判据汇总: T1=✔ | T2=✔ | T3=✔ | T4=✔ | T5=✔ | T6=✔ | T7=✔
+✅ 通过 —— ★★板侧项全集已含全部新签收单带来的板侧动作 + ISS-412 老 5 条老账已销★★
+rc=0

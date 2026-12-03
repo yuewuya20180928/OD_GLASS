@@ -1,0 +1,118 @@
+══ ISS-447 · 沙盒预跑【布局修正 → 布线】可行性闸 ══
+板    : tmp/iss447/chain/final_chain.kicad_pcb
+DRC   : tmp/iss447/chain/final_chain.kicad_pcb.drc.json
+日志  : logs/iss447/01_arm_route.log (★给日志才判 T10「退铜名单」★)
+
+── 判据源 (★现读·不许手抄★) ──
+   C4 45 行表     : logs/iss428/c4_bucket_table_45.json (★c4_disposition★)
+   C4 遗留清单    : logs/iss428/c4_legacy_list_45.json
+   评审页(先试布) : HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md
+   必须布通      : 21 行 / 20 个网名
+   先试布        : 12 个网名
+   遗留清单      : 24 行 / 23 个网名
+   差分对清单    : 22 对 (★现读 tools/diff_pair_audit.py★)
+
+── T1 · 21 条「必须布通」逐条 (★不许只报总数★) ──
+    1. LIGHT_3V3              ✔ 通  segs=215   len=366.906   pads=8   unc=0
+    2. LIGHT_5V               ✔ 通  segs=44    len=29.693    pads=3   unc=0
+    3. I2C_A_SDA              ✔ 通  segs=50    len=58.845    pads=4   unc=0
+    4. PWR_GOOD               ✘ 未通  segs=53    len=87.285    pads=4   unc=1
+    5. ID_DETECT_1            ✘ 未通  segs=7     len=7.037     pads=3   unc=1
+    6. SPI_SCLK_BOOT          ✔ 通  segs=7     len=19.985    pads=2   unc=0
+    7. SPI_MOSI_BOOT          ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+    8. SPI_MISO_BOOT          ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+    9. ID_DETECT_0            ✔ 通  segs=46    len=66.125    pads=4   unc=0
+   10. I2C_A_SCL              ✘ 未通  segs=22    len=31.697    pads=4   unc=1
+   11. CAM_RESET_N            ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   12. I2C_B_SCL              ✘ 未通  segs=3     len=8.736     pads=5   unc=2
+   13. I2C_B_SCL              ✘ 未通  segs=3     len=8.736     pads=5   unc=2
+   14. I2C_B_SDA              ✔ 通  segs=333   len=77.812    pads=5   unc=0
+   15. FSIN_OUT               ✔ 通  segs=15    len=6.334     pads=2   unc=0
+   16. BAT_DET                ✔ 通  segs=37    len=50.420    pads=4   unc=0
+   17. KEY_CAM                ✘ 未通  segs=9     len=10.336    pads=4   unc=1
+   18. JTAG_TDI               ✔ 通  segs=6     len=19.586    pads=2   unc=0
+   19. USB_CC2                ✔ 通  segs=8     len=47.888    pads=2   unc=0
+   20. UART_RX                ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   21. DSI_D0_D3_N_SRC        ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   ⇒ 通 10 / 21
+
+── T2 · 12 条「先试布」逐条 (★只报·不判红★) ──
+    1. CSI_D0_D1_P            ✔ 通  segs=11    len=37.408    unc=0
+    2. CSI_D0_D3_N            ✔ 通  segs=26    len=79.818    unc=0
+    3. DSI_D0_D1_P_SRC        ✔ 通  segs=22    len=73.819    unc=0
+    4. DSI_D0_D1_P            ✔ 通  segs=51    len=159.035   unc=0
+    5. DSI_D0_D0_P_SRC        ✔ 通  segs=16    len=62.643    unc=0
+    6. DSI_D0_D0_P            ✔ 通  segs=51    len=145.921   unc=0
+    7. CSI_D0_D3_N_SRC        ✔ 通  segs=12    len=17.062    unc=0
+    8. DSI_D0_CK_P            ✔ 通  segs=64    len=174.657   unc=0
+    9. DSI_D0_D2_N            ✔ 通  segs=84    len=170.242   unc=0
+   10. LED_G_D                ✔ 通  segs=53    len=99.665    unc=0
+   11. DSI_D0_D2_N_SRC        ✔ 通  segs=52    len=96.034    unc=0
+   12. DSI_D0_D1_N_SRC        ✔ 通  segs=21    len=73.819    unc=0
+   ⇒ 通 12 / 12
+
+── T3 · 差分对单边零铜 (★逐对点名★) ──
+   ★单边零铜: CSI_D0_D0_P_SRC        / CSI_D0_D0_N_SRC        缺 CSI_D0_D0_N_SRC
+   ★单边零铜: CSI_D0_D1_P_SRC        / CSI_D0_D1_N_SRC        缺 CSI_D0_D1_N_SRC
+   ★单边零铜: CSI_D0_D1_P            / CSI_D0_D1_N            缺 CSI_D0_D1_N
+   ★单边零铜: CSI_D0_D2_P            / CSI_D0_D2_N            缺 CSI_D0_D2_P,CSI_D0_D2_N
+   ★单边零铜: DSI_D0_D0_P_SRC        / DSI_D0_D0_N_SRC        缺 DSI_D0_D0_N_SRC
+   ★单边零铜: DSI_D0_D3_P_SRC        / DSI_D0_D3_N_SRC        缺 DSI_D0_D3_N_SRC
+   ⇒ 单边零铜 6 对 · Δ超差 1 对
+      Δ超差: DSI_D0_D0_P            / DSI_D0_D0_N            Δ=12.512mm
+
+── T4 · 零铜网 (≥2 焊盘但零走线) ──
+   ⇒ 12 个: CAM_RESET_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK_SRC, DSI_D0_D0_N_SRC, DSI_D0_D3_N_SRC, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX
+
+── T10 · 退铜名单 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★) ──
+   ⇒ 退铜 3 条: EN_VIO, SUPV_CT, VBUS_DET
+   ★verdict 读数 49 条 (★来自 logs/iss447/01_arm_route.log★)
+
+── T11 · 差分死腿名单 (★逐对点名·★P/N 侧板上零铜⇒那条高速通道根本不存在★) ──
+      ★死腿: CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC
+      ★死腿: CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC
+      ★死腿: CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_N
+      ★死腿: CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC
+      ★死腿: DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_N_SRC
+   ⇒ 死腿 6 条
+
+── T6 · 未连网 vs C4 遗留清单 ──
+   未连网 28 个网名: BAT, CAM_RESET_N, CSI_D0_CK_N, CSI_D0_D0_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK, CSI_MCLK_SRC, DSI_D0_CK_N, DSI_D0_D0_N, DSI_D0_D0_N_SRC, DSI_D0_D1_N, DSI_D0_D3_N_SRC, I2C_A_SCL, I2C_B_SCL, ID_DETECT_1, KEY_CAM, KEY_VOL_P, LED_B, LED_G, PWR_GOOD, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX, VBUS_DET_D
+   清单外 17 个: BAT, CAM_RESET_N, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, DSI_D0_D3_N_SRC, I2C_A_SCL, I2C_B_SCL, ID_DETECT_1, KEY_CAM, KEY_VOL_P, LED_B, PWR_GOOD, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX, VBUS_DET_D
+   ★遗留清单可少的 12 个: CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_CK_P, DSI_D0_D0_P, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P, DSI_D0_D1_P_SRC, DSI_D0_D2_N, DSI_D0_D2_N_SRC, LED_G_D
+
+── T7 · 零写板 / 零落表 (前后指纹逐字比较) ──
+   OK  board                            md5 611b869e13518c3c023fb178f91a0075 → 611b869e13518c3c023fb178f91a0075 · size 4940213 → 4940213
+   OK  HW/netlist_v1.csv                md5 6aee500e60ba0732f83a9cf557ba90ab → 6aee500e60ba0732f83a9cf557ba90ab · size 143198 → 143198
+   OK  HW/netlist_v1_pins.csv           md5 9174309df1ec9411ac8e8d9e80ee386a → 9174309df1ec9411ac8e8d9e80ee386a · size 146055 → 146055
+   OK  HW/BOM_v1.csv                    md5 5b9993992405904a60ac96a020b375d8 → 5b9993992405904a60ac96a020b375d8 · size 44881 → 44881
+
+════ 判定 ════
+  T1 · 21 条「必须布通」逐条全通                          FAIL  (通 10 / 21 (未通 11))
+  T2 · 12 条「先试布」(只报·不判红)                       PASS  (通 12 / 12 (未通 0))
+  T3 · 差分对单边零铜对数 = 0                           FAIL  (单边零铜 6 对 · Δ超差 1 对 (★超差不判红·它是铜皮几何读数★))
+  T4 · 零铜网数 (只报·不判红)                           PASS  (零铜网 12 个 (★不许当「变好」的唯一证据★))
+  T5 · DRC 违规数 = 0                             FAIL  (违规 16 条 ['clearance'])
+  T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)                  FAIL  (未连网 28 个网名 · 清单外 17 个 ['BAT', 'CAM_RESET_N', 'CSI_D0_CK_N', 'CSI_MCLK', 'CSI_MCLK_SRC', 'DSI_D0_D3_N_SRC', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_1', 'KEY_CAM', 'KEY_VOL_P', 'LED_B', 'PWR_GOOD', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX', 'VBUS_DET_D'])
+  T10 · 退铜名单为空 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★)      FAIL  (退铜 3 条 ['EN_VIO', 'SUPV_CT', 'VBUS_DET'] (★verdict 读数 49 条·逐条点名★))
+  T11 · 差分死腿名单 (★逐对点名·★差分对 P/N 侧板上零铜⇒那条高速通道根本不存在★) PASS  (死腿 6 条 ['CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC', 'CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC', 'CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_N', 'CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N', 'DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC', 'DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_N_SRC'])
+  T8 · 零挂链 (AST 扫自己的 import)                   True  (import=['__future__', 'argparse', 'ast', 'hashlib', 'json', 'os', 're', 'sys'] · 白名单外=无)
+  T7 · 零写板 + 零落表 (前后指纹逐字相同)                    True  (板 + 3 张真源表 共 4 个文件指纹前后一致)
+  ⇒ 裸跑 rc = 1
+  ⇒ ★红的是【现状】(★这版臂板达不到 C4 判据★), 不是闸坏了
+── 逐网差 (★必须布通那 21 条·★名单制★) ──
+   ★修正臂 相对 对照臂 救回 0 条: (无)
+   ★修正臂 相对 对照臂 打断 2 条: DSI_D0_D3_N_SRC, PWR_GOOD
+   ★先试布 12 条: 修正臂 救回 3 条 ['DSI_D0_CK_P', 'DSI_D0_D0_P', 'DSI_D0_D1_P'] · 打断 0 条 
+   ★差分对单边零铜: 修正臂 少 4 对 [('DSI_D0_CK_P', 'DSI_D0_CK_N'), ('DSI_D0_CK_P_SRC', 'DSI_D0_CK_N_SRC'), ('DSI_D0_D0_P', 'DSI_D0_D0_N'), ('DSI_D0_D1_P', 'DSI_D0_D1_N')] · 多 1 对 [('DSI_D0_D3_P_SRC', 'DSI_D0_D3_N_SRC')]
+
+── 逐项差汇总 (★A = 修正臂 / B = 对照臂★) ──
+   指标                         修正臂              对照臂              差 (A-B)
+   21 条必须布通 (通/总)             10 / 21          12 / 21          -2
+   12 条先试布 (通/总)              12 / 12          9 / 12           3
+   差分对单边零铜 (对)                6                9                -3
+   零铜网数 (个)                   12               16               -4
+   DRC 违规 (条)                 16               12               4
+   未连网 (条 / 网名)               29 / 28          33 / 28          -4
+   未连网 ⊆ 遗留清单                 否 (17 个清单外)      否 (15 个清单外)      

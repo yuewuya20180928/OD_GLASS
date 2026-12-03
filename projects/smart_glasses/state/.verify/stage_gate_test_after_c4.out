@@ -1,0 +1,32 @@
+
+=== T1: 老板已拍板 (needs_from 带 decision 字段) → 判已答 ===
+  [PASS] T1 带 decision → 已答
+
+=== T2: ★没拍板 (无 decision, 无 answers 配对) → 必须判未答 (判据没被改宽) ===
+  [PASS] T2 未拍板 → 未答
+
+=== T3: answers 配对路径仍有效 (老机制没被改坏) ===
+  [PASS] T3 配对闭合 → 已答
+
+=== T4: key 不存在 → 未答 (不能凭空算过) ===
+  [PASS] T4 未知 key → 未答
+
+=== T5: ★decision 字段存在但为空字符串 → 仍算未答 (防空壳字段蒙混过关) ===
+  [PASS] T5 空 decision → 未答
+
+=== T6: ★decision 字段必须是实质决策 (只有一个空格不算) ===
+  [PASS] T6 空白 decision → 未答
+
+=== T7: 真库回归 —— 4 个曾假性卡住 G0 的决策现在应判已答 ===
+  [PASS] T7 q1_latency_scope 已答 (pm.yaml 带 decision=True)
+  [PASS] T7 q4_battery_scope 已答 (pm.yaml 带 decision=True)
+  [PASS] T7 q17_display_fps 已答 (pm.yaml 带 decision=True)
+  [PASS] T7 q16_aspect_ratio 已答 (pm.yaml 带 decision=True)
+
+=== T8: 真库回归 —— 未拍板的决策仍是未答 (不能全放行) ===
+  仍待老板拍板: []
+  [FAIL] T8 至少还有 1 项真待拍板 (证明判据没变成橡皮章)  []
+
+==============================================================
+❌ 测试失败: 1/11 项不通过
+   - T8 至少还有 1 项真待拍板 (证明判据没变成橡皮章) []

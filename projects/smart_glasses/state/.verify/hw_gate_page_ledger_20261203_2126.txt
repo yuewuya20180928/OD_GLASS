@@ -1,0 +1,68 @@
+==============================================================================
+  ISS-443 · HW 侧【闸 · 页 · 挂链台账】三方闭环闸 (★T1 页清单 / T2 双向闭环 / T3 闸侧闭环 / T4 过期条件 / T5 边界自证★)
+  ★红的是现状 (★HW 域 26 份判据页没人跑★), 不是闸故障 ★
+==============================================================================
+  OK   T1 页清单完整性 (★全部 onepass 页必须 100% 在登记册里·不许只登记判据页★)
+     ✔ 35 条登记的 md5 与盘面逐字相同 (★页一改 ⇒ 本闸立刻转红·强制复审★)
+     ✔ 真相页 HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER_CLOSURE.md 在盘 · 六节 (§0~§5) 齐全 (★本闸逐节读它·不是空声明★)
+     ✔ HW 域 35 份 onepass 页 100% 在登记册里 (★盘面实算 35 份★)
+     ✔ 分类分布: SOP 3 · 判据页 29 · 台账页 2 · 过程页 1
+     ✔ 每条登记的 9 个必填字段齐全 (★无空壳★)
+     ℹ️ 非判据页 6 份 (★逐条列出·防止【改 kind 躲开 T2】·任何改动都要在这里看得见★):
+        · HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md (kind=台账页 · ★页内主体 = 逐条追加的登记表 (★投板遗留清单 24 行 + 终态实际子集·★C4 的代价就是这一页★) ⇒ 台账页·不判对错 ⇒ 不受 T2 双向闭环约束)
+        · HW/PCB/BOARD_ONEPASS_MD5_LEDGER.md (kind=台账页 · 页内主体 = 『板 md5 变更台账』的登记表 (每次改板往这里加一行) ⇒ 台账)
+        · HW/PCB/BOARD_ONEPASS_PATCH_SANDBOX_PREFLIGHT.md (kind=过程页 · 页内主体 = 补丁的【沙盒预演经过与逐块读数】(结论已落定, 不是待执行规范) ⇒ 过程)
+        · HW/PCB/BOARD_ONEPASS_S8_ARM_PRESCREEN_SOP.md (kind=SOP · 页内主体 = 逐字可粘贴的执行顺序 + 每步期望读数 + 三档回滚点 ⇒ 作业流程)
+        · HW/PCB/BOARD_ONEPASS_S8_MECHANISM_ACTIONS.md (kind=SOP · 页内主体 = S8-1~S8-5 逐字执行顺序 + 铁律表 ⇒ 作业流程)
+        · HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_SOP.md (kind=SOP · 页内主体 = 方案 A 的逐字执行顺序 + 每步期望 rc ⇒ 作业流程)
+     ℹ️ 兜底覆盖率 (★对 kind 改名免疫★): 4/35 份页有人在跑
+  FAIL  T2 双向闭环 (★每份判据页: 有在跑的闸读它 或 人工签核台账认领它★)
+     ❌ ★26 份判据页【没有人在跑、也没有人工签核】⇒ 判红 (★这一条就是「没人跑的闸」在 HW 域的覆盖面版★)
+        ❌ HW/BOARD_ONEPASS_HW_GATE_PAGE_LEDGER_CLOSURE.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_hw_gate_page_ledger.py★)
+        ❌ HW/BOARD_ONEPASS_S8_BASELINE_AWARE_TARGET_LIST.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★连未挂链的闸都不读它★)
+        ❌ HW/PCB/BOARD_ONEPASS_BOARDSIDE_ACTION_SPEC.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_boardside_action_spec.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_CLOSURE.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★连未挂链的闸都不读它★)
+        ❌ HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_boardside_universe_delta.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_DEBUG_UART_SEAT_ALIGNMENT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_debug_uart_seat_alignment.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_DEBUG_UART_SEAT_PART_TRUTH.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_debug_uart_seat_alignment.py,HW/check_debug_uart_seat_truth.py,HW/check_seat_part_verdict_propagation.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_FTS_LAND_DRILL_CHANGE.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_fts_land_drill_same_batch.py,HW/check_fts_land_drill_same_batch_sbx.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_FTS_SINGLE_ROW_LAND_TRUTH.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_fts_land_drill_same_batch.py,HW/check_fts_single_row_land_truth.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_GATE10_CONCURRENCY_SAFETY.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★连未挂链的闸都不读它★)
+        ❌ HW/PCB/BOARD_ONEPASS_GATE_HOOK_COVERAGE.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: MECH/check_mech_gate_hook_coverage.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_GATE_TEETH_AUDIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_gate_teeth.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_GENERATOR_VALUE_DRIFT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_generator_value_drift_closed.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_JDEBUG_LAND_FIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_jdebug_land_fit.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_JUART_LAND_FIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_juart_land_fit.py,MECH/check_debug_seat_3d_fit.py,MECH/check_debug_seat_rework_spec.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_NETLIST_ROW_FIX.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★连未挂链的闸都不读它★)
+        ❌ HW/PCB/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_GEOMETRY.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_optionc_c3_som_shift_geometry.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_RELEASE_CHAIN_TEETH_AUDIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_release_chain_teeth.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_S10_MANIFEST_SPEC.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_s10_manifest.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_S10_SWAP_SET_TRUTH.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_s10_swap_set_truth.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_S8_GEOMETRY_PRESCREEN.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_optionc_c3_som_shift_geometry.py,HW/check_s8_arm_geometry_prescreen.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_S8_OFFICIAL_ANCHOR_REHEARSAL.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_optionc_c3_som_shift_geometry.py,HW/check_s8_official_anchor_rehearsal.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_S8_ROUTING_WORKPACKET.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★连未挂链的闸都不读它★)
+        ❌ HW/PCB/BOARD_ONEPASS_SEAT_PART_VERDICT_PROPAGATION.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_seat_part_verdict_propagation.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_SOM_AREA_OVERLAP_AUDIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_som_area_overlap.py★)
+        ❌ HW/PCB/BOARD_ONEPASS_VETO_TO_BOARDSIDE_GAP_AUDIT.md (kind=判据页 · 链上闸没读它 · 人工签核台账没认领它 · ★但盘上有未挂链的闸读它: HW/check_onepass_boardside_universe_delta.py,HW/check_onepass_patch_landing_gate.py,HW/check_onepass_veto_to_boardside_gap.py★)
+     ℹ️ 盘面: 链上闸 19 道 · 传递闭包后【在跑】的闸 24 道 · 判据页 29 份 · 人工签核台账 不存在 (那一路为空)
+  FAIL  T3 闸侧闭环 (★G1/G3 红项逐条登记 + 与 T2 的缺口逐页对账★)
+     ❌ ★G3 红项第 1 条逐字不一致:
+        登记册: ❌ ★台账登记的闸集合 ≠ 仓内实际闸集合 (★差 35 条·台账要更新★)
+        实  跑: ❌ ★台账登记的闸集合 ≠ 仓内实际闸集合 (★差 37 条·台账要更新★)
+     ❌ ★G3 子项计数对不上: repo_not_ledger 登记册=35 · 实跑=37
+  OK   T4 过期条件 (★每份判据页写清「板那一趟哪一步会让它过期」·对齐 42 条 id★)
+     ✔ 29 份判据页的过期条件全部对齐 42 条板侧动作 id (★对齐不上的写了 [0数据] + 理由★)
+  FAIL  T5 边界自证 (★零写板 · 零落表 · 零挂链 · 零改既有闸 · 未代拍★)
+     ✔ 板三证逐字未变 (md5=611b869e13518c3c023fb178f91a0075 size=4940213 mtime_ns=1793920037362193413)
+     ✔ HW/BOM_v1.csv md5 未变 (5b9993992405904a60ac96a020b375d8)
+     ✔ HW/netlist_v1.csv md5 未变 (6aee500e60ba0732f83a9cf557ba90ab)
+     ✔ HW/netlist_v1_pins.csv md5 未变 (9174309df1ec9411ac8e8d9e80ee386a)
+     ✔ 本闸名在 gate_check.py 里的行数 = 0 (★零挂链·登记册状态 = 待 main 挂链★)
+     ❌ ★既有闸 HW/check_onepass_boardside_universe_delta.py md5 6550fb6245f2c656d6b346a42c61df85 ≠ 基线 3231707e12f88f1277c6ac743e7d2578 ⇒ 零改既有闸判据自证失败
+     ✔ 既有闸 HW/check_onepass_gate_hook_coverage.py md5 未变
+     ✔ 既有闸 HW/check_onepass_gate_teeth.py md5 未变
+     ✔ 既有闸 HW/check_onepass_preflight_coverage.py md5 未变
+     ✔ 既有闸 HW/check_onepass_release_chain_teeth.py md5 未变
+     ✔ 4 条待拍项 (板框三选一 / optionC 四杠杆 / 8 条座体口径 / 18-25 件增删) 全部登记为待拍 ⇒ 未代拍
+------------------------------------------------------------------------------
+  ❌ rc=1: ★★HW 域存在【没人跑的判据页】⇒ 「板那一趟」做完这些页过期了没人知道 ⇒ 板改第二次 ★★

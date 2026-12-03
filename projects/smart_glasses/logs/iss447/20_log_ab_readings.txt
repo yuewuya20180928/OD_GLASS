@@ -1,0 +1,112 @@
+══ ISS-447 · 布线器日志级 A/B 逐条读数 (★布局修正臂 vs 对照臂·坏布局·★) ══
+★口径: ★**逐条点名** (★不许只报计数·★计数看不出问题★)★
+
+── 判据源 (★现读·不许手抄★) ──
+   C4 45 行表     : logs/iss428/c4_bucket_table_45.json (★c4_disposition★)
+   C4 遗留清单    : logs/iss428/c4_legacy_list_45.json
+   评审页(先试布) : HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md
+   必须布通 = 21 行 · 先试布(表) = 0 个 · 先试布(评审页) = 12 个 · 遗留清单 = 23 个网名
+
+── 臂: 布局修正臂 ──
+   日志: logs/iss447/01_arm_route.log
+   [PRIO] 已布 23 / 23 条 · [PAIR*] 22 对 · [PWR] 14 条 · [TIME] 14 条 · [SUM] 3798 段 / 633 孔 / 10898s
+
+── 臂: 对照臂(坏布局) ──
+   日志: logs/iss447/05_ctrl_route.log
+   [PRIO] 已布 23 / 23 条 · [PAIR*] 22 对 · [PWR] 14 条 · [TIME] 14 条 · [SUM] 3005 段 / 498 孔 / 9830s
+
+── T1 · 21 条「必须布通」逐条 (★两臂各自点名·★★不许只报总数★★) ──
+   网名                     布局修正臂                        对照臂(坏布局)                    
+   LIGHT_3V3              ✔ 通  L=363.0                 ✔ 通  L=365.9                
+   LIGHT_5V               ✔ 通  L=29.2                  ✔ 通  L=28.6                 
+   I2C_A_SDA              ✔ 通  L=58.8                  ✔ 通  L=60.5                 
+   PWR_GOOD               ✘ 未通 失败脚=1 L=87.3            ✔ 通  L=95.0                 
+   ID_DETECT_1            ✘ 未通 失败脚=1 L=7.0             ✘ 未通 失败脚=1 L=5.3            
+   SPI_SCLK_BOOT          ✔ 通  L=20.0                  ✔ 通  L=20.0                 
+   SPI_MOSI_BOOT          ✘ 未通 失败脚=1 L=0.0             ✘ 未通 失败脚=1 L=0.0            
+   SPI_MISO_BOOT          ✘ 未通 失败脚=1 L=0.0             ✘ 未通 失败脚=1 L=0.0            
+   ID_DETECT_0            ✔ 通  L=66.1                  ✔ 通  L=61.3                 
+   I2C_A_SCL              ✘ 未通 失败脚=1 L=31.7            ✘ 未通 失败脚=1 L=31.9           
+   CAM_RESET_N            ✘ 未通 失败脚=1 L=0.0             ✘ 未通 失败脚=1 L=0.0            
+   I2C_B_SCL              ✘ 未通 失败脚=4 L=0.0             ✘ 未通 失败脚=4 L=0.0            
+   I2C_B_SDA              ✘ 未通 失败脚=2 L=30.9            ✘ 未通 失败脚=2 L=32.9           
+   FSIN_OUT               ✔ 通  L=6.3                   ✔ 通  L=3.1                  
+   BAT_DET                ✔ 通  L=50.4                  ✔ 通  L=45.2                 
+   KEY_CAM                ✘ 未通 失败脚=1 L=10.3            ✘ 未通 失败脚=1 L=10.3           
+   JTAG_TDI               ✔ 通  L=19.6                  ✔ 通  L=19.6                 
+   USB_CC2                ✔ 通  L=47.9                  ✔ 通  L=47.9                 
+   UART_RX                ✘ 未通 失败脚=1 L=0.0             ✘ 未通 失败脚=1 L=0.0            
+   DSI_D0_D3_N_SRC        ★未到该阶段★                      ★未到该阶段★                     
+
+── T2 · 12 条「先试布」逐条 (★只报·不判红★·★★不许只报总数★★) ──
+   网名                     布局修正臂                              对照臂(坏布局)                          
+   CSI_D0_D1_P            ✔ 通  L=37.4                        ✔ 通  L=37.4                       
+   CSI_D0_D3_N            ✔ 通  L=79.8                        ✔ 通  L=79.8                       
+   DSI_D0_D1_P_SRC        ✔ 通  L=73.8                        ✔ 通  L=14.2                       
+   DSI_D0_D1_P            ✔ 通  L=159.0                       ✘ 未通 L=0.0                        
+   DSI_D0_D0_P_SRC        ✔ 通  L=62.6                        ✔ 通  L=17.2                       
+   DSI_D0_D0_P            ✔ 通  L=145.9                       ✘ 未通 L=0.0                        
+   CSI_D0_D3_N_SRC        ✔ 通  L=17.1                        ✔ 通  L=17.1                       
+   DSI_D0_CK_P            ✔ 通  L=174.7                       ✘ 未通 L=0.0                        
+   DSI_D0_D2_N            ✔ 通  L=170.2                       ✔ 通  L=153.8                      
+   LED_G_D                ★该对未到★                             ★该对未到★                            
+   DSI_D0_D2_N_SRC        ✔ 通  L=96.0                        ✔ 通  L=10.4                       
+   DSI_D0_D1_N_SRC        ✔ 通  L=73.8                        ✔ 通  L=14.2                       
+
+── T3 · 差分对单边零铜 (★逐对点名·★单边零铜 ⇒ 那条高速通道根本不存在★) ──
+   ★布局修正臂 单边零铜 11 对:
+      ★单边零铜: CSI_D0_CK_P          / CSI_D0_CK_N          缺 CSI_D0_CK_N
+      ★单边零铜: CSI_D0_D0_P_SRC      / CSI_D0_D0_N_SRC      缺 CSI_D0_D0_N_SRC
+      ★单边零铜: CSI_D0_D0_P          / CSI_D0_D0_N          缺 CSI_D0_D0_N
+      ★单边零铜: CSI_D0_D1_P_SRC      / CSI_D0_D1_N_SRC      缺 CSI_D0_D1_N_SRC
+      ★单边零铜: CSI_D0_D1_P          / CSI_D0_D1_N          缺 CSI_D0_D1_N
+      ★单边零铜: CSI_D0_D2_P          / CSI_D0_D2_N          缺 CSI_D0_D2_P+CSI_D0_D2_N
+      ★单边零铜: DSI_D0_CK_P          / DSI_D0_CK_N          缺 DSI_D0_CK_N
+      ★单边零铜: DSI_D0_D0_P_SRC      / DSI_D0_D0_N_SRC      缺 DSI_D0_D0_N_SRC
+      ★单边零铜: DSI_D0_D0_P          / DSI_D0_D0_N          缺 DSI_D0_D0_N
+      ★单边零铜: DSI_D0_D1_P          / DSI_D0_D1_N          缺 DSI_D0_D1_N
+      ★单边零铜: DSI_D0_D3_P_SRC      / DSI_D0_D3_N_SRC      缺 DSI_D0_D3_N_SRC
+   ★对照臂 单边零铜 12 对:
+      ★单边零铜: CSI_D0_CK_P          / CSI_D0_CK_N          缺 CSI_D0_CK_N
+      ★单边零铜: CSI_D0_D0_P_SRC      / CSI_D0_D0_N_SRC      缺 CSI_D0_D0_N_SRC
+      ★单边零铜: CSI_D0_D0_P          / CSI_D0_D0_N          缺 CSI_D0_D0_N
+      ★单边零铜: CSI_D0_D1_P_SRC      / CSI_D0_D1_N_SRC      缺 CSI_D0_D1_N_SRC
+      ★单边零铜: CSI_D0_D1_P          / CSI_D0_D1_N          缺 CSI_D0_D1_N
+      ★单边零铜: CSI_D0_D2_P          / CSI_D0_D2_N          缺 CSI_D0_D2_P+CSI_D0_D2_N
+      ★单边零铜: DSI_D0_CK_P_SRC      / DSI_D0_CK_N_SRC      缺 DSI_D0_CK_N_SRC
+      ★单边零铜: DSI_D0_CK_P          / DSI_D0_CK_N          缺 DSI_D0_CK_P+DSI_D0_CK_N
+      ★单边零铜: DSI_D0_D0_P_SRC      / DSI_D0_D0_N_SRC      缺 DSI_D0_D0_N_SRC
+      ★单边零铜: DSI_D0_D0_P          / DSI_D0_D0_N          缺 DSI_D0_D0_P+DSI_D0_D0_N
+      ★单边零铜: DSI_D0_D1_P          / DSI_D0_D1_N          缺 DSI_D0_D1_P+DSI_D0_D1_N
+      ★单边零铜: DSI_D0_D3_P          / DSI_D0_D3_N          缺 DSI_D0_D3_P+DSI_D0_D3_N
+   ★两臂零铜腿名单差 (★★名单变了才是真问题·计数全平也可能是名单变了★★):
+      ★修正臂修好 2 对: [('DSI_D0_CK_P_SRC', 'DSI_D0_CK_N_SRC'), ('DSI_D0_D3_P', 'DSI_D0_D3_N')]
+      ★修正臂新坏 1 对: [('DSI_D0_D3_P_SRC', 'DSI_D0_D3_N_SRC')]
+
+── T3b · 差分对 Δ 超差 (★超差是铜皮几何读数·★★不许拿它当变好的证据★★) ──
+   修正臂 Δ超差 6 对: [('CSI_D0_D0_P_SRC', 'CSI_D0_D0_N_SRC', 43.765), ('CSI_D0_D1_P_SRC', 'CSI_D0_D1_N_SRC', 33.141), ('CSI_D0_D1_P', 'CSI_D0_D1_N', 37.408), ('DSI_D0_D0_P_SRC', 'DSI_D0_D0_N_SRC', 62.643), ('DSI_D0_D0_P', 'DSI_D0_D0_N', 12.511), ('DSI_D0_D3_P_SRC', 'DSI_D0_D3_N_SRC', 111.362)]
+   对照臂 Δ超差 5 对: [('CSI_D0_D0_P_SRC', 'CSI_D0_D0_N_SRC', 43.765), ('CSI_D0_D1_P_SRC', 'CSI_D0_D1_N_SRC', 33.141), ('CSI_D0_D1_P', 'CSI_D0_D1_N', 37.408), ('DSI_D0_CK_P_SRC', 'DSI_D0_CK_N_SRC', 7.306), ('DSI_D0_D0_P_SRC', 'DSI_D0_D0_N_SRC', 17.201)]
+
+── 逐条差 (★21 条必须布通·★救回 / 打断·★名单制★) ──
+   ★修正臂 相对 对照臂 救回 0 条: (无)
+   ★修正臂 相对 对照臂 打断 1 条: ['PWR_GOOD']
+   ★两臂都没通 10 条: ['ID_DETECT_1', 'SPI_MOSI_BOOT', 'SPI_MISO_BOOT', 'I2C_A_SCL', 'CAM_RESET_N', 'I2C_B_SCL', 'I2C_B_SDA', 'KEY_CAM', 'UART_RX', 'DSI_D0_D3_N_SRC']
+   ★只有修正臂跑到的 0 条: (无)
+   ★只有对照臂跑到的 0 条: (无)
+
+── 逐条差 (★12 条先试布·★救回 / 打断·★名单制★) ──
+   ★修正臂 相对 对照臂 救回 3 条: ['DSI_D0_D1_P', 'DSI_D0_D0_P', 'DSI_D0_CK_P']
+   ★修正臂 相对 对照臂 打断 0 条: (无)
+   ★两臂都没通 0 条: (无)
+
+── 逐项差汇总 (★A = 布局修正臂 / B = 对照臂·★双变量已排除·同 env 同路由器★) ──
+   指标                         修正臂                对照臂                差 (A-B)
+   21 条必须布通 (通/总)             9 / 20             10 / 20            -1
+   PRIO 23 条已布 (条)            23                 23                 0
+   差分对单边零铜 (对)                11                 12                 -1
+   差分对 Δ超差 (对)                6                  5                  1
+   [PWR] 已布 (条)               14                 14                 0
+   [TIME] 已布 (条)              14                 14                 0
+   走线段数                       3798               3005               793
+   布线用时 (s)                   10898              9830               1068
+

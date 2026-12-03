@@ -48,6 +48,17 @@ PCB = os.environ.get("BSUNIV_PCB") or os.path.join(
     PROJ, "HW", "PCB", "demo_mainboard.kicad_pcb")
 GATECHECK = os.environ.get("BSUNIV_GATECHECK") or os.path.join(
     PROJ, "state", "gate_check.py")
+# ★★2026-12-03 (ISS-446 · hw-lead) · 挂链状态由台账登记 ★★
+#   ★**为什么改**: 本闸 T6 原写死「零挂链 (gate_check.py 里本闸名必须 0 次)」⇒
+#   ★**main 一旦把它挂进链, 本闸自己的 T6 当场红 ⇒ 挂了闸 = 链上多一道红★**
+#   ★**改法 (★照 HW/check_onepass_hw_gate_page_ledger.py 的 chain.self.hook_status 范式★)**:
+#   ★**挂链状态由【挂链状态登记册】声明** ⇒ 登记「待 main 挂链」⇒ 期望命中 0 次;
+#   ★**登记「已挂链」⇒ 期望命中 ≥1 次** ⇒ 挂了不红 · 被人偷删挂链 ⇒ 立刻红 ★★
+HOOK_LEDGER = os.environ.get("BSUNIV_HOOK_LEDGER") or os.path.join(
+    PROJ, "HW", "PCB", "BOARD_ONEPASS_GATE_HOOK_LEDGER.json")
+GATE_REL = "HW/check_onepass_boardside_universe_delta.py"
+HOOK_PENDING = "待 main 挂链"
+HOOK_HOOKED = "已挂链"
 
 STEPS = ["S%d" % i for i in range(1, 14)]
 DELTA_SCHEMA = "board-boardside-universe-delta/v1"
@@ -495,15 +506,49 @@ def check_T5(registry, fp):
            ["     ❌ %s" % b for b in bad]
 
 
+def read_hook_status(ledger_path, gate_rel):
+    """★挂链状态由台账登记 ⇒ (status, note) ★★status=None ⇒ 未登记/读不到 ⇒ fail-closed★★"""
+    txt = read_text(ledger_path)
+    if txt is None:
+        return None, ("★挂链状态登记册读不到: %s ⇒ fail-closed"
+                      % os.path.basename(ledger_path))
+    try:
+        led = json.loads(txt)
+    except Exception as e:  # noqa: BLE001
+        return None, "★挂链状态登记册解析失败: %s ⇒ fail-closed" % e
+    reg = led.get("hook_status_registry") or {}
+    ent = reg.get(gate_rel)
+    if not isinstance(ent, dict) or not str(ent.get("hook_status") or "").strip():
+        return None, ("★本闸未在登记册 hook_status_registry 里登记 ⇒ 无法自证挂链状态 ⇒ fail-closed")
+    return str(ent.get("hook_status")).strip(), "登记册 hook_status=%s" % ent.get("hook_status")
+
+
 def check_T6():
-    """★零挂链自证: `state/gate_check.py` 里本闸名出现 0 次 ★"""
+    """★挂链状态一致性自证 (★照 chain.self.hook_status 范式·2026-12-03 ISS-446 改★)
+
+    登记册写「待 main 挂链」⇒ `state/gate_check.py` 里本闸名必须出现 0 次
+    登记册写「已挂链」  ⇒ `state/gate_check.py` 里本闸名必须出现 ≥1 次
+    本闸没登记          ⇒ fail-closed 判红 (★不许「查不到就算没挂」★)
+    """
     txt = read_text(GATECHECK)
     if txt is None:
         return False, ["     ❌ state/gate_check.py 读不到 ⇒ fail-closed"]
     n = txt.count(GATE_NAME)
-    ok = (n == 0)
-    return ok, ["     零挂链: state/gate_check.py 里本闸名出现 %d 次 (★0 = 未挂链·挂不挂是 main 的地界★): %s"
-                % (n, "✔" if ok else "❌")]
+    status, note = read_hook_status(HOOK_LEDGER, GATE_REL)
+    if status is None:
+        return False, ["     ❌ %s" % note]
+    if status == HOOK_PENDING:
+        ok = (n == 0)
+        msg = ("零挂链: 登记册状态=「待 main 挂链」⇒ 期望 gate_check.py 命中 0 次 "
+               "★实 %d 次★%s" % (n, " ✔" if ok else " ❌"))
+    elif status == HOOK_HOOKED:
+        ok = (n >= 1)
+        msg = ("已挂链: 登记册状态=「已挂链」⇒ 期望 gate_check.py 命中 ≥1 次 "
+               "★实 %d 次★%s" % (n, " ✔" if ok else " ❌"))
+    else:
+        return False, ["     ❌ 登记册 hook_status=%r 非法 (★合法值只有「待 main 挂链」/「已挂链」★)"
+                        % status]
+    return ok, ["     挂链状态自证: %s · %s" % (note, msg)]
 
 
 # ==============================================================================
@@ -601,7 +646,7 @@ def run_main():
         print(l)
     results.append(("T5", ok5))
 
-    print("\n【T6 零挂链自证 (★挂不挂是 main 的地界★)】")
+    print("\n【T6 挂链状态一致性自证 (★状态由台账登记·照 chain.self.hook_status 范式★)】")
     ok6, lines6 = check_T6()
     for l in lines6:
         print(l)
@@ -641,6 +686,7 @@ def _mk_fixtures(tmpd):
     shutil.copy2(ISSUE_LOG, os.path.join(tmpd, "issue_log.yaml"))
     shutil.copy2(PCB, os.path.join(tmpd, "board.kicad_pcb"))
     shutil.copy2(GATECHECK, os.path.join(tmpd, "gate_check.py"))
+    shutil.copy2(HOOK_LEDGER, os.path.join(tmpd, "hook_ledger.json"))
     return tmpd
 
 
@@ -654,6 +700,7 @@ def _apply_env(paths):
     env["BSUNIV_ISSUE_LOG"] = paths["issue_log"]
     env["BSUNIV_PCB"] = paths["pcb"]
     env["BSUNIV_GATECHECK"] = paths["gate_check"]
+    env["BSUNIV_HOOK_LEDGER"] = paths["hook_ledger"]
     return env
 
 
@@ -707,13 +754,15 @@ def run_selftest():
             "issue_log": os.path.join(tmpd, "issue_log.yaml"),
             "pcb": os.path.join(tmpd, "board.kicad_pcb"),
             "gate_check": os.path.join(tmpd, "gate_check.py"),
+            "hook_ledger": os.path.join(tmpd, "hook_ledger.json"),
         }
         _mk_fixtures(tmpd)
         # ★真盘只读 ⇒ 副本先拷进沙盒, 再改名成 base_paths 的名字 ★
         for key, fn in (("delta", "delta.md"), ("legacy", "legacy.md"),
                         ("preflight", "preflight.md"), ("workpacket", "workpacket.md"),
                         ("coverage", "coverage.py"), ("issue_log", "issue_log.yaml"),
-                        ("pcb", "board.kicad_pcb"), ("gate_check", "gate_check.py")):
+                        ("pcb", "board.kicad_pcb"), ("gate_check", "gate_check.py"),
+                        ("hook_ledger", "hook_ledger.json")):
             os.replace(os.path.join(tmpd, fn), base_paths[key])
 
         # ────────────────────────────────────────────────────────────────────
@@ -870,6 +919,42 @@ def run_selftest():
         h6_line = [l for l in out_h6.split("\n") if "零挂链" in l and "❌" in l]
         cases.append(("★反向⑤· 故意把本闸名挂进 gate_check.py 副本 ⇒ T6 必须红",
                       bool(h6_line), (h6_line[0].strip() if h6_line else "❌ 没抓到")))
+
+        # ────────────────────────────────────────────────────────────────────
+        # ⑤b 反向用例: 登记册写「已挂链」但链上找不到本闸 ⇒ T6 必须红 (★挂了又被人偷删⇒当场红★)
+        def mut_status_hookled(text):
+            d = json.loads(text)
+            d.setdefault("hook_status_registry", {})[GATE_REL] = {"hook_status": HOOK_HOOKED}
+            return json.dumps(d, ensure_ascii=False, indent=1)
+        p_hl_hookled = _write_variant_text(base_paths["hook_ledger"],
+                                           os.path.join(tmpd, "hl_hookled.json"),
+                                           mut_status_hookled)
+        rc_h6b, out_h6b = _probe(tmpd, dict(base_paths, hook_ledger=p_hl_hookled))
+        h6b_line = [l for l in out_h6b.split("\n") if "已挂链" in l and "❌" in l]
+        cases.append(("★反向⑤b· 登记册写「已挂链」但链上找不到本闸 ⇒ T6 必须红",
+                      bool(h6b_line), (h6b_line[0].strip() if h6b_line else "❌ 没抓到")))
+
+        # ────────────────────────────────────────────────────────────────────
+        # ⑤c 正向用例: 登记册写「已挂链」+ 链上确实有本闸 ⇒ T6 必须绿 (★挂了不红★)
+        rc_h6c, out_h6c = _probe(tmpd, dict(base_paths, gate_check=p_hook,
+                                            hook_ledger=p_hl_hookled))
+        h6c_line = [l for l in out_h6c.split("\n") if "已挂链" in l and "❌" not in l]
+        cases.append(("★正向⑤c· 登记册写「已挂链」+ 链上确实有本闸 ⇒ T6 必须绿 (★main 挂了就不红★)",
+                      bool(h6c_line), (h6c_line[0].strip() if h6c_line else "❌ 没抓到")))
+
+        # ────────────────────────────────────────────────────────────────────
+        # ⑤d 反向用例: 本闸没在登记册登记 ⇒ T6 必须 fail-closed 判红
+        def mut_status_gone(text):
+            d = json.loads(text)
+            d.setdefault("hook_status_registry", {}).pop(GATE_REL, None)
+            return json.dumps(d, ensure_ascii=False, indent=1)
+        p_hl_gone = _write_variant_text(base_paths["hook_ledger"],
+                                        os.path.join(tmpd, "hl_gone.json"),
+                                        mut_status_gone)
+        rc_h6d, out_h6d = _probe(tmpd, dict(base_paths, hook_ledger=p_hl_gone))
+        h6d_line = [l for l in out_h6d.split("\n") if "未在登记册" in l and "❌" in l]
+        cases.append(("★反向⑤d· 本闸没在登记册登记 ⇒ T6 必须 fail-closed 判红",
+                      bool(h6d_line), (h6d_line[0].strip() if h6d_line else "❌ 没抓到")))
 
         # ────────────────────────────────────────────────────────────────────
         # ⑥ 反向用例: 台账读不到 ⇒ T1 必须 fail-closed 判红

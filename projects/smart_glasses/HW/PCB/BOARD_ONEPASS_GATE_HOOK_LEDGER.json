@@ -607,201 +607,22 @@
   },
   "SW/tools/check_timing_review_adc_sync.py": {
    "cat": "E_域内常驻闸"
+  },
+  "HW/check_onepass_hw_gate_responsibility.py": {
+   "cat": "E_域内常驻闸",
+   "note": "★ISS-446 新建 · 零挂链 · 等 main 挂 (★挂不挂是 main 的机制地界★)"
   }
  },
  "must_hook_missing": [
   {
-   "gate": "state/check_pcb_nets.py",
+   "gate": "HW/check_som_area_overlap.py",
    "cat": "B_必挂但漏挂",
-   "severity": "命门",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
-    "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md"
-   ],
-   "blocks": "C1 焊盘级等价 (ref,焊盘号)→网络 ⇒ 板面与网表逐焊盘对拍",
-   "consequence": "★板面多一个焊盘 / 脚位对调 ⇒ 网表与板不等价 ⇒ 投出去的板是错的 (要么板改第二次 2-4 周 + 一批板的钱, 要么流到用户手里)",
-   "current_reading": "rc=1 ★C1 红: 缺失 0 · 多余 2 · 同号异网 3 (C_VBUS_GND pad1=GND / pad2=VBUS_5V_CHG; Q_PG pad1↔pad3 互换; D_ESD_USB_D pad1 异网)",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它就是 ISS-402 §3 掉板机理的同一件事 (C_VBUS_GND 多余 2) ⇒ 今天就红, 且不在链上"
-  },
-  {
-   "gate": "state/check_pcb_drc.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "命门",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
-    "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md"
-   ],
-   "blocks": "C3 DRC violations = 0 + C4 unconnected = 0 (--strict) + C6 生产文件齐 (Gerber 32 个) ⇒ 投板前最后一道图面闸",
-   "consequence": "★DRC 不干净 / 未布线 45 项 / 生产文件不齐 ⇒ 投板 = 板改第二次或废板",
-   "current_reading": "rc=0 (默认口径) ★但 --strict 下 rc=1 (C4 unconnected items = 45) ⇒ ★挂链必须带 --strict, 否则挂上去是【假绿】★",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它是预检清单 B25 (unconnected 45→0) 与 B28 (留证链/盖章/发布闸) 的判据命令"
-  },
-  {
-   "gate": "HW/check_netlist_selfconsistency.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "网表自身一致性 4 处 + 7 组缺陷的「现状守卫」 (I2C_A 上拉 / BAT_DET 全 DNP / U_EN_SW 无本体行 / USB D− 无 ESD / USB 串阻双值 / CONN_LIGHT 21p vs 22p / SARADC 分压比 …)",
-   "consequence": "★网表内部自相矛盾复发 ⇒ 板面照抄 ⇒ 板改第二次",
-   "current_reading": "rc=0 (★现状与 HW/NETLIST_SELF_CONSISTENCY_SPEC.md 一致★)",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它是【现状守卫】不是【找错】⇒ 落表改动若不更新规格 ⇒ 守卫变红 ⇒ 挂上去才有意义★"
-  },
-  {
-   "gate": "HW/check_part_selection_matrix.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "BOM 待选型件 OPN 选型证据矩阵 (★每颗待选型件的 OPN 证据齐不齐★)",
-   "consequence": "★带着没有证据的 OPN 投板 ⇒ 买回来的料不是图纸上那颗 ⇒ 板是废的 (不是改板, 是退料)",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它判的是【买回来的对不对】, 与 DRC/网表是正交的一条防线"
-  },
-  {
-   "gate": "HW/check_netlist_contradiction_r3.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "网表 / 板 第 3 轮自相矛盾机器门禁 (F2 板级封装名空 186 · F3 DNP 位号在板文件里零标记 40)",
-   "consequence": "★DNP 位号在板文件里零标记 ⇒ 贴片坐标把它当必装 ⇒ 白贴 40 颗料 ⇒ 成本 + 工艺缺陷",
-   "current_reading": "rc=1 ★FINDINGS = 2 (F2 + F3)★ (★闸的语义 = 有 findings 就 rc=1★)",
-   "evidence": "[实测]",
-   "recommended_batch": "B2",
-   "note": "★它今天就是红的 ⇒ 挂链时机要考虑 (与 C1 修复同批?)★"
-  },
-  {
-   "gate": "HW/check_board_frame_caliber.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
-    "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md"
-   ],
-   "blocks": "板框 / 坐标系口径机器闸 (C1~C6) ⇒ 那一趟 S1~S13 用的坐标口径必须单一自洽",
-   "consequence": "★三套基线搅乱 ⇒ 落位撞 SoM 座 / 重复计算坐标 ⇒ 板改第二次",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B2",
-   "note": "★三页都点它 ⇒ 它是覆盖面最广的一道漏挂闸★"
-  },
-  {
-   "gate": "HW/check_onepass_s10_manifest.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "S10 投产包 md5 清单 (MANIFEST.md5) ⇒ 「这一包确实是这一版板出的」",
-   "consequence": "★投产包不是这一版板出的 (旧包/混包) ⇒ 投出去的板与图面不一致 ⇒ 板改第二次",
-   "current_reading": "rc=0 ★M2 清单 BOARD_MD5 611b869e13518c3c023fb178f91a0075 == 盘上板 md5 · M4 FILE_COUNT 74 == 盘面 74★",
-   "evidence": "[实测]",
-   "recommended_batch": "B2",
-   "note": "★chain_gate.py (S11) 判不了这一条 (它只判 mtime 新旧) ⇒ 本闸不可替代★"
-  },
-  {
-   "gate": "HW/check_pcb_generator_defaults.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "中",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "板生成器默认值闸 (C1 层数默认 8 = 盘上铜层数 · 三条默认值都钉死)",
-   "consequence": "★生成器默认值漂了 ⇒ 重跑生成器 ⇒ 板 md5 变第二次",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B3",
-   "note": "★它守的是【生成器】不是【板】★"
-  },
-  {
-   "gate": "HW/check_step1_parts_spec.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "中",
+   "severity": "★布局命门★",
    "named_by": [
     "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md"
    ],
-   "blocks": "ISS-237 「P2 屏口径收死」⇒ display 座口径 (40p/0.5mm + 背光 12V BOOST vs 现行 22p/0.5mm) 单一事实源",
-   "consequence": "★照旧文档画板 ⇒ 投板前返工 (文档自己写的代价: 2-4 周 + ¥4-8K/批)★",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B3",
-   "note": "★闸注释里自报代价: 2-4 周 + ¥4-8K/批★"
-  },
-  {
-   "gate": "HW/check_iss354_mfg_closure.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "中",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md",
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md",
-    "HW/PCB/BOARD_ONEPASS_COMMIT_ORDER.md"
-   ],
-   "blocks": "ISS-354 可制造性收口只读判定 (C1 5 个 ref 逐条点名 · C2 [0数据] 名单一致 · C3 一票否决项在场 · C4 改项清单在场)",
-   "consequence": "★收口没落到文档 ⇒ 那一趟照着没有的清单开工 ⇒ 漏项 ⇒ 板改第二次",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B3",
-   "note": ""
-  },
-  {
-   "gate": "HW/check_iss354_manufacturability.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "中",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "ISS-354 5 件在盘 (A-1 5 个 ref 改项清单 · A-2 4 类不自洽 · A-3 SoM pin1 排向降级方案 …)",
-   "consequence": "★交卷件被误删 / 改坏 ⇒ 那一趟的输入没了 ⇒ 停工或照猜的画",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B3",
-   "note": ""
-  },
-  {
-   "gate": "MECH/check_onepass_mech_sync.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "M1 帧标签齐全 · M2 两条开口各自不压 SoM 座 · M3 座体高度参数式自洽 · M4 判据命令真存在",
-   "consequence": "★检修口/调试口被当成一个开口 ⇒ 照抄合并的错值 ⇒ 板改第二次 (★ISS-267/271 的病根★)",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它是 ISS-267/271 病根的直接闸 ⇒ 漏挂 = 病根复发窗口一直开着★"
-  },
-  {
-   "gate": "MECH/check_onepass_struct_crosscheck.py",
-   "cat": "B_必挂但漏挂",
-   "severity": "高",
-   "named_by": [
-    "HW/PCB/BOARD_ONEPASS_WORKPACKET.md"
-   ],
-   "blocks": "N2/N3/N4 (S6 的 20 个目标落位 × MECH 保留区) · N5 (座体类器件 BOM/网表 ↔ land pattern ↔ 结构占位 三方对照) · corner_radius 贴角 keep-out 口径",
-   "consequence": "★hw-lead 的闸不查结构保留区 + MECH 的闸不碰 S6 目标落位 ⇒ 两边各自绿 ⇒ 合起来撞 ⇒ S6 一跑就撞 ⇒ 板 md5 变第二次",
-   "current_reading": "rc=0",
-   "evidence": "[实测]",
-   "recommended_batch": "B1",
-   "note": "★它是唯一补【两边各自绿、合起来撞】这段缝的闸★"
+   "blocks": "SOM_AREA 承载区与器件/铜箔的重叠判据",
+   "consequence": "★SOM_AREA 里多一根铜/一个焊盘 ⇒ 布局级冲突 ⇒ 差分对 P/N 顺序翻转 ⇒ 布不通 ⇒ 板改第二次 ★★它今天 rc=1 ⇒ 正好是「板那一趟」布局问题的探针 ⇒ 故本单【只登记·不签核】(★红的闸不签·★真红不许被签核淹没★)★★"
   }
  ],
  "notes": [
@@ -809,5 +630,295 @@
   "★分类优先级 (★不许换★): A(已挂链) > B(页面点名且未挂链) > C(_sbx 沙盒件) > D(selftest 辅助件) > E(其余域内常驻闸)★",
   "★main 挂链后必须【两处写】: ① state/gate_check.py ② 本台账 must_hook_missing 里删掉那一条 (★否则 G3 会红并点名★)★",
   "★分类是【规则派生】的 ⇒ main 挂链不会让台账过期 (只有 must_hook_missing 这一份【名单】需要同步)★"
- ]
+ ],
+ "effective_running": {
+  "note": "★**有效在跑清单 = 链上清单 (state/gate_check.py · AST 读) ∪ 链上闸的 subprocess 传递闭包** ★★**这是三套口径的【唯一真源】· 由 HW/check_onepass_hw_gate_responsibility.py 的 T1 逐字对拍** ★★**登记改了就红 (★漏登一条判红 · 登记了但实际不在跑也判红·防台账过期★)** ★",
+  "caliber": "chain ∪ subprocess-closure (★机器可算·不手写★)",
+  "generated_at": "2026-12-03 22:15",
+  "source_iss": "ISS-446",
+  "entries": {
+   "HW/check_bq25896_pinout.py": {
+    "kind": "链上清单",
+    "via": [
+     "HW pinout 真源闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_debug_uart_seat_truth.py": {
+    "kind": "链上清单",
+    "via": [
+     "调试串口座体真值闸 (★J_UART 座体真值·★读 DEBUG_UART_SEAT_TRUTH 页★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_fsin_rootcause.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸① FSIN 根因闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_g1a7_selection_landed.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸② G1a-7 选型落表闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_netlist_contradiction_r3.py": {
+    "kind": "被链上闸 subprocess 调用",
+    "via": [
+     "HW/check_onepass_preflight_coverage.py"
+    ],
+    "depth": 1,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_netlist_selfconsistency.py": {
+    "kind": "被链上闸 subprocess 调用",
+    "via": [
+     "SW/tools/check_onepass_sw_sync.py"
+    ],
+    "depth": 1,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_onepass_boardside_universe_delta.py": {
+    "kind": "链上清单",
+    "via": [
+     "板侧项全集增量差集闸 (★板那一趟工作包完整性★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446 (★2026-12-03 21:4x main 挂链后派生★)"
+   },
+   "HW/check_onepass_commit_order.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸③ 改板提交顺序闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_onepass_preflight_coverage.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸④ 作业包覆盖度闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_onepass_s10_manifest.py": {
+    "kind": "链上清单",
+    "via": [
+     "S10 换件清单闸 (★读 S10_MANIFEST_SPEC 页★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_optionc_c3_som_shift_geometry.py": {
+    "kind": "链上清单",
+    "via": [
+     "optionC C3 SoM 下移几何闸 (★读 OPTIONC_C3_SOM_SHIFT_GEOMETRY / S8 预筛 等 3 页★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_pin_function_labels.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸⑤ 脚表功能标签闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_preflight_regen_idempotent.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸⑩ 板侧项全集重跑幂等闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "HW/check_workpack_state_values.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸⑥ 作业包现状值闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "MECH/check_board_frame_coords.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸⑦ 板框坐标闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "MECH/check_demo_struct_truth.py": {
+    "kind": "链上清单",
+    "via": [
+     "钉板闸⑧ 结构真值闸"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "MECH/check_mech_verdict_freshness.py": {
+    "kind": "链上清单",
+    "via": [
+     "MECH 结构结论防漂闸 (ISS-295)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "MECH/hw_cross_review_check.py": {
+    "kind": "被链上闸 subprocess 调用",
+    "via": [
+     "MECH/check_demo_struct_truth.py"
+    ],
+    "depth": 1,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "MECH/tools/check_mech_ref_reachability.py": {
+    "kind": "链上清单",
+    "via": [
+     "MECH 侧位号引用可达性闸 (ISS-326 设计稿 / ISS-333 实现)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_c4_disposition_landing.py": {
+    "kind": "链上清单",
+    "via": [
+     "C4 45 行盖章层闸 (★老板 4 条裁决在盘 + 处置列没被重跑抹掉★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446 (★2026-12-03 21:4x main 挂链后派生★)"
+   },
+   "SW/tools/check_demo_panel_spec_r6_chainjudge_selftest.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧 R6 链头落表单号交叉核对反向用例 (ISS-312)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_demo_panel_spec_r6_hardprot_iss315_selftest.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧 R6 硬保护路径反向用例 (ISS-315)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_demo_panel_spec_r6_selftest.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧 R6 判决源反向用例 (ISS-309 · 7/7)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_landing_trace_obligation.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧落表留痕义务闸 (ISS-315)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_onepass_sw_sync.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧板侧输入/合法改板闸 (ISS-298)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "SW/tools/check_sw_ref_reachability.py": {
+    "kind": "链上清单",
+    "via": [
+     "SW 侧位号引用可达性闸 (ISS-318)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "state/check_boss_decision_onepager_closure.py": {
+    "kind": "链上清单",
+    "via": [
+     "老板拍板面·闭环闸 (★面上不漏项·老板答完面清单必归零★)"
+    ],
+    "depth": 0,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "state/check_pcb_drc.py": {
+    "kind": "被链上闸 subprocess 调用",
+    "via": [
+     "HW/check_onepass_preflight_coverage.py"
+    ],
+    "depth": 1,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   },
+   "state/check_pcb_nets.py": {
+    "kind": "被链上闸 subprocess 调用",
+    "via": [
+     "HW/check_onepass_preflight_coverage.py",
+     "SW/tools/check_onepass_sw_sync.py"
+    ],
+    "depth": 1,
+    "evidence": "[实测]",
+    "source_iss": "ISS-446"
+   }
+  }
+ },
+ "hook_status_registry": {
+  "HW/check_onepass_boardside_universe_delta.py": {
+   "hook_status": "已挂链",
+   "by": "ISS-446",
+   "note": "★本闸 T6 原写死「零挂链」⇒ 挂上去自己红 (★main 2026-12-03 22:1x 试挂后撤回★) ⇒ 本单给它加【挂链状态由台账登记】判据 (★照 chain.self.hook_status 范式★) ★**2026-12-03 21:4x main 正式挂链** ⇒ 登记册翻成「已挂链」⇒ 本闸 T6 期望命中 ≥1 次 ⇒ 挂了绿 · 被人偷删挂链立刻红 ★",
+   "flip_rule": "★main 挂链时把本字段改成「已挂链」⇒ 本闸 T6 自动从「期望命中 0 次」翻成「期望命中 ≥1 次」⇒ 挂了不红 · 被人偷删挂链立刻红★",
+   "hooked_by": "main (★2026-12-03 21:4x·★ISS-446 的机制已备好★)",
+   "hooked_at": "2026-12-03 21:37"
+  },
+  "SW/tools/check_c4_disposition_landing.py": {
+   "hook_status": "已挂链",
+   "by": "ISS-446",
+   "note": "★同上 ⇒ 本单给它加【挂链状态由台账登记】判据 (★照 chain.self.hook_status 范式★) ★**2026-12-03 21:4x main 正式挂链** ⇒ 登记册翻成「已挂链」⇒ 本闸 T6 期望命中 ≥1 次 ⇒ 挂了绿 · 被人偷删挂链立刻红 ★",
+   "flip_rule": "★main 挂链时把本字段改成「已挂链」⇒ 本闸 T6 自动从「期望命中 0 次」翻成「期望命中 ≥1 次」⇒ 挂了不红 · 被人偷删挂链立刻红★",
+   "hooked_by": "main (★2026-12-03 21:4x·★ISS-446 的机制已备好★)",
+   "hooked_at": "2026-12-03 21:37"
+  }
+ },
+ "updated": "2026-12-03",
+ "main_decision_note": "★2026-12-03 21:4x main 裁决 (ISS-446 交办 5 条): ① 人工签核台账【建·按页签】(★只签今天实跑 rc=0 的页·★红的闸不签★) ② 有效在跑清单 = 【派生口径】(★链上 ∪ subprocess 闭包·★登记册只登记派生结果·★T1 逐字对拍★) ⇒ 确认 ③ 那 10 道真缺口闸: 【人工签核优先·不进链】(★挂红的闸进链 = 真红被淹没★) ④ `must_hook_missing` 13 → 14 (★删 4 道口径假红 + 补 1 道真缺口·★真值同步★) ⑤ 那两道新闸【挂链】(★hook_status 已翻「已挂链」★) + ISS-446 的责任闸【不挂】(★它按设计 rc=1★) 另: 37 道新闸未登记 【这一轮不批量补登】(★登记 ≠ 负责★) ⇒ **挂链后派生清单 = 26 道** ★ ★**2026-12-03 21:5x 修项形**: ★`must_hook_missing` 的项是 dict ⇒ 上一支按裸串删没删掉 (★13→14★) ⇒ 本支按 dict 处理 ⇒ **10 条** (★删 4 道「其实被链上闸以进程方式调起」的口径假红 + 补 1 道「真缺口里台账没登记」的 `HW/check_som_area_overlap.py`·★它今天 rc=1 ⇒ 只登记·不签核·★真红不许被签核淹没★) ★ ★**2026-12-03 21:6x 订正**: ★签核认领了 9 道 ⇒ 那 9 道不再「漏挂」⇒ ★真漏挂名单 = **1 条** (★只剩 `HW/check_som_area_overlap.py` —— 它今天 rc=1 ⇒ 故意不签 ⇒ 真红不许被签核淹没★)★ ⇒ ★上一条写的「13→10」是【签核前】的读数 ⇒ 以本条为准★  ★**2026-12-03 22:3x main 又挂 5 道** (★机器筛: 页判据页的候选闸 → 实跑 rc=0 → 无自断言零挂链★) ⇒ ★**有效在跑清单按责任闸自己的 `parse_chain`+`derive_effective` 重算** ⇒ 29 道 (★上一步 26 道★) ★"
 }

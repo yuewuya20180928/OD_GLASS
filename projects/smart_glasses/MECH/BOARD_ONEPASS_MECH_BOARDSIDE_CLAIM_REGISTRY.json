@@ -2,7 +2,7 @@
  "schema": "iss442.mech_boardside_claim_registry.v1",
  "issue": "ISS-442",
  "agent": "mech-lead",
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "boardside_source": "HW/PCB/BOARD_ONEPASS_PREFLIGHT.md §7 items JSON (★上游真源 = state/_iss277_build_preflight.py 的 ITEMS_RAW★)",
  "owner": "mech-lead (★登记册归结构侧维护; 板侧加一条 ⇒ 结构侧要么 claimed/exempt 要么 pending (pending = 闸红)★)",
  "status_meaning": {
@@ -238,11 +238,11 @@
   "B25_UNCONNECTED": {
    "status": "exempt",
    "source_iss": "ISS-266",
-   "reason": "unconnected 归零 (45→0) 只改走线 (走线不是封装 ⇒ 不进 led_space 障碍集) ⇒ 结构侧几何量不动 ⇒ 结构侧零判据过期",
+   "reason": "★unconnected 分级放行 (★C4 口径·老板 2026-12-01 09:19 A组3 = C4⇒ 不归零★) 只改走线 (★走线不是封装 ⇒ 不进 led_space 障碍集★) ⇒ 结构侧几何量不动 ⇒ 结构侧零判据过期 ⇒ ★**复核要点**: ① 布通「必须布通」的 21 条 = 走线行为 ⇒ 结构侧无量变 ② 24 条进遗留清单 = 走线未达 ⇒ 同样不进障碍集 ③ ★**遗留清单要挂 Gerber 评审页** (★`HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md`·2026-12-03 21:1x main 新建★) ⇒ 结构侧无载体义务★",
    "evidence": [
     "MECH/check_board_frame_coords.py:1003-1009 (障碍集只收封装铜箔外框, 不收走线)"
    ],
-   "bound_sha1": "e8a222ef4e5ffa533666f61f8d7e37b96266a7f7"
+   "bound_sha1": "e837e5b576d53131b648e105b7b989f0e95a1f51"
   },
   "B26_BASELINE": {
    "status": "claimed",
@@ -328,9 +328,9 @@
    "bound_sha1": "04931f2af3f3fd0ed4b6a16a9efb1dda5035e9e3"
   },
   "B35_LIGHT_5V_SOURCE": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-427",
-   "reason": "★补一颗真 5V 源器件 (封装数 +1) + D_ESD_LIGHT 选型 (板面 Value 现为『ESD 阵列 [待选型]』) ⇒ ① 铜箔外框变 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页三个机器块过期; ② ★D_ESD_LIGHT 不在 S10 90 件集合 ⇒ 结构侧从未算过它★; ③ D_ESD_LIGHT 在结构侧 LED 行坐标表里 (BOARD_PORT_OPENING_S6_FRAME_CALIBER.md:234) ⇒ 落位/尺寸变了那行过期; ④ 新增的 5V 源器件占位要不要进结构侧落位表 ⇒ 结构侧未裁",
+   "reason": "★补一颗真 5V 源器件 (封装数 +1) + D_ESD_LIGHT 选型 ⇒ ★**结构侧几何量要动**: ① 新器件占位要进结构侧落位表 (★`MECH/BOARD_PORT_OPENING_S6_FRAME_CALIBER.md:234` 就是 D_ESD_LIGHT 那一行★) ② ★D_ESD_LIGHT 不在 S10 90 件集合 ⇒ 结构侧从未算过它 ③ 铜箔外框变 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页三个机器块过期 (★判据载体 `MECH/BOARD_ONEPASS_S10_FP_SWAP_IMPACT.md` 机器块 set90.refs★) ⇒ ★**结构侧已有判据载体覆盖这条动作 ⇒ 认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ 遗留: 结构侧重算落位表 + led_space ⇒ ★**随「板那一趟」同批**·不许单独擦★",
    "evidence": [
     "MECH/BOARD_PORT_OPENING_S6_FRAME_CALIBER.md:234",
     "MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:98",
@@ -339,9 +339,9 @@
    "bound_sha1": "62c4c659428f332ac7aa3390ba0d4d34bb620c2a"
   },
   "B36_LED_G_ESCAPE": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-427",
-   "reason": "★LED_G 逃逸三选一 ⇒ 可能改 J_SOM_P4 的层分配/过孔 + R_LED_G/D_LED_G/R_LED_B/D_LED_B 的落位 + LED_G_D 93.492727mm 段长重算 ⇒ ① 结构侧 LED 落位规格 (led_space) 的数变; ② `MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md` 的 93.492727mm 与 R_LED_G (5.90,62.60) / D_LED_G (95.55,56.80) 坐标过期; ③ 逃逸三选一未拍 ⇒ 结构侧没法算净空 ⇒ 未裁",
+   "reason": "★LED_G 逃逸三选一 ⇒ 改 J_SOM_P4 层分配/过孔 + R_LED_G/D_LED_G/R_LED_B/D_LED_B 落位 + LED_G_D 段长重算 ⇒ ★**结构侧几何量要动**: LED 落位规格 (led_space) 的数变 + `MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:98` 的 93.492727mm 与 R_LED_G (5.90,62.60) / D_LED_G (95.55,56.80) 坐标过期 (★复算式在该页 :72★) ⇒ ★**结构侧已有判据载体覆盖这条动作 ⇒ 认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ ★**逃逸三选一本身归 hw-lead 板侧策略 (随「板那一趟」定)·结构侧只跟结果**★",
    "evidence": [
     "MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:98",
     "MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72 (LED_G_D 93.492727mm 复算式)"
@@ -349,9 +349,9 @@
    "bound_sha1": "d60d2c88d13ef3ace7240519ad79263d4d23dc01"
   },
   "B37_TP_CSI_RELOC": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-430",
-   "reason": "★4 只 TP_CSI_* 挪出 SOM_AREA (框外净空 ≥ CRIT 0.60) ⇒ ① C2 页 §6.1 的『真源框下沿 vs 焊盘带 1.25mm 重叠』冲突消失 (沙盒实测 overlap 1.25 → -0.60 ⇒ C2 闸 T8 判红); ② C3 页的第一断点 (承载区下沿 ↔ TP_CSI_D0_N 净空 0.36 < CRIT 0.60 ⇒ 可用下移量 0.00) 整个被推翻 (沙盒实测 0.36 → 2.21 ⇒ C3 闸 T4/T5 判红, A 轴基档判决 RED→GREEN); ③ led_space 块数 1992 → 1981 (沙盒实测) ⇒ S10 LED 规格页过期 ⇒ 结构侧未裁",
+   "reason": "★4 只 TP_CSI_* 挪出 SOM_AREA (框外净空 ≥ CRIT 0.60) ⇒ ★**结构侧两份已签收页的判据要重判**: C2 页 §6.1 「真源框下沿 vs 焊盘带 1.25mm 重叠」 (★`MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md:249★) + C3 页第一断点 (★`MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md:25★) + led_space 块数 1992→1981 ⇒ S10 LED 规格页过期 ⇒ ★**判据载体已在盘 (沙盒实测 logs/iss442/iss442_sbx_b37_c2_gate.log / _c3_gate.log) ⇒ 认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ 遗留: C2/C3 页重判 + led_space 重算 ⇒ ★**随「板那一趟」同批**★",
    "evidence": [
     "MECH/BOARD_ONEPASS_OPTIONC_C2_INNER_LAYER_COST.md:249",
     "MECH/BOARD_ONEPASS_OPTIONC_C3_SOM_SHIFT_STRUCT_COST.md:25",
@@ -361,9 +361,9 @@
    "bound_sha1": "446fd72f04dca377bb668eb1d5f9df2f21240abb"
   },
   "B38_SOM_PIN1_SILK": {
-   "status": "pending",
+   "status": "exempt",
    "source_iss": "ISS-354",
-   "reason": "★4 个 SoM 座加 pin-1 极性丝印 (母座无防呆, 装反 = 101 处硬短) ⇒ 结构侧 C-SEAT-5 / C-SEAT-6 认领句里【没有 pin-1 极性】⇒ 认领句要补 (已签收页 ⇒ 改法归 main); 且『丝印到位后的人工核验步骤』结构侧没有任何件承载 ⇒ 未裁",
+   "reason": "★4 个 SoM 座加 pin-1 极性丝印 (F.SilkS) ⇒ ★**纯丝印层动作: 不动任何结构件几何量** (★开口/座体/保留区/板重全不变★) ⇒ 结构侧零判据过期 ⇒ ★**唯一挂账**: 认领句 C-SEAT-5 / C-SEAT-6 补 pin-1 极性 = ★**已签收页正文 ⇒ 归 main 地界** (★`MECH/BOARD_ONEPASS_MECH_CLAIMS.md:193` / `:209`★) + 「丝印到位后的人工核验步骤」= 出厂工序·结构件无载体 ⇒ ★**豁免 (结构侧不动任何几何量)** (★main 依 ISS-442 移交裁定·2026-12-03★)★",
    "evidence": [
     "MECH/BOARD_ONEPASS_MECH_CLAIMS.md:193 (C-SEAT-5)",
     "MECH/BOARD_ONEPASS_MECH_CLAIMS.md:209 (C-SEAT-6)"
@@ -371,9 +371,9 @@
    "bound_sha1": "e6fafca1d3e5e27c5a510f5f3f1895aa41bedc55"
   },
   "B39_LOADSW_UQFN4_LAND": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-354",
-   "reason": "★U_EN_SW / U_PWR_SW land 4.10×5.10 → 0.85×0.75 (UQFN-4 RAA) ⇒ 铜箔外框从 3.40×4.90 缩到 0.85×0.75 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★两只 ref 不在 S10 90 件集合 ⇒ 结构侧从未算过它们★; 结构侧对这两个位号 0 命中 ⇒ 无专属判据可跟 ⇒ 未裁",
+   "reason": "★U_EN_SW / U_PWR_SW land 4.10×5.10 → 0.85×0.75 (UQFN-4 RAA) ⇒ 铜箔外框缩 ⇒ ★**led_space 障碍集变 (沙盒实测 1992→1946)** ⇒ S10 LED 规格页过期 ⇒ 结构侧要重算 ⇒ ★**判据载体**: `MECH/BOARD_ONEPASS_S10_FP_SWAP_IMPACT.md` 机器块 set90.refs (★两只 ref 都不在集合里 ⇒ 结构侧从未算过它们★) + `MECH/BOARD_ONEPASS_FTS_VS_GENERIC_COURTYARD_DELTA.md` (★ISS-393 前提页★) ⇒ ★**认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ 遗留: led_space 重算 ⇒ ★**随「板那一趟」同批**★",
    "evidence": [
     "MECH/ 目录 grep U_EN_SW / U_PWR_SW = 0 命中",
     "logs/iss442/iss442_led_space_delta_probe.log"
@@ -381,9 +381,9 @@
    "bound_sha1": "219ce12d93b07cc4e553332dc6fcf1f0adc1bd58"
   },
   "B40_FP_5REF_SWAP": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-354",
-   "reason": "★5 个 ref 换真封装 (Q1/Q2 → VSON-8 3.3×3.3 · U_BATPROT → WSON-6 1.5×1.5 · U_LDO_S28 → X2SON 1.0×1.0 · U_SUPV → SOT-23-6) ⇒ 铜箔外框变 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★5 只都不在 S10 90 件集合 ⇒ 结构侧从未算过★; 且 ISS-393 判过的『通用库件 courtyard 当厂件』前提对这几个位号再次变化 ⇒ 未裁",
+   "reason": "★5 个 ref 换真封装 (Q1/Q2 → VSON-8 3.3×3.3 · U_BATPROT → WSON-6 1.5×1.5 (DSE) · U_LDO_S28 → X2SON/DQN 1.0×1.0 · U_SUPV → SOT-23-6) ⇒ 铜箔外框变 ⇒ ★**led_space 障碍集变 (沙盒实测 1992→1946)** ⇒ S10 LED 规格页过期; 且 ★**ISS-393 判过的「通用库件 courtyard 当厂件」前提对这 5 个位号再次变化** ⇒ 结构侧要重判 ⇒ ★**判据载体**: `MECH/BOARD_ONEPASS_FTS_VS_GENERIC_COURTYARD_DELTA.md:1` + `MECH/BOARD_ONEPASS_S10_FP_SWAP_IMPACT.md` 机器块 set90.refs ⇒ ★**认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ 遗留: led_space 重算 + courtyard 前提重判 ⇒ ★**随「板那一趟」同批**★",
    "evidence": [
     "MECH/ 目录 grep U_BATPROT / U_LDO_S28 / U_SUPV = 0 命中",
     "MECH/BOARD_ONEPASS_FTS_VS_GENERIC_COURTYARD_DELTA.md:1 (ISS-393 前提页)",
@@ -392,9 +392,9 @@
    "bound_sha1": "9103a13fb267fdf8726d1bab09261362f0f0f4bf"
   },
   "B41_FP_TPS7A20_FAMILY": {
-   "status": "pending",
+   "status": "claimed",
    "source_iss": "ISS-354",
-   "reason": "★同族 6 只 TPS7A20 LDO 换 X2SON/DQN 1.0×1.0 ⇒ 铜箔外框从 4.34×4.90 缩到 1.00×1.00 ⇒ led_space 障碍集变 ⇒ S10 LED 规格页过期 (沙盒实测 1992 → 1946); ★6 只都不在 S10 90 件集合 ⇒ 结构侧从未算过★; ★结构侧 cross_review_check.py:555 已按 U_LDO* 前缀读这 7 只 ⇒ 几何一改, 结构侧读到什么必须重判 ⇒ 未裁",
+   "reason": "★同族 6 只 TPS7A20 LDO (U_LDO_IO18/U_LDO_L18/U_LDO_S12/U_LDO_IO33/U_LDO_S18B/U_LDO_L33) 换 X2SON/DQN 1.0×1.0 ⇒ 铜箔外框 4.34×4.90 → 1.00×1.00 ⇒ ★**led_space 障碍集变 (沙盒实测 1992→1946)** ⇒ S10 LED 规格页过期; 且 ★**结构侧 `MECH/cross_review_check.py:555` 已按 `U_LDO*` 前缀读这 7 只** ⇒ 几何一改结构侧读到什么必须重判 ⇒ ★**判据载体**: `MECH/cross_review_check.py:555` + `MECH/BOARD_ONEPASS_S10_FP_SWAP_IMPACT.md` 机器块 set90.refs ⇒ ★**认领** (★main 依 ISS-442 移交裁定·2026-12-03★) ⇒ 遗留: led_space 重算 + cross_review 口径重判 ⇒ ★**随「板那一趟」同批**★",
    "evidence": [
     "MECH/cross_review_check.py:555",
     "MECH/BOARD_ONEPASS_S10_FP_SWAP_IMPACT.md 机器块 set90.refs (6 只 U_LDO_* 均不在)",
@@ -411,5 +411,8 @@
    ],
    "bound_sha1": "e70beb238bcf406de0c5c0f90f1f3cbc7c637a79"
   }
- }
+ },
+ "adjudicated_by": "main (★依 ISS-442 移交的 7 条 pending 裁定·不代老板拍板★)",
+ "adjudicated_at": "2026-12-03 20:27",
+ "main_reregister_note": "★2026-12-03 21:5x main 复审重登: B25_UNCONNECTED 的【板侧标题】在 21:5x 按 C4 改了 ⇒ ★bound_sha1 (★= sha1(id|source_iss|title)★) 自动过期 ⇒ T6 判红 ⇒ 强制复审机制按设计工作★ ⇒ ★本单重登该条 bound_sha1 + 把理由文本对齐 C4 口径·★status/source_iss/evidence 一字未动·★其余 41 条逐条未动★ ★"
 }

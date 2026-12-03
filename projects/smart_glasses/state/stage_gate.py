@@ -108,6 +108,41 @@ def _load_layout_stamp():
         return None
 
 
+def _c4_route_reference():
+    """★C4 分级放行的基准 (★21 条必须布通 / 24 条遗留清单★) ⇒ 读不到/不一致 ⇒ None ⇒ 调用方 fail-closed 判红
+
+    ★**两个真源必须一致** (★盖章层 `c4_disposition_landing_45.json` + 遗留清单 `c4_legacy_list_45.json`★):
+    ★不一致 ⇒ 说明老板那一栏被动过 ⇒ ★**不许拿一半的数去判板那一趟的成败** ⇒ 判红 ★
+    ★**21 / 24 两个数是老板 C4 那一栏的真值** ⇒ 变了 ⇒ 这里必须跟着改 (★否则 fail-closed 判红★) ★
+    """
+    try:
+        lp = os.path.join(PROJ, "logs", "iss428", "c4_disposition_landing_45.json")
+        lg = os.path.join(PROJ, "logs", "iss428", "c4_legacy_list_45.json")
+        with open(lp, encoding="utf-8") as f:
+            d = json.load(f)
+        with open(lg, encoding="utf-8") as f:
+            lgj = json.load(f)
+        rows = d.get("rows") or []
+        must_rows = [r for r in rows
+                     if r.get("c4_disposition") == "必须布通" and r.get("net")]
+        legacy_rows = [r for r in rows
+                       if r.get("c4_disposition") == "接受不布通·进遗留清单" and r.get("net")]
+        must = set(str(r.get("net")) for r in must_rows)
+        legacy = set(str(r.get("net")) for r in legacy_rows)
+        lg_net = set(str(r.get("net")) for r in (lgj.get("rows") or []) if r.get("net"))
+        # ★**行数** = 老板那一栏 (21 / 24); **网名集合** = 判身份用
+        #   (★45 行表里 `CSI_D0_D0_N` 出现两次 ⇒ 24 行遗留 = 23 个不同网名 ⇒ 这两个数不一样·★不许混用★)
+        if len(must_rows) != 21 or len(legacy_rows) != 24:
+            return None
+        if lg_net != legacy:
+            return None
+        return {"must": must, "legacy": legacy,
+                "must_rows": len(must_rows), "legacy_rows": len(legacy_rows),
+                "must_nets": len(must), "legacy_nets": len(legacy)}
+    except Exception:
+        return None
+
+
 def load_yaml(path: str):
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -218,13 +253,46 @@ def main() -> int:
                 n = pm_needs.get(k) or {}
                 miss_dec.append(f"{k} (waiting_on={n.get('waiting_on', 'agent')}, due={n.get('due', '-')})")
         # ★routing 判据 (G1): 板子必须**真的布完线**才算定稿
+        # ★★2026-12-03 21:4x main: 判据按老板 12-01 09:19「A组3 = C4」改写 ★★
+        #   ★**C4 = 不归零 · 按「可布/不可布」分级放行 + 遗留清单显式登记投板** ⇒ 24 条实测布不通
+        #   ⇒ 「unconnected 必须 = 0」这条判据【永远不可能达成】⇒ 不改 = G1 永远红 = 板那一趟做完也不算数 ★
+        #   ⇒ 改成 ★**逐条判**★: ① DRC 仍必须 0 ② 布线留证必须逐条给出未连网名 (fail-closed)
+        #      ③ 未连网 ⊆ C4 遗留清单 (24 条, 老板已批) ⇒ 清单外出现 = 漏做 = 板改第二次 ⇒ 判红
+        #      ④ C4 判【必须布通】的 21 条里不许出现未连网 ⇒ 那是缺陷 (该走 C1/C2/C3 而不是 C4) ⇒ 判红
+        #   ★**净效果: 比旧判据更严** (★从「数 = 0」变成「逐条 + 清单外判红 + 必须布通不许漏」·
+        #      只是把「不可能达成」换成「可达成且可核」★) ★
         if g.get("routing_required"):
             lay = _load_layout_stamp()
+            bad = []
             if not lay:
-                miss_meas.append("PCB **未布线** (unconnected=353 → 需 0) ⇒ 这份 Gerber 不能下单 (ISS-181)")
-            elif lay.get("unconnected", 1) != 0 or lay.get("drc_violations", 1) != 0:
-                miss_meas.append("PCB 布线未达标: unconnected=%s (需 0) · DRC 违规=%s (需 0) (ISS-181)"
-                                 % (lay.get("unconnected"), lay.get("drc_violations")))
+                bad.append("PCB **未布线** (无布线完成留证 `HW/PCB/.layout_done.json`) ⇒ 这份 Gerber 不能下单 (ISS-181)")
+            else:
+                drc = lay.get("drc_violations", 1)
+                if drc != 0:
+                    bad.append("DRC 违规=%s (需 0)" % drc)
+                nets = lay.get("unconnected_nets")
+                if not isinstance(nets, list) or not nets:
+                    bad.append("★布线留证缺 `unconnected_nets` (★C4 分级放行要逐条核「未连网 ⊆ 遗留清单」·"
+                               "没有逐条证据 ⇒ fail-closed 判红·★现读 unconnected=%s★)" % lay.get("unconnected"))
+                else:
+                    c4 = _c4_route_reference()
+                    if not c4:
+                        bad.append("★读不到一致的 C4 基准 (★`logs/iss428/c4_disposition_landing_45.json` 与 "
+                                   "`c4_legacy_list_45.json` 读不到/不一致 ★) ⇒ fail-closed 判红")
+                    else:
+                        s = set(str(x) for x in nets)
+                        outside = sorted(s - c4["legacy"])
+                        missed = sorted(s & c4["must"])
+                        if outside:
+                            bad.append("★未连网里出现【C4 遗留清单之外】的网 %d 条 ⇒ 漏做 ⇒ 板改第二次: %s"
+                                       % (len(outside), ", ".join(outside[:6])))
+                        if missed:
+                            bad.append("★C4 判【必须布通】的网却有 %d 条没布通 ⇒ 那是缺陷 (该走 C1/C2/C3 而不是 C4): %s"
+                                       % (len(missed), ", ".join(missed[:6])))
+                        if not outside and not missed:
+                            print("      ▸ ★G1 布线 (★C4 分级放行★): 未连网 %d 条全部落在 C4 遗留清单内 · DRC=0 ✔" % len(s))
+            if bad:
+                miss_meas.append("PCB 布线未达标 (★C4 分级放行口径★): " + " · ".join(bad))
         defer_meas = []
         for mid in g.get("measurements", []):
             m = needed.get(mid) or {}
