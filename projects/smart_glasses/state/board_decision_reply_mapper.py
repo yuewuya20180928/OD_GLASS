@@ -28,6 +28,11 @@ import os
 import re
 import sys
 
+# ★★2026-12-03 19:5x main 标注 (★L-67★): 本文件的 ITEMS 是【硬编码静态清单】(★建档日 11-24 · 11-30 追加过一条★)
+#   ⇒ 它【不做「已答」过滤】⇒ `--list` 会把已拍项也印成「待老板答」
+#   ⇒ 【真正的待拍板面】= 决策一页纸 `DECISION_ONE_PAGER_2026-11-22.md` + 闭环闸 `state/check_boss_decision_onepager_closure.py` (★T2 判归零★)
+#   ⇒ ⇒ 【每条 sugg 在发给老板之前必须回读一次真源】(★本文件 21 条已逐条回读过: 只有 OI-1 那条的值过期 ⇒ 已订正★)
+
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRAGS = {"main": "pm.yaml", "hw-lead": "hw.yaml", "sw-lead": "sw.yaml", "mech-lead": "mech.yaml"}
 A_ITEM = {"A1": "V-3", "A2": "V-4", "A3": "V-2", "A4": "V-5", "A5": "V-6"}
@@ -122,8 +127,13 @@ ITEMS = [
      "sugg": "★**C4 (不归零 · 按「可布/不可布」分级放行 + 遗留清单显式登记投板)** ★ ⇒ ★理由: ① C1/C2/C3 三条都要动板形或层数 ⇒ 板 md5 变第二次的代价 (2-4 周 + 一批板的钱 + 一轮留证链作废) 只在【归零是硬要求】时才值 ② 45 条里 23 条是高速腿 ⇒ 「归零」本身对高速信号完整性有代价 ③ C4 把「归零」换成「分级 + 遗留清单显式登记」⇒ 投板时看得见哪 45 条没布 ★**但 C4 与板框第一问 (甲/乙) 正交** ★ (★main 建议·非已决定★)"},
     {"code": "iss389_oi1_housing_width_window", "key": "iss389_oi1_housing_width_window", "path": "answers",
      "ask": "OI-1 (结构口径): `J_UART` 座体必须清空区按 2.5400 还是 3.4700 出件?",
-     "sugg": "★**3.4700** (★结构侧已把数推到 4.0700 = 现行判据链 铜箔 2.2700 加 2×0.9000·与 OI-14 同源★; "
-             "★必须与 OI-14 一起拍否则互相矛盾★) (★main 建议·非已决定★)"},
+     # ★★2026-12-03 19:5x main 订正 (★L-67★): 这条的建议值原本写 `3.4700` ⇒ 与实际已落的值不符 ⇒ 会把老板带偏
+     #   ⇒ 真值 = `4.0700` (★来源: `MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1 建议默认值·
+     #   ★条件: OI-12 = 路A ⇒ 4.0700; 若 OI-12 = 路B 则目标值变 3.4700★)
+     #   ⇒ 【已决定】: 老板 2026-12-01 08:56 原话「A组2 按照你的建议来」⇒ OI-1 = `4.0700` (★12-01 09:05 落进决策记录★)
+     "sugg": "★**4.0700** (★2026-12-03 19:5x 订正: 原来写的 `3.4700` 已过期 ⇒ 实际已落 `4.0700`★ · ★来源: "
+             "`MECH/BOARD_ONEPASS_SEAT_CALIBER_DECISION_PACKET.md` §A-1 建议默认值 (★条件: OI-12 = 路A★) · "
+             "★已决定: 老板 2026-12-01 08:56「A组2 按照你的建议来」⇒ 与 OI-14 `correct_4.0700_new_page_only` 同源且不矛盾★) (★main 建议·非已决定★)"},
     {"code": "iss427_key_cam_gate_removal_conditioned_on_product_decision", "key": "iss427_key_cam_gate_removal_conditioned_on_product_decision", "path": "answers",
      "ask": "CAM 键做不做? (★若拍「不做」⇒ SW 侧 `SW/tools/check_debug_header_fw_impact.py:49` 把 `KEY_CAM` 写进必检网表"
             " ⇒ 那道闸恒红 ⇒ 摘的动作在 sw-lead 地界·main 零改别人的闸★)",

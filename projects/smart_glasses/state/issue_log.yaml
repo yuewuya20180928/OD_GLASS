@@ -63167,7 +63167,19 @@ issues:
   reporter: main
   severity: high
   source_blocker: ISS-437
-  status: fixing
+  status: verified
+  fix_ref: 'main 2026-12-03 19:42 独立复核签收 (★50 条验收线全绿·零写板·零落表·零挂链·零外发·未代老板拍板★)'
+  note_addendum: '★★2026-12-03 19:42 main 独立复核签收 (ISS-441 · ★追加式·老字一字未删·★2026-12-03 19:4x 本机实跑★)★★
+    
+    ★**死亡形态 (★main 本机实读 sessions_list + transcript·零抄 agent 报告★)★**: ★**2026-12-03 18:52 一次 gateway reload 把在飞子会话全部掐死** (★8 条会话 status=failed·末条消息逐字「Your previous turn was interrupted by a gateway reload.」·★条数=本脚本实算(扫 ~/.openclaw/agents/*/sessions/*.jsonl 末 4KB 命中该串且当天 mtime)·不是抄来的★) ⇒ 续跑尝试又撞上 provider DNS 解析失败 (FailoverError) ⇒ ★**但本单的交付物在死前【已全部落盘】** ⇒ ★**不是「没交」, 是「交了没人签收」**
+    
+    ★**本机实跑读数 (★三单共 50 条验收线, PASS 50 · FAIL 0★)★**: 扫描器 SW/tools/scan_evidence_anchor_drift.py rc=0 (0.6s) | 新闸 SW/tools/check_truth_page_anchor_drift.py --selftest rc=0 末行逐字 ALL TESTS PASS | 新闸裸跑 rc=1 (★红的是现状 59 条漂锚·不是闸坏了★) 末行逐字「❌ 不通过 1 项」 | ★行为式只读: 跑完 selftest+裸跑 ⇒ MECH/SW/HW/HANDOFF/state-fragments 全树 md5 一个字节都没变 (只往 tmp/iss441/ 沙盒写) | 占位符扫描 state/check_report_placeholders.py rc=0 (✔ 无占位符) | 零挂链: state/gate_check.py 里 grep 新闸名 = 0 命中 | 自有分片 state/fragments/sw.yaml: raw 命中 22 · artifacts 2 · interface_claims 8 · needs_from 3 · open_questions 提到本单 2 条
+    
+    ★**全局 (★签收那一刻现跑★)★**: 板三证 md5 `611b869e13518c3c023fb178f91a0075` / size 4940213 / mtime_ns 1793920037362193413 逐字未变 (★27 天·11-06 07:07:17 起★) · 三张真源表 md5 逐字未变 (netlist_v1 `6aee500e…` / netlist_v1_pins `9174309d…` / BOM_v1 `5b999399…`) · `state/merge.py` rc=0 · `state/gate_check.py` rc=0 且 Q1 18/18 · ISS-439 复算闸 --selftest rc=0 末行 `ALL TESTS PASS` 且裸跑判决段逐字「★判决: 【全拍 (8/8)】 ⇒ 下游余量已重算完毕」 (★老板 12-01/12-02 的 A 组/B 组答案已于 12-01 09:05 / 12-02 10:03 落进决策记录★)
+    
+    ★**未完成项 / 仍然红的 (★如实登记·不假装绿★)★**: ★**本单新闸裸跑仍是 rc=1** ⇒ 红的是【现状】不是闸坏 ⇒ 59 条漂锚 (行级 39 / 全量 59) ⇒ ⇒ 这些红项归零是【下一趟的工作】, 不是本单的交付★ ⇒ ★**三道新闸一律零挂链** (★`state/gate_check.py` 里 grep 命中 = 0★) ⇒ 不影响门禁链
+    
+    ★**签收人 / 签收依据**: ★**main (2026-12-03 19:42) 本机实跑 + 行为式只读判据 (跑闸前后全树 md5 对拍) + 追加式语义层逐条对拍** ⇒ ★**不采信 agent 自报** ⇒ ★**老字一字未删** (★备份 `state/issue_log.yaml.bak_20261203_194202_35279_main_sign_441_443_444` 可逐行对拍★)'
   task_brief: "# ISS-441 · sw-lead · 「板那一趟」真相页【证据行锚】的漂移面清账 + 一道通用漂移闸 (★纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表·零改既有闸判据★)\n\
     \n【项目总工派活 · 队列自动推进 · 闭环 ISS-441】你是 **软件总工 (sw-lead)**。\n\n★★【★★★ 本单是什么 / 不是什么 ★★★】★★\n★**本单 = 纯查证\
     \ + 纯分析 + 新建真相页 + 新建机器闸** ★\n★**本单【不是】= 改固件 / 改任何既有真相页正文 / 改任何既有闸判据 / 改 `SW/tools/check_sw_ref_reachability.py`\
@@ -63732,7 +63744,19 @@ issues:
     + `HW/check_s8_*.py` 全源码 grep 命中 = 0) ⇒ 且 `HW/check_onepass_gate_hook_coverage.py` 现在 rc=1 (G1 红『页面点名的闸必须在挂链表或人工签核台账』
     + G3 红『分类台账自洽』) ⇒ ⇒ HW 域『零挂链 ⇒ 没人跑的闸』这条病 (ISS-388 同款) 至今没有覆盖面清单 ⇒ 板那一趟做完这些页过期了没人知道 ⇒ 板改第二次** ★'
   owner: hw-lead
-  status: fixing
+  status: verified
+  fix_ref: 'main 2026-12-03 19:42 独立复核签收 (★50 条验收线全绿·零写板·零落表·零挂链·零外发·未代老板拍板★)'
+  note_addendum: '★★2026-12-03 19:42 main 独立复核签收 (ISS-443 · ★追加式·老字一字未删·★2026-12-03 19:4x 本机实跑★)★★
+    
+    ★**死亡形态 (★main 本机实读 sessions_list + transcript·零抄 agent 报告★)★**: ★**2026-12-03 18:52 一次 gateway reload 把在飞子会话全部掐死** (★8 条会话 status=failed·末条消息逐字「Your previous turn was interrupted by a gateway reload.」·★条数=本脚本实算(扫 ~/.openclaw/agents/*/sessions/*.jsonl 末 4KB 命中该串且当天 mtime)·不是抄来的★) ⇒ 续跑尝试又撞上 provider DNS 解析失败 (FailoverError) ⇒ ★**但本单的交付物在死前【已全部落盘】** ⇒ ★**不是「没交」, 是「交了没人签收」**
+    
+    ★**本机实跑读数 (★三单共 50 条验收线, PASS 50 · FAIL 0★)★**: 新闸 HW/check_onepass_hw_gate_page_ledger.py --selftest rc=0 末行逐字 ALL TESTS PASS (反向用例 15/15) | 新闸裸跑 rc=1 (★红的是现状: HW 域 26 份判据页没人跑·不是闸坏了★) | ★行为式只读: 跑完 selftest+裸跑 ⇒ MECH/SW/HW/HANDOFF/state-fragments 全树 md5 一个字节都没变 (只往 tmp/iss443/ 沙盒写) | 占位符扫描 state/check_report_placeholders.py rc=0 (✔ 无占位符) | 零挂链: state/gate_check.py 里 grep 新闸名 = 0 命中 | 自有分片 state/fragments/hw.yaml: raw 命中 25 · artifacts 3 · interface_claims 7 · needs_from 4 · open_questions 提到本单 2 条
+    
+    ★**全局 (★签收那一刻现跑★)★**: 板三证 md5 `611b869e13518c3c023fb178f91a0075` / size 4940213 / mtime_ns 1793920037362193413 逐字未变 (★27 天·11-06 07:07:17 起★) · 三张真源表 md5 逐字未变 (netlist_v1 `6aee500e…` / netlist_v1_pins `9174309d…` / BOM_v1 `5b999399…`) · `state/merge.py` rc=0 · `state/gate_check.py` rc=0 且 Q1 18/18 · ISS-439 复算闸 --selftest rc=0 末行 `ALL TESTS PASS` 且裸跑判决段逐字「★判决: 【全拍 (8/8)】 ⇒ 下游余量已重算完毕」 (★老板 12-01/12-02 的 A 组/B 组答案已于 12-01 09:05 / 12-02 10:03 落进决策记录★)
+    
+    ★**未完成项 / 仍然红的 (★如实登记·不假装绿★)★**: ★**本单新闸裸跑仍是 rc=1** ⇒ 红的是【现状】不是闸坏 ⇒ HW 域 26 份判据页没人跑 ⇒ ⇒ 这些红项归零是【下一趟的工作】, 不是本单的交付★ ⇒ ★**三道新闸一律零挂链** (★`state/gate_check.py` 里 grep 命中 = 0★) ⇒ 不影响门禁链
+    
+    ★**签收人 / 签收依据**: ★**main (2026-12-03 19:42) 本机实跑 + 行为式只读判据 (跑闸前后全树 md5 对拍) + 追加式语义层逐条对拍** ⇒ ★**不采信 agent 自报** ⇒ ★**老字一字未删** (★备份 `state/issue_log.yaml.bak_20261203_194202_35279_main_sign_441_443_444` 可逐行对拍★)'
   severity: high
   due: '2026-12-02'
   reporter: main
@@ -63914,7 +63938,19 @@ issues:
     没有 L1 值层机判 · T1d 红 L2 也补不上 (M-18 = M-PRINT 回填位仍标『未测』⇒ 实测还没发生) · T2 红 4 件 (M-03/M-04/M-09/M-15) 恒真断言
     ⇒ 假绿 · T3 红 M-16 期望值过期 (清单 41/41 vs 实跑现值 52/52) ⇒ ⇒ 结构侧准出链今天就带着 13+ 条红 ⇒ 板那一趟落地后能不能回绿今天没人说得清** ★
   owner: mech-lead
-  status: fixing
+  status: verified
+  fix_ref: 'main 2026-12-03 19:42 独立复核签收 (★50 条验收线全绿·零写板·零落表·零挂链·零外发·未代老板拍板★)'
+  note_addendum: '★★2026-12-03 19:42 main 独立复核签收 (ISS-444 · ★追加式·老字一字未删·★2026-12-03 19:4x 本机实跑★)★★
+    
+    ★**死亡形态 (★main 本机实读 sessions_list + transcript·零抄 agent 报告★)★**: ★**2026-12-03 18:52 一次 gateway reload 把在飞子会话全部掐死** (★8 条会话 status=failed·末条消息逐字「Your previous turn was interrupted by a gateway reload.」·★条数=本脚本实算(扫 ~/.openclaw/agents/*/sessions/*.jsonl 末 4KB 命中该串且当天 mtime)·不是抄来的★) ⇒ 续跑尝试又撞上 provider DNS 解析失败 (FailoverError) ⇒ ★**但本单的交付物在死前【已全部落盘】** ⇒ ★**不是「没交」, 是「交了没人签收」**
+    
+    ★**本机实跑读数 (★三单共 50 条验收线, PASS 50 · FAIL 0★)★**: 新闸 MECH/check_onepass_acceptance_red_ledger.py --selftest rc=0 末行逐字 ALL TESTS PASS | 新闸裸跑 rc=1 (★红的是现状: 21 条红项尚未归零·不是闸坏了★) | ★行为式只读: 跑完 selftest+裸跑 ⇒ MECH/SW/HW/HANDOFF/state-fragments 全树 md5 一个字节都没变 | 占位符扫描 state/check_report_placeholders.py rc=0 (✔ 无占位符) | 零挂链: state/gate_check.py 里 grep 新闸名 = 0 命中 | 自有分片 state/fragments/mech.yaml: raw 命中 26 · artifacts 4 · interface_claims 7 · needs_from 6 · open_questions 提到本单 2 条
+    
+    ★**全局 (★签收那一刻现跑★)★**: 板三证 md5 `611b869e13518c3c023fb178f91a0075` / size 4940213 / mtime_ns 1793920037362193413 逐字未变 (★27 天·11-06 07:07:17 起★) · 三张真源表 md5 逐字未变 (netlist_v1 `6aee500e…` / netlist_v1_pins `9174309d…` / BOM_v1 `5b999399…`) · `state/merge.py` rc=0 · `state/gate_check.py` rc=0 且 Q1 18/18 · ISS-439 复算闸 --selftest rc=0 末行 `ALL TESTS PASS` 且裸跑判决段逐字「★判决: 【全拍 (8/8)】 ⇒ 下游余量已重算完毕」 (★老板 12-01/12-02 的 A 组/B 组答案已于 12-01 09:05 / 12-02 10:03 落进决策记录★)
+    
+    ★**未完成项 / 仍然红的 (★如实登记·不假装绿★)★**: ★**本单新闸裸跑仍是 rc=1** ⇒ 红的是【现状】不是闸坏 ⇒ 结构侧 21 条红项 (T1c 8 件 / T1d 4 类 / T2 4 件 / T3 M-16 / 0data 4 格) ⇒ ⇒ 这些红项归零是【下一趟的工作】, 不是本单的交付★ ⇒ ★**三道新闸一律零挂链** (★`state/gate_check.py` 里 grep 命中 = 0★) ⇒ 不影响门禁链
+    
+    ★**签收人 / 签收依据**: ★**main (2026-12-03 19:42) 本机实跑 + 行为式只读判据 (跑闸前后全树 md5 对拍) + 追加式语义层逐条对拍** ⇒ ★**不采信 agent 自报** ⇒ ★**老字一字未删** (★备份 `state/issue_log.yaml.bak_20261203_194202_35279_main_sign_441_443_444` 可逐行对拍★)'
   severity: high
   due: '2026-12-02'
   reporter: main
