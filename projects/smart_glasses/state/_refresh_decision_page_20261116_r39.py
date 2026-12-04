@@ -115,7 +115,7 @@ SEC041 = r"""
 | `state/stage_gate.py` | ★**1** ★ | ★当前 **G1 原理图 / PCB 定稿** · 已过 ['G0'] · ★**还差 1 项**才能进 G2 (★G2 当期不做, 缺口 3 项留着★) ★ ⇒ ★**缺的那 1 项 = PCB 布线未达标: unconnected=45 (需 0) · DRC 违规=0 (需 0)** (ISS-181) ★ |
 | `state/daily_check.py` | ★**3** ★ | ★巡检异常已记录 (快照已生成, 非崩溃) · ★**问题闭环门违规 26 条** · ★**PCB↔网表逐焊盘等价没过 (`check_pcb_nets` rc=1) ⇒ 板子与网表不一致, 不许投板**★ · ★**生产链准入/准出没过 (chain_gate) ⇒ 产物比源旧或缺件**★ · 原理图 ERC ✅ 0 条 (05:19:31) · 脚数完整性 ✅ 584/584 K=0 · 实测 0/4 项 · 漂移「内部未闭合 **127 → 159** / 问题单 **209 → 223**」★ |
 | ★**原理图侧尺子** | ★**ERC 0 条 + 脚数 K=0** ★ | ★图上 **584** 脚 = 表里 **584** 脚 · 218 器件 / 153 网★ |
-| GitHub | ★**本 job 不推** ★ | ★★老板 2026-11-11 09:5x 口径 ⇒ 统一由独立 job「ARS45 GitHub 同步 (每 5 小时 · 有进展才推)」负责★ ⇒ ★**本 job 只落本地快照, 没 rsync / 没 git commit / 没 git push / 没跑真值反查** ★ |
+| GitHub | ★**本 job 不推** ★ | ★★老板 2026-11-11 09:4x 口径 ⇒ 统一由独立 job「ARS45 GitHub 同步 (每 5 小时 · 有进展才推)」负责★ ⇒ ★**本 job 只落本地快照, 没 rsync / 没 git commit / 没 git push / 没跑真值反查** ★ |
 | 本地快照 | ★**已生成** ★ | ★`PROGRESS_SNAPSHOT.md` (4760 B · 05:26) ⇒ 只落本地, 随时能看★ |
 | ★**本 job 动过的文件 (★全部是【记账 / 快照 / 派活台账】类, 无一是项目真源★)** | | ★**`DECISION_PENDING_2026-11-16.md`** (本页追加 §0.41) + ★**`PROGRESS_SNAPSHOT.md`** (快照脚本生成) + ★**`STATE.yaml`** (★`merge.py` / `daily_check.py` 自带刷新★) + ★**`state/gate_snapshots/2026-11-16_daily.json`** (★daily_check 自带★) + ★**`state/issue_log.yaml`** (★落账 ISS-226 verified + 新开 ISS-228 + 标 ISS-228 fixing★) + ★**`state/dispatch_log.yaml`** (★`advance.py --apply --only` 写的派活日志★) + ★**`state/_apply_20261116_0525_verify226_open228.py`** (记账脚本, 新建★) ⇒ ★**各总工分片我没写 · 板/网表/脚表/`.kicad_pro` 一个字节没动 (板 `611b869e…` · 网表 `3215020b…` · 脚表 `a600afae…` — 网表/脚表的 md5 变化是 ★hw-lead 的 ISS-223 会话在写, 不是我★) · `state/outbox/` 一个字节没动** ★ |
 

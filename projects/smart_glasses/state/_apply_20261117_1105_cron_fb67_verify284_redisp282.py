@@ -158,7 +158,7 @@ def main() -> int:
     add += "- issue: ISS-282\n  agent: hw-lead\n  at: '%s'\n  brief: %s\n  note: %s\n" % (
         TODAY,
         q(CONT_282),
-        q("★**续做重派** · ★**完整任务书全文 = `state/dispatch_briefs/ISS-282_hw_fsin_rootcause_correction.md` (16885 B · 与 09:5x 首次派活同一份) "
+        q("★**续做重派** · ★**完整任务书全文 = `state/dispatch_briefs/ISS-282_hw_fsin_rootcause_correction.md` (16885 B · 与 09:4x 首次派活同一份) "
           "⇒ 第一件事先 cat 全文★** · ★**前一趟会话 = `agent:hw-lead:subagent:169ee40f` (10:22 结束 · abortedLastRun=true · "
           "最后一条 = 「Diagnosed: my landing-ledger window matched an older section ... Let me fix both.」⇒ 中途被打断, 未交卷★**"),
     )

@@ -53,7 +53,7 @@ RE_ALERT_HOURS = 6          # 同一故障多久之后再提醒一次
 RE_ALERT_HOURS_B = 24
 WATCH_CHANNEL = "openclaw-weixin"   # ★老板手机上看状态的那一路 (最脆)
 
-# ★★2026-11-04 09:5x 实测加的分类 (两类故障必须分开, 否则噪音掩盖真问题)
+# ★★2026-11-04 09:4x 实测加的分类 (两类故障必须分开, 否则噪音掩盖真问题)
 #   A 类 = **通道发不出去** ⇒ 老板手机上真的看不到 ⇒ 必须报
 #   B 类 = **运行收场报错** (session 锁被抢 / 网关在重启 / 超时) ⇒ ★**不代表活没干**
 #          (实测: 11-04 09:30 那轮 advance 报 EmbeddedAttemptSessionTakeoverError,
@@ -300,7 +300,7 @@ def main():
     if truth:
         lines.extend(_kou_jing_lines(truth))
     chans = sorted({b["channel"] for b in clsA})
-    # ★2026-11-04 10:45 修: 老板 09:5x 已把微信推送全关 (delivery.mode=none) ⇒ A 类为空时 chans 未定义 ⇒ UnboundLocalError
+    # ★2026-11-04 10:45 修: 老板 09:4x 已把微信推送全关 (delivery.mode=none) ⇒ A 类为空时 chans 未定义 ⇒ UnboundLocalError
     #   ⇒ chans 一律先算; 且**处置建议按"这一路现在还推不推"分两种说法** (不再让老板去扫码刷新一个他已关掉的通道)
     watch_still_pushing = any(b["channel"] == WATCH_CHANNEL and b.get("mode") != "none" for b in clsA)
     if clsA:
@@ -335,7 +335,7 @@ def main():
                          "②确实连发多轮全灭时, 才请老板在微信里给机器人发一条消息刷新会话, 或 `openclaw channels login --channel openclaw-weixin` 重新扫码; "
                          "③同时看 GitHub / 本地 STATUS_DIGEST.md 兜底" % WATCH_CHANNEL)
         else:
-            lines.append("  ★说明: %s 上的失败任务**推送已被关闭** (delivery.mode=none, 老板 2026-11-04 09:5x 指示) ⇒ "
+            lines.append("  ★说明: %s 上的失败任务**推送已被关闭** (delivery.mode=none, 老板 2026-11-04 09:4x 指示) ⇒ "
                          "不影响状态送达 (状态仍落 GitHub / 本地 STATUS_DIGEST.md); 若以后要恢复这一路推送, 才需要处理会话刷新" % WATCH_CHANNEL)
     if repeatA:
         lines.append("  (A 类故障已于 %s 告警过, %dh 内不重复提醒)" % (

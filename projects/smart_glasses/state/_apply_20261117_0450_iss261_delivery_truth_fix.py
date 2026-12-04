@@ -12,7 +12,7 @@
 
 ★★**为什么值得修 (★不是洁癖, 是「狼来了」★)** ★★
 · ★**修前实测输出**: 「ARS45 状态速报 (每小时推微信, 老板手机上看状态)」⇒ ★**送到 0 · 没送到 12 / 12** ★
-· ★**而真实情况**: ★**这 4 个 job 的 `delivery.mode` 全是 `none`** (★老板 2026-11-04 09:5x 关掉微信推送★) ⇒ ★**delivered=false 是预期行为, 零投递故障** ★
+· ★**而真实情况**: ★**这 4 个 job 的 `delivery.mode` 全是 `none`** (★老板 2026-11-04 09:4x 关掉微信推送★) ⇒ ★**delivered=false 是预期行为, 零投递故障** ★
 · ★**⇒ 每次投递自检都在打「像是推送挂了」的假象 ⇒ 老板看到的就是噪声** ★
 
 ★★**修法的边界 (★本单自己定的★)** ★★
@@ -40,7 +40,7 @@ FIX_261 = (
     "★main 2026-11-17 04:5x 落账 (★依据 = main 本机实跑, 不抄任何交卷报告★) ★\n"
     "★**① 病灶 (修前实测原文)**: `python3 state/delivery_health.py` ⇒ ★**「ARS45 状态速报 (每小时推微信, 老板手机上看状态)」= 送到 0 · 没送到 12 / 12** ★"
     "⇒ ★**4 个 job 的「本来就不投」这一列结构上恒为 0** ★ ⇒ ★**根因在 `state/delivery_truth.py` 的分类顺序**: ★**`elif delivered is False` 先于 `else: no_delivery` 命中** ★ "
-    "⇒ ★**而 OpenClaw 在 `delivery.mode == 'none'` 时照样把 `delivery.delivered` 写成 `false`** (★老板 2026-11-04 09:5x 关掉微信推送·★这 4 个 job 的 mode 全是 none★) "
+    "⇒ ★**而 OpenClaw 在 `delivery.mode == 'none'` 时照样把 `delivery.delivered` 写成 `false`** (★老板 2026-11-04 09:4x 关掉微信推送·★这 4 个 job 的 mode 全是 none★) "
     "⇒ ★**那个写着「mode=none ⇒ 本来就不投」的分支是死代码, 永远走不到** ★\n"
     "★**② 修法 (★只动分类, 别的一个字没动★)**: ★**新增纯函数 `classify_run(status, delivered, mode)`** ★ "
     "⇒ 分类顺序 = `status=error`⇒run_error → `delivered is True`⇒delivered → ★**`mode=='none'`⇒no_delivery (★修点★)**★ → `delivered is False`⇒not_delivered → 其余⇒no_delivery ★ "
@@ -96,7 +96,7 @@ def main():
     issues.append({
         "id": "ISS-272",
         "title": ("★★[门禁/运维侧·独立复核·内部活] ★★**独立复核 main 亲手改的 `state/delivery_truth.py` 口径① 归类** "
-                  "★(★修前「送到 0 · 没送到 12」是假故障: 4 个 job 的 `delivery.mode` 全是 `none`·★老板 11-04 09:5x 关掉微信推送★) "
+                  "★(★修前「送到 0 · 没送到 12」是假故障: 4 个 job 的 `delivery.mode` 全是 `none`·★老板 11-04 09:4x 关掉微信推送★) "
                   "★⇒ 验证分离 (★C3: verify_by ≠ owner★) ⇒ main 不能自签 verified ⇒ 交 sw-lead 复核★** ★★"),
         "severity": "medium",
         "owner": "sw-lead",

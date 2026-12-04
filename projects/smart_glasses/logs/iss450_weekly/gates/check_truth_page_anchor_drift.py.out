@@ -1,0 +1,269 @@
+====================================================================================================
+  ISS-441 闸 · 通用【真相页证据行锚】漂移 (★全仓·零挂链·不代 main 拍修法★)
+====================================================================================================
+  扫描根: SW, HW, MECH
+  行号语义: native (★只认 \n ⇒ 与 wc -l/awk/sed/grep 一致★)
+  真相页 229 个 · 机器块 14 个 · 行 533 行 · 锚 373 条
+  ★**派活书口径 (行级)**: 锚 292 · 漂 39   |   ★**完整口径 (含嵌套)**: 漂 20
+----------------------------------------------------------------------------------------------------
+  ❌ T1 全仓扫描 + 逐条点名 (★有漂移即红★) — 锚 373 条 · 漂 59 条 ⇒ 逐条点名见下方 (★红的是现状·不是闸坏了★) · 【该删】0 条 · 另有 0 条异常: 无
+  ✅ T2 漂移分级 (A/B/C) + 真漂识别 — 漂 59 条 ⇒ A=13/B=43/C=3 (★A=源文件被合法改过⇒行号后移 · B=被引行不含身份串 · C=分片行号锚·结构上不可能稳★) · ★**真·指错位置(可重指)= 6 条** ⇒ 其余 53 条是【判据不适用 / 分片锚】⇒ ★**不许拿【漂】当【行号错】去改锚** ★
+  ✅ T2b 行号语义自检 (★真行号 vs python splitlines★) — ★被引文件 1 个存在语义陷阱★ ⇒ ★**本闸读行一律用【真行号语义】(只认 \n)★** ⇒ 真相页作者 (sed/grep 数行) 与本闸读的是同一行 ⇒ HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt (真行数 2921 vs python splitlines 2967 · form feed 47 ⇒ 差 46 行)
+  ✅ T3 fail-closed (★扫不到 / 块被删 ⇒ 一律红★) — 真相页 229 · 机器块 14 · 锚 373 · 清单 5 块全在
+  ✅ T5 零写板零落表自证 (★板三证 + 三张真源表 md5★) — 板 611b869e13518c3c023fb178f91a0075 / 4940213 B / mtime_ns 1793920037362193413 · 三张真源表 md5 全部与基线逐字相同
+  ✅ T6 零挂链自证 (★本闸不在门禁链里★) — grep check_truth_page_anchor_drift state/gate_check.py ⇒ 0 (★0 = 零挂链成立★)
+  ✅ T4 反向用例自证 (★--selftest 6 条★) — 子进程 rc=0 · 末行 ALL TESTS PASS
+----------------------------------------------------------------------------------------------------
+  ★★★【逐条点名】59 条漂移锚 (★红的是现状·不是闸坏了★) ★★★
+    1) SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md [iss428-c4-bucket-table] idx4 row.evidence_lines  net=PWR_GOOD
+       锚: state/fragments/hw.yaml:7860
+       ★现在那行★: note: 落表单号 = ISS-232 (本单未落表 ⇒ 按 SW 的 H-1 定义属于「没落表就别改锚点」那一类); 板侧那一趟的落表单号待 main 派 (建议 B-1 与 B-2~B-8 同单同批,
+       漂因: C   修法: 改内容锚 (★`state/fragments/*.yaml` 由 frag_write.py 整份原子重排 ⇒ 行号结构上不可能稳★) ⇒ 改成 `key + 字段路径` 形式
+    2) SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md [iss428-c4-bucket-table] idx7 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:37
+       ★现在那行★: P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4
+       漂因: B   修法: 无候选: 该串在本文件里 0 命中 ⇒ 只能换期望串 / 换文件 / 删锚 (★语义变了还是指错文件, 要逐条人工判★)
+    3) SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md [iss428-c4-bucket-table] idx11 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:33
+       ★现在那行★: P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID
+       漂因: B   修法: 无候选: 该串在本文件里 0 命中 ⇒ 只能换期望串 / 换文件 / 删锚 (★语义变了还是指错文件, 要逐条人工判★)
+    4) SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md [iss428-c4-bucket-table] idx11 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: 无候选: 该串在本文件里 0 命中 ⇒ 只能换期望串 / 换文件 / 删锚 (★语义变了还是指错文件, 要逐条人工判★)
+    5) SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md [iss428-c4-bucket-table] idx36 row.evidence_lines  net=LED_G_D
+       锚: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72
+       ★现在那行★: hypot(dx,dy) = 93.492727 mm
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `93.492727` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L1 # `D_LED_G` 落位口径一页 (ONETRIP); L16 本单 = **纯分析 + 作业包 + 判据设计**: 把「`D_LED_G` 落在板上的哪个点」这件事, 从「没人有答案; L19 2. **交卷页** `HANDOFF/2026-11-18_mech-lead_ISS324_D_LED_G落位口径.; L43 ⇒ ★**同一颗 `D_LED_G`, 在 F30A 上的中心 X 至少要比封装原点 X 小 1.35 mm (占位半宽
+    6) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss424-unc45-table] idx36 row.evidence_lines  net=LED_G_D
+       锚: SW/tools/check_sw_ref_reachability.py:178
+       ★现在那行★: "C_BULK_LIGHT_3V3",
+       漂因: A   修法: 可重指 (★该串在本文件里另有 2 处★) ⇒ 建议改指到候选行
+       候选行: L222 "D_LED_G",; L263 "R_LED_G",
+    7) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx0 row.evidence_lines  net=BAT_DET
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:39
+       ★现在那行★: P1,38,1AE17,SARADC_VIN5,——,1.8V,General ADC5,SARADC_VIN5
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN5` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+    8) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx0 row.evidence_lines  net=BAT_DET
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1851
+       ★现在那行★: SARADC_IN5                                        1AE17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AE17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+    9) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx1 row.evidence_lines  net=LIGHT_5V
+       锚: HW/BOM_v1.csv:60
+       ★现在那行★: D_ESD_LIGHT,1,ESD 阵列 [待选型],D,DNP,镜脚主 PCB,P1,[推算],,★板文件封装: 2 焊盘 (ESD 阵列 [待选型]),[0数据],待定,待定,DNP-不装,"方案A/B 二选一或预留
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `D_ESD_LIGHT` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   10) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx2 row.evidence_lines  net=LED_G
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:319
+       ★现在那行★: P4,19,AN32,GPIO4_B7_d,GPIO4_B7_d,3.3V,GPIO4_B7_d,4G/5G_PWREN_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `GPIO4_B7_d` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   11) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx3 row.evidence_lines  net=LED_G_D
+       锚: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72
+       ★现在那行★: hypot(dx,dy) = 93.492727 mm
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `93.492727` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L69 [2] LED_G_D 直线距离独立复算; L80 [C] LED_G_D 直线距离独立复算 (pad-to-pad); L103 决策页 §G-1-b G12 行写: 不拍的后果 = 「`LED_G_D` 93.49mm **+** `LED_G` ; L125 | `R_LED_G` | (5.90, 62.50) | (5.90, 62.60) `LED_G` | (7.50,
+   12) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx4 row.evidence_lines  net=PWR_GOOD
+       锚: HW/BOM_v1.csv:85
+       ★现在那行★: Q_PG,1,DMP3098L (Diodes Inc P-MOS SOT-23 · −30V · VGS(th) typ −1.8V · IDSS ≤800nA),SW,必装,镜脚主 PCB,P1,[官方],,"★板文
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `DMP3098L` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   13) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:33
+       ★现在那行★: P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN2_HW_ID` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   14) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1845
+       ★现在那行★: SARADC_IN2                                        1AE19       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AE19` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   15) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `AVDD18` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   16) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx6 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:37
+       ★现在那行★: P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN4` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   17) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx6 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1849
+       ★现在那行★: SARADC_IN4                                        1AD17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AD17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   18) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx7 row.evidence_lines  net=SPI_SCLK_BOOT
+       锚: SW/STORAGE_CAPACITY_MATRIX.md:83
+       ★现在那行★: | **外挂 SPI-NOR (16/32 MB 级模块)** | **零动作** —— `J_BOOT1` 焊盘位已在板 + 4×0Ω 串阻位已必装 + SPI 走线已布到 SoC 侧 ⇒ 不改网表 / 不改板框 / 
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `J_BOOT1` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L91 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `
+   19) SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md [iss427-unc45-unjudgeable-append] idx10 row.evidence_lines  net=KEY_CAM
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:303
+       ★现在那行★: P4,3,1T23,GPIO0_C7_d,GPIO0_C7_d,3.3V,GPIO0_C7_d,I2C3_SDA_M1_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `I2C3_SDA_M1_3V3` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   20) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx0 row.evidence_lines  net=BAT_DET
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:39
+       ★现在那行★: P1,38,1AE17,SARADC_VIN5,——,1.8V,General ADC5,SARADC_VIN5
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN5` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   21) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx0 row.evidence_lines  net=BAT_DET
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1851
+       ★现在那行★: SARADC_IN5                                        1AE17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AE17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   22) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx1 row.evidence_lines  net=LIGHT_5V
+       锚: HW/BOM_v1.csv:60
+       ★现在那行★: D_ESD_LIGHT,1,ESD 阵列 [待选型],D,DNP,镜脚主 PCB,P1,[推算],,★板文件封装: 2 焊盘 (ESD 阵列 [待选型]),[0数据],待定,待定,DNP-不装,"方案A/B 二选一或预留
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `D_ESD_LIGHT` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   23) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx2 row.evidence_lines  net=LED_G
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:319
+       ★现在那行★: P4,19,AN32,GPIO4_B7_d,GPIO4_B7_d,3.3V,GPIO4_B7_d,4G/5G_PWREN_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `GPIO4_B7_d` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   24) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx3 row.evidence_lines  net=LED_G_D
+       锚: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72
+       ★现在那行★: hypot(dx,dy) = 93.492727 mm
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `93.492727` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L69 [2] LED_G_D 直线距离独立复算; L80 [C] LED_G_D 直线距离独立复算 (pad-to-pad); L103 决策页 §G-1-b G12 行写: 不拍的后果 = 「`LED_G_D` 93.49mm **+** `LED_G` ; L125 | `R_LED_G` | (5.90, 62.50) | (5.90, 62.60) `LED_G` | (7.50,
+   25) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx4 row.evidence_lines  net=PWR_GOOD
+       锚: HW/BOM_v1.csv:85
+       ★现在那行★: Q_PG,1,DMP3098L (Diodes Inc P-MOS SOT-23 · −30V · VGS(th) typ −1.8V · IDSS ≤800nA),SW,必装,镜脚主 PCB,P1,[官方],,"★板文
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `DMP3098L` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   26) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:33
+       ★现在那行★: P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN2_HW_ID` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   27) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1845
+       ★现在那行★: SARADC_IN2                                        1AE19       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AE19` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   28) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `AVDD18` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   29) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx6 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:37
+       ★现在那行★: P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN4` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   30) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx6 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1849
+       ★现在那行★: SARADC_IN4                                        1AD17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AD17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   31) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx7 row.evidence_lines  net=SPI_SCLK_BOOT
+       锚: SW/STORAGE_CAPACITY_MATRIX.md:83
+       ★现在那行★: | **外挂 SPI-NOR (16/32 MB 级模块)** | **零动作** —— `J_BOOT1` 焊盘位已在板 + 4×0Ω 串阻位已必装 + SPI 走线已布到 SoC 侧 ⇒ 不改网表 / 不改板框 / 
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `J_BOOT1` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L91 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `
+   32) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-append] idx10 row.evidence_lines  net=KEY_CAM
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:303
+       ★现在那行★: P4,3,1T23,GPIO0_C7_d,GPIO0_C7_d,3.3V,GPIO0_C7_d,I2C3_SDA_M1_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `I2C3_SDA_M1_3V3` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   33) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx0 row.axis_endpoint.evidence_lines  net=BAT_DET
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:39
+       ★现在那行★: P1,38,1AE17,SARADC_VIN5,——,1.8V,General ADC5,SARADC_VIN5
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN5` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   34) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx0 row.axis_endpoint.evidence_lines  net=BAT_DET
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1851
+       ★现在那行★: SARADC_IN5                                        1AE17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AE17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   35) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx0 row.axis_placement.evidence_lines  net=BAT_DET
+       锚: HW/BOM_v1.csv:27
+       ★现在那行★: C_DET_BAT,1,100nF ±10%,C,必装,镜脚主 PCB,P2,[推算],,待定,,待定,待定,已定型-无源件,"阻容感: 值/容差可定, **封装待板宽/贴装工艺定**"
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `C_DET_BAT` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L86 R_BAT_DET_1,1,100k ±1%,R,必装,镜脚主 PCB,P2,[推算],,待定,,待定,待定,已定型-无; L87 R_BAT_DET_2,1,60k ±1%,R,必装,镜脚主 PCB,P2,[推算],,待定,,待定,待定,已定型-无源
+   36) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx1 row.axis_placement.evidence_lines  net=LIGHT_5V
+       锚: HW/BOM_v1.csv:60
+       ★现在那行★: D_ESD_LIGHT,1,ESD 阵列 [待选型],D,DNP,镜脚主 PCB,P1,[推算],,★板文件封装: 2 焊盘 (ESD 阵列 [待选型]),[0数据],待定,待定,DNP-不装,"方案A/B 二选一或预留
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `D_ESD_LIGHT` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   37) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx1 row.evidence_lines  net=LIGHT_5V
+       锚: HW/BOM_v1.csv:60
+       ★现在那行★: D_ESD_LIGHT,1,ESD 阵列 [待选型],D,DNP,镜脚主 PCB,P1,[推算],,★板文件封装: 2 焊盘 (ESD 阵列 [待选型]),[0数据],待定,待定,DNP-不装,"方案A/B 二选一或预留
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `D_ESD_LIGHT` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   38) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx2 row.axis_endpoint.evidence_lines  net=LED_G
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:319
+       ★现在那行★: P4,19,AN32,GPIO4_B7_d,GPIO4_B7_d,3.3V,GPIO4_B7_d,4G/5G_PWREN_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `GPIO4_B7_d` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   39) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx2 row.evidence_lines  net=LED_G
+       锚: state/fragments/mech.yaml:3335
+       ★现在那行★: 锚 / 评审流程? ★**不加的代价** = 台账是单点 (谁改了台账谁说了算); ★**加的代价** = 又多一层要随落表重锚的东西 ⇒ 有可能绕回「一落表就红」 ⇒ ★**这个取舍请你拍; 另:
+       漂因: C   修法: 改内容锚 (★`state/fragments/*.yaml` 由 frag_write.py 整份原子重排 ⇒ 行号结构上不可能稳★) ⇒ 改成 `key + 字段路径` 形式
+   40) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx3 row.axis_polarity.evidence_lines  net=LED_G_D
+       锚: HW/netlist_v1_pins.csv:177
+       ★现在那行★: D_LED_G.2,GND,D_LED_G,2,P7,LED (待选型),LED,必装,MAIN_PCB,,,,[推算],,LED_G 阴极 -> GND
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `D_LED_G` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L176 D_LED_G.1,LED_G_D,D_LED_G,1,P7,LED (待选型),LED,必装,MAIN_PCB,,,,; L349 R_LED_G.1,LED_G,R_LED_G,1,P7,55Ω ±1%,R,必装,MAIN_PCB,,,,[推算],,; L350 R_LED_G.2,LED_G_D,R_LED_G,2,P7,55Ω ±1%,R,必装,MAIN_PCB,,,,[推算]
+   41) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx3 row.axis_placement.evidence_lines  net=LED_G_D
+       锚: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72
+       ★现在那行★: hypot(dx,dy) = 93.492727 mm
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `93.492727` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L69 [2] LED_G_D 直线距离独立复算; L80 [C] LED_G_D 直线距离独立复算 (pad-to-pad); L103 决策页 §G-1-b G12 行写: 不拍的后果 = 「`LED_G_D` 93.49mm **+** `LED_G` ; L125 | `R_LED_G` | (5.90, 62.50) | (5.90, 62.60) `LED_G` | (7.50,
+   42) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx3 row.evidence_lines  net=LED_G_D
+       锚: MECH/ONETRIP_D_LED_G_PLACEMENT_CALIBER.md:72
+       ★现在那行★: hypot(dx,dy) = 93.492727 mm
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `93.492727` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L69 [2] LED_G_D 直线距离独立复算; L80 [C] LED_G_D 直线距离独立复算 (pad-to-pad); L103 决策页 §G-1-b G12 行写: 不拍的后果 = 「`LED_G_D` 93.49mm **+** `LED_G` ; L125 | `R_LED_G` | (5.90, 62.50) | (5.90, 62.60) `LED_G` | (7.50,
+   43) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx4 row.axis_endpoint.evidence_lines  net=PWR_GOOD
+       锚: HW/BOM_v1.csv:85
+       ★现在那行★: Q_PG,1,DMP3098L (Diodes Inc P-MOS SOT-23 · −30V · VGS(th) typ −1.8V · IDSS ≤800nA),SW,必装,镜脚主 PCB,P1,[官方],,"★板文
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `DMP3098L` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   44) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx4 row.axis_polarity.evidence_lines  net=PWR_GOOD
+       锚: HW/netlist_v1_pins.csv:305
+       ★现在那行★: Q_PG.2,BAT_SW,Q_PG,2,P1,DMP3098L (Diodes Inc P-MOS SOT-23 · −30V · VGS(th) typ −1.8V · IDSS ≤800nA),SW,必装,MAIN
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `DMP3098L` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L198 J_CHG.pin6,PWR_GOOD,J_CHG,pin6,P1,跨铰链 1.5A (双 pin 并联),NET,必装; L304 Q_PG.1,PWR_GOOD,Q_PG,1,P1,DMP3098L (Diodes Inc P-MOS SOT-23 ; L381 R_PU_PG.1,PWR_GOOD,R_PU_PG,1,P2,10k ±1%,R,必装,MAIN_PCB,B-06,,; L382 R_PU_PG.2,VDD_3V3_IO,R_PU_PG,2,P2,10k ±1%,R,必装,MAIN_PCB,B-06
+   45) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx4 row.axis_polarity.evidence_lines  net=PWR_GOOD
+       锚: HW/netlist_v1_pins.csv:306
+       ★现在那行★: Q_PG.3,PWR_ON,Q_PG,3,P1,DMP3098L (Diodes Inc P-MOS SOT-23 · −30V · VGS(th) typ −1.8V · IDSS ≤800nA),SW,必装,MAIN
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `DMP3098L` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L198 J_CHG.pin6,PWR_GOOD,J_CHG,pin6,P1,跨铰链 1.5A (双 pin 并联),NET,必装; L304 Q_PG.1,PWR_GOOD,Q_PG,1,P1,DMP3098L (Diodes Inc P-MOS SOT-23 ; L381 R_PU_PG.1,PWR_GOOD,R_PU_PG,1,P2,10k ±1%,R,必装,MAIN_PCB,B-06,,; L382 R_PU_PG.2,VDD_3V3_IO,R_PU_PG,2,P2,10k ±1%,R,必装,MAIN_PCB,B-06
+   46) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx4 row.evidence_lines  net=PWR_GOOD
+       锚: state/fragments/hw.yaml:7860
+       ★现在那行★: note: 落表单号 = ISS-232 (本单未落表 ⇒ 按 SW 的 H-1 定义属于「没落表就别改锚点」那一类); 板侧那一趟的落表单号待 main 派 (建议 B-1 与 B-2~B-8 同单同批,
+       漂因: C   修法: 改内容锚 (★`state/fragments/*.yaml` 由 frag_write.py 整份原子重排 ⇒ 行号结构上不可能稳★) ⇒ 改成 `key + 字段路径` 形式
+   47) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.axis_endpoint.evidence_lines  net=ID_DETECT_0
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:33
+       ★现在那行★: P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN2_HW_ID` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   48) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.axis_endpoint.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1845
+       ★现在那行★: SARADC_IN2                                        1AE19       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   49) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.axis_polarity.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `AVDD18` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   50) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.axis_polarity.evidence_lines  net=ID_DETECT_0
+       锚: HW/netlist_v1.csv:195
+       ★现在那行★: P7,VDD_3V3_IO,R_PU_ID0,RAIL_VDD_3V3_IO,R_PU_ID0,10k ±1%,R,必装,[推算],,[VDD_3V3_IO] 板级 ID 位 0 上拉,B-24,MAIN_PCB,,
+       漂因: A   修法: ★判据不适用★: 锚行含该行的次级身份串 `VDD_3V3_IO` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L193 P7,ID_DETECT_0,J_SOM_P1 pin32,R_PU_ID0,NET_ID_DETECT_0,GPIO ; L194 P7,ID_DETECT_0,R_ID_JMP0,NET_ID_DETECT_0,R_ID_JMP0,0Ω (跳线位),; L359 P7,ID_DETECT_0,TP_ID,R_PU_ID0,TP_ID,测试点,TP,必装,[推算],,测什么: 板级版
+   51) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:33
+       ★现在那行★: P1,32,1AE19,SARADC_VIN2_HW_ID,——,1.8V,General ADC2,SARADC_VIN2_HW_ID
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN2_HW_ID` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   52) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx5 row.evidence_lines  net=ID_DETECT_0
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `AVDD18` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   53) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx6 row.axis_endpoint.evidence_lines  net=ID_DETECT_1
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:37
+       ★现在那行★: P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN4` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   54) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx6 row.axis_endpoint.evidence_lines  net=ID_DETECT_1
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:1849
+       ★现在那行★: SARADC_IN4                                        1AD17       -
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `1AD17` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   55) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx6 row.axis_polarity.evidence_lines  net=ID_DETECT_1
+       锚: HW/RK3572_PIN_TABLE/rk3572_datasheet_V1.1.txt:2864
+       ★现在那行★: Anglog Input Range             AIN                                        AVSS18       NA         AVDD18    V
+       漂因: B   修法: 无候选: 该串在本文件里 0 命中 ⇒ 只能换期望串 / 换文件 / 删锚 (★语义变了还是指错文件, 要逐条人工判★)
+   56) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx6 row.evidence_lines  net=ID_DETECT_1
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:37
+       ★现在那行★: P1,36,1AD17,SARADC_VIN4,——,1.8V,General ADC4,SARADC_VIN4
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `SARADC_VIN4` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   57) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx7 row.axis_placement.evidence_lines  net=SPI_SCLK_BOOT
+       锚: SW/STORAGE_CAPACITY_MATRIX.md:83
+       ★现在那行★: | **外挂 SPI-NOR (16/32 MB 级模块)** | **零动作** —— `J_BOOT1` 焊盘位已在板 + 4×0Ω 串阻位已必装 + SPI 走线已布到 SoC 侧 ⇒ 不改网表 / 不改板框 / 
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `J_BOOT1` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+       候选行: L91 2. ★**4 条 SPI 串阻位已必装**★ —— `[实测]` 网表 L202/L204/L206/L208 = `
+   58) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx10 row.axis_endpoint.evidence_lines  net=LED_G
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:319
+       ★现在那行★: P4,19,AN32,GPIO4_B7_d,GPIO4_B7_d,3.3V,GPIO4_B7_d,4G/5G_PWREN_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `GPIO4_B7_d` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+   59) SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md [iss427-unc45-unjudgeable-table] idx11 row.axis_endpoint.evidence_lines  net=KEY_CAM
+       锚: HW/PCB/FET3572C_PIN_TABLE.csv:303
+       ★现在那行★: P4,3,1T23,GPIO0_C7_d,GPIO0_C7_d,3.3V,GPIO0_C7_d,I2C3_SDA_M1_3V3
+       漂因: B   修法: ★判据不适用★: 锚行含该行的次级身份串 `I2C3_SDA_M1_3V3` ⇒ 那一行【就是】该证据, 只是它不用网名标识对象 ⇒ 修法 = 给锚补一个显式期望串, 不是改行号
+----------------------------------------------------------------------------------------------------
+❌ 不通过 1 项

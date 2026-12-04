@@ -193,7 +193,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 板型识别失效 + SoC 球位过压 ⇒ 板那趟画完才发现 = 板 md5 变第二次 ⇒ Gerber/投产包全作废",
       "evidence_grade": "[实测] 板面 4 只器件 pad→net/Value + 终点 J_SOM_P1.pin32=SARADC_VIN2_HW_ID / pin36=SARADC_VIN4 (1.8V 域) + 可用 1.8V 轨 RAIL_VDD_1V8_IO (U_LDO_IO18 TPS7A20-18 必装) · [官网] RK3572 datasheet §3.10 Table 3-16 (AIN 模拟输入 1.8V 域) · [推算] 电平档位与分压比",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 老板不回 = 本条维持『未拍』⇒ 板那一趟的 B34 动不了 ⇒ 其余 40 条照做, B34 整条进遗留清单 (C4 遗留只许变少 ⇒ 届时 C4 也要改 ⇒ 桶值是老板那一栏 ⇒ 归老板)",
-      "decision": null
+      "decision": "★**D1 = 建议默认值**★ · 2 bit / 4 档 · 每网 3 档电平 0 / 0.9 / 1.8V · 上拉改挂 VDD_1V8_IO · 本板装 00 档 · SW 窗口 0.3/1.2/1.5V · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D2",
@@ -203,7 +203,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 相机无 5V ⇒ 相机不出图 ⇒ 端到端 <60ms 测量无对象 (与 C4 里 22 条遗留同源死因)",
       "evidence_grade": "[实测] 板面 LIGHT_5V 全网仅 3 焊盘 (D_ESD_LIGHT.1 + CONN_CAM.30/31) + 1 段铜 = 0 源 · 网表 L160 D_ESD_LIGHT 行 value='ESD 阵列 [待选型]' 封装/OPN 空 · 板面 RAIL_BOARD_5V 只挂 U_EN_SW.3 (负载开关 VOUT) ⇒ 板上已有 5V · [官网] TPS22991RAA = UQFN-4 RAA 0.85×0.75 (板上已有同型 land 两只) · TPD1E05U06DPYR = TI 单通道 ESD X1SON-2 (D_ESD_CAM 同件)",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = B35 整条不做 ⇒ LIGHT_5V 仍是 0 源 ⇒ 相机不出图 ⇒ 端到端测量仍无对象",
-      "decision": null
+      "decision": "★**D2 = 建议默认值**★ · 源 = 一颗 TPS22991RAA 负载开关 (与现役 U_EN_SW/U_PWR_SW 同型 · UQFN-4 RAA · 库件现成) 把板上已有的 RAIL_BOARD_5V 送到 LIGHT_5V · 使能跟 CARRIER_BOARD_EN 同源 · 不引 LDO (5V→5V 用 LDO = 白占面积白发热) · D_ESD_LIGHT = TPD1E05U06DPYR (与 D_ESD_CAM 同件 · X1SON-2 · 单通道) ⇒ 零新封装 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D3",
@@ -213,7 +213,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 座装反 = 101 处 GND 接到带电信号 = 硬短 ⇒ 板报废 (不是调试问题)",
       "evidence_grade": "[实测] 4 个座 F.SilkS 图元数 = 0 (J_SOM_P1/P2/P3/P4 各 = 0) · 丝印类动作不带网名 ⇒ 26 个位号标记法天然抓不到 (盲区) · [官网] Hirose 原图 Note 4 'This connector is NOT polarized' · [推算] 装反 = 101 处硬短 (由 V-2 实测推出)",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = 丝印三选一悬着 ⇒ 板那趟要么跳过 (装反风险留到装机) 要么 main 自行选一个 (= 变相代拍, 违反纪律)",
-      "decision": null
+      "decision": "★**D3 = 建议默认值**★ · 极性三角 (F.SilkS 实心三角 + '1' 字符) · 不改焊盘几何 ⇒ 母座无防呆 ⇒ 自己加标记 · 三角是贴片/装配最通用标识 · 改 pad 形状 = 额外板面风险与『只改一次』相悖 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D4",
@@ -223,7 +223,7 @@
       "consequence_if_not_decided": "照旧 ⇒ check_som_area_overlap.py 仍 rc=1 (净距 0.360 < 0.60) ⇒ 四只 TP 永久压在 SoM 座承载区上",
       "evidence_grade": "[实测] 四只 TP 绝对坐标 (39.50/44.30/58.70/63.50, 55.30) 焊盘带 x[39.610..63.790] y[54.750..55.650] 全在 SOM_AREA x[8..76] y[6..56] 内 · 闸现状 rc=1 (C4 0.360 < 0.60) · CSI_D0_D0_N 自身网 0 铜 · [推算] 三网重布级联",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = B37 不动 ⇒ SOM_AREA 闸维持 rc=1 ⇒ 那道闸在板那趟开工前就红着",
-      "decision": null
+      "decision": "★**D4 = 建议默认值**★ · ② 挪板 = 四只 TP 挪出 SOM_AREA (框外净空 ≥ 0.60mm) · ① 改真源框 = 动 SoM 座承载区定义 (大改且会连带推翻 C4 几何版本) ⇒ 排除 · ③ 记已知偏差 = 闸仍红 + 装配干涉风险留存 ⇒ 不闭环 ⇒ 排除 · TP_CSI_D0_N 自身网 0 铜 ⇒ 挪它零额外代价 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D5",
@@ -233,7 +233,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 0.2mm 零裕量 (板厂制程波动即短) + LED_G_D 93.492727mm 横跨全板仍是 0 铜 ⇒ 又是 45 条未连网里的一条",
       "evidence_grade": "[实测] J_SOM_P4 pad19(LED_G) x[31.100..31.300] / pad21(LED_B) x[30.700..30.900] ⇒ 焊盘间距 0.2000mm · 我方铜平行净距 0.2000mm = DRC 阈值零裕量 (violations=0) · LED_G 13 段铜 / LED_G_D 0 段 · R_LED_G @ X=5.90 (I2C 上拉列) vs D_LED_G @ Y=56.80 (LED 行) ⇒ 93.492727mm · [推算] 过孔 Ø0.6 > 针距 0.4 ⇒ 塞不进",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = LED_G 逃逸方式悬着 ⇒ 布局修正那一步没有确定的 LED_G 走线方案 ⇒ 布局改完也布不通 ⇒ 白跑一轮布线",
-      "decision": null
+      "decision": "★**D5 = 建议默认值**★ · ① 换层 = LED_G 就近过孔转内层走线 · ② 排除 (过孔焊盘 Ø0.6 > 0.4mm 针距 ⇒ 过孔塞不进这两个焊盘之间) · ③ 排除 (LED_B 改道只是把问题搬到 LED_B 那侧 ⇒ 外层仍留一对 0.2mm 平行铜 ⇒ 零裕量不解) · ★另: 本条必须与布局修正同批把 R_LED_G 挪到 LED 行 (LED_G_D 现在 0 段铜) ⇒ 否则 LED_G_D 仍不通 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D6",
@@ -243,7 +243,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 通用模板 land ⇒ 真件落不下 (首版装机就失败) + 脚号全错 ⇒ 电源链与电池保护链不工作",
       "evidence_grade": "[官网] TI CSD16406Q3 (SLPS202B) = VSON-CLIP DQG 8 脚 + 中心 EP · 3.3×3.3 · 1=S/2=S/3=S/4=G/5..8=D · EP=D · TI BQ2970 = 6-pin DSE (WSON) 1.50×1.50 · 1=NC/2=COUT/3=DOUT/4=VSS/5=BAT/6=V− · TI TPS7A20 家族 = DQN (X2SON) 1.0×1.0 · 1=OUT/2=GND/3=EN/4=IN/5=EP · TI TPS3808G01 = SOT-23-6 (DBV) 2.90×1.60 · 1=RESET/2=GND/3=MR/4=CT/5=SENSE/6=VDD · TPS7A20 全 30 档共用 X2SON (0.8~5.5V) · [实测] 板面 5 个 FPID 全空 · 本机 KiCad 库无 TI 'DQG' 原名 ⇒ 起点用 Package_SON:VSON-8_3.3x3.3mm_P0.65mm_NexFET 并按 SLPS202B §7.2/7.3 逐脚核对",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = 5 个 ref 的 land 保持通用模板 ⇒ 板子造出来装不上真件 ⇒ 返工 = 板 md5 变第二次",
-      "decision": null
+      "decision": "★**D6 = 建议默认值**★ · 按 ISS-354 已用原厂手册核完的映射落 (见下表) · ★连带: 本条要在板那趟第 0 步把清单页 O1 硬伤 (U_BATPROT 被写成 TPS3808G01DBVR) 同批修正 ⇒ 生成器 + 清单页 + 三道闸的期望文本同批改 · 判据方向不动 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     },
     {
       "dcode": "D7",
@@ -253,7 +253,7 @@
       "consequence_if_not_decided": "照旧 ⇒ 栅网挂源极 + 两个源极被短在一起 ⇒ 共源 ⇒ 背靠背拓扑失效 ⇒ 电池保护链不工作",
       "evidence_grade": "[官网] CSD16406Q3 脚号 1=S/2=S/3=S/4=G/5=D…8=D + 中心散热 pad = D (SLPS202B Top View 渲染复核) · [实测] 板面 Q1/Q2 各 5 pad (2..6) pad2 挂 BAT_GATE · 两只同挂 BAT_GATE ⇒ 栅极接到源极 ⇒ MOS 不工作 · 符号 SYM_Q1/SYM_Q2 只有 pin2 一脚 ⇒ 板面 ≠ 原理图面 · grep -c BAT_GATE HW/netlist_v1.csv = 1",
       "fallback_if_boss_silent": "★main 不代拍 ★⇒ 不回 = 两只 FET 的 land 与 pad→net 保持现状 ⇒ 电池保护链不工作 ⇒ 装机后电池侧直接短路风险",
-      "decision": null
+      "decision": "★**D7 = 建议默认值**★ · Q1/Q2 = CSD16406Q3 (VSON-8 + EP) · 新 land pad1/pad2/pad3 = 源极网 (各挂各的) · pad4 = 栅极网 (拆掉 BAT_GATE 共网) · pad5~pad8 + 中心 EP = 漏极网 · 符号补 8 脚 ⇒ 网表 + 脚表同趟落表 · ★连带: 本条要在板那趟第 0 步把清单页 O2 硬伤 (pad 目标写成 pad2=G) 同批修正 · ★凭据: 老板 2026-12-04 08:50 原话「D1~D7按建议值设置」·main 代录 (★用的就是建议默认值本身 ⇒ 零代拍★)·★"
     }
   ],
   "already_resolved_not_on_boss_face": [

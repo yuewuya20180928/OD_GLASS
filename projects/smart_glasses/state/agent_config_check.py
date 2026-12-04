@@ -86,6 +86,44 @@ def sh(cmd: list[str], cwd: str | None = None, timeout: int = 90) -> tuple[int, 
         return 255, str(e)
 
 
+# ★★2026-12-04 10:2x 新增: ★**门脚本探针的"三态"判据** (★与 cron 探针同源治法★)
+# ★★**病根 (实测)**: ★12-04 10:2x 本审计报「G 运行时能力 13/14 · gate_check.py 可跑 ❌ rc=255」
+#   ⇒ ★**实测 gate_check.py 直接跑 rc=0 完全正常, 但它现在要跑 ~195s** (★12-04 03:15 起挂了
+#   ★10 道 md5 闸 + 1 道 pinout 真源闸, 每道都 spawn 子进程) ⇒ ★**撞上 sh() 的 90s 探针上限
+#   ⇒ subprocess.TimeoutExpired ⇒ ★**sh() 统一 return 255** ⇒ ★**"超时"被当成"脚本坏了"**
+#   ⇒ ★**这是一次假回退** (★与 11-10 20:14 那次「探针失败被当成 cron 没了」同一个病:
+#   ★**恒为 255 的失败被当成事实**)。
+# ★★**修法 (三态, 不再二态)**: ①**超时 ⇒ state='timeout' ⇒ 判"未测到", 绝不能判"脚本坏了"**
+#   ⇒ ②**真报错 (rc≠0/1/2 或抛异常) ⇒ 才判 broken** ⇒ ③**探针上限按脚本实际耗时放宽**
+#   ⇒ ★**"坏了" 与 "没测到" 分得开** (★与 MEMORY 铁律「恒为 0 / 恒为空的指标比没有指标更危险」同源★)
+PROBE_TIMEOUT = int(os.environ.get("ARS45_PROBE_TIMEOUT", "420"))
+
+
+def run_script(cmd: list[str], cwd: str | None = None,
+               timeout: int | None = None) -> tuple[int, str, str]:
+    """★跑一个门脚本探针 ⇒ 返回 (rc, out, state); state ∈ {"ok", "timeout", "error"}
+    ★**timeout 与 error 分开** ⇒ 调用方能判出"没测到" vs "真坏了" """
+    tmo = PROBE_TIMEOUT if timeout is None else timeout
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd, timeout=tmo)
+        return p.returncode, (p.stdout or "") + (p.stderr or ""), "ok"
+    except subprocess.TimeoutExpired:
+        return 255, f"★探针超时 (> {tmo}s) ⇒ 未测到", "timeout"
+    except Exception as e:  # noqa: BLE001
+        return 255, str(e), "error"
+
+
+def judge_script_probe(rc: int, state: str, allowed: tuple = (0, 1, 2)) -> str:
+    """★判一个门脚本探针 ⇒ "ok" | "timeout" | "broken"
+    ★★**timeout ⇒ 未测到 ⇒ 绝不能判 broken** (★假回退的同源病: 探针失败被当成事实★)
+    """
+    if state == "timeout":
+        return "timeout"
+    if state != "ok":
+        return "broken"
+    return "ok" if rc in allowed else "broken"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -250,8 +288,18 @@ def main() -> int:
     rc_fw, _ = sh([sys.executable, fw, "--show", "--agent", "main"])
     chk("G 运行时能力", "frag_write 原子写可跑", rc_fw == 0, "分片唯一合法写入口")
     for sc in ("merge.py", "gate_check.py", "issue_check.py"):
-        rc_s, _ = sh([sys.executable, os.path.join(SHARED_LIB, "state", sc)])
-        chk("G 运行时能力", f"{sc} 可跑", rc_s in (0, 1, 2), f"rc={rc_s}")
+        rc_s, out_s, st_s = run_script([sys.executable, os.path.join(SHARED_LIB, "state", sc)])
+        verdict = judge_script_probe(rc_s, st_s)
+        if verdict == "ok":
+            chk("G 运行时能力", f"{sc} 可跑", True, f"rc={rc_s}")
+        elif verdict == "timeout":
+            chk("G 运行时能力", f"{sc} 可跑 —— ★探针超时, 未测到", False,
+                f"探针超时 (> {PROBE_TIMEOUT}s) ⇒ ★**未测到, 不等于脚本坏了**",
+                "★这个脚本跑得久 (多道子闸), 不是坏了 ⇒ ★重跑本审计即可; "
+                "★要提速就把该脚本的子闸并发化 (★不许把这一条当成『门脚本坏了』来决策★)")
+        else:
+            chk("G 运行时能力", f"{sc} 可跑", False, out_s[:300] or f"rc={rc_s}",
+                "脚本报错 ⇒ 看上面的 stderr ⇒ 修脚本后再谈产出")
 
     # ---------- 输出 ----------
     bad = [r for r in R if not r["ok"]]
@@ -328,6 +376,24 @@ def self_test():
     n, st = f(0, json.dumps([{"id": "a"}, {"id": "b"}]))
     assert (n, st) == (2, "ok"), "★裸数组形式坏了: %s %s" % (n, st)
     print("✔ 裸数组形式 ⇒ (2, 'ok')")
+
+    # ⑥ ★★**回归夹具 (12-04 10:2x 实测的假回退)**: ★门脚本探针**超时** ⇒ 必须判 "timeout"
+    #   (★**未测到**) ⇒ ★**绝不能判 "broken"** ⇒ ★实测背景: gate_check.py 挂 10 道 md5 闸后
+    #   实际要跑 ~195s, 撞 90s 探针上限 ⇒ sh() 统一 return 255 ⇒ 审计报「gate_check.py 坏了」
+    #   ⇒ ★**实测该脚本 rc=0 完全正常 ⇒ 那是假回退** (★与 11-10 那次 cron 假回退同源★)
+    j = judge_script_probe
+    assert j(255, "timeout") == "timeout", "★★**探针超时被判成 broken ⇒ 假回退会再犯**"
+    print("✔ 回归夹具: 门脚本探针超时 ⇒ 'timeout' (未测到) ★**没被判成 '脚本坏了'**")
+
+    # ⑦ ★真报错 (探针跑完了, 但 rc 不在允许集) ⇒ 判 broken
+    assert j(255, "ok") == "broken", "★脚本真坏了没被判出来"
+    assert j(3, "ok") == "broken", "★rc=3 (不在 0/1/2) 没被判 broken"
+    assert j(127, "error") == "broken", "★探针抛异常 (命令找不到) 没被判 broken"
+    print("✔ 真报错 ⇒ 'broken' (rc∉{0,1,2} / 探针异常)")
+
+    # ⑧ ★正常 (rc ∈ {0,1,2}) ⇒ ok
+    assert j(0, "ok") == "ok" and j(1, "ok") == "ok" and j(2, "ok") == "ok", "★正常路径坏了"
+    print("✔ 正常 ⇒ 'ok' (rc ∈ {0,1,2})")
     print("═══ ALL TESTS PASS ═══")
     return 0
 

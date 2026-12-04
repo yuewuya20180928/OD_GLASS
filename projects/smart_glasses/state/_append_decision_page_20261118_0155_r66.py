@@ -96,7 +96,7 @@ SECTION = """
 
 - ★**零外发**: ★**本 job 全程没发任何邮件 / 询价 / 问询 / 采购 / 联系供应商** (★老板 2026-11-11 19:31 + 2026-11-12 02:02 政策★) ⇒ ★**`approvals` 段本轮恒为空 (0 条·与政策一致) ⇒ outbox 19 份 .md 一份没少 (★3 份 policy/README/决策图 + 真外发草稿 16 份·只备不发·`NO_OUTBOUND_POLICY.md` 在位★)** ★
 - ★**不写别的 agent 的分片**: ★**本 job 只写 `state/issue_log.yaml` (★验签 + 开单·同一个 flock 内原子完成★) + `state/dispatch_log.yaml` + 决策页 + `state/fragments/pm.yaml` (★main 自己的分片·走 `frag_write.py --agent main` 原子写·+4 条·hw/mech/sw 三个分片 0 命中·已实测★) + 本地快照** ★
-- ★**GitHub**: ★**本 job 不推 (★老板 2026-11-11 09:5x 口径 ⇒ 由独立 job `ARS45 GitHub 同步 (每 5 小时 · 有进展才推)` 负责★) ⇒ 本 job 只落本地快照 `PROGRESS_SNAPSHOT.md`** ★
+- ★**GitHub**: ★**本 job 不推 (★老板 2026-11-11 09:4x 口径 ⇒ 由独立 job `ARS45 GitHub 同步 (每 5 小时 · 有进展才推)` 负责★) ⇒ 本 job 只落本地快照 `PROGRESS_SNAPSHOT.md`** ★
 - ★**不替老板拍板**: ★**44 条待拍板项一条没动** ★
 - ★**一个 agent 同时只能一个写会话**: ★**派前 `sessions_list` + `subagents list` 实查 ⇒ hw-lead 名下无 running 写会话 (★上一条 01:03 status=done·ISS-304 那条已 ended★) ⇒ 才派** ★
 - ★**★主线的口径 (★老板 2026-11-17 00:43「接下来的目标是绘制 PCB 图」★)★**: ★**本轮派出去的 1 条 (ISS-305) + 自办的 1 条 (ISS-131) 都是【纯分析 / 复验类】⇒ 一条板都没动** ★ ★**⇒ 「板只改一次」铁律没被破** ★

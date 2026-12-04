@@ -1,19 +1,19 @@
-# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-04 05:07)
+# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-04 11:53)
 
 > ★**这是 token 断电前的续传凭据**。会话被掐断后: 先读本文件 + `TASK_BOARD.md`, 再继续干活。
 > ★本文件由 `state/gen_progress_snapshot.py` 生成, **数字全部实时读, 不写死**。
 
 ## 一、当前状态
 
-- 阶段门: 【总体】 阶段门 G1 ⏸️ | 健康度 red | 距通过 G1 还差 1 项 | 未闭环高危 10 条 | 逾期 322 条
-- 交付质量门: 【Q1 交付齐备率】 18/18 个必填验收块齐全
+- 阶段门: <Command './status.sh 2>/dev/null | sed -n '4p'' timed out after 120 seconds>
+- 交付质量门: <Command 'python3 state/gate_check.py 2>/dev/null | grep -E 'Q1' | head -1' timed out after 120 seconds>
 - 门禁: merge rc=0 · issue rc=1
-- 问题单: 共 440 条 · closed=101 · deferred=15 · fixed=5 · open=12 · verified=307
-- GitHub 上次推送: 2026-12-04T00:36:51+08:00
+- 问题单: 共 443 条 · closed=101 · deferred=15 · fixed=6 · fixing=1 · open=12 · verified=308
+- GitHub 上次推送: 2026-12-04T05:54:18+08:00
 
 ## 二、执行中 (谁在干什么)
 
-- (无)
+- **ISS-449** · main · 「板那一趟」本体 · ★★重出 + 补真差异 + 布局 + 布线 45→0 + Gerber/投产包·同一趟做完★★ · 派出于 ?
 
 ## 三、待办
 
@@ -35,6 +35,7 @@
 - ISS-156 · ★★[demo 供应链] 自研主板的三件前置选型: camera 模组 / 屏模组 / RK3572 核心板 (★主板的 FPC 座由模组倒逼)
 - ISS-160 · ★★★[自己画图] demo 主板图纸链: KiCad 10 工具链(免 root AppImage) + 参数化生成器 + DRC 门禁(已 rc=0) 
 - ISS-169 · ★★[demo 板可制造性] demo 主板的边界已定 (Type-C 供电 · 不装电池 · 板上只有这一块) + SoM 座的 pin1 排向待查证 +
+- ISS-449 · 「板那一趟」本体 · ★★重出 + 补真差异 + 布局 + 布线 45→0 + Gerber/投产包·同一趟做完★★
 
 ### 3.3 三个总工可自行推进 (队列 cron 每 30 分钟自动派)
 

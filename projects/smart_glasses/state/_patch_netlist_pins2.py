@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-_patch_netlist_pins2.py —— ★针脚门禁跑出来的第二批修复 (2026-11-03 09:5x)
+_patch_netlist_pins2.py —— ★针脚门禁跑出来的第二批修复 (2026-11-03 09:4x)
 
 门禁 `state/check_netlist_pins.py` 跑出 8 处"一个针脚多个网", 逐条定性:
   ① CONN_LIGHT pin13/14/15 —— **测试点挂错脚** + **LIGHT_5V 挂错脚**
@@ -103,7 +103,7 @@ def main():
             continue
         if r.get('net') == 'CHG_STAT_L':
             r['net'] = 'CHG_STAT'
-            r['note'] = ('[CHG_STAT] ★2026-11-03 09:5x 订正: BQ25896 的 STAT (pin4) 是**单个开漏输出**, '
+            r['note'] = ('[CHG_STAT] ★2026-11-03 09:4x 订正: BQ25896 的 STAT (pin4) 是**单个开漏输出**, '
                          '不能同时挂两个网 ⇒ 充电板本地 LED 栅极与跨铰链 STAT **合并成一个网**; '
                          '同时删掉充电板本地的 5V 上拉 (它会把 5V 送到 SoC 的 3.3V 开漏输入 ⇒ 过压), '
                          '上拉留在主板侧 R_PU_CHG_STAT (10k 到 3.3V)')

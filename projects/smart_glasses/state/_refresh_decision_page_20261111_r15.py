@@ -36,7 +36,7 @@ s = open(P, encoding="utf-8").read()
 lines = s.split("\n")
 
 # ---- 1. 标题 (第 16 次 → 第 17 次) ----
-OLD_TITLE_PREFIX = "# 待老板拍板页 · 2026-11-11 09:5x (第 16 次刷新"
+OLD_TITLE_PREFIX = "# 待老板拍板页 · 2026-11-11 09:4x (第 16 次刷新"
 for i, l in enumerate(lines):
     if l.startswith(OLD_TITLE_PREFIX):
         lines[i] = (

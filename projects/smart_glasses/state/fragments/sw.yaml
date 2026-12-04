@@ -1,15 +1,15 @@
 agent: sw-lead
 role: 软件总工
-updated_at: '2026-11-30'
+updated_at: '2026-12-04'
 updated_by: sw-lead
 status:
-  phase: delivered
+  phase: weekly_2026-12-04
   progress_pct: 100
-  health: green
-  updated_at: '2026-11-30'
-  summary: '★ISS-438 cont1 交卷 (上一趟的技术改动已在盘且是绿的 · 本单只补 3 件交卷凭据: 真相页 / 交卷页 / 本分片) · 源闸 rc=0 + selftest 12/12
-    + md5 8a49de6a… · 冻结表现跑 213 条集合相等 (缺 0 陈旧 0 · L-38 不写死) · 新闸 bare=1 selftest=1 (3/7) 如实登记 + 逐条归因 (4
-    条失效用例把修复前的现状形状写成了判据常量) + 建议改法 1~6 · 一件不代拍 · 零写板 · 零落表 · 零挂链 · 零改授权表外的文件 · 不自签台账 · 零外发★'
+  health: yellow
+  updated_at: '2026-12-04'
+  summary: '周窗口(12-04)落盘完成: answers 78→82 (4条待答need全答) · claims 431→435 (+4) · artifacts 341→343 (+2)
+    · needs 138→141 (+3) · blockers 15条逐条复核(1条降级·14条写清客观卡点·8条卡板不可达) · 新登记并修完 ISS-450 (owner=sw-lead·status=fixed·verify_by=main·闸
+    rc=1→0 7/7 · selftest 10/10) · 交接单追加本周进展+B1-3/B2-5 · 零写板零落表零挂链零外发不代拍不自签台账'
 artifacts:
 - path: SW/SW_REQUIREMENTS.md
   kind: requirements
@@ -2458,36 +2458,58 @@ artifacts:
   updated_at: '2026-11-30'
   summary: ★ISS-441 留证目录 (项目盘内·零系统 /tmp 写入) · 扫描器输出+JSON · 闸 selftest 输出 · 闸裸跑输出 · 既有闸 unc45_fw_usage
     输出 · 39 条台账表 + 嵌套 20 条台账表 · 板三证前后对拍·零挂链 grep 输出★
+- path: logs/iss450/
+  kind: 数据
+  version: v1.0
+  updated_at: '2026-10-25'
+  summary: '★ISS-450 修法留证 5 份 (★周窗口·sw-lead·2026-12-04★): 01_fix_manifest_dryrun.txt (★补登记 15 条 + 重锚 1
+    条 + 补在册 2 闸 的逐条裁决★) + 02_gate_before_fix.txt (★修前 rc=1·H1/H4 红·★闸报错打印 [:12] 上限导致屏上只显示 12 条·实际 16 条★)
+    + 03_fix_manifest_apply.txt (★落盘回读: refs 74→89 · gates 12→14★) + 04_gate_after_fix.txt (★修后 rc=0·7/7
+    全绿★) + 05_gate_selftest.txt (★--selftest 10/10 rc=0·末行 ALL TESTS PASS★) ⇒ 板面三证前后逐字相同 (md5 611b869e13518c3c023fb178f91a0075
+    / 4940213 B / mtime 2026-11-06 07:07:17.362193413)'
+- path: state/issue_patches/2026-12-04_sw-lead.yaml
+  kind: 数据
+  version: v1.0
+  updated_at: '2026-10-25'
+  summary: '★本周 issue_log 补丁 (★唯一一条: ISS-450 ⇒ status=fixed + verify_by=main + fix_ref + 数字订正 note·★verify_result/verify_date
+    留空·只有 verify_by 那一侧能写★) ⇒ 走 state/issue_edit.py (flock 独占锁 + 锁内重读 + 原子替换 + 回读自证 + 拒写 verify_by==owner)
+    ⇒ 其余 442 条逐字未变 / 总条数 443 不变'
 blockers:
 - id: SW-B1
-  desc: NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性
+  desc: 'NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性 ★2026-12-04 周窗口复核 (sw-lead):
+    口径已写死 (纯 NPU 耗时 vs SDK 总耗时【分开报】· A733 27.19 vs 36.51ms) ⇒ 本条只剩板端一个数 ⇒ 卡【板不可达】(不卡外部回复) · 板到手即跑 SW/tools/iss263_roundtrip_probe.py'
   severity: high
   needs_from:
   - vendor
   waiting_since: '2026-10-21'
 - id: SW-B2
-  desc: 光机逐帧延迟 = 完全 0 数据 (走鹃Ⅱ 只公开 480Hz 刷新率; 光机出光没法用软件打点, 需高速摄影/示波器)
+  desc: '光机逐帧延迟 = 完全 0 数据 (走鹃Ⅱ 只公开 480Hz 刷新率; 光机出光没法用软件打点, 需高速摄影/示波器) ★2026-12-04 周窗口复核 (sw-lead): 仍 0
+    数据 ⇒ 光机出光【无法软件打点】⇒ 需高速摄影/示波器 ⇒ 老板器材清单 11-04 已收窄成只剩逻辑分析仪 ⇒ 卡【老板器材】· 本周无进展'
   severity: high
   needs_from:
   - boss
   - vendor
   waiting_since: '2026-10-25'
 - id: SW-B3
-  desc: NPU 输出是否强制 FP32 未知 → A733 上 tensor_to_fp 9.29ms 占 SDK 总 25%; 若强制则端到端多 7.3ms, 框龄跳档
+  desc: 'NPU 输出是否强制 FP32 未知 → A733 上 tensor_to_fp 9.29ms 占 SDK 总 25%; 若强制则端到端多 7.3ms, 框龄跳档 ★2026-12-04
+    周窗口复核 (sw-lead): A733 的 tensor_to_fp 9.29ms = SDK 总 25% 已量化 ⇒ RK3572 的对应数仍是 [0数据] ⇒ 卡【板不可达】· 本周无进展'
   severity: high
   needs_from:
   - vendor
   waiting_since: '2026-10-21'
 - id: SW-B4
   desc: 'Q1 60ms 口径 + Q17 显示帧率 待老板拍板 (needs: q1_latency_scope / q17_display_fps, waiting_on=boss, due
-    2026-10-25) → 端到端 ''达标/不达标'' 结论定不下来: 口径A=67.0ms 不达标 / 口径C=42.3ms 达标, 同一套硬件两个口径'
+    2026-10-25) → 端到端 ''达标/不达标'' 结论定不下来: 口径A=67.0ms 不达标 / 口径C=42.3ms 达标, 同一套硬件两个口径 ★2026-12-04 周窗口复核 (sw-lead):
+    ★**逾期 40 天** (due 10-25) ⇒ 口径A=67.0ms 不达标 / 口径C=42.3ms 达标 ⇒ ★**端到端 达标/不达标 的唯一闸门**⇒ 卡【老板拍板】(q1_latency_scope
+    / q17_display_fps 已挂) · 本周无进展'
   severity: high
   needs_from:
   - boss
   - main
   waiting_since: '2026-10-25'
 - id: SW-FW-B1
-  desc: 6 个烧录失败注入用例 (FI-1~FI-6) 一个都没跑过 (无板) -> 断电原子性/版本块校验/模型格式版本拦截全部未验证
+  desc: '6 个烧录失败注入用例 (FI-1~FI-6) 一个都没跑过 (无板) -> 断电原子性/版本块校验/模型格式版本拦截全部未验证 ★2026-12-04 周窗口复核 (sw-lead):
+    6 条用例【一条没跑过】⇒ 卡【板不可达】· 本周无进展'
   severity: high
   needs_from:
   - vendor
@@ -2495,14 +2517,16 @@ blockers:
 - id: SW-FW-B2
   desc: 'S2 救砖链路 (进 BOOT 模式 -> 厂商下载工具识别 -> 刷回来) **板端从未实测** —— 量产前的一票否决项: 没实测就量产 = 砖了没法救。★10-27 已把方案落成可执行实测方案
     (SW/FLASH_AND_VERSION §4.5, ISS-080): 软件层先验 (L0 布局 8/8 + L1 写入回读 15/15 + 断电注入 2 例 + 探针自测 10/10) 已实跑,
-    并抓到 4 个版本块真 bug; 但 **板端 0 次**, 且 4 个 0 数据项 (P1~P4) 仍未填'
+    并抓到 4 个版本块真 bug; 但 **板端 0 次**, 且 4 个 0 数据项 (P1~P4) 仍未填 ★2026-12-04 周窗口复核 (sw-lead): 板端 0 次 ⇒ ★**量产一票否决项**⇒
+    卡【板不可达】· 软件层先验 L0+L1 已 10/10 实跑 · 本周无进展'
   severity: high
   needs_from:
   - vendor
   - hw-lead
   waiting_since: '2026-10-26'
 - id: SW-FW-B3
-  desc: rootfs 实际体积未知 -> §4 回滚方案推荐 (C vs B vs A) 的容量测算全是区间估计, 方案选择未定
+  desc: 'rootfs 实际体积未知 -> §4 回滚方案推荐 (C vs B vs A) 的容量测算全是区间估计, 方案选择未定 ★2026-12-04 周窗口复核 (sw-lead): 容量矩阵生成器已就位
+    (SW/tools/gen_storage_capacity_matrix.py) ⇒ ★**真体积要板**⇒ 卡【板不可达】· 本周无进展'
   severity: medium
   needs_from:
   - hw-lead
@@ -2539,7 +2563,7 @@ blockers:
     ★本单动作: severity medium ⇒ low (不再卡外部方, 只卡板) + 追加本段; **老字一个字节没删**。详见 `SW/EXTERNAL_DEPENDENCY_SELFCHECK.md`
     §1 / §2 / §4。
 
-    ★订正结束★〕 '
+    ★订正结束★〕 ★2026-12-04 周窗口复核 (sw-lead): 11-17 已降级 low ⇒ ★**只卡板, 不挂外部回复**⇒ 本周无变化'
   severity: low
   needs_from:
   - main
@@ -2551,7 +2575,8 @@ blockers:
     §6 与闭源固件冲突) → 仍等老板拍板 采购 Enterprise (10^4-10^5 USD [推算]) 或换 Apache-2.0 栈; (b) 转换链 —— B0~B9 已逐条机器判定
     (10 步: READY 2 / PARTIAL 4 / BLOCKED 4, 带 --build 真跑 READY 4, SW/ARS45_INT8_CHAIN.md + SW/tools/int8_chain.py),
     5 个 BLOCKED 全部卡在原厂工具链 + 无板 → **板端 INT8 模型仍 0 个, 转换 0 次, 板端实测 0 次**; ★另查出台账原''主模型候选'' (320 版) **PC
-    侧推理即失败** (C9) → 已隔离'
+    侧推理即失败** (C9) → 已隔离 ★2026-12-04 周窗口复核 (sw-lead): 转换链 BLOCKED 项已减少 (rknn3-toolkit 1.2.0 + target_platform=''rk3572''
+    · 3 次 rc=0) ⇒ ★**板端 INT8 模型仍 0 个**⇒ 卡【板不可达 + 采购裁决 (boss)】'
   severity: high
   needs_from:
   - vendor
@@ -2561,7 +2586,8 @@ blockers:
 - id: SW-TIM-B1
   desc: '★ISS-090: 复位释放时刻不由已画出的器件决定 —— 监督器只监督 V_SOC_IO 不监督 V_CORE; 两路 DC-DC 的 PG 只引到测试点 (无上拉/不参与复位); 9
     颗供电器件的 EN/SS 脚与监督器 CT 脚 在网表里 0 条; U_SUPV 分压是两颗 0Ω 位 (同时装 = V_SOC_IO 短路); 网表 RC 注记 ''τ=100ms'' 实为 1.1ms
-    (差 90.9×) ⇒ SW 的 S2 救砖时序表与启动自检都要按保守假设重写'
+    (差 90.9×) ⇒ SW 的 S2 救砖时序表与启动自检都要按保守假设重写 ★2026-12-04 周窗口复核 (sw-lead): 网表侧仍需改 (监督器 DNP + 分压两颗 0Ω 必装
+    + 9 颗 EN/SS/CT 脚 0 条) ⇒ 卡【hw-lead 改网表 + 原厂 PG 规格 TBD-01/TBD-12】· 本周无进展'
   severity: high
   needs_from:
   - hw-lead
@@ -2569,31 +2595,40 @@ blockers:
   waiting_since: '2026-10-27'
 - id: SW-TIM-B2
   desc: '★ISS-090: 网表里没有任何硬件断电通路 (负载开关/电源开关 = 0 颗, 电池经 BQ2970 直连 SYS) ⇒ ''关机''只能是软件深睡, 所有轨带电 ⇒ 售后 ''长按10s=关机''
-    / 老板锁死的 ''待机<0.05W'' / 关机充电指示灯 三条口径都要重定义 (待项目总工裁决)'
+    / 老板锁死的 ''待机<0.05W'' / 关机充电指示灯 三条口径都要重定义 (待项目总工裁决) ★2026-12-04 周窗口复核 (sw-lead): ★**已挂 needs_from `sw_poweroff_semantics`
+    to=main 等裁决**⇒ 卡【main 裁决】· 本周无进展'
   severity: high
   needs_from:
   - main
   waiting_since: '2026-10-27'
 - id: SW-TIM-B3
   desc: '★ISS-090: SoC 侧没有任何 USB VBUS 连接 (网表只有 D+/D−) ⇒ USB 枚举前提缺失 ⇒ S2 救砖链路 的成立性未验; 且 CONN_USB 只有 1 个
-    GND pin (违反 ISS-085 自定规则), Type-C 侧 D+/D− 无独立 ESD (一次 ESD 就能打死唯一的救砖口) ⇒ 三个硬伤修掉前, S2 只能判未验'
+    GND pin (违反 ISS-085 自定规则), Type-C 侧 D+/D− 无独立 ESD (一次 ESD 就能打死唯一的救砖口) ⇒ 三个硬伤修掉前, S2 只能判未验 ★2026-12-04
+    周窗口复核 (sw-lead): 三个硬伤未修 ⇒ S2 仍只能判未验 ⇒ 卡【hw-lead 改网表 + 原厂】· 本周无进展'
   severity: high
   needs_from:
   - vendor
   - hw-lead
   waiting_since: '2026-10-27'
 - id: SW-MODEL-B2
-  severity: high
+  severity: low
   needs_from:
   - vendor
   - boss
   waiting_since: '2026-10-28'
   desc: '★ISS-087 新增: 交付集里唯一的许可干净候选 (TF OD API SSD-MobileNetV2-FPNLite, Apache-2.0) **NPU 可转换性 = 0 数据**
     (TF SavedModel → ONNX → Art.Galaxy 三段都没跑过) —— 即''换栈''这条路目前也只有许可干净, 没有转换可行性证据; 同机 640 版 yolov5s ONNX
-    是唯一实测可推理的 yolov5s 资产 (但它是 AGPL) ⇒ **''许可干净'' 与 ''NPU 可用'' 两个条件在本地暂无交集** → 必须等 Art.Galaxy 工具链才能定主模型'
+    是唯一实测可推理的 yolov5s 资产 (但它是 AGPL) ⇒ **''许可干净'' 与 ''NPU 可用'' 两个条件在本地暂无交集** → 必须等 Art.Galaxy 工具链才能定主模型
+    ★★2026-12-04 周窗口复核 (sw-lead): ★★**本条前提已被实测推翻 ⇒ 建议降级/关闭 (关闭由 main 裁)**★★ ⇒ SW/MODEL_RELEASE_GATE.md
+    §1 记: Apache-2.0 候选 TF SavedModel→ONNX ★**实测 rc=0**★ (tf2onnx 1.16.1+TF2.20 · 12259298 B / 3304 节点
+    / 33 算子 / opset13) + 裁 NMS 后 head 子图 ★**299 节点 / 18 算子**★ · 与全图输出 ★**max_abs_diff = 0.000e+00 逐位相同**★
+    · 首组精度 P=0.4521 R=0.4184 F1=0.4346 ⇒ ★**「许可干净」与「NPU 可用」在本地【已有交集】**★ ⇒ 原文那句「NPU 可转换性 = 0 数据 / 必须等 Art.Galaxy
+    工具链才能定主模型」**已不成立**'
 - id: SW-B14
   desc: '★ISS-145 demo: 视涯 0.49" SiOLED 的 DSI init code / 时序 / DSC / 单色全彩 全未拿到 (问询函草稿未发) ⇒ 显示侧只能做阶段1 (DRM/KMS
-    plane 通路 + 假画面 + DSI PHY 层抓包), 阶段2 (真面板上色/亮度/TE撕裂) 全阻塞 ⇒ 且''屏上有画面''不需要 camera ⇒ 这是整个 demo 最长的关键路径'
+    plane 通路 + 假画面 + DSI PHY 层抓包), 阶段2 (真面板上色/亮度/TE撕裂) 全阻塞 ⇒ 且''屏上有画面''不需要 camera ⇒ 这是整个 demo 最长的关键路径
+    ★2026-12-04 周窗口复核 (sw-lead): 显示侧仍只能做阶段1 (DRM/KMS plane 通路 + 假画面 + DSI PHY 抓包) ⇒ ★**demo 最长关键路径**⇒
+    卡【外发问询 · 经项目总工】· 本周无进展'
   needs_from:
   - vendor
   - boss
@@ -2601,7 +2636,10 @@ blockers:
   waiting_since: '2026-11-02'
 - id: SW-B15
   desc: '★ISS-145 demo: RK3572 (4 TOPS) 上 rknn-toolkit2 2.3.2 是否支持 + 板端 librknnrt 版本兼容, 均未核 (只证过 rk3576
-    目标); 且本机无 RKNN 工具链/源模型/校准集 ⇒ ''复用 A7S 现成 .rknn'' 这条最快路线的前置未落实'
+    目标); 且本机无 RKNN 工具链/源模型/校准集 ⇒ ''复用 A7S 现成 .rknn'' 这条最快路线的前置未落实 ★★2026-12-04 周窗口复核 (sw-lead): ★★**已解一半
+    (本周)**★★ ⇒ 「toolkit2 不支持 rk3572」已被 [官网] 反证 ⇒ 主路线 = ★**rknn3-toolkit 1.2.0 + target_platform=''rk3572''**★
+    (ISS-263 · 3 次 rc=0 · 产物 249360 B · md5 97a34fff0b855b92681f26627dba5354) ⇒ ★**本条 needs_from 里那个自指的
+    sw-lead 那一半本周解掉了**★ ⇒ 剩【板端 librknnrt 版本兼容】⇒ 卡【板不可达】'
   needs_from:
   - sw-lead
   - vendor
@@ -3709,6 +3747,34 @@ needs_from:
     ⇒ 不影响门禁链 (`state/gate_check.py` rc=0 · Q1 18/18) · `check_sw_unc45_fw_usage.py` 判绿结论没变 (★它 T2 那条红是既有的·与本单无关★)
     · `check_sw_ref_reachability.py` rc=0 没影响 · 本单新闸也没影响 (★我的真相页无 json 机器块 ⇒ 锚数仍 373·漂仍 59★)★ ★留证: logs/iss441/existing_gate_unc45_unjudgeable_cont2.out
     + logs/iss441/_probe_without_newpage.out (★移走我的页时的对照读数★) + 交卷页 §B2-4★'
+- key: iss450_need_main_decide_md5_reanchor_batch
+  to: main
+  waiting_on: main
+  due: '2026-12-11'
+  since: '2026-12-04'
+  item: '★ISS-450 请 main 拍【板那一趟改板 md5 时, SW 侧引用面清账是同批改还是分批】★ ⇒ 本单机器实测: `python3 SW/tools/check_sw_board_md5_rebase_readiness.py`
+    rc=1 ⇒ ★**H1 红 = 16 处** (★★屏上只显示 12 条是因为闸的报错打印有 [:12] 上限★ ⇒ 真实缺口 16 ⇒ 补登记 15 + 重锚 1★) · H4 红 2 道闸没进
+    §2 闸账 (SW/tools/check_c4_geometry_premise.py 类A + SW/tools/check_truth_page_anchor_drift.py 类A) ⇒
+    ★**板 md5 一改, 这 12 处会变成假现状值 + 这 2 道闸会变成假红 ⇒ 板只改一次的前提被破坏**★ ⇒ sw-lead 只交逐处建议归属, 不代拍 ⇒ ★交期: 板那一趟 (ISS-449
+    · due 12-05) 之前或同批★'
+- key: iss129_sw_board_npu_e2e_60ms_judgement
+  to: main
+  waiting_on: main
+  due: '2026-12-11'
+  since: '2026-12-04'
+  item: ★ISS-129 (RK3572 板端纯 NPU 实测 → 端到端 60ms 生死判定) 在 main 名下, 但【判据口径】是 SW 的地界 ⇒ 口径必须是【纯硬件耗时 vs SDK 总耗时分开报】(A733
+    实测 vip_run_network 27.19ms vs awnn_run total 36.51ms, 差 9.29ms = INT8→FP32 反量化 = SDK 总的 25%) ⇒ ★**不统一口径就得出错的结论**★
+    ⇒ SW 侧现成口径与脚本已就位 (SW/tools/iss263_roundtrip_probe.py 的 init_runtime(target=rk3572, core_mask=RKNN3_NPU_CORE_0)
+    + SW/RKNN_BENCH.md 打点口径) ⇒ ★**板一到即可跑, 本单不需要再排期开发**★ ⇒ ★**卡点 = 板不可达 (板未投板) ⇒ 不卡人**★
+- key: iss130_sw_power_temp_caliber_recheck
+  to: main
+  waiting_on: main
+  due: '2026-12-11'
+  since: '2026-12-04'
+  item: '★ISS-130 (RK3572 功耗 670mW vs 皮肤 43°C 红线) 在 main 名下, 但 SW 侧有一条硬约束必须让 main 知道: ★**报功耗必须同时报皮肤侧温度**
+    (ISO 13732-1 硬上限 43°C) ⇒ **只报 W 不报 °C = 没做完**★ ⇒ SW 侧已锁死的取数口径 = 【持续满载 1.22W ⇒ 皮肤侧推算 96.1°C (敏感性变体
+    82.0°C)】⇒ 【43°C 红线只允许贴皮肤镜腿持续 0.16~0.21W】⇒ 【方案 C 0.23W 也只降到 46.5°C 仍超红线 ⇒ 加散热片无效, 只能降功耗或把 SoC+充电板挪出镜脚】⇒
+    ★**⇒ 板端功耗一测出来就要按这个口径报, 别只报 W**★ ⇒ ★**卡点 = 板不可达 + 散热结构 (mech-lead 地界)**★'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -4525,6 +4591,45 @@ answers:
     geometry_version = 几何指纹 sha256 · 不用板 md5) · 桶值暂按 G1 (官方板现行几何 · 官方板 24 天未动 ⇒ C1 的几何事实今天仍成立) 保留并加戳 ·
     等甲/乙拍完整体重算 · 置信度 中 · 条件式: 甲 ⇒ G1 继续有效 / 乙 ⇒ 整表作废重算 · 本单一件不代拍'
   ref: SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md §3-4 / §7
+- key: iss229_mech_sw_evt_pwr05_charge_current_criterion
+  to: mech-lead
+  value: '量哪个量 = 电池侧 ICHG (项目全仓口径, SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md E2 + 机器块 evt_current_criterion_a)。实测
+    (权威表 MECH/hinge_power_calc.json + 网表 HW/netlist_v1.csv): R_ILIM=680Ω => IINMAX(min/max)=0.4706/0.5735A,
+    ICHG(min/typ/max)=0.5722/0.6348/0.6974A, 单 pin(max)=0.3487A ⇒ 1.5A 差 2.62 倍; 改按输入侧 IIN 也只有 0.5735A
+    ⇒ 两种口径都达不到, 阈值必须改。mech-lead 的 1.216 系数我独立复算逐位对上 (0.5735x1.216=0.6974)。★另加两条你未提的硬伤: (1) PWR-05 未声明量哪个量
+    ⇒ 判据对象不唯一; (2) 判据写的寄存器回读不可达 —— 充电 IC 的 I2C 不跨铰链 (I2C_CHG_* 的 board 域 = CHG_BOARD, MAIN_PCB 上 0 行)
+    ⇒ SoC 读不到充电 IC 寄存器。改法三选一 (建议甲, 但一件不代拍): 甲 = 改成电池侧窗口 0.5722<=ICHG<=0.6974A @680Ω; 乙 = 阈值降到 >=0.5A;
+    丙 = 标注 demo 主 PCB 不适用 (充电链在 CHG_BOARD) + 判据对象改充电板。★落地要动已签收的 SW/EVT_TEMPLATE.md L131 ⇒ 归 main 拍。机器闸:
+    SW/check_evt_charge_current_criterion.py --phase post rc=1 (K3/K4/K5b/K9 红) / --selftest 20/20 rc=0
+    ⇒ 改完一条命令可复算。'
+  ref: SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md#E2 + logs/iss450_weekly/05_evt_pwr05_gate.txt
+- key: iss223_chg_spec7_csv_not_valid
+  to: hw-lead
+  value: '根因与派单描述不同, 已实测: §7 块【是合法 CSV】—— 标准 csv.reader 解析 = 表头 1 行 + 数据 80 行, 每行【恰好 13 列】(列数集合 = {13},
+    0 行不齐); 7.1 对账表逐项复算【全对】: 总行数 80=80 / CHG_BOARD 65=65 / MAIN_PCB 4=4 / HINGE 11=11。U_CHG 那行 (文件 L530)
+    的 note【是加了双引号的】(raw hex 0x22 首尾各一), 引号内的逗号在标准 CSV 里合法。★真根因 = 消费端用 naive line.split(,): 该块内 23 行 note
+    带引号内逗号 ⇒ naive 列数变成 13/14/15/16/24 ⇒ 第 13 列 (board) 取到 note 碎片, U_CHG 行正好是 空格+0.8mm+max+height ——
+    这就是派单看到的症状, 但不是引号漏了。⇒ 修法: 消费端一律 csv.reader, 【不许动 §7 的引号】(动了就和 HW/netlist_v1.csv 真源格式不一致)。仓库内唯一 naive
+    split = HW/calc_chg_board_area.py:203, 但它只取 parts[4] (ref 列, 在 note 之前) ⇒ 实测不受影响。⇒ 落表在充电板整页那一趟 (hw-lead
+    地界), sw-lead 本周只交读数, 不改 HW/。★建议加一条自检: §7 块必须能被 csv.reader 解析成 80x13。'
+  ref: logs/iss450_weekly/04_chg_spec7_csv_parse.txt
+- key: iss379_q6_uart_rx_zero_copper
+  to: main
+  value: '答: UART_RX【本来就该由板侧接】⇒ 现在 0 段铜 = 【板级缺口】, 不是可选项, 你的判断成立。依据 (机器实跑): (1) 必需性分级 = ISS-344 终裁口径 (main
+    11-22 20:5x) ⇒ 必需 23 = 15 条高速差分腿 + 8 条单端脚, 其中含 UART_RX (可悬空 1 = FSIN_OUT, 待定 0); (2) SW 侧零假连通闸 SW/tools/check_sw_false_connectivity_gate.py
+    本周实跑: --phase pre rc=0 (K1 逐条 23/23 通过) / --phase post rc=1 并逐条点名 23 条零铜网 (含 UART_RX: K1c 零铜 铜段数=0),
+    K2 另点名 11 对差分腿不是两腿都有铜 ⇒ 【布线验收线本身】已在 SW 侧落地, 板那一趟跑 --phase post 即逐条列铜。★所以 unc 45->0 全绿【不代表】这条网通了。★另:
+    UART_RX 0 铜不是 rename 造成的, 本来就 0 段走线 0 过孔 (只有 J_UART.2 + J_SOM_P2.9 两个 pad)。本单零写板零改网表零落表。'
+  ref: logs/iss450_weekly/01_false_connectivity_gate.txt
+- key: iss334_need4a_single_end_net_usage
+  to: hw-lead
+  value: '这 9 条的固件使用面 SW 侧已在 ISS-338 查完并被 main 的 ISS-344 终裁, 现口径 = 必需 8 (CAM_RESET_N / LED_G_D / USB_CC2
+    / JTAG_TDI / UART_RX / SPI_SCLK_BOOT / SPI_MOSI_BOOT / SPI_MISO_BOOT) + 可悬空 1 (FSIN_OUT) + 待定 0 ⇒
+    【板侧一律不许标 NC / no-connect】。★本周复核 (机器实跑): SW/tools/check_sw_unc45_fw_usage.py 本周 rc=1, 唯一 1 处依据不成立 =
+    #37 LED_G_D 的证据行漂移 (不是固件用法变了) ⇒ 固件使用面判定本身没变; SW/tools/check_sw_false_connectivity_gate.py --phase
+    post 逐条点名 23 条零铜网, 含这 9 条里的 8 条必需脚 ⇒ 【板那一趟要把这 8 条真布出来, 不是标 NC】。★判据边界 (ISS-344 原文): 固件零引用只适用于固件信号,
+    不适用于调试口/预留位 ⇒ JTAG_TDI / UART_RX 不因零引用而可悬空。证据等级 [实测]。'
+  ref: SW/ONETRIP_ZERO_COPPER_SINGLE_END_FW_USAGE.md + logs/iss450_weekly/01_false_connectivity_gate.txt
 interface_claims:
 - key: latency_budget
   value: 口径A:55.7/67.0/83.7ms,口径C:42.3/50.3ms
@@ -7307,6 +7412,28 @@ interface_claims:
     ✅ · 放回 ⇒ rc=1/T5 ❌ ⇒ owner 明确是本单 ⇒ ★本单未修它 (硬边界④零改既有闸判据) ⇒ 已交 need-3 给 main (精确修法 = SELF_PRODUCED 加一行
     + 三条机制级建议) ⇒ ★它零挂链 ⇒ 不影响 gate_check rc=0/Q1 18/18 · 条件: 无条件★'
   ref: HANDOFF/2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md §B2-4
+- key: sw_pwr05_quantity_caliber
+  value: ICHG 电池侧
+  note: PWR-05 量的口径 = 电池侧充电电流 ICHG (SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md E2 + 机器块 evt_current_criterion_a)
+    · 2026-12-04 实测 R_ILIM=680Ω ⇒ ICHG(min/typ/max)=0.5722/0.6348/0.6974A · IINMAX max=0.5735A ⇒ 现行 ≥1.5A
+    差 2.62 倍永远判不过 · 阈值改法归 main 拍
+  ref: SW/EVT_CHARGE_CURRENT_CRITERION_CALIBER.md#E2
+- key: sw_chg_spec7_csv_read
+  value: csv.reader 13列
+  note: HW/CHARGE_BOARD_SPEC.md §7 CSV 块必须用 csv.reader 读 (表头1+数据80 · 每行恰好13列) ⇒ 不许 naive split (23行错位
+    · U_CHG 行第13列变成 0.8mm max height) · 不许动引号 (会与 HW/netlist_v1.csv 真源格式不一致)
+  ref: logs/iss450_weekly/04_chg_spec7_csv_parse.txt
+- key: sw_s8_required_net_count
+  value: '23'
+  note: 板那一趟布线必需网 = 23 (15条高速差分腿 + 8条单端脚 含 UART_RX) · 可悬空 1 = FSIN_OUT · 待定 0 ⇒ 板侧一律不许标 NC/no-connect
+    · 验收线 = python3 SW/tools/check_sw_false_connectivity_gate.py --phase post (逐条点名 23 条零铜网) · unc 45→0
+    判不到这一层
+  ref: logs/iss450_weekly/01_false_connectivity_gate.txt
+- key: sw_md5_ref_ledger_counts
+  value: 89refs/14gates
+  note: 'SW 域板 md5 引用面清账清单 (ISS-450 补登记后): refs 89 · gates 14 · 闸裸跑 rc=0 (7/7) · --selftest 10/10 rc=0
+    ⇒ 板那一趟改板 md5 时以这份清单为准 (随板改类 + 2 道 P-Y 补丁缺口 · 谁落/何时落 = main 排期)'
+  ref: SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md#§9
 open_questions:
 - id: SW-Q1
   to: main

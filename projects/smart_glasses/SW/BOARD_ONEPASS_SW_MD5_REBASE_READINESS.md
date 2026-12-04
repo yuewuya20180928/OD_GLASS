@@ -740,157 +740,292 @@
    "note": "★【ISS-408 补登记 · 第 57 行】★ 它是 ISS-381 那道零假连通闸的板 md5 硬比较目标 (★同文件 L448 `if md5 != BASELINE_BOARD_MD5:` 把它喂给失败清单 ⇒ 盘上一变必红★) ⇒ ★**H3 明确规定「历史留证不许落在 .py 判据脚本上」⇒ .py 里的板 md5 字面量只能是判据锚**★ ⇒ 处置方向归 main (§6 Q2): 停在补进 §2 账, 还是改成走合法改板通道 (★后者要动一道已签收闸 ⇒ 需重签★)"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md",
-    "line": 35,
-    "occ": 1,
-    "snippet": "\\| ⑨ \\| ★**板 / 网表 / 脚表 / BOM 四件指纹** ★ \\| 板 `611b869e13518c3c023fb178f91a0075` / `2026-11-06 07:07:1…",
-    "cls": "规格页引用",
-    "action": "随板改",
-    "note": "★【ISS-408 cont2 补登记 · 第 58 行】★ 它在 ISS-411 页 §1「本机实测基线」表第 ⑨ 行 = 【板 / 网表 / 脚表 / BOM 四件指纹】的现状登记 + 挂一条活的复现命令 (md5sum …) ⇒ ★它不是任何判决的比较目标 ⇒ 按 §1.1 落在【规格页引用】这一侧 ⇒ 那一趟随板改★"
+   "file": "SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md",
+   "line": 35,
+   "occ": 1,
+   "snippet": "\\| ⑨ \\| ★**板 / 网表 / 脚表 / BOM 四件指纹** ★ \\| 板 `611b869e13518c3c023fb178f91a0075` / `2026-11-06 07:07:1…",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-408 cont2 补登记 · 第 58 行】★ 它在 ISS-411 页 §1「本机实测基线」表第 ⑨ 行 = 【板 / 网表 / 脚表 / BOM 四件指纹】的现状登记 + 挂一条活的复现命令 (md5sum …) ⇒ ★它不是任何判决的比较目标 ⇒ 按 §1.1 落在【规格页引用】这一侧 ⇒ 那一趟随板改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md",
-    "line": 222,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 59 行】★ 它在 ```json iss411_contract``` 机器块的 \"board_baseline\".\"md5\" ⇒ ★闸 SW/tools/check_sw_mustchange_face_impact.py 用 FROZEN_REGISTRY_SHA256 (L141) 与页面机器块实算摘要对拍 (T8 双绑 · L563) ⇒ ★改这一行 = 页面摘要变 = 闸当场红 ⇒ 它是【判决源】⇒ 判据锚★ ⇒ 处置方向归 main (同第 57 行那类)"
+   "file": "SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md",
+   "line": 222,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 59 行】★ 它在 ```json iss411_contract``` 机器块的 \"board_baseline\".\"md5\" ⇒ ★闸 SW/tools/check_sw_mustchange_face_impact.py 用 FROZEN_REGISTRY_SHA256 (L141) 与页面机器块实算摘要对拍 (T8 双绑 · L563) ⇒ ★改这一行 = 页面摘要变 = 闸当场红 ⇒ 它是【判决源】⇒ 判据锚★ ⇒ 处置方向归 main (同第 57 行那类)"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md",
-    "line": 25,
-    "occ": 1,
-    "snippet": "\\| ★**零写板** ★ \\| 只读板文件算 md5/size/mtime \\| 板 md5 `611b869e13518c3c023fb178f91a0075` · size `4940213`…",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 60 行】★ 它在 ISS-419 页 §0-2「边界自证」表「零写板」那一行 ⇒ 记的是 2026-11-25 交卷当时的前后对照结果 ⇒ ★同款形状在 §1.3 第 1 / 55 行已有先例 ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md",
+   "line": 25,
+   "occ": 1,
+   "snippet": "\\| ★**零写板** ★ \\| 只读板文件算 md5/size/mtime \\| 板 md5 `611b869e13518c3c023fb178f91a0075` · size `4940213`…",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 60 行】★ 它在 ISS-419 页 §0-2「边界自证」表「零写板」那一行 ⇒ 记的是 2026-11-25 交卷当时的前后对照结果 ⇒ ★同款形状在 §1.3 第 1 / 55 行已有先例 ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md",
-    "line": 522,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "规格页引用",
-    "action": "随板改",
-    "note": "★【ISS-408 cont2 补登记 · 第 61 行】★ 它在 ISS-419 页机器块的 \"board\".\"md5\" = 【现状登记值】⇒ ★本机实读: 闸 SW/tools/check_sw_rename_detect_coverage.py 源码里【没有】读本页机器块的任何路径 (grep 本页文件名 = 0 命中) ⇒ 它不参与任何判决 ⇒ 按 §1.1 落在【规格页引用】⇒ 那一趟随板改★"
+   "file": "SW/BOARD_ONEPASS_SW_RENAME_DETECT_COVERAGE.md",
+   "line": 522,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-408 cont2 补登记 · 第 61 行】★ 它在 ISS-419 页机器块的 \"board\".\"md5\" = 【现状登记值】⇒ ★本机实读: 闸 SW/tools/check_sw_rename_detect_coverage.py 源码里【没有】读本页机器块的任何路径 (grep 本页文件名 = 0 命中) ⇒ 它不参与任何判决 ⇒ 按 §1.1 落在【规格页引用】⇒ 那一趟随板改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
-    "line": 90,
-    "occ": 1,
-    "snippet": "❌ SW01_PCB_MD5: 盘面实测 = '611b869e13518c3c023fb178f91a0075', 但清单 current_state 里没有这个值 ⇒ 清单过期",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 62 行】★ 它在 ISS-416 页「探针回声取证」那段 ```text 块里 = 【闸 1 自己打印的 stdout 原文】⇒ 记的是那一次探针跑出来的报错原文 ⇒ ★同 §1.3 第 22 行同款先例 (报错原文引用) ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
+   "line": 90,
+   "occ": 1,
+   "snippet": "❌ SW01_PCB_MD5: 盘面实测 = '611b869e13518c3c023fb178f91a0075', 但清单 current_state 里没有这个值 ⇒ 清单过期",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 62 行】★ 它在 ISS-416 页「探针回声取证」那段 ```text 块里 = 【闸 1 自己打印的 stdout 原文】⇒ 记的是那一次探针跑出来的报错原文 ⇒ ★同 §1.3 第 22 行同款先例 (报错原文引用) ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
-    "line": 399,
-    "occ": 1,
-    "snippet": "\\| ★**零写板** ★ \\| `md5sum` + `stat` 三项 \\| ★`611b869e13518c3c023fb178f91a0075` · mtime=`2026-11-06 07…",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 63 行】★ 它在 ISS-416 页「边界自证」表「零写板」那一行 ⇒ 交卷当时的三项读数 ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
+   "line": 399,
+   "occ": 1,
+   "snippet": "\\| ★**零写板** ★ \\| `md5sum` + `stat` 三项 \\| ★`611b869e13518c3c023fb178f91a0075` · mtime=`2026-11-06 07…",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 63 行】★ 它在 ISS-416 页「边界自证」表「零写板」那一行 ⇒ 交卷当时的三项读数 ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
-    "line": 545,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 64 行】★ 它在 ISS-416 页机器块的 \"board\".\"md5\" ⇒ ★闸 SW/tools/check_sw_silent_skip_guard.py 用 FROZEN_REGISTRY_SHA256 (L188) 与页面机器块实算摘要对拍 (L410) ⇒ 改这一行 = 闸当场红 ⇒ 判据锚 ⇒ 处置方向归 main★"
+   "file": "SW/BOARD_ONEPASS_SW_SILENT_SKIP_GUARD.md",
+   "line": 545,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 64 行】★ 它在 ISS-416 页机器块的 \"board\".\"md5\" ⇒ ★闸 SW/tools/check_sw_silent_skip_guard.py 用 FROZEN_REGISTRY_SHA256 (L188) 与页面机器块实算摘要对拍 (L410) ⇒ 改这一行 = 闸当场红 ⇒ 判据锚 ⇒ 处置方向归 main★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md",
-    "line": 457,
-    "occ": 1,
-    "snippet": "\\| md5 \\| ★`611b869e13518c3c023fb178f91a0075` ★ \\|",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 65 行】★ 它在 ISS-424 页 §7-4「官方板三证」表的 md5 行 ⇒ 记的是那一趟收工前逐字复核的读数 ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md",
+   "line": 457,
+   "occ": 1,
+   "snippet": "\\| md5 \\| ★`611b869e13518c3c023fb178f91a0075` ★ \\|",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 65 行】★ 它在 ISS-424 页 §7-4「官方板三证」表的 md5 行 ⇒ 记的是那一趟收工前逐字复核的读数 ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md",
-    "line": 479,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 66 行】★ 它在 ISS-424 页 ```json iss424-unc45-table``` 机器块的 \"board_baseline\".\"md5\" ⇒ ★它就是闸 SW/tools/check_sw_unc45_fw_usage.py 的 T6「零写板自证」的判决源 (L477 比对 ⇒ 不等就进 t6 ⇒ 闸红)★ ⇒ 判据锚 ⇒ 处置方向归 main ⇒ ★这也是 H4 类B 检测口径的【第三个盲区形态】(★比较式写成 base.get(\"md5\") != board_now.get(\"md5\")★)★"
+   "file": "SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md",
+   "line": 479,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 66 行】★ 它在 ISS-424 页 ```json iss424-unc45-table``` 机器块的 \"board_baseline\".\"md5\" ⇒ ★它就是闸 SW/tools/check_sw_unc45_fw_usage.py 的 T6「零写板自证」的判决源 (L477 比对 ⇒ 不等就进 t6 ⇒ 闸红)★ ⇒ 判据锚 ⇒ 处置方向归 main ⇒ ★这也是 H4 类B 检测口径的【第三个盲区形态】(★比较式写成 base.get(\"md5\") != board_now.get(\"md5\")★)★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
-    "line": 426,
-    "occ": 1,
-    "snippet": "# ⇒ 611b869e13518c3c023fb178f91a0075 / 4940213 / 2026-11-06 07:07:17.362193413",
-    "cls": "规格页引用",
-    "action": "随板改",
-    "note": "★【ISS-408 cont2 补登记 · 第 67 行】★ 它在 ISS-427 页 §8-2 复现命令块里 ① 板三证那条命令的【输出注释】⇒ ★同 §1.3 第 18 行同款先例 (命令式复现注记 ⇒ 跑出来就是现值 ⇒ 台账 §2 S-04 口径「保留 + 标注」)★ ⇒ 那一趟随板改★"
+   "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
+   "line": 426,
+   "occ": 1,
+   "snippet": "# ⇒ 611b869e13518c3c023fb178f91a0075 / 4940213 / 2026-11-06 07:07:17.362193413",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-408 cont2 补登记 · 第 67 行】★ 它在 ISS-427 页 §8-2 复现命令块里 ① 板三证那条命令的【输出注释】⇒ ★同 §1.3 第 18 行同款先例 (命令式复现注记 ⇒ 跑出来就是现值 ⇒ 台账 §2 S-04 口径「保留 + 标注」)★ ⇒ 那一趟随板改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
-    "line": 467,
-    "occ": 1,
-    "snippet": "\\| ★**零写板** ★ \\| ★**官方板三证收工前逐字复核 (见交卷页 B5): md5 `611b869e13518c3c023fb178f91a0075` / size `4940213…",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 68 行】★ 它在 ISS-427 页 §8-3「边界自证」表「零写板」那一行 ⇒ 收工前逐字复核的对照结论 ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
+   "line": 467,
+   "occ": 1,
+   "snippet": "\\| ★**零写板** ★ \\| ★**官方板三证收工前逐字复核 (见交卷页 B5): md5 `611b869e13518c3c023fb178f91a0075` / size `4940213…",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 68 行】★ 它在 ISS-427 页 §8-3「边界自证」表「零写板」那一行 ⇒ 收工前逐字复核的对照结论 ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
-    "line": 479,
-    "occ": 1,
-    "snippet": "\\| md5 \\| ★`611b869e13518c3c023fb178f91a0075` ★ \\|",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 补登记 · 第 69 行】★ 它在 ISS-427 页 §8-4「官方板三证」表的 md5 行 ⇒ ★同第 65 行同款 (ISS-424 页同款) ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
+   "line": 479,
+   "occ": 1,
+   "snippet": "\\| md5 \\| ★`611b869e13518c3c023fb178f91a0075` ★ \\|",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 补登记 · 第 69 行】★ 它在 ISS-427 页 §8-4「官方板三证」表的 md5 行 ⇒ ★同第 65 行同款 (ISS-424 页同款) ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
-    "line": 502,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 70 行】★ 它在 ISS-427 页机器块的 \"board_baseline\".\"md5\" ⇒ ★它与闸 SW/tools/check_sw_unc45_unjudgeable_closure.py 自己那份 BASELINE_BOARD 字面量 (L105) 是同源登记 ⇒ 该闸 L401 直接比盘上现值 ⇒ 判据锚 ⇒ 处置方向归 main★"
+   "file": "SW/BOARD_ONEPASS_UNC45_UNJUDGEABLE_CLOSURE.md",
+   "line": 502,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 70 行】★ 它在 ISS-427 页机器块的 \"board_baseline\".\"md5\" ⇒ ★它与闸 SW/tools/check_sw_unc45_unjudgeable_closure.py 自己那份 BASELINE_BOARD 字面量 (L105) 是同源登记 ⇒ 该闸 L401 直接比盘上现值 ⇒ 判据锚 ⇒ 处置方向归 main★"
   },
   {
-    "file": "SW/tools/check_sw_rename_detect_repair.py",
-    "line": 88,
-    "occ": 1,
-    "snippet": "BOARD_MD5_EXPECTED = \"611b869e13518c3c023fb178f91a0075\"",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 71 行】★ ★ISS-422 新闸★ L88 的 32 位字面量 ⇒ ★L553 比对后喂给失败清单 ⇒ 盘上板 md5 一变必红 ⇒ 类A 字面量 ⇒ 判据锚★ ⇒ 处置方向归 main (★要走合法改板通道 = §10.5 的补丁规格 P-Y·本单只出规格不落★)"
+   "file": "SW/tools/check_sw_rename_detect_repair.py",
+   "line": 88,
+   "occ": 1,
+   "snippet": "BOARD_MD5_EXPECTED = \"611b869e13518c3c023fb178f91a0075\"",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 71 行】★ ★ISS-422 新闸★ L88 的 32 位字面量 ⇒ ★L553 比对后喂给失败清单 ⇒ 盘上板 md5 一变必红 ⇒ 类A 字面量 ⇒ 判据锚★ ⇒ 处置方向归 main (★要走合法改板通道 = §10.5 的补丁规格 P-Y·本单只出规格不落★)"
   },
   {
-    "file": "SW/tools/check_sw_unc45_unjudgeable_closure.py",
-    "line": 105,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "判据锚",
-    "action": "交 main 拍",
-    "note": "★【ISS-408 cont2 补登记 · 第 72 行】★ ★ISS-427 新闸★ L105 的 BASELINE_BOARD 字面量 ⇒ ★L401 比对后喂给 errs ⇒ 盘上板 md5 一变必红 ⇒ 类A 字面量 ⇒ 判据锚★ ⇒ 处置方向归 main (★要走合法改板通道 = §10.5 的补丁规格 P-Y·本单只出规格不落★)"
+   "file": "SW/tools/check_sw_unc45_unjudgeable_closure.py",
+   "line": 121,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-408 cont2 补登记 · 第 72 行】★ ★ISS-427 新闸★ L105 的 BASELINE_BOARD 字面量 ⇒ ★L401 比对后喂给 errs ⇒ 盘上板 md5 一变必红 ⇒ 类A 字面量 ⇒ 判据锚★ ⇒ 处置方向归 main (★要走合法改板通道 = §10.5 的补丁规格 P-Y·本单只出规格不落★) ★【ISS-450 重锚 · 2026-12-04】★ 原登记行号 105 已无命中 (文件被改) ⇒ 重锚到 121 ⇒ ★归属/处置不变★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",
-    "line": 396,
-    "occ": 1,
-    "snippet": "\\| ★**零写板** ★ \\| 板三证 `md5 611b869e13518c3c023fb178f91a0075` / `size 4940213` / `mtime 2026-11-06 0…",
-    "cls": "历史留证",
-    "action": "不许改",
-    "note": "★【ISS-408 cont2 第二批补登记 · 第 73 行】★ 它在 ISS-428 页 §6-3「边界自证」表的「零写板」那一行 ⇒ 记的是那一趟收工前逐字复核的三项读数 ⇒ ★同款形状在 §1.3 第 1 / 55 / 60 / 63 / 65 / 68 / 69 行已有先例 ⇒ 不许改★"
+   "file": "SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",
+   "line": 396,
+   "occ": 1,
+   "snippet": "\\| ★**零写板** ★ \\| 板三证 `md5 611b869e13518c3c023fb178f91a0075` / `size 4940213` / `mtime 2026-11-06 0…",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-408 cont2 第二批补登记 · 第 73 行】★ 它在 ISS-428 页 §6-3「边界自证」表的「零写板」那一行 ⇒ 记的是那一趟收工前逐字复核的三项读数 ⇒ ★同款形状在 §1.3 第 1 / 55 / 60 / 63 / 65 / 68 / 69 行已有先例 ⇒ 不许改★"
   },
   {
-    "file": "SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",
-    "line": 446,
-    "occ": 1,
-    "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
-    "cls": "规格页引用",
-    "action": "随板改",
-    "note": "★【ISS-408 cont2 第二批补登记 · 第 74 行】★ 它在 ISS-428 页机器块的 \"board_baseline\".\"md5\" = 【现状登记值】⇒ ★本机实读: 该页机器块【没有】registry_sha256 双绑, 且【没有】任何闸拿它跟盘上现值比 (★H4 的类A / 类B 检测都抓不到它★) ⇒ 它不是判决源 ⇒ 按 §1.1 落在【规格页引用】⇒ 那一趟随板改★"
+   "file": "SW/BOARD_ONEPASS_C4_BUCKET_SOURCE_DEDUP.md",
+   "line": 446,
+   "occ": 1,
+   "snippet": "\"md5\": \"611b869e13518c3c023fb178f91a0075\",",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-408 cont2 第二批补登记 · 第 74 行】★ 它在 ISS-428 页机器块的 \"board_baseline\".\"md5\" = 【现状登记值】⇒ ★本机实读: 该页机器块【没有】registry_sha256 双绑, 且【没有】任何闸拿它跟盘上现值比 (★H4 的类A / 类B 检测都抓不到它★) ⇒ 它不是判决源 ⇒ 按 §1.1 落在【规格页引用】⇒ 那一趟随板改★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md",
+   "line": 51,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 该行是 C4 几何前提单交卷当时的『跑完探针后板三证逐字节未动 (24 天)』自证读数 ⇒ 记的是【历史读数】⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md",
+   "line": 223,
+   "occ": 1,
+   "snippet": "",
+   "cls": "判据锚",
+   "action": "随板改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ G1 几何钉位表把官方板的 md5+sha1 当【几何指纹锚】用 ⇒ 板一改这一行就是过期指纹 ⇒ 随板改 (★同行的 sha1 与行数要一起更新·不许只改 md5★) ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md",
+   "line": 236,
+   "occ": 1,
+   "snippet": "",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 「对应几何 G1 = 官方板」这条人读表引用了板 md5 现值 ⇒ 规格页引用 ⇒ 随板改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md",
+   "line": 341,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (板 md5/size/mtime 跑前跑后逐字复核的结果) ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_C4_GEOMETRY_VERSION_MECHANISM.md",
+   "line": 332,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (跑完所有工具后逐字复核) ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md",
+   "line": 24,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 交卷页证据表里的板三证读数 ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md",
+   "line": 54,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 交卷页证据表里的板三证读数 ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md",
+   "line": 311,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (交卷前后逐字对拍) ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md",
+   "line": 389,
+   "occ": 1,
+   "snippet": "",
+   "cls": "规格页引用",
+   "action": "随板改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 「板 md5 → 现值 + 复跑命令」表 ⇒ 是【现值引用】不是历史留证 ⇒ 随板改 (★复跑命令本身不用改★) ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md",
+   "line": 484,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 机器块 zero_write_board 的三证快照 (★本仓实跑 grep: 没有任何 .py 读这个键 ⇒ 纯留证★) ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md",
+   "line": 35,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 「(f) 真板三证在 selftest 后逐字未变」⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md",
+   "line": 45,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 「T5 零写板零落表自证」⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md",
+   "line": 355,
+   "occ": 1,
+   "snippet": "",
+   "cls": "历史留证",
+   "action": "不许改",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 「板三证 md5 … 前后逐字未变」自证行 ⇒ 历史读数 ⇒ 不许改 ★"
+  },
+  {
+   "file": "SW/tools/check_c4_geometry_premise.py",
+   "line": 88,
+   "occ": 1,
+   "snippet": "",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ C4 几何前提闸 (.py) 内 32 位板 md5 字面量 ⇒ 类A ⇒ ★盘上板 md5 一变必红 ⇒ 判据锚★ ⇒ ★手改字面量 = 挖坑 ⇒ 不许★ ⇒ 必须走 §2 合法改板通道补丁 (规格 P-Y) ⇒ ★谁落/何时落 = main 排期 (★sw-lead 只出规格不落★)★"
+  },
+  {
+   "file": "SW/tools/check_truth_page_anchor_drift.py",
+   "line": 82,
+   "occ": 1,
+   "snippet": "",
+   "cls": "判据锚",
+   "action": "交 main 拍",
+   "note": "★【ISS-450 补登记 · 2026-12-04】★ 真相页锚漂移闸 (.py) 内 32 位板 md5 字面量 ⇒ 类A ⇒ ★盘上板 md5 一变必红 ⇒ 判据锚★ ⇒ ★手改字面量 = 挖坑 ⇒ 不许★ ⇒ 必须走 §2 合法改板通道补丁 (规格 P-Y) ⇒ ★谁落/何时落 = main 排期 (★sw-lead 只出规格不落★)★"
   }
  ],
  "gates": [
@@ -979,64 +1114,88 @@
    "spec": "P-Z"
   },
   {
-    "file": "SW/tools/check_sw_mustchange_face_impact.py",
-    "line": 79,
-    "id": "MCFI-1",
-    "title": "缺口归属: 改名面/布线面影响闸的板 md5 硬比较 (★类A·★md5 字面量被拆成两半★·L79 BOARD_MD5 ⇒ L303 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
-    "built_by": "ISS-411 (★2026-11-25 前后交付★)",
-    "channel": false,
-    "status": "已知缺口",
-    "gap_id": "iss408_cont2_gap_mcfi1_reboard_channel",
-    "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
-    "spec": "P-Y"
+   "file": "SW/tools/check_sw_mustchange_face_impact.py",
+   "line": 79,
+   "id": "MCFI-1",
+   "title": "缺口归属: 改名面/布线面影响闸的板 md5 硬比较 (★类A·★md5 字面量被拆成两半★·L79 BOARD_MD5 ⇒ L303 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
+   "built_by": "ISS-411 (★2026-11-25 前后交付★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss408_cont2_gap_mcfi1_reboard_channel",
+   "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
+   "spec": "P-Y"
   },
   {
-    "file": "SW/tools/check_sw_silent_skip_guard.py",
-    "line": 79,
-    "id": "SSG-1",
-    "title": "缺口归属: 静默跳过守卫闸的板 md5 硬比较 (★类A·★md5 字面量被拆成两半★·L79 BOARD_MD5 ⇒ L381 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
-    "built_by": "ISS-416 (★2026-11-25 前后交付★)",
-    "channel": false,
-    "status": "已知缺口",
-    "gap_id": "iss408_cont2_gap_ssg1_reboard_channel",
-    "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
-    "spec": "P-Y"
+   "file": "SW/tools/check_sw_silent_skip_guard.py",
+   "line": 79,
+   "id": "SSG-1",
+   "title": "缺口归属: 静默跳过守卫闸的板 md5 硬比较 (★类A·★md5 字面量被拆成两半★·L79 BOARD_MD5 ⇒ L381 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
+   "built_by": "ISS-416 (★2026-11-25 前后交付★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss408_cont2_gap_ssg1_reboard_channel",
+   "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
+   "spec": "P-Y"
   },
   {
-    "file": "SW/tools/check_sw_unc45_fw_usage.py",
-    "line": 477,
-    "id": "UNC45U-1",
-    "title": "缺口归属: UNC45 固件用量闸的板三证自证 (★类B·期望值来自【页面内嵌基线】SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md 的 board_baseline.md5 · L479; 闸 L477 比对 ⇒ 不等就进 T6 ⇒ 闸红★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
-    "built_by": "ISS-424 (★2026-11-29 交付★)",
-    "channel": false,
-    "status": "已知缺口",
-    "gap_id": "iss408_cont2_gap_unc45u1_reboard_channel",
-    "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
-    "spec": "P-Y"
+   "file": "SW/tools/check_sw_unc45_fw_usage.py",
+   "line": 477,
+   "id": "UNC45U-1",
+   "title": "缺口归属: UNC45 固件用量闸的板三证自证 (★类B·期望值来自【页面内嵌基线】SW/BOARD_ONEPASS_UNC45_FW_USAGE_AND_C4_GRADING.md 的 board_baseline.md5 · L479; 闸 L477 比对 ⇒ 不等就进 T6 ⇒ 闸红★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
+   "built_by": "ISS-424 (★2026-11-29 交付★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss408_cont2_gap_unc45u1_reboard_channel",
+   "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
+   "spec": "P-Y"
   },
   {
-    "file": "SW/tools/check_sw_rename_detect_repair.py",
-    "line": 88,
-    "id": "RDR-1",
-    "title": "缺口归属: 改名检测修复闸的板 md5 硬比较 (★类A·.py 内 32 位字面量·L88 BOARD_MD5_EXPECTED ⇒ L553 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
-    "built_by": "ISS-422 (★2026-11-29 交付★)",
-    "channel": false,
-    "status": "已知缺口",
-    "gap_id": "iss408_cont2_gap_rdr1_reboard_channel",
-    "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
-    "spec": "P-Y"
+   "file": "SW/tools/check_sw_rename_detect_repair.py",
+   "line": 88,
+   "id": "RDR-1",
+   "title": "缺口归属: 改名检测修复闸的板 md5 硬比较 (★类A·.py 内 32 位字面量·L88 BOARD_MD5_EXPECTED ⇒ L553 喂失败清单★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
+   "built_by": "ISS-422 (★2026-11-29 交付★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss408_cont2_gap_rdr1_reboard_channel",
+   "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
+   "spec": "P-Y"
   },
   {
-    "file": "SW/tools/check_sw_unc45_unjudgeable_closure.py",
-    "line": 105,
-    "id": "UUC-1",
-    "title": "缺口归属: UNC45 不可判收敛闸的板 md5 硬比较 (★类A·.py 内 32 位字面量·L105 BASELINE_BOARD ⇒ L401 喂 errs★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
-    "built_by": "ISS-427 (★2026-11-30 交付★)",
-    "channel": false,
-    "status": "已知缺口",
-    "gap_id": "iss408_cont2_gap_uuc1_reboard_channel",
-    "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
-    "spec": "P-Y"
+   "file": "SW/tools/check_sw_unc45_unjudgeable_closure.py",
+   "line": 105,
+   "id": "UUC-1",
+   "title": "缺口归属: UNC45 不可判收敛闸的板 md5 硬比较 (★类A·.py 内 32 位字面量·L105 BASELINE_BOARD ⇒ L401 喂 errs★) ⇒ 改板当天必红 ⇒ 代码级没有合法改板通道",
+   "built_by": "ISS-427 (★2026-11-30 交付★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss408_cont2_gap_uuc1_reboard_channel",
+   "owner": "sw-lead 落补丁 (★但时点由 main 排期★)",
+   "spec": "P-Y"
+  },
+  {
+   "file": "SW/tools/check_c4_geometry_premise.py",
+   "line": 88,
+   "id": "ISS450-C4PREMISE",
+   "title": "C4 几何前提闸硬钉板 md5 (类A·.py 内 32 位字面量) ⇒ 盘上板 md5 一变必红",
+   "built_by": "ISS-450 (★2026-12-04 sw-lead 补登记★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss450_gap_c4_geometry_premise_reboard_channel",
+   "owner": "sw-lead 落补丁 (★随板那一趟同批·时点由 main 排期★)",
+   "spec": "P-Y"
+  },
+  {
+   "file": "SW/tools/check_truth_page_anchor_drift.py",
+   "line": 82,
+   "id": "ISS450-ANCHORDRIFT",
+   "title": "真相页锚漂移闸硬钉板 md5 (类A·.py 内 32 位字面量) ⇒ 盘上板 md5 一变必红",
+   "built_by": "ISS-450 (★2026-12-04 sw-lead 补登记★)",
+   "channel": false,
+   "status": "已知缺口",
+   "gap_id": "iss450_gap_truth_page_anchor_drift_reboard_channel",
+   "owner": "sw-lead 落补丁 (★随板那一趟同批·时点由 main 排期★)",
+   "spec": "P-Y"
   }
  ],
  "evidence_levels": [
@@ -1045,10 +1204,16 @@
   "[媒体]",
   "[推算]",
   "[0数据]"
- ]
+ ],
+ "iss450_cont": {
+  "updated_at": "2026-12-04",
+  "by": "sw-lead (ISS-450)",
+  "what": "★H1 补 15 处漏登记 + H4 补 2 道漏在册的闸 ★",
+  "rule_change": "★判据一个字没改★ (只补登记面) · 零写板 · 零落表 · 零挂链"
+ }
 }
 ```
-<!-- ISS372-MANIFEST:END -->
+<!-- ISS372-MANIFEST:END --><!-- ISS372-MANIFEST:END -->
 
 ---
 
@@ -1682,3 +1847,47 @@ BOM       = 5b9993992405904a60ac96a020b375d8
 
 > ★**【追加式订正块 · ISS-408 cont2 · 第二批 · 2026-11-30】结束** ★
 > ★**本块零写板 · 零落表 · 零改既有闸判据 · 零挂链 · 零外发 · 不代拍 · 不自签 `state/issue_log.yaml`** ★
+
+---
+
+## ★9 · 【ISS-450 cont · 2026-12-04 · sw-lead】引用面补登记到今天的盘面 (★只追加·原 §1~§8 一行未删未重排★)★
+
+> ★**触发**: ★**2026-12-04 周交付窗口把 SW 域闸全跑了一遍 ⇒ 本闸 `python3 SW/tools/check_sw_board_md5_rebase_readiness.py` rc=1** ★
+> ⇒ ★**H1 红 = 漏登记 · H4 红 = 漏在册** ⇒ ★**板 md5 一改, 这些就会变成假现状值 / 假红闸 ⇒ 「板只改一次」的前提被破坏** ★
+> ★**本节只补【登记面】⇒ 判据一个字没改 · 零写板 · 零落表 · 零挂链** ★
+
+★**⚠ 一个必须记住的坑 (★本单亲手踩中★)**: ★**本闸的报错打印有 12 条上限 (`for e in (v.get("errors") or [])[:12]`) ⇒ 屏上只看到 12 条「漏登记」, 实际是 16 条** ★ ⇒ ★**照屏上那 12 条修会漏 4 条** ★ ⇒ ★**⇒ 修这类清单必须用闸自己的扫描函数现算, 不许照抄屏上那几行★ ★
+
+★**H1 补登记 15 条 (★逐条带【三类归属】+【处置】+ 备注★)**:
+
+| # | 位置 | 归属 | 处置 | 备注 |
+|---|---|---|---|---|
+| 1 | `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md:51` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 该行是 C4 几何前提单交卷当时的『跑完探针后板三证逐字节未动 (24 天)』自证读数 ⇒ 记的是【历史读数】⇒ 不许改 ★ |
+| 2 | `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md:223` | 判据锚 | 随板改 | ★【ISS-450 补登记 · 2026-12-04】★ G1 几何钉位表把官方板的 md5+sha1 当【几何指纹锚】用 ⇒ 板一改这一行就是过期指纹 ⇒ 随板改 (★同行的 sha1 与行数要一起更新·不许只改 md5★) ★ |
+| 3 | `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md:236` | 规格页引用 | 随板改 | ★【ISS-450 补登记 · 2026-12-04】★ 「对应几何 G1 = 官方板」这条人读表引用了板 md5 现值 ⇒ 规格页引用 ⇒ 随板改 ★ |
+| 4 | `SW/BOARD_ONEPASS_C4_GEOMETRY_PREMISE.md:341` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (板 md5/size/mtime 跑前跑后逐字复核的结果) ⇒ 历史读数 ⇒ 不许改 ★ |
+| 5 | `SW/BOARD_ONEPASS_C4_GEOMETRY_VERSION_MECHANISM.md:332` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (跑完所有工具后逐字复核) ⇒ 历史读数 ⇒ 不许改 ★ |
+| 6 | `SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md:24` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 交卷页证据表里的板三证读数 ⇒ 历史读数 ⇒ 不许改 ★ |
+| 7 | `SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md:54` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 交卷页证据表里的板三证读数 ⇒ 历史读数 ⇒ 不许改 ★ |
+| 8 | `SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md:311` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 零写板自证行 (交卷前后逐字对拍) ⇒ 历史读数 ⇒ 不许改 ★ |
+| 9 | `SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md:389` | 规格页引用 | 随板改 | ★【ISS-450 补登记 · 2026-12-04】★ 「板 md5 → 现值 + 复跑命令」表 ⇒ 是【现值引用】不是历史留证 ⇒ 随板改 (★复跑命令本身不用改★) ★ |
+| 10 | `SW/BOARD_ONEPASS_RENAME_DETECT_CLOSURE.md:484` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 机器块 zero_write_board 的三证快照 (★本仓实跑 grep: 没有任何 .py 读这个键 ⇒ 纯留证★) ⇒ 不许改 ★ |
+| 11 | `SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md:35` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 「(f) 真板三证在 selftest 后逐字未变」⇒ 历史读数 ⇒ 不许改 ★ |
+| 12 | `SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md:45` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 「T5 零写板零落表自证」⇒ 历史读数 ⇒ 不许改 ★ |
+| 13 | `SW/BOARD_ONEPASS_TRUTH_PAGE_ANCHOR_DRIFT.md:355` | 历史留证 | 不许改 | ★【ISS-450 补登记 · 2026-12-04】★ 「板三证 md5 … 前后逐字未变」自证行 ⇒ 历史读数 ⇒ 不许改 ★ |
+| 14 | `SW/tools/check_c4_geometry_premise.py:88` | 判据锚 | 交 main 拍 | ★【ISS-450 补登记 · 2026-12-04】★ C4 几何前提闸 (.py) 内 32 位板 md5 字面量 ⇒ 类A ⇒ ★盘上板 md5 一变必红 ⇒ 判据锚★ ⇒ ★手改字面量 = 挖坑 ⇒ 不许★ ⇒ 必须走 §2 合法改板通道补丁 (规格 P-Y) ⇒ ★谁落/何时落 = main 排期 (★sw-lead 只出规格不落★)★ |
+| 15 | `SW/tools/check_truth_page_anchor_drift.py:82` | 判据锚 | 交 main 拍 | ★【ISS-450 补登记 · 2026-12-04】★ 真相页锚漂移闸 (.py) 内 32 位板 md5 字面量 ⇒ 类A ⇒ ★盘上板 md5 一变必红 ⇒ 判据锚★ ⇒ ★手改字面量 = 挖坑 ⇒ 不许★ ⇒ 必须走 §2 合法改板通道补丁 (规格 P-Y) ⇒ ★谁落/何时落 = main 排期 (★sw-lead 只出规格不落★)★ |
+
+★**H1 重锚 1 条 (★登记的行号盘上已无命中·归属与处置不变★)**:
+
+- ★`SW/tools/check_sw_unc45_unjudgeable_closure.py:105` → **`SW/tools/check_sw_unc45_unjudgeable_closure.py:121`** ⇒ ★**原行号已无命中 (文件被改) ⇒ 重锚到当前命中行** ★
+
+★**H4 补在册 2 道闸 (★类A·.py 内 32 位字面量·代码级无合法改板通道⇒ 登记成【已知缺口】· 补丁规格 P-Y·谁落/何时落 = main 排期★)**:
+
+| # | 闸 | 行 | 缺口编号 | 谁来补 |
+|---|---|---|---|---|
+| 1 | `SW/tools/check_c4_geometry_premise.py` | 88 | `iss450_gap_c4_geometry_premise_reboard_channel` | sw-lead 落补丁 (★随板那一趟同批·时点由 main 排期★) |
+| 2 | `SW/tools/check_truth_page_anchor_drift.py` | 82 | `iss450_gap_truth_page_anchor_drift_reboard_channel` | sw-lead 落补丁 (★随板那一趟同批·时点由 main 排期★) |
+
+★**本单零写板自证**: ★**板 `HW/PCB/demo_mainboard.kicad_pcb` md5 `611b869e13518c3c023fb178f91a0075` / size 4940213 B / mtime 2026-11-06 07:07:17.362193413 ⇒ 三项与 ISS-372 交卷基线逐字相同** ★
+

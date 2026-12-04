@@ -1,0 +1,28 @@
+============================================================================================
+ISS-411 · 「板那一趟」SW 侧【必改面 → 闸的判据失效】影响面清账闸
+  根 = /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+  真相页 = SW/BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md
+============================================================================================
+  [PASS] T0
+  [FAIL] T1
+        ★★盘上有闸但【登记册漏了它】: SW/tools/check_c4_disposition_landing.py
+        ★★盘上有闸但【登记册漏了它】: SW/tools/check_c4_geometry_premise.py
+        ★★盘上有闸但【登记册漏了它】: SW/tools/check_c4_geometry_version.py
+        ★★盘上有闸但【登记册漏了它】: SW/tools/check_truth_page_anchor_drift.py
+        ★★SW/tools/check_sw_ref_reachability.py 口径A 位号字面量命中数 实读 146 ≠ 登记 55 ⇒ 登记册漂了
+        ★★SW/tools/check_sw_ref_reachability.py 口径B 位号字面量命中数 实读 218 ≠ 登记 78 ⇒ 登记册漂了
+  [PASS] T2
+  [PASS] T3
+  [FAIL] T4
+        ★★★命门: 链上这道闸硬编了 20 个位号字面量 ⇒ 位号改名那一趟一落地, 它的判据就失效 (判红 / 静默跳过) ⇒ SW/tools/check_onepass_sw_sync.py
+        ★★★命门: 链上这道闸硬编了 146 个位号字面量 ⇒ 位号改名那一趟一落地, 它的判据就失效 (判红 / 静默跳过) ⇒ SW/tools/check_sw_ref_reachability.py
+  [PASS] T5
+  [PASS] T6
+  [PASS] T7
+  [PASS] T8
+--------------------------------------------------------------------------------------------
+★盘上 SW 闸: 41 道 · 链内 7 道
+★硬编位号闸道数 (口径A): 9 · 「无真源依赖」闸道数: 10
+★★命门 (在链上 + 硬编位号): SW/tools/check_onepass_sw_sync.py(20), SW/tools/check_sw_ref_reachability.py(146)
+--------------------------------------------------------------------------------------------
+判据结果 7/9 通过, rc=1

@@ -71,7 +71,7 @@ SEC = """
   ★**派前实查 (★防重三证★)**: ① ★`sessions_list` ⇒ hw-lead 名下无 running 写会话 (★上一条 `da5846dd` 23:29 已死★)★ ② ★`state/dispatch_log.yaml` grep `ISS-302` 命中 0 ⇒ 没派过★ ③ ★`state/issue_log.yaml` ISS-302 status=open·dispatched_at=None ⇒ 没派过★ ★
 - ★**★板块归类 (★老板 2026-11-17 00:43「PCB 类先派【纯分析 / 作业包】类」纪律★)★**: ★**本轮派的 1 条 = `ISS-302` · 归类 = 【落表链侧 · 零写板 · 零落 PCB 布局】⇒ 不属「真动板那一趟」⇒ 符合纪律** ★ ★**在飞但本 job 不重复派的 1 条 = `ISS-300` (★MECH 侧准出汇总闸 · 零写板 · 已交卷待复验★)** ★
 - ★**★零外发**: ★**本 job 全程没发任何邮件 / 询价 / 采购 / 联系供应商** (★老板 2026-11-11 19:31 + 2026-11-12 02:02 政策★) ⇒ ★**`approvals` 段本轮恒为空 (0 条·与政策一致) ⇒ outbox 19 份 .md (★其中 3 份是 policy / README / 决策图 ⇒ 真外发草稿 16 份·只备不发·零缺失·`NO_OUTBOUND_POLICY.md` 在位★)** ★
-- ★**★GitHub**: ★**本 job 不推 (★老板 2026-11-11 09:5x 口径 ⇒ 由独立 job `ARS45 GitHub 同步 (每 5 小时 · 有进展才推)` 负责★) ⇒ 本 job 只落本地快照 `PROGRESS_SNAPSHOT.md` (3076 B · 00:20) · `state/.last_github_push` 仍 `2026-11-17T20:23:41` (★未动★)** ★
+- ★**★GitHub**: ★**本 job 不推 (★老板 2026-11-11 09:4x 口径 ⇒ 由独立 job `ARS45 GitHub 同步 (每 5 小时 · 有进展才推)` 负责★) ⇒ 本 job 只落本地快照 `PROGRESS_SNAPSHOT.md` (3076 B · 00:20) · `state/.last_github_push` 仍 `2026-11-17T20:23:41` (★未动★)** ★
 - ★**★不替老板拍板**: ★**44 条待拍板项一条没动 · 只给选项 / 代价 / 建议默认值** ★
 """
 

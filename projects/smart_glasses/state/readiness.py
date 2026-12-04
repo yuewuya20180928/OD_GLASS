@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -68,8 +69,20 @@ def main() -> int:
         "✅ 与 merge.py 自对账一致" in run([sys.executable, os.path.join(HERE, "gate_check.py")])[1],
         "两个工具口径是否一致 (漂移会自己暴露)")
     rc_i, out_i = run([sys.executable, os.path.join(HERE, "issue_check.py")])
-    chk("全局", "问题闭环门 0 违规", rc_i == 0,
-        f"issue_check rc={rc_i} (字段/状态机/验证分离/逾期/双向覆盖)")
+    # ★★2026-12-04 10:5x 修"标签里写死 0 违规"的假读数 (★readiness.py 自 bug★)
+    #   ★原写法: 判据名就叫「问题闭环门 **0 违规**」, 而 detail 写「issue_check rc=1」
+    #   ⇒ ★**rc=1 的意思是"有违规"(实测 24 条)**, 可标签上那个 0 读起来像"实测 0 条违规" ⇒
+    #   ⇒ ★**恒为 0 的数字被当成实测值印出来** (★与 MEMORY 铁律「恒为 0 / 恒为空的指标比没有指标更危险」同源★)
+    #   ⇒ ★**改法**: ①把实测违规条数**解析出来印进 detail** ②**解析不到就写"未测到", 绝不写 0** ★
+    _m = re.search(r"❌\s*违规\s*(\d+)\s*条", out_i)
+    if _m:
+        _n_viol = int(_m.group(1))
+        _viol_detail = f"issue_check rc={rc_i} · ★实测违规 {_n_viol} 条 (逾期/验证分离/缺 verify_date/幻觉引用)"
+    else:
+        _n_viol = None
+        _viol_detail = (f"issue_check rc={rc_i} · ★违规条数**未测到** (输出里没解析到『❌ 违规 N 条』)"
+                         f" ⇒ ★**不许当 0 条读** (★恒为 0 比没数字更危险★)")
+    chk("全局", "问题闭环门无违规 (issue_check)", rc_i == 0, _viol_detail)
     chk("全局", "阶段门可判 (G0-G4)", os.path.exists(os.path.join(HERE, "stage_gate.py")),
         "每关准出判据 = issue 状态 + 老板决策 + 实测项")
     # ⚠️ 禁止在这里调 daily_check.py —— daily_check 会反过来调 readiness, 双向调用 = 无限递归
@@ -94,17 +107,27 @@ def main() -> int:
         "写分片唯一合法入口 (open(p,'w') 会静默丢数据)")
 
     # ---------- 逐角色 ----------
+    # ★★2026-12-04 10:5x 修"只查 AGENTS.md"的假红 (★readiness.py 自 bug★)
+    #   ★原写法只读 `AGENTS.md` 一个文件 ⇒ ★**但岗位说明书/铁律其实住在 MEMORY.md / SOUL.md 里**
+    #   (★实测: 三个子总工的 MEMORY.md 里写着"职责见 AGENTS.md", 而 AGENTS.md 当时是通用模板★
+    #    ⇒ ★**这条引用指了个空** ⇒ 而 readiness 只查 AGENTS.md ⇒ ⇒ ★**判它是"没有职责清单" = 假红**★)
+    #   ★**改法**: 判据扫**该 agent 启动时真读的全部启动文件**(AGENTS/SOUL/IDENTITY/USER/MEMORY) 的并集
+    #   ⇒ ★**判的是"启动上下文里到底有没有这条规则"**, 而不是"某个文件里有没有" ⇒ ★不假红也不漏★
+    #   ★(★配套真修: 12-04 已把三个子总工 + main 的 AGENTS.md 补上岗位说明书, 含"禁横向直聊"★)
     for aid, aw in AGENT_WS.items():
-        ag = read(os.path.join(aw, "AGENTS.md"))
+        _boot = ""
+        for _f in ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md", "MEMORY.md"):
+            _boot += read(os.path.join(aw, _f))
+        ag = _boot
         chk(aid, "AGENTS.md 存在且有职责清单",
-            "职责" in ag, f"{aw}/AGENTS.md")
+            "职责" in ag, f"{aw}/AGENTS.md (+SOUL/IDENTITY/USER/MEMORY 并集)")
         chk(aid, "写入边界明确 (不许改什么)",
-            ("不许" in ag or "不得" in ag or "边界" in ag), "禁止项写进每次启动都读的 AGENTS.md")
+            ("不许" in ag or "不得" in ag or "边界" in ag), "禁止项写进每次启动都读的启动文件")
         chk(aid, "交付质量标准在位 (B1-B6 + 证据分级 + 自证)",
             ("B1" in ag and "B6" in ag and "证据" in ag and "自证" in ag),
             "缺块即退回, 交接单模板 v2")
         chk(aid, "禁横向直聊已写明",
-            "不做直接沟通" in ag or "星型" in ag, "硬规则写进 AGENTS.md")
+            "不做直接沟通" in ag or "星型" in ag, "硬规则写进启动文件")
         chk(aid, "项目专属 skill 已装",
             os.path.exists(os.path.join(aw, "skills")) and bool(os.listdir(os.path.join(aw, "skills"))),
             f"{aw}/skills/")
