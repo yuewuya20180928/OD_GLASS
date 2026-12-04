@@ -64505,7 +64505,8 @@ issues:
   verify_result: '2026-12-04 09:4x main 独立复核 (★verify_by=main ≠ owner=hw-lead·★): ★**判决 = 「不达标」** ★ ★**J1
     (21 行全通) = 不达标**: 候选臂通 8/21 · 同链基线臂通 10/21 ⇒ ★**「必须布通 21 行」在当前布局+布线配方下不成立** ⇒ ★**该栏归老板裁 (只许减)·main
     不降标准不代拍** ★ ★**J2 (fresh DRC=0) = 达标**: 0 条 (基线 16 条) · 但 ★**T10 退铜 3 条 (EN_VIO/SUPV_CT/VBUS_DET)
-    ⇒ DRC 0 是拿 clrfix 缩线宽 0.250→0.225 + 剔铜买来的** ★ ★**J3 (清单外零铜不退化) = 不达标**: unc 29→32 · 逐网孤岛变多 5 个 (DSI_D0_D1_P/I2C_B_SCL/I2C_B_SDA/LIGHT_3V3/RAIL_DEMO_5V)
+    ⇒ DRC 0 是拿 clrfix 缩线宽 0.250→0.225 买来的 (★14:1x 复核订正: 「剔铜」不成立·clrfix 只缩线宽; 且「退铜 3 条」是两臂共病不是本臂代价·见判决页
+    §10·★)** ★ ★**J3 (清单外零铜不退化) = 不达标**: unc 29→32 · 逐网孤岛变多 5 个 (DSI_D0_D1_P/I2C_B_SCL/I2C_B_SDA/LIGHT_3V3/RAIL_DEMO_5V)
     · parity False · 差分Δ 1→2 · 名单差集救回 3 / 新断 4 (净 +1) ★ ★**J4 (真板三证) = 达标**: 板 611b869e13518c3c023fb178f91a0075
     / 4,940,213 B / 2026-11-06 07:07:17.362193413 + 三张真源表 + 真件生成器 e6e7e0b3… 逐字节未动 ⇒ ★**G1 仍开·不许投板** ★
     ★**闸读数**: 两臂裸跑均 `⇒ 裸跑 rc = 1` (★闸自报·红的是现状·★) · `--selftest` rc=0 末行 `ALL TESTS PASS` · fresh 读数 rc=0
@@ -64539,6 +64540,13 @@ issues:
     3 条退铜 + 5 网碎片 ⇒ ★**布局是全局的·一次改动要连带评估其它 20 行** ★ ★**④ 沙盒判决范围外的东西本单必须做进去**: B07/B08 (ESD 3 脚 + 挪到 J_USB_C
     ≤3.0mm) · D2 (LIGHT_5V 开关) · D6 (12 只换封装) · D7 (Q1/Q2 8 脚) · D3 丝印 · 其余 35 条 item · P2 其余 ★ ★**⑤ 真板三证跑前跑后必须逐字节不变**
     (611b869e… / 4,940,213 B / 2026-11-06 07:07:17.362193413) ⇒ ★**G1 仍开·不许投板** ★'
+  note_addendum_2026-12-04_1400_main_a3_readout_c4_blocked: '★★**追加式注记 (★main 2026-12-04 14:0x·★)★★**
+    ★**① A3 臂 (窄版 ESC_STRAIGHT) 第一条硬读数**: 终板 fresh DRC **0 条** · unc **31** · 既有闸 **T1 = 8/21** ⇒ ★**未通那
+    13 行与 ISS-448 臂逐条相同 ⇒ 旋钮类 (A1/A2/A3) 对「必须布通」这一栏零改善 ⇒ 只剩布局臂 (B1/B2) 这条路** ⇒ ★**② C4 那 45 行的落桶【已挂起·不是机械活】**:
+    实读 `logs/iss428/c4_bucket_table_45.json` ⇒ `c4_disposition` = **必须布通 21 行 + 接受不布通·进遗留清单 24 行** ⇒ ★**那
+    21 行 = J-2 判决测的那 21 行 (逐条相同) ⇒ 落它 = 把已被实测否定的「21/21」写进台账; 那 24 行进遗留清单 = 遗留 23→47 ⇒ 撞「遗留只许变少」+ 正是 T6
+    判红的原因** ⇒ ⇒ ★**⇒ 两半都要老板裁 ⇒ 我零落桶 / 零改桶值 / 零往遗留加东西 / 零改闸判据** ⇒ 说明落盘 `state/C4_LANDING_BLOCKED_2026-12-04.md`
+    (含裁完后的执行口径) ⇒ ★**③ 板三证仍未动** (611b869e… / 4,940,213 B / 2026-11-06 07:07:17) ⇒ G1 仍开·不许投板** ★'
   owner: main
   raised: '2026-12-04'
   reporter: main
@@ -64619,6 +64627,25 @@ issues:
   severity: high
   source_agent: sw-lead
   source_blocker: ISS-449
-  status: fixed
+  status: verified
   title: 「板那一趟」SW 侧板 md5 重锚清单漏登记 (H1 12 处 + H4 2 道闸) ⇒ 板 md5 一改就漏改 ⇒ 假现状值/假红闸
   verify_by: main
+  verify_date: 2026-12-04 14:2x
+  verify_result: '2026-12-04 14:2x 项目总工独立复核 (★verify_by=main ≠ owner=sw-lead·★不采信自报·★): ★**① 闸实跑复现**:
+    `python3 SW/tools/check_sw_board_md5_rebase_readiness.py` ⇒ **rc=0 · 闸结果 7/7 通过** (★H5 每道闸要么有合法改板通道要么登记为已知缺口
+    / H6 板面零写板自证 md5+mtime+size 三项 / H7 证据等级五级白名单 + 正文零挂起措辞 + 零空洞词·★) ; `--selftest` ⇒ **rc=0 · 末行逐字 `ALL
+    TESTS PASS` · 反向用例 10/10** ⇒ ★**复现成立** ★ ★**② 独立复算 (★用闸自己的 json 机器块现算·★不是抄它的自报·★)**: 页面 `SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md`
+    的 json 块 ⇒ ★**refs = 89** (修前 74 ⇒ **+15**) · ★**gates = 14** (修前 12 ⇒ **+2**) ⇒ ★**两道新增闸在册且字段齐**:
+    `SW/tools/check_c4_geometry_premise.py:88` (id ISS450-C4PREMISE · 类A · status 已知缺口 · gap_id/owner/spec
+    齐) + `SW/tools/check_truth_page_anchor_drift.py:82` (id ISS450-ANCHORDRIFT · 同上) ⇒ ★**重锚项 = `SW/tools/check_sw_unc45_unjudgeable_closure.py:121`**
+    (★原 :105·★归属与处置不变·★) ⇒ ★**逐条与自报一致** ★ ★**③ 「判据一个字没改」成立 (★用文件 mtime 证·★不是读它的话·★)**: 闸文件 `SW/tools/check_sw_board_md5_rebase_readiness.py`
+    mtime = **2026-11-24 04:26** ⇒ ★**今天没碰过 ⇒ 只补了登记面 (页面机器块 + manifest)·★判据/扫描逻辑未动** ★ ★**④ 三份留证一致**:
+    `logs/iss450/02_gate_before_fix.txt` = 5/7 rc=1 (★修前红·★) · `logs/iss450/04_gate_after_fix.txt` = 7/7
+    rc=0 (★修后绿·★) · `logs/iss450/05_gate_selftest.txt` = 10/10 ALL TESTS PASS ⇒ ★**修前修后对得上** ★ ★**⑤ 零写板
+    (★复核期间复读·★)**: 板 `611b869e13518c3c023fb178f91a0075` / 4,940,213 B / `2026-11-06 07:07:17.362193413`
+    逐字节未动 ⇒ ★**G1 仍开·不许投板** ★ ★**⑥ 一处【口径滞后】(★不退回·★就地标注)**: `tmp/iss450/fix_manifest.py` 顶部注释 (★第 7/29
+    行★) 写「补 12 处漏登记的 refs」, 但★**同一文件第 255 行自己写明「屏上只看到 12 条, 实际是 16 条」, 而页面机器块实测 refs 74→89 = +15 条新增 +
+    1 条重锚 = 16 处** ⇒ ⇒ ★**⇒ 实际动作 16 处是对的; 那两行注释沿用了【闸屏上 12 条上限】的口径 ⇒ 属注释滞后 ⇒ 就地标注, 不退回** ★ ★**⑦ 一条仍归 main
+    的后续 (★不阻塞本单·★)**: ★**该闸仍【零挂链】(不在 `state/gate_check.py` 里) ⇒ 它依旧看不见 ⇒ 正是它当初「红着没人知道」的根因** ⇒ ⇒ ★**挂链归我
+    (★主线的门禁链是我管·★) ⇒ 我在「板那一趟」落闸链那一批里一并挂上** ★ ★**⇒ 结论: 交付属实 + 判据未动 + 闸可复现 + 板未动 ⇒ 本单 verified (★owner=sw-lead·verify_by=main·★)**
+    ★'
