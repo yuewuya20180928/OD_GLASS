@@ -1,5 +1,5 @@
 # 项目状态快照 (自动生成)
-> 生成时间: **2026-12-05 20:20** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
+> 生成时间: **2026-12-06 00:19** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
 > 本文件由脚本生成, **数字与真源一致** (不是手写)。
 ## 1. 一屏总览
 ```
@@ -78,7 +78,7 @@
 ==========================================================================
 登记问题 443 条 | 状态: closed=101 deferred=15 verified=309 open=12 fixed=5 fixing=1
   ├─ 内部可自行推进: 412 条 | 外部依赖 (等老板/原厂/JBD): 31 条
-  ├─ 逾期未闭环: 16 条
+  ├─ 逾期未闭环: 17 条
   └─ 未闭环 blocker 级: 10 条
 
 【问题清单】(按 severity + 逾期排)
@@ -755,8 +755,6 @@
        ❌ source_blocker=★G1 只差布线这一项 (unc 45 → 0·★C4 口径 = 21 必须布通 + 24 进遗留清单★) · ★但布局被改坏 ⇒ 四个臂 (v44/v46/v47/v48) 全部打死同样三条差分对 ⇒ 根因在布局不在路由算法 ⇒ ★必须先在沙盒臂板测通, 不许拿真板试错 (★「板只改一次」铁律★) ★ 在 STATE.yaml 里不存在 (幻觉引用)
   🟠 ISS-448  verified  owner=hw-lead    due=2026-12-05  
        「板那一趟」第 0.5 步 · ★条件模式★ 零写板沙盒验证臂 (板面内容 + 布局修正 + D1~D7 暂定值 + 布线 同批 ⇒
-  🟠 ISS-449  fixing    owner=main       due=2026-12-05  
-       「板那一趟」本体 · ★★重出 + 补真差异 + 布局 + 布线 45→0 + Gerber/投产包·同一趟做完★★
   🟠 ISS-041  open      owner=boss       due=2026-12-11   [外部]
        ★★[当前 demo 板] 测试条件缺失 ⇒ G3 那一关不可判通过 (★2026-11-04 09:57 起: 不含热电偶/假皮肤
   🟠 ISS-450  verified  owner=sw-lead    due=2026-12-11  
@@ -794,6 +792,9 @@
   🟠 ISS-347  fixed     owner=main       due=2026-11-30   ⏰逾期
        ★★[★主线·派活/门禁机制侧·内部活·零写板] ★★【`state/advance.py --apply` 的落盘路径一直是坏的:
        ❌ ★逾期★ due=2026-11-30 已过, 仍 fixed
+  🟠 ISS-449  fixing    owner=main       due=2026-12-05   ⏰逾期
+       「板那一趟」本体 · ★★重出 + 补真差异 + 布局 + 布线 45→0 + Gerber/投产包·同一趟做完★★
+       ❌ ★逾期★ due=2026-12-05 已过, 仍 fixing
   🟡 ISS-020  closed    owner=main       due=2026-10-28  
        PRD 补完: REQ/REQUIREMENTS.md 还是草稿 (子模块需求待填/验收标准待填)
   🟡 ISS-031  closed    owner=main       due=2026-10-28  
@@ -994,7 +995,7 @@
   🟡 ISS-360  verified  owner=mech-lead  due=2026-11-25  
        ★★[★主线内·口径订正类·文档一行·零写板] ★★【`MECH/BOARD_FRAME_FREEZE_DECISION_PACK.
 
-❌ 违规 24 条
+❌ 违规 25 条
 ```
 ## 4. 阶段门 (G0-G4)
 ```
@@ -1066,7 +1067,7 @@
    ✅ 共享状态源可用 (merge rc=0)
    ✅ gate ↔ merge 自动对账一致
    ❌ 问题闭环门无违规 (issue_check)
-        issue_check rc=1 · ★实测违规 24 条 (逾期/验证分离/缺 verify_date/幻觉引用)
+        issue_check rc=1 · ★实测违规 25 条 (逾期/验证分离/缺 verify_date/幻觉引用)
    ✅ 阶段门可判 (G0-G4)
    ✅ 每日巡检可跑 (漂移检测)
    ✅ 推进器可算下一步

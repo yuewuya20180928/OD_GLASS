@@ -1,4 +1,4 @@
-# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-05 19:53)
+# PROGRESS_SNAPSHOT.md —— 进展快照 (自动生成 2026-12-05 23:46)
 
 > ★**这是 token 断电前的续传凭据**。会话被掐断后: 先读本文件 + `TASK_BOARD.md`, 再继续干活。
 > ★本文件由 `state/gen_progress_snapshot.py` 生成, **数字全部实时读, 不写死**。
@@ -9,7 +9,7 @@
 - 交付质量门: 【Q1 交付齐备率】 18/18 个必填验收块齐全
 - 门禁: merge rc=0 · issue rc=1
 - 问题单: 共 443 条 · closed=101 · deferred=15 · fixed=5 · fixing=1 · open=12 · verified=309
-- GitHub 上次推送: 2026-12-05T15:39:00+08:00
+- GitHub 上次推送: 2026-12-05T20:29:53+08:00
 
 ## 二、执行中 (谁在干什么)
 
