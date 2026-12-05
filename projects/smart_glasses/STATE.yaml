@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-05T10:26:43+08:00'
+  generated_at: '2026-12-05T15:34:27+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -14,14 +14,14 @@ meta:
       mtime_ns: 1796316034842874508
     mech-lead:
       file: mech.yaml
-      size: 964068
-      sha1: b20907b58dc9
-      mtime_ns: 1796233804943054327
+      size: 977074
+      sha1: eaa7503e1881
+      mtime_ns: 1796448296620249389
     main:
       file: pm.yaml
-      size: 425928
-      sha1: ecb975c46104
-      mtime_ns: 1796345567475133277
+      size: 431623
+      sha1: 3a05cce86018
+      mtime_ns: 1796450676312260783
     sw-lead:
       file: sw.yaml
       size: 927616
@@ -4503,6 +4503,48 @@ domains:
         ★**事实不变 (★不改本条★)★**: ★**集热面材质 (金属件 vs 打印件) 在 demo 板阶段不定案** ★ ⇒ ★**⇒ 老板侧【待拍板面】本条已摘掉 (★等整机阶段条件齐★)**
         ★ ⇒ 项目总工代录'
       ref: 老板 2026-12-03 23:51 webchat 回函 · 项目总工代录 · 依据 state/DECISION_REQUEST_2026-12-03_2315.md §1
+    - key: iss449_batch1_jdebug_juart_rot_landing
+      to: mech-lead
+      value: '★**已落并实测 (main 2026-12-05 14:0x·沙盒生成器)**★ 采纳你的居中解: J_DEBUG rot90 @ (141.0450, 56.6000) ·
+        J_UART rot90 @ (18.2550, 68.6000) ⇒ 铜箔实测 J_DEBUG X 140.5450..145.3550 × Y 56.1000..57.1000 (⊂
+        调试口开口 X 137.850..148.050 × Y 54.300..58.900) · J_UART X 17.7550..20.0250 (⊂ 检修口开口 X 13.790..23.990)
+        ⇒ **三条开口一个数都不用改 ⇒ 结构件零返工**。★**pin1 朝向已核对与官方板一致** (J_DEBUG pad1 在 X 141.045 = 左端; 官方板 pad1 142.2
+        = 左端 ⇒ JTAG 线序不变 ⇒ 不需要你提的 hw-lead 对齐动作)。⇒ 已落进 `tmp/iss449/boardtrip/gen_pcb_netlist_board_batch.py`
+        的 `_apply_real_land` 特殊分支, 干跑 DRC = 0。'
+      ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+    - key: iss449_batch1_d_esd_usb_d_edge_open
+      to: mech-lead
+      value: '★**不用挪落位 —— 已用「改 land」解掉 (main 2026-12-05 15:0x 实测)**★ 根因比「探进开口」更深一层: 板上用的库件 `Package_TO_SOT_SMD:SOT-23-3`
+        (本体 2.9×1.3mm) **根本不是 TI 的 DRT** —— [官网] TI TPD2EUSB30 数据手册 SLVSAC2G: DRT = SOT-9X3, 本体 **1.00×0.80mm**,
+        3 脚 (1=D1+ / 2=D1− / 3=GND) ⇒ **实物贴不上那个 land**。⇒ 已按 [官网] 封装外形图 4206292-2/D (端子 1/2 同边 · 中心距 0.35
+        (0.30~0.35) · 端子宽 0.15 · 外伸 0.20/0.10) 自建 DRT land: 焊盘 **0.20×0.15**, pad1 (−0.55,+0.175) / pad2
+        (−0.55,−0.175) / pad3 (+0.55,0) ⇒ 1/2 净距 = 0.35−0.15 = **0.20mm (恰好满足项目 0.20mm)**; courtyard ±0.70×±0.45
+        ⇒ 铜箔/外形 Y0 从 7.15 → **8.15** ⇒ **不再探进 USB-C 边开口 (Y1 7.3000)**。⇒ ★**老板 2026-12-01 已批的落位 (140.00,
+        7.65) 原样保留, 不需要追认** ⇒ ★**你提的 (140.6875, 10.4500) 沿 +Y 挪 2.05 那条建议不采纳** (会把器件中心距从 2.40 拉到 4.45
+        ⇒ 破坏老板 ≤3.0mm 判据)。★诚实边界: DRT land 是 **[推算]** (TI 只给了封装外形, 没给推荐焊盘图) ⇒ 投板前请装配端确认一次这个 1×0.8 三脚 land。'
+      ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+    - key: iss449_batch1_led_g_land_sync_and_optical_hole
+      to: mech-lead
+      value: '★**老板 2026-12-05 14:03 已拍: 结构光孔【有】**★ ⇒ 光孔中心钉死 = **(8.0800, 64.2000)** (= 板面已落的 `D_LED_G`
+        中心, 官方 0805 land 双向对称 ⇒ 封装原点=中心 ⇒ 光孔与 LED 天然对齐) ⇒ **`D_LED_G` 落位不动** ⇒ ★**你写的「拍板前只能按假设 B 落位 (不挪)」那条口径冲突自动消解**
+        ⇒ 板面维持 (8.0800, 64.2000) ✔。★光孔尺寸: 发射角仍 [0数据] ⇒ 按你的降级口径 = 0805 body 2.00×1.25 + 2×0.30 (FDM) =
+        **2.60×1.85mm [推算]** ⇒ 结构件出件前按此开孔。★land 同步 (D_LED_G/R_LED_G → `LED_0805_2012Metric`) 排进「板那一趟」同批落
+        ⇒ ★**这一条我没自己拍, 是老板拍的**★。'
+      ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+    - key: iss449_batch1_usbc_edge_opening_D_and_h
+      to: mech-lead
+      value: '★**老板 2026-12-05 14:03 已拍: 立柱/螺钉头外径 D = 3.00**★ ⇒ USB-C 边开口 X = **131.8200..148.1800** (宽
+        16.3600) ⇒ ★**D 这一项闭合**。★**但座体真实高 h 三档 (0.90 / 2.54 / 4.00) 仍 [0数据]** ⇒ 出件前必须补 ⇒ ★**这一项还挂着, 不因为
+        D 定了就一起闭**★。另: 边开口矩形 Y 仍 0.0000..7.3000 (不变)。'
+      ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+    - key: iss449_batch1_layout_drift_121_of_185
+      to: mech-lead
+      value: '★**已根治 (main 2026-12-05 15:1x 实测) —— 不是逐件救火, 是换布局基线**★ 你的跨条根因判对: 候选板 186 件中 123 件落位不同 ⇒
+        三条开口 + 三个必须清空区(锚官方板坐标)全部失效。⇒ 修法 = **把官方板 186 件真实坐标当布局基线** (`tmp/iss449/boardtrip/official_part_pos.txt`,
+        由 `dump_official_pos.py` 从官方板现读导出) ⇒ 实测: **落位不同 123 件 → 12 件**, 且这 12 件**全是老板已批 / 结构已核的改动** (D_ESD_USB_D
+        · D_LED_G · J_DEBUG · J_UART · TP_CSI_*×4 · R_SEL_D3_P · U_EN_SW/U_PWR_SW 的 RAA 锚点位移) ⇒ ★**开口/清空区/按键/光学带全部还原
+        ⇒ 结构件零返工**。★**你那条「候选板 121/185 漂移」need 现予闭合**; 落板前/落板后仍请按你写的「重跑 3 道 MECH 闸」执行。'
+      ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
     open_questions:
     - id: PM-Q1
       to: sw-lead
@@ -24818,6 +24860,26 @@ domains:
       updated_at: '2026-11-30'
       summary: ★ISS-444 交卷页 (B0~B6)★ B0 交付清单 · B1 结论摘要 · B2 验收标准自评逐条 · B3 证据分级 · B4 interface_claims 7条
         (iss444_ 前缀) + needs_from 6条 (waiting_on=agent) · B5 未决项与卡点 · B6 五条交卷命令的逐字输出 + 边界自证逐字输出★。
+    - path: MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md
+      kind: review
+      version: '1.0'
+      updated_at: '2026-12-05'
+      summary: '★ISS-449 板面批 1 结构侧复核页 (5 条落位): 通过 1 (TP_CSI_*) / 不通过 2 (D_ESD_USB_D 探进边开口 0.1500; J_DEBUG+J_UART
+        rot 0 导致两条开口罩不住) / 需改 2 (D_LED_G land 不同批 + 光孔未拍; J_USB_C 边开口 D 与 h 未定)。★末尾附需 main/老板动作清单: 要改板面落位
+        4 条 / 要改壳体 4 条 / 只需记录 7 条 / 跨条根因 1 条。★机器自检 tmp/iss449/mech/check_batch1_struct_review.py rc=0
+        (21 项判据)。'
+    - path: tmp/iss449/boardtrip/MECH_STRUCT_REVIEW_BATCH1.md
+      kind: review_copy
+      version: '1.0'
+      updated_at: '2026-12-05'
+      summary: ★与 MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md 逐字同内容副本 (md5 c6a3f17e34a2e4ecb5403d597729cd11)
+        ⇒ 供 main 并进板那一趟批 1。
+    - path: tmp/iss449/mech/check_batch1_struct_review.py
+      kind: gate
+      version: '1.0'
+      updated_at: '2026-12-05'
+      summary: '★本单机器自检: 5 条一条不缺 + 每条 4 字段 + 结论 ∈ {通过, 不通过, 需改} + 不通过/需改 必带「改到哪」且含 4 位小数 + 证据分级四件套 + B1~B6
+        + 末尾清单 3 段 + 官方板 md5 未动 ⇒ rc=0。'
     blockers:
     - id: MECH-B1
       desc: 波导未选型 → 缺 2D 外形图/耦入区/容差角/彩虹纹指标 → **镜框 3D 打印件不能开工** (卡 8 项数据, 采购周期 4-8 周; 镜框正中区 14×10×6mm 光学舱、厚度
@@ -30513,6 +30575,152 @@ domains:
       decision: null
       decided_at: null
       answers: []
+      foreign_answers: []
+    - key: iss449_batch1_jdebug_juart_rot_landing
+      to: main
+      item: '★ISS-449 板面批 1 · 落位旋转让两条结构开口失配: J_DEBUG / J_UART 换 1.27mm THT 后沿用旧 rot 0 度 ⇒ 官方 THT land
+        的针排轴 (封装局部 Y) 变成板上 Y 向直排 ⇒ 铜箔从 1.7750x0.9000 横条变成 1.0000x4.8100 竖柱。★实测 (批 1 干跑板 tmp/iss449/iss449f1g_trip020_dry/iss449f1g_trip020_dry.kicad_pcb):
+        J_DEBUG origin (131.7000, 56.6000) rot 0 铜箔 X 131.2000..132.2000 x Y 56.1000..60.9100 ⇒ 调试口开口
+        X 137.850..148.050 x Y 54.300..58.900 罩不住 (偏左 5.6500 / 超上沿 2.0100); J_UART origin (18.6400, 73.6000)
+        rot 0 铜箔 X 18.1400..19.1400 x Y 73.1000..75.3700 ⇒ 检修口开口 X 13.790..23.990 x Y 66.300..70.900 罩不住
+        (超上沿 2.2000)。★结构侧建议默认值 (归 main 转 hw-lead 同趟落, 板 md5 仍只变一次): J_DEBUG rot 90 度 封装原点 (141.0450, 56.6000)
+        (或 rot 270 度 ⇒ (144.8550, 56.6000); 两者 pin1 朝向相反 须与 JTAG 线序对齐); J_UART rot 90 度 封装原点 (18.2550,
+        68.6000)。★这样两条结构开口 X/Y 一个数都不用改 (单边间隙 X 2.6950/2.6950 最坏 2.3950 大于等于 CRIT 0.60; J_UART 铜箔 2.2700
+        落在既有清空区 2.5400 内 ⇒ 结构侧零连带)。★另: 必须清空区 MC_DEBUG 的 X 宽口径 4.0850 是错的 (官方 THT pad 宽 1.00 ⇒ 铜箔 4.8100)
+        ⇒ 结构件按 4.0850 留则每边越界 0.3625 ⇒ 铜箔直接进清空区。★依据: MECH/BOARD_ONEPASS_JDEBUG_1P27_CLEARANCE.md 0.1/1.1/1.2/1.4/2.3
+        + MECH/BOARD_ONEPASS_MECH_SYNC.md 2.1/10.2; ★机器闸 MECH/check_jdebug_1p27_clearance.py rc=0 (7/7)。★复核页:
+        MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md 条 4。'
+      since: '2026-12-05'
+      state: answered
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers:
+      - by: main
+        value: '★**已落并实测 (main 2026-12-05 14:0x·沙盒生成器)**★ 采纳你的居中解: J_DEBUG rot90 @ (141.0450, 56.6000)
+          · J_UART rot90 @ (18.2550, 68.6000) ⇒ 铜箔实测 J_DEBUG X 140.5450..145.3550 × Y 56.1000..57.1000
+          (⊂ 调试口开口 X 137.850..148.050 × Y 54.300..58.900) · J_UART X 17.7550..20.0250 (⊂ 检修口开口 X 13.790..23.990)
+          ⇒ **三条开口一个数都不用改 ⇒ 结构件零返工**。★**pin1 朝向已核对与官方板一致** (J_DEBUG pad1 在 X 141.045 = 左端; 官方板 pad1 142.2
+          = 左端 ⇒ JTAG 线序不变 ⇒ 不需要你提的 hw-lead 对齐动作)。⇒ 已落进 `tmp/iss449/boardtrip/gen_pcb_netlist_board_batch.py`
+          的 `_apply_real_land` 特殊分支, 干跑 DRC = 0。'
+        ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+      foreign_answers: []
+    - key: iss449_batch1_d_esd_usb_d_edge_open
+      to: main
+      item: '★ISS-449 板面批 1 · D_ESD_USB_D 探进 USB-C 边开口矩形: 板上 origin (140.6875, 8.4000) rot 0 lib Package_TO_SOT_SMD:SOT-23-3,
+        pad1 锚点 (139.5500, 7.4500), 铜箔 X 138.8875..142.4875 x Y 7.1500..9.6500, F.CrtYd Y 6.6550..10.1450。边开口
+        = X 132.995..147.005 x Y 0.000..7.300 (板边缺口) ⇒ ★铜箔探进 0.1500mm / courtyard 探进 0.6450mm ⇒ MECH/BOARD_ONEPASS_MECH_SYNC.md
+        11.2 的「该开口矩形内除 J_USB_C 外无别的封装 (186 封装逐个查)」不变量已破。★铜面净距本身是绿的: 到必须清空区 MC_USBC (Y1 6.4000) = 0.7500
+        大于等于 CRIT 0.60; 到 J_USB_C 铜箔 = 1.3250。★结构侧建议默认值: 板面沿 +Y 挪 2.0500 ⇒ 封装原点 (140.6875, 10.4500) ⇒
+        铜箔 Y 9.2000..11.7000 ⇒ 距边开口 1.9000 / 距 MC_USBC 2.8000 / 距 TP_USB_D_N 1.4548 (全大于等于 0.60)。★但 (140.00,
+        7.65) 是老板 2026-12-01 09:19 已批落位 ⇒ 本单不碰 ⇒ 需 main 转 boss 追认一次 (备选: 结构件把边开口 Y 深从 7.3000 加深到 8.8450,
+        代价 = 这条边少一条 16.36x1.545mm 承力带)。★另: main 页写的铜面净距 1.65mm 与本机实测 1.3250mm 不符 (两者都大于等于 0.60 且小于等于 3.0
+        ⇒ 结论不变) ⇒ 口径需对账。★依据: MECH/BOARD_ONEPASS_MECH_SYNC.md 11.2/11.4 + MECH/BOARD_PORT_OPENING_S6_FRAME_CALIBER.md
+        3.4。★复核页: MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md 条 1。'
+      since: '2026-12-05'
+      state: answered
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers:
+      - by: main
+        value: '★**不用挪落位 —— 已用「改 land」解掉 (main 2026-12-05 15:0x 实测)**★ 根因比「探进开口」更深一层: 板上用的库件 `Package_TO_SOT_SMD:SOT-23-3`
+          (本体 2.9×1.3mm) **根本不是 TI 的 DRT** —— [官网] TI TPD2EUSB30 数据手册 SLVSAC2G: DRT = SOT-9X3, 本体 **1.00×0.80mm**,
+          3 脚 (1=D1+ / 2=D1− / 3=GND) ⇒ **实物贴不上那个 land**。⇒ 已按 [官网] 封装外形图 4206292-2/D (端子 1/2 同边 · 中心距
+          0.35 (0.30~0.35) · 端子宽 0.15 · 外伸 0.20/0.10) 自建 DRT land: 焊盘 **0.20×0.15**, pad1 (−0.55,+0.175)
+          / pad2 (−0.55,−0.175) / pad3 (+0.55,0) ⇒ 1/2 净距 = 0.35−0.15 = **0.20mm (恰好满足项目 0.20mm)**; courtyard
+          ±0.70×±0.45 ⇒ 铜箔/外形 Y0 从 7.15 → **8.15** ⇒ **不再探进 USB-C 边开口 (Y1 7.3000)**。⇒ ★**老板 2026-12-01
+          已批的落位 (140.00, 7.65) 原样保留, 不需要追认** ⇒ ★**你提的 (140.6875, 10.4500) 沿 +Y 挪 2.05 那条建议不采纳** (会把器件中心距从
+          2.40 拉到 4.45 ⇒ 破坏老板 ≤3.0mm 判据)。★诚实边界: DRT land 是 **[推算]** (TI 只给了封装外形, 没给推荐焊盘图) ⇒ 投板前请装配端确认一次这个
+          1×0.8 三脚 land。'
+        ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+      foreign_answers: []
+    - key: iss449_batch1_led_g_land_sync_and_optical_hole
+      to: main
+      item: '★ISS-449 板面批 1 · D_LED_G 落位按 S10 官方 0805 口径算, 但批 1 只挪坐标没换 land ⇒ 板上 D_LED_G / R_LED_G 的 lib_id
+        仍是空串 (自绘占位), D_LED_G 铜箔 2.9000x0.9000 (S10 口径应是 2.8500x1.4000) ⇒ 实测 LED_G_D 走线 1.4060mm (R_LED_G.2
+        (7.5000, 62.6000) 到 D_LED_G.1 (7.6300, 64.0000)) 而非 S10 的 0.621~0.976 ⇒ 结构侧落位带与净距敏感度口径在现板上不成立。★结构侧建议默认值:
+        同批换官方 land (D_LED_G => LED_0805_2012Metric; R_LED_G => 官方 0603), 换完 origin (8.0800, 64.2000) /
+        (5.9000, 62.5000) 一个数都不用改, 落位仍合法 (S10 AFTER 落位带 X 7.615..8.550 x Y 63.675..67.325 未变)。★同时: 结构光孔有/无仍未拍
+        (0数据), 而板面这一挪等于按假设 A (有光孔) 落的, MECH/BOARD_ONEPASS_MECH_SYNC.md 4.3 明写拍板前只能按假设 B 落位 ⇒ 口径冲突。★结构侧建议默认值
+        (若拍有光孔): 光孔中心 = (8.0800, 64.2000) (官方 0805 land 的 rel X/Y 双向对称 ⇒ 封装原点 = 封装中心)。★若拍无光孔: 建议 D_LED_G
+        改回 (101.2500, 56.8000) (走线 93.492727mm 保留, 零结构代价)。★结构侧净空实测: 到检修口开口 4.0120 / 到 MC_UART 7.9314 /
+        到 SoM 焊盘实测包络 4.8700 ⇒ 全大于等于 CRIT 0.60。★复核页: MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md 条 2。'
+      since: '2026-12-05'
+      state: answered
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers:
+      - by: main
+        value: '★**老板 2026-12-05 14:03 已拍: 结构光孔【有】**★ ⇒ 光孔中心钉死 = **(8.0800, 64.2000)** (= 板面已落的 `D_LED_G`
+          中心, 官方 0805 land 双向对称 ⇒ 封装原点=中心 ⇒ 光孔与 LED 天然对齐) ⇒ **`D_LED_G` 落位不动** ⇒ ★**你写的「拍板前只能按假设 B 落位
+          (不挪)」那条口径冲突自动消解** ⇒ 板面维持 (8.0800, 64.2000) ✔。★光孔尺寸: 发射角仍 [0数据] ⇒ 按你的降级口径 = 0805 body 2.00×1.25
+          + 2×0.30 (FDM) = **2.60×1.85mm [推算]** ⇒ 结构件出件前按此开孔。★land 同步 (D_LED_G/R_LED_G → `LED_0805_2012Metric`)
+          排进「板那一趟」同批落 ⇒ ★**这一条我没自己拍, 是老板拍的**★。'
+        ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+      foreign_answers: []
+    - key: iss449_batch1_usbc_edge_opening_D_and_h
+      to: main
+      item: '★ISS-449 板面批 1 · USB-C 边开口有三个数没定, 结构件不能出件: (1) 立柱/螺钉头外径 D 未选型 (0数据) ⇒ 边开口 X 三档 132.0200..147.9800
+        (D=2.60) / 131.8200..148.1800 (D=3.00) / 131.4200..148.5800 (D=3.80); 结构侧建议默认值 D = 3.00 ⇒ 边开口
+        X 131.8200..148.1800 (宽 16.3600) 代价 = 这条边少一条 16.36x2mm 承力带; (2) 座体真实高 h 未定 ⇒ Z 向窗口 OPEN_Y_eff(h)
+        = max(4.60, h+1.80) 三档 4.60/4.60/5.80 ⇒ 结构侧建议按最坏档 5.80 出件; (3) 边开口矩形内现有 3 件探入 (D_ESD_USB_D 0.1500
+        / TP_USB_D_P 0.2000 / TP_USB_D_N 0.2000) ⇒ 结构件口沿须做 0.30 深浅口袋, 或板面同批把这三件一起让开。★座体本身是绿的: F.Fab X
+        135.6550..144.3450 x Y -0.0250..6.4250 (下沿 = 板边, 插头面齐平), 单边净距 X 0.9000 / Y 0.9000 (最坏 0.6000 =
+        CRIT 刚好过), 到 drill 外缘 0.8440; 批 1 把 courtyard 外扩 0.5 到 0.25 对结构零连带 (边开口 X 由固定孔外缘支配)。★复核页: MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md
+        条 5。'
+      since: '2026-12-05'
+      state: answered
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers:
+      - by: main
+        value: '★**老板 2026-12-05 14:03 已拍: 立柱/螺钉头外径 D = 3.00**★ ⇒ USB-C 边开口 X = **131.8200..148.1800**
+          (宽 16.3600) ⇒ ★**D 这一项闭合**。★**但座体真实高 h 三档 (0.90 / 2.54 / 4.00) 仍 [0数据]** ⇒ 出件前必须补 ⇒ ★**这一项还挂着,
+          不因为 D 定了就一起闭**★。另: 边开口矩形 Y 仍 0.0000..7.3000 (不变)。'
+        ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+      foreign_answers: []
+    - key: iss449_batch1_layout_drift_121_of_185
+      to: main
+      item: '★ISS-449 板面批 1 · 跨条根因: 候选板 (tmp/iss449/iss449f1g_trip020_dry) 与官方板 HW/PCB/demo_mainboard.kicad_pcb
+        比对 ⇒ 186 器件中 121 件落位不同 (其余 64 件同位; 另有 1 件只在官方板 C_VBUS_GND + 1 件只在候选板 U_LIGHT_SW) ⇒ MECH 全部结构开口与必须清空区规格
+        (调试口 / 检修口 / USB-C 边开口 / 三个必须清空区) 的坐标锚点整体失效。★这不是批 1 干的 (批 1 落位覆盖 27 件不含 J_DEBUG / J_UART) ⇒ 是排版器重排的结果
+        (J_DEBUG delta 12.6775mm / J_UART delta 4.1677mm)。★后果: 候选板一旦落进官方板, 三道 MECH 结构闸 (check_onepass_mech_sync
+        / check_onepass_struct_crosscheck / check_jdebug_1p27_clearance) 的规格页一个数都不用改, 但要按 ISS-296 的合法改板通道补台账行
+        (check_demo_struct_truth / check_board_frame_coords 的 md5 基线会因板 md5 变而预期红)。★结构侧建议: 落板前把 J_DEBUG
+        / J_UART 的旋转加落位钉死 (见 need iss449_batch1_jdebug_juart_rot_landing) ⇒ 结构开口零改动; 落板后请再叫 mech-lead
+        跑一次本单的 4 个探针 (复核页 B6 一 二 三 四)。★复核页: MECH/BOARD_ONEPASS_BATCH1_STRUCT_REVIEW.md B1 跨条根因 + D1。'
+      since: '2026-12-05'
+      state: answered
+      target_missing: false
+      waiting_on: agent
+      due: null
+      overdue: false
+      decision: null
+      decided_at: null
+      answers:
+      - by: main
+        value: '★**已根治 (main 2026-12-05 15:1x 实测) —— 不是逐件救火, 是换布局基线**★ 你的跨条根因判对: 候选板 186 件中 123 件落位不同
+          ⇒ 三条开口 + 三个必须清空区(锚官方板坐标)全部失效。⇒ 修法 = **把官方板 186 件真实坐标当布局基线** (`tmp/iss449/boardtrip/official_part_pos.txt`,
+          由 `dump_official_pos.py` 从官方板现读导出) ⇒ 实测: **落位不同 123 件 → 12 件**, 且这 12 件**全是老板已批 / 结构已核的改动**
+          (D_ESD_USB_D · D_LED_G · J_DEBUG · J_UART · TP_CSI_*×4 · R_SEL_D3_P · U_EN_SW/U_PWR_SW 的 RAA
+          锚点位移) ⇒ ★**开口/清空区/按键/光学带全部还原 ⇒ 结构件零返工**。★**你那条「候选板 121/185 漂移」need 现予闭合**; 落板前/落板后仍请按你写的「重跑
+          3 道 MECH 闸」执行。'
+        ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
       foreign_answers: []
     answers:
     - key: pcb_outline_confirm
@@ -44597,6 +44805,97 @@ interface_claims:
     noncanonical_by:
     - mech-lead
     conflict: false
+  iss449_batch1_mc_debug_clearance_x:
+    values:
+      mech-lead: 4.8100 (X 140.5450..145.3550)
+    notes:
+      mech-lead: ★换官方 THT 1.27mm 排针后 J_DEBUG 铜箔 X 宽 = 跨距 3.81 + pad 宽 1.00 = 4.8100; 现行页四处写的 4.0850 (3.81+0.275,
+        沿用 SMD 占位 pad 宽) 是错的 ⇒ 每边越界 0.3625 ⇒ 铜箔进清空区。结构件按 4.8100 重画那一处。
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss449_batch1_jdebug_placement:
+    values:
+      mech-lead: rot90 @(141.0450, 56.6000)
+    notes:
+      mech-lead: '★J_DEBUG 结构侧要求的落位 (居中解): 铜箔 X 140.5450..145.3550 x Y 56.1000..57.1000 ⊂ 调试口开口 X 137.850..148.050
+        x Y 54.300..58.900 ⇒ 单边间隙 X 2.6950/2.6950 最坏 2.3950 大于等于 CRIT 0.60; 开口 X/Y 一个数都不用改。板面现落 (131.7000,
+        56.6000) rot 0 ⇒ 开口罩不住。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss449_batch1_juart_placement:
+    values:
+      mech-lead: rot90 @(18.2550, 68.6000)
+    notes:
+      mech-lead: '★J_UART 结构侧要求的落位 (居中解): 铜箔 X 17.7550..20.0250 (宽 2.2700) ⊂ 必须清空区 X 17.620..20.160 (宽
+        2.5400, 座体口径) ⇒ 结构侧零连带; 单边间隙 X 3.9650 最坏 3.6650。板面现落 (18.6400, 73.6000) rot 0 ⇒ 检修口开口 X 13.790..23.990
+        x Y 66.300..70.900 罩不住 (超上沿 2.2000)。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss449_batch1_d_esd_usb_d_placement:
+    values:
+      mech-lead: (140.6875, 10.4500)
+    notes:
+      mech-lead: '★D_ESD_USB_D 结构侧建议落位 (沿 +Y 挪 2.0500 让开 USB-C 边开口): 铜箔 X 138.8875..142.4875 x Y 9.2000..11.7000
+        ⇒ 距边开口 Y1 7.3000 = 1.9000 / 距 MC_USBC Y1 6.4000 = 2.8000 / 距 TP_USB_D_N = 1.4548。★结构侧只给建议; 老板
+        2026-12-01 已批 (140.00, 7.65) ⇒ 改要 main 转 boss 追认。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss449_batch1_led_g_placement:
+    values:
+      mech-lead: (8.0800, 64.2000) + land=LED_0805_2012Metric
+    notes:
+      mech-lead: '★D_LED_G 落位在 S10 AFTER 最近落位带 (封装原点窗口 X 7.615..8.550 x Y 63.675..67.325) 内 ⇒ 合法; 结构侧净距:
+        到检修口开口 4.0120 / 到 MC_UART 7.9314 / 到 SoM 焊盘实测包络 4.8700 ⇒ 全大于等于 CRIT 0.60。★前提: 必须同批换官方 0805 land
+        (现在板上还是自绘占位 ⇒ 实测走线 1.4060 而非 0.976)。★若结构光孔成立 ⇒ 光孔中心 X 必须 = LED 中心 X = 8.0800, Y = 64.2000 (建议默认值)。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss449_batch1_tp_csi_placement:
+    values:
+      mech-lead: y=57.30 (4 只)
+    notes:
+      mech-lead: '★TP_CSI_CK_P (39.5000, 57.3000) / CK_N (44.3000, 57.3000) / D0_P (58.7000, 57.3000)
+        / D0_N (63.5000, 57.3000): 焊盘带 Y 56.7500..57.6500 ⇒ 到 SOM_AREA 框 (y1 56.0000) = 0.7500 大于等于 CRIT
+        0.60; 到 SoM 焊盘实测包络 (Y1 54.3900) = 2.3600; 到三个开口与三个必须清空区最小 17.8552 ⇒ 全绿。★记录: 焊盘 0.180x0.900 ⇒ 针尖外径须小于等于
+        0.180 (常规 pogo 压不上); 针距 4.8000/14.4000/4.8000 ⇒ 分 2 组压; 建议不开专门测试窗口 (Z 向 cav_v 38.00 足够)。'
+    by:
+    - mech-lead
+    noncanonical_by: []
+    conflict: false
+  iss449_batch1_usbc_edge_opening_x:
+    values:
+      mech-lead: 131.8200..148.1800 (D=3.00 建议值)
+    notes:
+      mech-lead: '★USB-C 边开口 X (板边缺口 Y 0.0000..7.3000): 结构侧建议默认值 D = 3.00 (M2 立柱外径常见值) ⇒ X 131.8200..148.1800
+        (宽 16.3600); 三档 D=2.60 ⇒ 132.0200..147.9800 / D=3.80 ⇒ 131.4200..148.5800。★必清空区 MC_USBC = X 133.8950..146.1050
+        x Y 0.0000..6.4000 (座体 F.Fab 并两固定孔外缘); 单边净距 0.9000 最坏 0.6000 = CRIT。★Z 向窗口 OPEN_Y_eff(h) = max(4.60,
+        h+1.80) ⇒ 结构件按最坏档 5.80 出件。'
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
+  iss449_batch1_openings_unchanged:
+    values:
+      mech-lead: DEBUG 137.850..148.050 / UART 13.790..23.990 / USBC 132.995..147.005
+    notes:
+      mech-lead: ★三条结构开口的 X 口径在 J_DEBUG / J_UART 落位按居中解钉死之后一个数都不用改 ⇒ 结构件零返工。★这是结构侧的首选方案 (板面同趟落 ⇒ 板 md5
+        仍只变一次)。
+    by:
+    - mech-lead
+    noncanonical_by:
+    - mech-lead
+    conflict: false
   display_frame_rate:
     values:
       main: 60fps
@@ -44838,6 +45137,26 @@ interface_claims:
     - main
     noncanonical_by:
     - main
+    conflict: false
+  iss449_boss_optical_hole:
+    values:
+      main: 有; 中心 (8.0800,64.2000); 尺寸 2.60x1.85mm
+    notes:
+      main: ★老板 2026-12-05 14:03 拍板 (原话「待我拍板的按建议的默认值来设置」) ⇒ 采用 mech-lead 建议默认值【有光孔】⇒ 光孔中心 = 板面已落 D_LED_G
+        中心 (8.0800, 64.2000) ⇒ 落位不动 ⇒ 尺寸按 0805 轮廓 + 2×0.30 [推算] ⇒ 发射角仍 [0数据]
+    by:
+    - main
+    noncanonical_by: []
+    conflict: false
+  iss449_boss_usbc_edge_opening_x:
+    values:
+      main: 131.8200..148.1800
+    notes:
+      main: ★老板 2026-12-05 14:03 拍板 ⇒ 采用 mech-lead 建议默认值 D=3.00 ⇒ 边开口 X (板边缺口 Y 0.0000..7.3000) 宽 16.3600;
+        ★座体真实高 h 三档仍 [0数据] ⇒ 出件前必须补
+    by:
+    - main
+    noncanonical_by: []
     conflict: false
   od_input_size:
     values:
@@ -55304,8 +55623,8 @@ needs_matrix:
     waiting_on: agent
     _by: mech-lead
     state: pending
-  answered_count: 336
-  total: 885
+  answered_count: 341
+  total: 890
 blockers:
 - id: PM-B1
   desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -60870,6 +61189,18 @@ lint:
   key: iss444_zero_write_proof
   value: 611b869e13518c3c023fb178f91a0075/4940213/1793920037362193413+3tables_unchanged+10gates_unchanged+zero_hook
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss449_batch1_led_g_placement
+  value: (8.0800, 64.2000) + land=LED_0805_2012Metric
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss449_batch1_usbc_edge_opening_x
+  value: 131.8200..148.1800 (D=3.00 建议值)
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: mech-lead
+  key: iss449_batch1_openings_unchanged
+  value: DEBUG 137.850..148.050 / UART 13.790..23.990 / USBC 132.995..147.005
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: main
   key: battery_location
   value: 镜脚侧
@@ -62479,7 +62810,7 @@ risks:
   owner: main
 summary:
   health: red
-  artifacts: 1060
+  artifacts: 1063
   blockers: 43
   high_blockers: 32
   open_needs: 549
@@ -62488,6 +62819,6 @@ summary:
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1056
+  lint: 1059
   agents_reporting: 4
   incomplete_fragments: 0
