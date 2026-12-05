@@ -1,0 +1,38 @@
+=== ISS-447 闭环复核 · fresh DRC 重跑 (2026-12-05 15:4x) ===
+--- 修正臂 (布局修正 + 布线 + 链 + clrfix 终板) ---
+── 权威读数 (fresh DRC) ──
+  板    : tmp/iss447/reclose/fix_clrfix_final.kicad_pcb
+  段数  : 4947
+  DRC违规: 1
+  unc   : 29 条 / 28 个网名
+     - [clearance] Clearance violation ( clearance 0.2000 mm; actual 0.1634 mm)
+── vs 同链基线 (★fresh DRC 双边) ──
+══════ 候选臂 vs 同工艺基线 ══════
+  候选臂: tmp/iss447/reclose/fix_clrfix_final.kicad_pcb  (4947 段)
+  基线  : state/.lastgood/baseline_v76_chain.kicad_pcb  (14023 段)
+  ⚠️ ★**没有链凭据 tmp/iss447/reclose/fix_clrfix_final.kicad_pcb.chain.json** ⇒ ★**这块板没跑过补丁链 ⇒ 与基线不同工艺 ⇒ 不比**
+--- 对照臂 (坏布局 + 布线 + 链 + clrfix 终板) ---
+── 权威读数 (fresh DRC) ──
+  板    : tmp/iss447/reclose/ctrl_clrfix_final.kicad_pcb
+  段数  : 3633
+  DRC违规: 4
+  unc   : 33 条 / 28 个网名
+     - [clearance] Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     - [clearance] Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     - [clearance] Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     - [copper_sliver] Copper sliver (In2.Cu)
+── vs 同链基线 (★fresh DRC 双边) ──
+══════ 候选臂 vs 同工艺基线 ══════
+  候选臂: tmp/iss447/reclose/ctrl_clrfix_final.kicad_pcb  (3633 段)
+  基线  : state/.lastgood/baseline_v76_chain.kicad_pcb  (14023 段)
+  ⚠️ ★**没有链凭据 tmp/iss447/reclose/ctrl_clrfix_final.kicad_pcb.chain.json** ⇒ ★**这块板没跑过补丁链 ⇒ 与基线不同工艺 ⇒ 不比**
+
+=== 复现性对拍: 2026-12-04 首跑 fresh DRC vs 2026-12-05 15:4x 重跑 fresh DRC ===
+── 修正臂 clrfix 终板
+   首跑: DRC违规 1 · unc 29 条 / 28 网名
+   重跑: DRC违规 1 · unc 29 条 / 28 网名
+   ★未连网网名集合逐字相同 = True · ★违规条目指纹相同 = True
+── 对照臂 clrfix 终板
+   首跑: DRC违规 4 · unc 33 条 / 28 网名
+   重跑: DRC违规 4 · unc 33 条 / 28 网名
+   ★未连网网名集合逐字相同 = True · ★违规条目指纹相同 = True

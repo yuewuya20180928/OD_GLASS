@@ -1,0 +1,231 @@
+=== ISS-447 闭环复核 · §5 交卷前必跑七条 (2026-12-05 15:5x) ===
+--- 跑前板三证/三表快照 ---
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+6aee500e60ba0732f83a9cf557ba90ab  HW/netlist_v1.csv
+9174309df1ec9411ac8e8d9e80ee386a  HW/netlist_v1_pins.csv
+5b9993992405904a60ac96a020b375d8  HW/BOM_v1.csv
+size=4940213 mtime=2026-11-06 07:07:17.362193413 +0800
+
+--- ① 新闸 --selftest ---
+══ ISS-447 新闸自测 ══
+  PASS  (0) 零挂链: import 全在白名单内 (★本闸物理上不可能跑布线器★)   illegal=[]
+  PASS  (0b) 零挂链: 没有 subprocess / 不会 exec 任何臂   imports=['__future__', 'argparse', 'ast', 'hashlib', 'json', 'os', 're', 'sys']
+  PASS  (1) C4 三真源现读   OK
+  PASS  (1b) 必须布通 = 21 行 (★现读·不许手抄★)   读到 21 行
+  PASS  (1c) 先试布 = 12 个网名 (★现读·不许手抄★)   读到 12 个
+  PASS  (1d) 遗留清单 = 24 行 / 23 个网名 (★现读·不许手抄★)   行 24 / 网名 23
+  PASS  (2) 差分对清单现读 (≥20 对)   OK
+  PASS  ★负例回归 (v44 实测坏臂板) ⇒ 闸必须判红   must 未通 19 条 · 差分单边零铜 12 对 · DRC 0 · 零铜网 24 · 未连网 48 网
+  PASS  ★负例回归 (v44) 红项必须是判据命中 (不许是输入缺失)   红项: ['T1 · 21 条「必须布通」逐条全通', 'T3 · 差分对单边零铜对数 = 0', 'T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)']
+  PASS  ★负例回归 (v46 实测坏臂板) ⇒ 闸必须判红   must 未通 18 条 · 差分单边零铜 11 对 · DRC 0 · 零铜网 26 · 未连网 46 网
+  PASS  ★负例回归 (v46) 红项必须是判据命中 (不许是输入缺失)   红项: ['T1 · 21 条「必须布通」逐条全通', 'T3 · 差分对单边零铜对数 = 0', 'T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)']
+  PASS  ★负例回归 (v47 实测坏臂板) ⇒ 闸必须判红   must 未通 19 条 · 差分单边零铜 9 对 · DRC 12 · 零铜网 21 · 未连网 45 网
+  PASS  ★负例回归 (v47) 红项必须是判据命中 (不许是输入缺失)   红项: ['T1 · 21 条「必须布通」逐条全通', 'T3 · 差分对单边零铜对数 = 0', 'T5 · DRC 违规数 = 0', 'T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)']
+  PASS  (3) 实测坏案例回归总数 (★v44/v46/v47 全部判红★)   3 / 3 判红
+  PASS  (4) 正向用例: 官方锚点臂 (ISS-420) 读数自洽 (★21 条必须布通逐条有读数★)   通 10 / 21 · 差分单边零铜 6 · DRC 1
+  PASS  (4c) 解析器真值自证: 官方板读出的总段数必须 > 0 且与已知量级相符   读出 18092 段 (★官方板实测 18,092 段·★若读到 0 ⇒ 解析器坏了·不是板子坏了★)
+  PASS  (4c2) 解析器真值自证: 官方板网名数必须 > 0   读出 136 个网
+  PASS  (4c3) 反向: 空输入必须读到 0 段 (★证明上面的真值不是【恒 0】·★判据能证伪★)   空板读到 0 段
+  PASS  (4c4) 反向: 改【一个走线段】的网名 ⇒ 该网段数必须 -1 且新网名必须 +1 (★证明计数真在按 net 归集·★不是恒值★)   总段 18092 → 18092 · LIGHT_3V3 360 → 359 · 新网名 1 段
+  PASS  (5) 反向: 假读数必须被 judge 判红   红项 4 条
+  PASS  (6) 正向: 理想读数必须判绿 (★判据不过紧自证★)   红项 0 条
+  PASS  (6b) T10 退铜名单: 干净读数 ⇒ 空名单   空 ⇒ 合格
+  PASS  (6b) T10 退铜名单: ★布线器说通了·板上零铜 ⇒ 必被点名列出来★   退铜名单=['NET_B']
+  PASS  (6b) T10 退铜名单: judge 判绿 (★给日志 + 空名单 ⇒ PASS★)   红项 0 条
+  PASS  (6b) T10 退铜名单: judge 必须判红 (★有退铜 ⇒ FAIL★)   T10=['FAIL']
+  PASS  (6c) T11 差分死腿名单: 逐对点名 (★两条都要出现在明细里★)   死腿 2 条 ['DSI_D0_CK_P / DSI_D0_CK_N 缺 DSI_D0_CK_N', 'DSI_D0_D1_P / DSI_D0_D1_N 缺 DSI_D0_D1_N']
+  PASS  (7) 零写板: 官方板指纹完整且等于登记值   md5=611b869e13518c3c023fb178f91a0075 size=4940213
+  PASS  (8) 零落表: HW/netlist_v1.csv 可读   md5=6aee500e60ba0732f83a9cf557ba90ab
+  PASS  (8) 零落表: HW/netlist_v1_pins.csv 可读   md5=9174309df1ec9411ac8e8d9e80ee386a
+  PASS  (8) 零落表: HW/BOM_v1.csv 可读   md5=5b9993992405904a60ac96a020b375d8
+
+ALL TESTS PASS
+rc=0
+
+--- ② 新闸 裸跑 ---
+══ ISS-447 · 沙盒预跑【布局修正 → 布线】可行性闸 ══
+板    : tmp/iss447/chain/final_chain.kicad_pcb
+DRC   : tmp/iss447/chain/final_chain.kicad_pcb.drc.json
+日志  : logs/iss447/01_arm_route.log (★T10「退铜名单」按这份日志判·★没给就按板路径推断★)
+
+── 判据源 (★现读·不许手抄★) ──
+   C4 45 行表     : logs/iss428/c4_bucket_table_45.json (★c4_disposition★)
+   C4 遗留清单    : logs/iss428/c4_legacy_list_45.json
+   评审页(先试布) : HW/PCB/BOARD_ONEPASS_GERBER_REVIEW.md
+   必须布通      : 21 行 / 20 个网名
+   先试布        : 12 个网名
+   遗留清单      : 24 行 / 23 个网名
+   差分对清单    : 22 对 (★现读 tools/diff_pair_audit.py★)
+
+── T1 · 21 条「必须布通」逐条 (★不许只报总数★) ──
+    1. LIGHT_3V3              ✔ 通  segs=215   len=366.906   pads=8   unc=0
+    2. LIGHT_5V               ✔ 通  segs=44    len=29.693    pads=3   unc=0
+    3. I2C_A_SDA              ✔ 通  segs=50    len=58.845    pads=4   unc=0
+    4. PWR_GOOD               ✘ 未通  segs=53    len=87.285    pads=4   unc=1
+    5. ID_DETECT_1            ✘ 未通  segs=7     len=7.037     pads=3   unc=1
+    6. SPI_SCLK_BOOT          ✔ 通  segs=7     len=19.985    pads=2   unc=0
+    7. SPI_MOSI_BOOT          ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+    8. SPI_MISO_BOOT          ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+    9. ID_DETECT_0            ✔ 通  segs=46    len=66.125    pads=4   unc=0
+   10. I2C_A_SCL              ✘ 未通  segs=22    len=31.697    pads=4   unc=1
+   11. CAM_RESET_N            ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   12. I2C_B_SCL              ✘ 未通  segs=3     len=8.736     pads=5   unc=2
+   13. I2C_B_SCL              ✘ 未通  segs=3     len=8.736     pads=5   unc=2
+   14. I2C_B_SDA              ✔ 通  segs=333   len=77.812    pads=5   unc=0
+   15. FSIN_OUT               ✔ 通  segs=15    len=6.334     pads=2   unc=0
+   16. BAT_DET                ✔ 通  segs=37    len=50.420    pads=4   unc=0
+   17. KEY_CAM                ✘ 未通  segs=9     len=10.336    pads=4   unc=1
+   18. JTAG_TDI               ✔ 通  segs=6     len=19.586    pads=2   unc=0
+   19. USB_CC2                ✔ 通  segs=8     len=47.888    pads=2   unc=0
+   20. UART_RX                ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   21. DSI_D0_D3_N_SRC        ✘ 未通  segs=0     len=0.000     pads=2   unc=1
+   ⇒ 通 10 / 21
+
+── T2 · 12 条「先试布」逐条 (★只报·不判红★) ──
+    1. CSI_D0_D1_P            ✔ 通  segs=11    len=37.408    unc=0
+    2. CSI_D0_D3_N            ✔ 通  segs=26    len=79.818    unc=0
+    3. DSI_D0_D1_P_SRC        ✔ 通  segs=22    len=73.819    unc=0
+    4. DSI_D0_D1_P            ✔ 通  segs=51    len=159.035   unc=0
+    5. DSI_D0_D0_P_SRC        ✔ 通  segs=16    len=62.643    unc=0
+    6. DSI_D0_D0_P            ✔ 通  segs=51    len=145.921   unc=0
+    7. CSI_D0_D3_N_SRC        ✔ 通  segs=12    len=17.062    unc=0
+    8. DSI_D0_CK_P            ✔ 通  segs=64    len=174.657   unc=0
+    9. DSI_D0_D2_N            ✔ 通  segs=84    len=170.242   unc=0
+   10. LED_G_D                ✔ 通  segs=53    len=99.665    unc=0
+   11. DSI_D0_D2_N_SRC        ✔ 通  segs=52    len=96.034    unc=0
+   12. DSI_D0_D1_N_SRC        ✔ 通  segs=21    len=73.819    unc=0
+   ⇒ 通 12 / 12
+
+── T3 · 差分对单边零铜 (★逐对点名★) ──
+   ★单边零铜: CSI_D0_D0_P_SRC        / CSI_D0_D0_N_SRC        缺 CSI_D0_D0_N_SRC
+   ★单边零铜: CSI_D0_D1_P_SRC        / CSI_D0_D1_N_SRC        缺 CSI_D0_D1_N_SRC
+   ★单边零铜: CSI_D0_D1_P            / CSI_D0_D1_N            缺 CSI_D0_D1_N
+   ★单边零铜: CSI_D0_D2_P            / CSI_D0_D2_N            缺 CSI_D0_D2_P,CSI_D0_D2_N
+   ★单边零铜: DSI_D0_D0_P_SRC        / DSI_D0_D0_N_SRC        缺 DSI_D0_D0_N_SRC
+   ★单边零铜: DSI_D0_D3_P_SRC        / DSI_D0_D3_N_SRC        缺 DSI_D0_D3_N_SRC
+   ⇒ 单边零铜 6 对 · Δ超差 1 对
+      Δ超差: DSI_D0_D0_P            / DSI_D0_D0_N            Δ=12.512mm
+
+── T4 · 零铜网 (≥2 焊盘但零走线) ──
+   ⇒ 12 个: CAM_RESET_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK_SRC, DSI_D0_D0_N_SRC, DSI_D0_D3_N_SRC, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX
+
+── T10 · 退铜名单 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★) ──
+   ⇒ 退铜 3 条: EN_VIO, SUPV_CT, VBUS_DET
+   ★verdict 读数 49 条 (★来自 logs/iss447/01_arm_route.log★)
+
+── T11 · 差分死腿名单 (★逐对点名·★P/N 侧板上零铜⇒那条高速通道根本不存在★) ──
+      ★死腿: CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC
+      ★死腿: CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC
+      ★死腿: CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_N
+      ★死腿: CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC
+      ★死腿: DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_N_SRC
+   ⇒ 死腿 6 条
+
+── T6 · 未连网 vs C4 遗留清单 ──
+   未连网 28 个网名: BAT, CAM_RESET_N, CSI_D0_CK_N, CSI_D0_D0_N, CSI_D0_D0_N_SRC, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK, CSI_MCLK_SRC, DSI_D0_CK_N, DSI_D0_D0_N, DSI_D0_D0_N_SRC, DSI_D0_D1_N, DSI_D0_D3_N_SRC, I2C_A_SCL, I2C_B_SCL, ID_DETECT_1, KEY_CAM, KEY_VOL_P, LED_B, LED_G, PWR_GOOD, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX, VBUS_DET_D
+   清单外 17 个: BAT, CAM_RESET_N, CSI_D0_CK_N, CSI_MCLK, CSI_MCLK_SRC, DSI_D0_D3_N_SRC, I2C_A_SCL, I2C_B_SCL, ID_DETECT_1, KEY_CAM, KEY_VOL_P, LED_B, PWR_GOOD, SPI_MISO_BOOT, SPI_MOSI_BOOT, UART_RX, VBUS_DET_D
+   ★遗留清单可少的 12 个: CSI_D0_D1_P, CSI_D0_D3_N, CSI_D0_D3_N_SRC, DSI_D0_CK_P, DSI_D0_D0_P, DSI_D0_D0_P_SRC, DSI_D0_D1_N_SRC, DSI_D0_D1_P, DSI_D0_D1_P_SRC, DSI_D0_D2_N, DSI_D0_D2_N_SRC, LED_G_D
+
+── T7 · 零写板 / 零落表 (前后指纹逐字比较) ──
+   OK  board                            md5 611b869e13518c3c023fb178f91a0075 → 611b869e13518c3c023fb178f91a0075 · size 4940213 → 4940213
+   OK  HW/netlist_v1.csv                md5 6aee500e60ba0732f83a9cf557ba90ab → 6aee500e60ba0732f83a9cf557ba90ab · size 143198 → 143198
+   OK  HW/netlist_v1_pins.csv           md5 9174309df1ec9411ac8e8d9e80ee386a → 9174309df1ec9411ac8e8d9e80ee386a · size 146055 → 146055
+   OK  HW/BOM_v1.csv                    md5 5b9993992405904a60ac96a020b375d8 → 5b9993992405904a60ac96a020b375d8 · size 44881 → 44881
+
+════ 判定 ════
+  T1 · 21 条「必须布通」逐条全通                          FAIL  (通 10 / 21 (未通 11))
+  T2 · 12 条「先试布」(只报·不判红)                       PASS  (通 12 / 12 (未通 0))
+  T3 · 差分对单边零铜对数 = 0                           FAIL  (单边零铜 6 对 · Δ超差 1 对 (★超差不判红·它是铜皮几何读数★))
+  T4 · 零铜网数 (只报·不判红)                           PASS  (零铜网 12 个 (★不许当「变好」的唯一证据★))
+  T5 · DRC 违规数 = 0                             FAIL  (违规 16 条 ['clearance'])
+  T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)                  FAIL  (未连网 28 个网名 · 清单外 17 个 ['BAT', 'CAM_RESET_N', 'CSI_D0_CK_N', 'CSI_MCLK', 'CSI_MCLK_SRC', 'DSI_D0_D3_N_SRC', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_1', 'KEY_CAM', 'KEY_VOL_P', 'LED_B', 'PWR_GOOD', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX', 'VBUS_DET_D'])
+  T10 · 退铜名单为空 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★)      FAIL  (退铜 3 条 ['EN_VIO', 'SUPV_CT', 'VBUS_DET'] (★verdict 读数 49 条·逐条点名★))
+  T11 · 差分死腿名单 (★逐对点名·★差分对 P/N 侧板上零铜⇒那条高速通道根本不存在★) PASS  (死腿 6 条 ['CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC', 'CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC', 'CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_N', 'CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N', 'DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC', 'DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_N_SRC'])
+  T8 · 零挂链 (AST 扫自己的 import)                   True  (import=['__future__', 'argparse', 'ast', 'hashlib', 'json', 'os', 're', 'sys'] · 白名单外=无)
+  T7 · 零写板 + 零落表 (前后指纹逐字相同)                    True  (板 + 3 张真源表 共 4 个文件指纹前后一致)
+  ⇒ 裸跑 rc = 1
+  ⇒ ★红的是【现状】(★这版臂板达不到 C4 判据★), 不是闸坏了
+rc=1
+
+--- ③ 板三证/三表 跑后 ---
+611b869e13518c3c023fb178f91a0075  HW/PCB/demo_mainboard.kicad_pcb
+6aee500e60ba0732f83a9cf557ba90ab  HW/netlist_v1.csv
+9174309df1ec9411ac8e8d9e80ee386a  HW/netlist_v1_pins.csv
+5b9993992405904a60ac96a020b375d8  HW/BOM_v1.csv
+size=4940213 mtime=2026-11-06 07:07:17.362193413 +0800
+
+--- ④ merge ---
+✅ STATE.yaml 已刷新 (2026-12-05T15:49:36+08:00)
+   产出 1063 | 阻塞 43 (高危 32) | 未闭合需求 549 | 冲突 0 | 健康度 red
+rc=0
+
+--- ⑤ gate_check ---
+==========================================================================
+项目总工质量门 · 3 个子模块总工交付看板
+==========================================================================
+
+【Q1 交付齐备率】 18/18 个必填验收块齐全
+   hw-lead    6/6  缺: 无   交接单: 2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
+   sw-lead    6/6  缺: 无   交接单: 2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md
+   mech-lead  6/6  缺: 无   交接单: 2026-11-30_mech-lead_ISS444_结构侧验收链红项归零.md
+
+【Q2 证据分级率】 3/3 个总工的交付做了证据分级
+   hw-lead    标签: ['实测', '官方', '推算']
+   sw-lead    标签: ['实测', '推算', '0数据', '0 数据']
+   mech-lead  标签: ['实测', '官方', '推算', '0数据']
+
+【Q3 接口声明率】 全员 interface_claims 共 1572 条 (目标 ≥3 条/总工 → 冲突才能自动检出)
+   hw-lead    637 条
+   sw-lead    435 条
+   mech-lead  500 条
+
+【Q4 需求闭环率】
+   问方视角 (我的需求被别人答了): 213/816  ← 与 merge.py 口径一致
+   答方视角 (我登记的答复): 263 条, 其中 63 条真对上了别人的需求 key
+   hw-lead    被答 75/394 | 我答 91 条(有效 31) | 产出 421 | 阻塞 7
+   sw-lead    被答 50/141 | 我答 82 条(有效 10) | 产出 343 | 阻塞 15
+   mech-lead  被答 88/281 | 我答 90 条(有效 22) | 产出 284 | 阻塞 12
+   ├─ ⚠️ **疑似漏登记 (答案在对方文档正文里, 但没进 answers)**: 0 条  ← 需人工判定, 也有可能是 waiting_on 标错
+   └─ ⏳ 等外部 (老板/原厂/JBD, 不算谁的锅): 子总工 47 条 | **全局 5 条** (含 main)
+   └─ 🔵 等另一个总工 (真·内部未闭合): **全局 549 条**
+   ✅ 与 merge.py 自对账一致 (等外部 5 / 等总工 549)
+   ⚠️ 自闭合 (自己答自己 = to 写错): 0 条
+   ⚠️ key 双向重用 (配对靠 to 字段区分, 写错就闭错): 10 个
+      q4_battery_scope: 发起方 ['main', 'hw-lead', 'mech-lead']
+      q16_aspect_ratio: 发起方 ['main', 'hw-lead', 'mech-lead']
+      iss105_jchg_rfq_release: 发起方 ['main', 'hw-lead']
+      iss206_mech_claim_mainboard_len_carrier_direct_scheme_choice: 发起方 ['main', 'mech-lead']
+      iss236_boss_v_decision: 发起方 ['main', 'hw-lead']
+
+【Q5 硬指标覆盖】 1/3 个总工报出了 ≥3 类硬指标数字
+   hw-lead    1/5 类: ['镜腿/镜脚厚度(mm)']
+   sw-lead    4/5 类: ['功耗(W)', '皮肤温度(°C)', '镜腿/镜脚厚度(mm)', '端到端延迟(ms)']
+   mech-lead  1/5 类: ['镜腿/镜脚厚度(mm)']
+
+【Q6 硬件真源闸】 HW pinout 真源闸: ✅ 通过 (rc=0)
+   全部检查项通过
+
+【Q7 钉板 md5 闸链】 10/10 道绿 (★9 道全部 fail-closed 挂在门禁链里★)
+   ✅ 钉板闸① FSIN 根因闸: rc=0
+   ✅ 钉板闸② G1a-7 选型落表闸: rc=0
+   ✅ 钉板闸③ 改板提交顺序闸: rc=0
+   ✅ 钉板闸④ 作业包覆盖度闸: rc=0
+   ✅ 钉板闸⑤ 脚表功能标签闸: rc=0
+   ✅ 钉板闸⑥ 作业包现状值闸: rc=0
+   ✅ 钉板闸⑦ 板框坐标闸: rc=0
+   ✅ 钉板闸⑧ 结构真值闸: rc=0
+   ✅ 钉板闸⑨ SW 侧合法改板通道闸: rc=0
+   ✅ 钉板闸⑩ 板侧项全集重跑幂等闸: rc=0
+
+【缺口清单】(可直接转成下一轮派活项) —— 3 条
+   · hw-lead: 306 条需求确实还没人答 (等另一个总工)
+   · sw-lead: 74 条需求确实还没人答 (等另一个总工)
+   · mech-lead: 176 条需求确实还没人答 (等另一个总工)
+
+==========================================================================
+rc=0
+
+--- ⑥ 占位符扫描 ---
+✔ 无占位符 (★可发)
+rc=0

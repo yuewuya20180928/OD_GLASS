@@ -1,0 +1,124 @@
+══ ISS-447 · ★板级 A/B 逐条读数 + 退铜名单 + 差分死腿名单 ★ ══
+★口径: ★**逐条点名** (★请求书铁律⑨·★计数看不出问题★)★ · ★板解析器 = 新闸同源 (★`evaluate()`★) ★
+
+── 臂: 布局修正臂 ──
+   板: tmp/iss447/reclose/fix_clrfix_final.kicad_pcb
+   DRC: tmp/iss447/reclose/fix_clrfix_final.kicad_pcb.drc.json.fresh
+   日志: logs/iss447/01_arm_route.log
+   21 条必须布通: 通 10 / 21 (未通 11)
+   12 条先试布  : 通 12 / 12 (未通 0)
+   差分单边零铜  : 6 对 · Δ超差 1 对 · 零铜网 12 个 · DRC 违规 1 · 未连网 29 条 / 28 网名
+
+── 臂: 对照臂(坏布局) ──
+   板: tmp/iss447/reclose/ctrl_clrfix_final.kicad_pcb
+   DRC: tmp/iss447/reclose/ctrl_clrfix_final.kicad_pcb.drc.json.fresh
+   日志: logs/iss447/05_ctrl_route.log
+   21 条必须布通: 通 12 / 21 (未通 9)
+   12 条先试布  : 通 9 / 12 (未通 3)
+   差分单边零铜  : 9 对 · Δ超差 1 对 · 零铜网 16 个 · DRC 违规 4 · 未连网 33 条 / 28 网名
+
+════════ 逐条名单 (★请求书点名要的三张名单★★) ════════
+── 布局修正臂 ──
+   【21 条必须布通】逐条:
+      LIGHT_3V3              ✔ 通    segs=215  len=366.906  pads=8   unc=0
+      LIGHT_5V               ✔ 通    segs=44   len=29.693   pads=3   unc=0
+      I2C_A_SDA              ✔ 通    segs=50   len=58.845   pads=4   unc=0
+      PWR_GOOD               ✘ 未通  segs=53   len=87.285   pads=4   unc=1
+      ID_DETECT_1            ✘ 未通  segs=7    len=7.037    pads=3   unc=1
+      SPI_SCLK_BOOT          ✔ 通    segs=7    len=19.985   pads=2   unc=0
+      SPI_MOSI_BOOT          ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      SPI_MISO_BOOT          ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      ID_DETECT_0            ✔ 通    segs=46   len=66.125   pads=4   unc=0
+      I2C_A_SCL              ✘ 未通  segs=22   len=31.697   pads=4   unc=1
+      CAM_RESET_N            ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      I2C_B_SCL              ✘ 未通  segs=3    len=8.736    pads=5   unc=2
+      I2C_B_SCL              ✘ 未通  segs=3    len=8.736    pads=5   unc=2
+      I2C_B_SDA              ✔ 通    segs=333  len=77.812   pads=5   unc=0
+      FSIN_OUT               ✔ 通    segs=15   len=6.334    pads=2   unc=0
+      BAT_DET                ✔ 通    segs=37   len=50.420   pads=4   unc=0
+      KEY_CAM                ✘ 未通  segs=9    len=10.336   pads=4   unc=1
+      JTAG_TDI               ✔ 通    segs=6    len=19.586   pads=2   unc=0
+      USB_CC2                ✔ 通    segs=8    len=47.888   pads=2   unc=0
+      UART_RX                ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      DSI_D0_D3_N_SRC        ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+   【12 条先试布】逐条 (★只报·不判红★):
+      CSI_D0_D1_P            ✔ 通    segs=11   len=37.408   unc=0
+      CSI_D0_D3_N            ✔ 通    segs=26   len=79.818   unc=0
+      DSI_D0_D1_P_SRC        ✔ 通    segs=22   len=73.819   unc=0
+      DSI_D0_D1_P            ✔ 通    segs=51   len=159.035  unc=0
+      DSI_D0_D0_P_SRC        ✔ 通    segs=16   len=62.643   unc=0
+      DSI_D0_D0_P            ✔ 通    segs=51   len=145.921  unc=0
+      CSI_D0_D3_N_SRC        ✔ 通    segs=12   len=17.062   unc=0
+      DSI_D0_CK_P            ✔ 通    segs=64   len=174.657  unc=0
+      DSI_D0_D2_N            ✔ 通    segs=84   len=170.242  unc=0
+      LED_G_D                ✔ 通    segs=53   len=99.665   unc=0
+      DSI_D0_D2_N_SRC        ✔ 通    segs=52   len=96.034   unc=0
+      DSI_D0_D1_N_SRC        ✔ 通    segs=21   len=73.819   unc=0
+   【退铜名单】(★布线器说「通了」·板上却零铜★) = 3 条: ['EN_VIO', 'SUPV_CT', 'VBUS_DET']
+   【差分死腿名单】(★P 侧或 N 侧板上零铜★) = 6 条:
+      ★死腿: CSI_D0_D0_P_SRC        / CSI_D0_D0_N_SRC        缺 CSI_D0_D0_N_SRC
+      ★死腿: CSI_D0_D1_P_SRC        / CSI_D0_D1_N_SRC        缺 CSI_D0_D1_N_SRC
+      ★死腿: CSI_D0_D1_P            / CSI_D0_D1_N            缺 CSI_D0_D1_N
+      ★死腿: CSI_D0_D2_P            / CSI_D0_D2_N            缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: DSI_D0_D0_P_SRC        / DSI_D0_D0_N_SRC        缺 DSI_D0_D0_N_SRC
+      ★死腿: DSI_D0_D3_P_SRC        / DSI_D0_D3_N_SRC        缺 DSI_D0_D3_N_SRC
+   【零铜网】(≥2 焊盘但零走线) = 12 个: ['CAM_RESET_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D2_N', 'CSI_D0_D2_P', 'CSI_MCLK_SRC', 'DSI_D0_D0_N_SRC', 'DSI_D0_D3_N_SRC', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX']
+   【未连网网名】 = 28 个: ['BAT', 'CAM_RESET_N', 'CSI_D0_CK_N', 'CSI_D0_D0_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D2_N', 'CSI_D0_D2_P', 'CSI_MCLK', 'CSI_MCLK_SRC', 'DSI_D0_CK_N', 'DSI_D0_D0_N', 'DSI_D0_D0_N_SRC', 'DSI_D0_D1_N', 'DSI_D0_D3_N_SRC', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_1', 'KEY_CAM', 'KEY_VOL_P', 'LED_B', 'LED_G', 'PWR_GOOD', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX', 'VBUS_DET_D']
+
+── 对照臂(坏布局) ──
+   【21 条必须布通】逐条:
+      LIGHT_3V3              ✔ 通    segs=201  len=369.820  pads=8   unc=0
+      LIGHT_5V               ✔ 通    segs=40   len=29.123   pads=3   unc=0
+      I2C_A_SDA              ✔ 通    segs=42   len=60.490   pads=4   unc=0
+      PWR_GOOD               ✔ 通    segs=50   len=95.016   pads=4   unc=0
+      ID_DETECT_1            ✘ 未通  segs=10   len=5.322    pads=3   unc=1
+      SPI_SCLK_BOOT          ✔ 通    segs=7    len=19.985   pads=2   unc=0
+      SPI_MOSI_BOOT          ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      SPI_MISO_BOOT          ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      ID_DETECT_0            ✔ 通    segs=19   len=64.286   pads=4   unc=0
+      I2C_A_SCL              ✘ 未通  segs=15   len=31.933   pads=4   unc=1
+      CAM_RESET_N            ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      I2C_B_SCL              ✘ 未通  segs=3    len=8.736    pads=5   unc=2
+      I2C_B_SCL              ✘ 未通  segs=3    len=8.736    pads=5   unc=2
+      I2C_B_SDA              ✔ 通    segs=327  len=77.860   pads=5   unc=0
+      FSIN_OUT               ✔ 通    segs=5    len=6.115    pads=2   unc=0
+      BAT_DET                ✔ 通    segs=39   len=45.238   pads=4   unc=0
+      KEY_CAM                ✘ 未通  segs=9    len=10.336   pads=4   unc=1
+      JTAG_TDI               ✔ 通    segs=6    len=19.586   pads=2   unc=0
+      USB_CC2                ✔ 通    segs=8    len=47.888   pads=2   unc=0
+      UART_RX                ✘ 未通  segs=0    len=0.000    pads=2   unc=1
+      DSI_D0_D3_N_SRC        ✔ 通    segs=25   len=16.628   pads=2   unc=0
+   【12 条先试布】逐条 (★只报·不判红★):
+      CSI_D0_D1_P            ✔ 通    segs=11   len=37.408   unc=0
+      CSI_D0_D3_N            ✔ 通    segs=26   len=79.818   unc=0
+      DSI_D0_D1_P_SRC        ✔ 通    segs=12   len=14.187   unc=0
+      DSI_D0_D1_P            ✘ 未通  segs=0    len=0.000    unc=2
+      DSI_D0_D0_P_SRC        ✔ 通    segs=11   len=17.201   unc=0
+      DSI_D0_D0_P            ✘ 未通  segs=0    len=0.000    unc=2
+      CSI_D0_D3_N_SRC        ✔ 通    segs=12   len=17.062   unc=0
+      DSI_D0_CK_P            ✘ 未通  segs=0    len=0.000    unc=2
+      DSI_D0_D2_N            ✔ 通    segs=57   len=153.783  unc=0
+      LED_G_D                ✔ 通    segs=34   len=100.019  unc=0
+      DSI_D0_D2_N_SRC        ✔ 通    segs=14   len=10.412   unc=0
+      DSI_D0_D1_N_SRC        ✔ 通    segs=17   len=14.187   unc=0
+   【退铜名单】(★布线器说「通了」·板上却零铜★) = 3 条: ['EN_VIO', 'SUPV_CT', 'VBUS_DET']
+   【差分死腿名单】(★P 侧或 N 侧板上零铜★) = 9 条:
+      ★死腿: CSI_D0_D0_P_SRC        / CSI_D0_D0_N_SRC        缺 CSI_D0_D0_N_SRC
+      ★死腿: CSI_D0_D1_P_SRC        / CSI_D0_D1_N_SRC        缺 CSI_D0_D1_N_SRC
+      ★死腿: CSI_D0_D1_P            / CSI_D0_D1_N            缺 CSI_D0_D1_N
+      ★死腿: CSI_D0_D2_P            / CSI_D0_D2_N            缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: DSI_D0_CK_P_SRC        / DSI_D0_CK_N_SRC        缺 DSI_D0_CK_N_SRC
+      ★死腿: DSI_D0_CK_P            / DSI_D0_CK_N            缺 DSI_D0_CK_P,DSI_D0_CK_N
+      ★死腿: DSI_D0_D0_P_SRC        / DSI_D0_D0_N_SRC        缺 DSI_D0_D0_N_SRC
+      ★死腿: DSI_D0_D0_P            / DSI_D0_D0_N            缺 DSI_D0_D0_P
+      ★死腿: DSI_D0_D1_P            / DSI_D0_D1_N            缺 DSI_D0_D1_P
+   【零铜网】(≥2 焊盘但零走线) = 16 个: ['CAM_RESET_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D2_N', 'CSI_D0_D2_P', 'DSI_D0_CK_N', 'DSI_D0_CK_N_SRC', 'DSI_D0_CK_P', 'DSI_D0_D0_N_SRC', 'DSI_D0_D0_P', 'DSI_D0_D1_P', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX', 'USB_CC1']
+   【未连网网名】 = 28 个: ['CAM_RESET_N', 'CSI_D0_CK_N', 'CSI_D0_D0_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D2_N', 'CSI_D0_D2_P', 'CSI_MCLK', 'DSI_D0_CK_N', 'DSI_D0_CK_N_SRC', 'DSI_D0_CK_P', 'DSI_D0_D0_N', 'DSI_D0_D0_N_SRC', 'DSI_D0_D0_P', 'DSI_D0_D1_P', 'DSI_D0_D3_P', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_1', 'KEY_CAM', 'KEY_VOL_P', 'LED_B', 'LED_G', 'SPI_MISO_BOOT', 'SPI_MOSI_BOOT', 'UART_RX', 'USB_CC1']
+
+── A/B 名单差 (★A = 布局修正臂 / B = 对照臂·★唯一变量 = 布局★) ──
+   ★21 条必须布通: A 相对 B 救回 0 条  · 打断 2 条 ['DSI_D0_D3_N_SRC', 'PWR_GOOD']
+   ★12 条先试布: A 相对 B 救回 3 条 ['DSI_D0_CK_P', 'DSI_D0_D0_P', 'DSI_D0_D1_P'] · 打断 0 条 
+   ★零铜网: A 修好 6 个 ['DSI_D0_CK_N', 'DSI_D0_CK_N_SRC', 'DSI_D0_CK_P', 'DSI_D0_D0_P', 'DSI_D0_D1_P', 'USB_CC1'] · A 新坏 2 个 ['CSI_MCLK_SRC', 'DSI_D0_D3_N_SRC']
+   ★差分单边零铜: A 修好 4 对 [('DSI_D0_CK_P', 'DSI_D0_CK_N'), ('DSI_D0_CK_P_SRC', 'DSI_D0_CK_N_SRC'), ('DSI_D0_D0_P', 'DSI_D0_D0_N'), ('DSI_D0_D1_P', 'DSI_D0_D1_N')] · A 新坏 1 对 [('DSI_D0_D3_P_SRC', 'DSI_D0_D3_N_SRC')]
+   ★未连网: A 修好 6 个 ['DSI_D0_CK_N_SRC', 'DSI_D0_CK_P', 'DSI_D0_D0_P', 'DSI_D0_D1_P', 'DSI_D0_D3_P', 'USB_CC1'] · A 新坏 6 个 ['BAT', 'CSI_MCLK_SRC', 'DSI_D0_D1_N', 'DSI_D0_D3_N_SRC', 'PWR_GOOD', 'VBUS_DET_D']
+

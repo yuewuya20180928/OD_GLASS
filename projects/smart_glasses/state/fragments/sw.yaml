@@ -2474,6 +2474,28 @@ artifacts:
   summary: '★本周 issue_log 补丁 (★唯一一条: ISS-450 ⇒ status=fixed + verify_by=main + fix_ref + 数字订正 note·★verify_result/verify_date
     留空·只有 verify_by 那一侧能写★) ⇒ 走 state/issue_edit.py (flock 独占锁 + 锁内重读 + 原子替换 + 回读自证 + 拒写 verify_by==owner)
     ⇒ 其余 442 条逐字未变 / 总条数 443 不变'
+- path: tmp/iss449/boardtrip/netlist_batch/REPORT_SW_LEAD_TRIP2.md
+  kind: report
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 'ISS-449 落表侧第2趟交卷: P0/P1/P2 复核通过 + 关掉三个「静默丢成果/交付物跑不起来」的坑 (落表不落真源生成器 / _iss449_patch_p1p2.py
+    SyntaxError / 残留5行 delta 归因)'
+- path: tmp/iss449/boardtrip/netlist_batch/_iss449_patch_d7_gen.py
+  kind: script
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: D7/B42 落真源生成器的补丁 (幂等 · --dry-run/--apply) ⇒ 重跑 gen_netlist.py 不再丢 D7、不再复活共源共栅
+- path: tmp/iss449/boardtrip/netlist_batch/_iss449_patch_p1p2.py
+  kind: script
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 修编译期 SyntaxError (global TARGET 位置错) ⇒ 交付物脚本能跑了 · 13/13 补丁组命中
+- path: tmp/iss449/boardtrip/netlist_batch/_iss449_patch_v2_gen.py
+  kind: script
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: V-2/A3 落真源生成器的补丁 (幂等 · --dry-run/--apply · 旧块从目标自身切 · fail-closed) ⇒ 落表后重跑 gen_netlist.py 不再把
+    D_ESD_USB_D 退回 2 脚件
 blockers:
 - id: SW-B1
   desc: 'NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性 ★2026-12-04 周窗口复核 (sw-lead):
@@ -3775,6 +3797,27 @@ needs_from:
     (ISO 13732-1 硬上限 43°C) ⇒ **只报 W 不报 °C = 没做完**★ ⇒ SW 侧已锁死的取数口径 = 【持续满载 1.22W ⇒ 皮肤侧推算 96.1°C (敏感性变体
     82.0°C)】⇒ 【43°C 红线只允许贴皮肤镜腿持续 0.16~0.21W】⇒ 【方案 C 0.23W 也只降到 46.5°C 仍超红线 ⇒ 加散热片无效, 只能降功耗或把 SoC+充电板挪出镜脚】⇒
     ★**⇒ 板端功耗一测出来就要按这个口径报, 别只报 W**★ ⇒ ★**卡点 = 板不可达 + 散热结构 (mech-lead 地界)**★'
+- key: iss449_b5_2_batch2_to_main
+  to: main
+  item: 残留 5 行 delta = main 甲组投影层 (U_LIGHT_SW x4 + D_ESD_USB_D D- x1) ⇒ 要不要也进真源生成器? 否则同一条「重跑丢成果」的坑对甲组照样在
+    · 我已在 apply_netlist_batch.sh 加「步骤2b 落真源生成器」把 D6/D7 落进去 · due=落表批次执行前
+  since: '2026-10-25'
+- key: iss449_b5_3_ubatprot_to_main
+  to: main
+  item: 'U_BATPROT 6 脚归网待裁决 (BQ2970 DSE: 1=NC/2=COUT/3=DOUT/4=VSS/5=BAT/6=V-) · 脚表现只有 B-/pin2/pin3/pinB-
+    四行 · pin1/pin4/pin5/pin6 缺 · pinB- 是 main 14:08 重生成器双前缀伪影同族 · 不代拍 · due=落表批次前'
+  since: '2026-10-25'
+- key: iss449_b5_1_x2son_ep_geom_to_main
+  to: main
+  item: 焊盘间距自检仍红 18 对 (X2SON EP 大焊盘 pad5 与 pad1/3/4 间距 0.000mm) · 真表基线 20 对 ⇒ 本批净减 2 对 · 几何问题归板侧(换 land
+    时解) · 落表侧不碰几何 · 请转 hw-lead · due=板那一趟同批
+  since: '2026-10-25'
+- key: iss449_b5_2b_residual_corrected
+  to: main
+  item: '★订正第2趟早先报的『残留 5 行 delta』口径: 落 V-2 生成器补丁后, 生成器重跑 vs 落地副本的真实差异 = 3 行只在生成器 (BAT_CHG 的 ''U_BATPROT''
+    vs ''U_BATPROT pinB-'' 双前缀伪影 1 行 + D_ESD_LIGHT 型号 2 行) + 7 行只在落地副本 (U_LIGHT_SW 4 行 + 上述伪影/型号 3 行)
+    ⇒ 净 4 行 = main 甲组投影层 (B35/D2) · 请 main 裁决甲组投影层要不要也进真源生成器 (否则同一条『重跑丢成果』的坑对甲组照样在) · due=落表批次执行前'
+  since: '2026-10-25'
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -7434,6 +7477,31 @@ interface_claims:
   note: 'SW 域板 md5 引用面清账清单 (ISS-450 补登记后): refs 89 · gates 14 · 闸裸跑 rc=0 (7/7) · --selftest 10/10 rc=0
     ⇒ 板那一趟改板 md5 时以这份清单为准 (随板改类 + 2 道 P-Y 补丁缺口 · 谁落/何时落 = main 排期)'
   ref: SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md#§9
+- key: iss449_q1_q2_padset
+  value: Q1/Q2 = {1,2,3,4,5,6,7,8,9} (8脚+中心EP=pin9 · CSD16406Q3 [官网] SLPS202B)
+  note: pad1/2/3=S · pad4=G · pad5-8+9=D · BAT_GATE 共网已拆(网行命中=0) · 证据 [官网]+[推算]
+  ref: ISS-449 B42/D7
+- key: iss449_q1_nets
+  value: 'Q1: 1/2/3=BAT_PROT_CELL · 4=BAT_DOUT · 5/6/7/8/9=BAT_CELL_P'
+  note: S/D/G 归网由真源表既有拓扑唯一解出 · 零代拍
+  ref: ISS-449 B42/D7
+- key: iss449_q2_nets
+  value: 'Q2: 1/2/3=BAT_PROT_CELL2 · 4=BAT_COUT · 5/6/7/8/9=BAT_PROT_CELL'
+  note: S/D/G 归网由真源表既有拓扑唯一解出 · 零代拍
+  ref: ISS-449 B42/D7
+- key: iss449_bat_gate_removed
+  value: BAT_GATE net does not exist (拆共网 · 网行命中=0)
+  note: 共源共栅电气错 G-6 已修
+  ref: ISS-449 B42/D7
+- key: iss449_d_esd_usb_d_padset
+  value: D_ESD_USB_D = {1,2,3} (pin1=D+ / pin2=D- / pin3=GND · TPD2EUSB30DRTR SOT-3 DRT)
+  note: V-2 已落 · 落表器 rc=3 幂等零写盘
+  ref: ISS-449 V-2/A3
+- key: iss449_v2_gen_reproducible
+  value: 'V-2 已在真源生成器层可复现: D_ESD_USB_D = 3 行 TPD2EUSB30DRTR (pin1=D+/pin2=D-/pin3=GND)'
+  note: ★第2趟补的 _iss449_patch_v2_gen.py 把沙盒那块逐字搬进真源生成器 · 真源+D6+D7+V2 三补丁后 md5 = a6a59dd251a5820d5d2b6b7b600f87a5
+    = 沙盒生成器逐字节一致 · 重跑 gen_netlist.py 后 D_ESD_USB_D 仍 3 行 ⇒ V-2 不再被静默退回 2 脚件
+  ref: ISS-449 V-2/A3
 open_questions:
 - id: SW-Q1
   to: main

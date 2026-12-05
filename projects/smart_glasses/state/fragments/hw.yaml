@@ -2797,6 +2797,13 @@ artifacts:
     布线器日志级单变量 A/B 逐条读数★) + 21_gate_iss420arm_vs_v44.txt + 24_gate_ctrl_router_product.txt + 25_gate_ctrl_chain.txt
     + 26_gate_fix_vs_ctrl_chain.txt (★★板级 A/B 闸跑批·★含逐网差·★主证据★) + 27_board_ab_fix_vs_ctrl.txt (★★板级 A/B
     三张名单: 退铜 / 差分死腿 / 零铜·★主证据★) + 08_ctrl_chain.log + 各臂 fresh DRC json。'
+- path: tmp/iss447/reclose/
+  kind: sandbox
+  version: iss447
+  updated_at: '2026-12-05'
+  summary: 'ISS-447 闭环复核沙盒 (★项目盘内·零写系统 /tmp·官方板一个字节没碰★): 两块终板副本 (fix_clrfix_final.kicad_pcb 3,647,836
+    B / ctrl_clrfix_final.kicad_pcb 2,864,141 B·含各自 .kicad_pro) + 各自的 fresh DRC (由既有机器 state/arm_fresh_readings.sh
+    跑出·★不用同名 .drc.json 那份★)。★几何指纹: 修正臂 == 官方锚点臂基线 5fa163e25624edab·对照臂 = 5607f8f0008e402d ⇒ A/B 唯一变量仍是布局★'
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5806,6 +5813,26 @@ needs_from:
     0.2★) 后 = 12 条真读数★ ⇒ ★建议 main 下次刷臂脚本时把链产物的 .kicad_pro/.kicad_prl 一起拷回 (★否则任何下游 DRC 读数都是假红★)★。★另: 链产物的同名
     .drc.json 是【上一步的输入 DRC】(★实测 unc 33 条 vs fresh 33 条但 DRC 12 vs 12·★历史踩过 unc 35 vs 43 的坑★)⇒ ★下游一律走 state/arm_fresh_readings.sh
     取 fresh DRC★。'
+- key: iss447_recheck_fresh_drc_canonical_pointer
+  to: main
+  waiting_on: agent
+  since: '2026-12-05'
+  item: '★ISS-447 闭环复核产生的【新的一件待裁】: 要不要把 2026-12-05 重跑的 fresh DRC 副本 (tmp/iss447/reclose/*.drc.json.fresh)
+    定为 ISS-447 的【权威留证】? ★本单【不覆盖】12-04 的三份 .drc.json.fresh (★原样未动·md5 04dc60c2… / a856287d…★)·只【追加】一份副本
+    + 一份逐字对拍结论 ⇒ ★两份读数逐字相同 ⇒ 指不指都一样·纯留证口径问题·main 的地界★ ★本单零改既有留证文件★'
+- key: iss447_closure_resign_or_keep_main_1204_sign
+  to: main
+  waiting_on: agent
+  since: '2026-12-05'
+  item: '★ISS-447 已于 2026-12-04 00:36 由 main 独立复核签收 (★台账 status: verified / verify_result: pass★) ⇒ ★本次
+    gw-reload 后的闭环复核【只追加了交卷页 §B7·§B7 以上任何一行一字未改·结论一字未改】⇒ 要不要再签一次复核件 (★追加式·老字一字未删★) 还是维持原签收? ★本单不自签台账·不重签·不代拍★'
+- key: iss447_router_ripped_copper_3_nets_separate_cut
+  to: main
+  waiting_on: agent
+  since: '2026-12-05'
+  item: '★ISS-447 闭环复核再确认 (两臂逐字相同): 退铜名单 3 条 (EN_VIO / SUPV_CT / VBUS_DET) ⇒ 路由器自身 verdict 报「通了」但落到板上零铜
+    ⇒ ★【改路由器】是另一刀 (★不是布局的锅·不是板面内容的锅·是路由器自己的锅★) ⇒ 要不要另开一刀做路由器退铜修复? ★本单零改既有臂脚本·零代拍·只登记★ ★另: 落板后剔违规铜 = 负收益
+    ⇒ 要拦就在落线前拦 (★本单零剔铜·零删走线·零删网★)'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -10508,6 +10535,31 @@ interface_claims:
     变小」是因为一边零铜⇒假性下降★)⇒ ★Δ 数字变小也可能是坏事★。★板级 Δ 超差两臂都是 1 对 (DSI_D0_D0_P Δ=12.512mm)⇒ 修正臂把 DSI_D0_CK_P_SRC
     的「假性小 Δ」换成了「真死腿」·★数字没变好·通道也没变好★。'
   ref: logs/iss447/20_log_ab_readings.txt §T3/§T3b
+- key: iss447_closure_recheck_readings_bit_reproducible
+  value: '2026-12-05 重跑: 修正臂 DRC 1 / unc 29 条 28 网名 · 对照臂 DRC 4 / unc 33 条 28 网名 ⇒ 与 2026-12-04 首跑逐字相同
+    (未连网网名集合 True + 违规条目指纹 True)'
+  note: '★ISS-447 闭环复核 (★2026-12-05·gw reload 后重跑·★只读复算·零写板·零落表·零剔铜★): 两块沙盒终板拷副本到 tmp/iss447/reclose/
+    ⇒ 跑既有机器 state/arm_fresh_readings.sh 取 fresh DRC (★brief 明令: 别用同名 .drc.json·它可能是上一步的输入 DRC★) ⇒ ★12-04
+    首跑与 12-05 重跑的【未连网网名集合】与【违规条目指纹】逐字相同 ⇒ §B2-3 的全部板级读数【可复现】⇒ ISS-447 的结论不是一次性快照★★(纪律⑨ 同时同报三项: 零铜网 12
+    vs 16 · 差分单边零铜 6 vs 9 · 未连网 29 vs 33)★'
+  ref: logs/iss447/33_reclose_fresh_drc.txt + logs/iss447/34_reclose_gate_arms.txt + logs/iss447/36_reclose_final_verify.txt
+- key: iss447_layout_fix_geometry_equals_official_anchor_arm
+  value: 修正臂几何指纹 = 5fa163e25624edab (== 官方锚点臂基线·逐字相同) ⇒ 段 1 达成; 对照臂 = 5607f8f0008e402d ⇒ A/B 唯一变量 = 布局
+  note: '★ISS-447 闭环复核实测 (口径 = state/_geo_fp_main_20261130.py: 板框 Edge.Cuts + 器件位号/位置/旋转 + 网名集合·★刻意不含走线
+    ⇒ 同一版几何在不同布线尝试下指纹必须相同★): 臂基线三块 (iss420 clrfix / chain / official_anchor_R) 几何指纹全等 5fa163e25624edab
+    ⇒ ★臂板自 2026-12-03 起没被谁动过 ⇒ brief §2 硬前置「若不等 ⇒ 先查再跑」不触发★; 修正臂的裸臂板 / 链后终板 / clrfix 终板 三层的指纹都 = 5fa163e25624edab
+    ⇒ ★「R_SEL_* 回右上 ⇒ 纵向走廊 x21..35 / y6..60 不再穿 SOM_AREA=(8,6,68,50)」在【几何】层达成·不是「铜变多」式的假达成★; 官方板本体 = 3133a04aebb6e833
+    (186 器件 / 136 网·比臂基线多 C_VBUS_GND + VBUS_5V_CHG·★沙盒读数乐观偏差的来源★)'
+  ref: HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md §B7-1 + tmp/iss447/reclose/
+- key: iss447_yellow_attribution_is_package_layer_only
+  value: '黄 (不变): 差在【器件封装 / 板面内容】层 (B33 / B34 / B35 / B36 / B39~B41 / B42 + SW_KEY_CAM 不在板上); 布局层 / 板框层
+    / 层数层 (8 层) 均不动 ⇒ 不与老板 12-01 拍的 C4 冲突'
+  note: '★ISS-447 闭环复核 (★结论一字未改★): 绿条件不满足 (21 条未全通 ∧ 差分单边零铜 6 ≠ 0 ∧ DRC ≠ 0); 红条件不满足 (★布局修正在几何层达成 ⇒ 板框层与层数层不必动★)
+    ⇒ 仍 = 黄。★归因证据 = 两臂【逐条同死】的网 (ID_DETECT_1 / I2C_A_SCL / SPI_MOSI_BOOT / SPI_MISO_BOOT / UART_RX / CAM_RESET_N
+    / KEY_CAM) ⇒ 差在【板上根本没有那条通路】·不是「没找到路」★ ⇒ ★★「板那一趟」必须【板面内容 B33~B42 + 布局修正】同批落再布线 (与 main 2026-12-04 00:36
+    改的工作包顺序一致·本节逐字复核后确认该顺序成立)★★ ★★仍要带进板那一趟的两条坑 (一句没改): ① 官方板现状 0/20 个「必须布通」网名一条都没通 ⇒ 工作包本来就没包含把官方板布通过
+    ⇒ 光落表 + 布局修正不够 ② 沙盒臂板少 C_VBUS_GND + VBUS_5V_CHG ⇒ 沙盒读数带乐观偏差 ⇒ B02 必须与布局修正同批落 才与沙盒同构★'
+  ref: HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md §B7-5 + logs/iss447/34_reclose_gate_arms.txt
 open_questions:
 - id: HW-Q1
   to: main
@@ -10608,6 +10660,15 @@ open_questions:
     B33~B42 未改】的状态 ⇒ 板面内容一改·几何与拥挤度全变·沙盒数就失效 ⇒ ★★**板那一趟的验收判据 = C4 桶值 + G1 判据 (逐条 + 清单外判红 + 必须布通不许漏)·不用沙盒数当预测值**★★。★原问题保留如下★。��么变成板那一趟的验收判据?】★沙盒臂板与官方板差
     1 位号 + 1 网名 (少一个件 ⇒ 少一份拥挤) ⇒ 沙盒的「布通率」是【乐观偏差】。⇒ ★建议: 板那一趟的 G1 判据【不许】直接引用沙盒读数当预测值·只引用【布通/未布通这二分事实】;
     真正的验收还是 G1 那条 (DRC=0 ∧ 未连网 ⊆ 24 遗留 ∧ 21 条必须布通全通)。★本单不代拍★。'
+- id: HW-Q447-3
+  to: main
+  text: '★ISS-447 Q3 (★2026-12-05 闭环复核新增★): 【ISS-447 的闭环留证以哪一份为准?】★背景: ISS-447 已于 2026-12-04 00:36 由 main
+    签收 (status: verified) ⇒ 本次 gw-reload 后我只做了【只读复算】(几何指纹 + fresh DRC 重跑 × 首跑逐字对拍 + 新闸两臂重跑 + §B6-1 七条必跑)
+    ⇒ ★结论一字未改 (仍 = 黄)·交卷页只【追加】了 §B7 (老字一字未删)★。★待裁两件 (★一件没代拍★): ① 要不要把 2026-12-05 重跑的 fresh DRC 副本 (tmp/iss447/reclose/*.drc.json.fresh)
+    定为 ISS-447 的【权威留证】? (★本单不覆盖 12-04 的三份 .drc.json.fresh·只追加·两份读数逐字相同⇒ 指不指都一样★) ② 要不要再签一次复核件, 还是维持 main
+    12-04 的原签收? ★另附一条实测事实供 main 参考: 【退铜 3 条 (EN_VIO / SUPV_CT / VBUS_DET) 两臂逐字相同 ⇒ 路由器自己的锅】⇒ 要不要另开一刀修路由器
+    (★改路由器不是改布局·不是改板面内容★)? ★★本单零写板 (板 611b869e13518c3c023fb178f91a0075 / 4,940,213 B / 2026-11-06 07:07:17.362193413
+    跑前跑后逐字相同) · 零落表 (三张真源表逐字相同) · 零改既有闸判据 · 零挂链 · 零外发 · 未自签台账 · 未代拍★'
 risks:
 - id: R-hw-display-chain
   text: 若既无 DSI TX 也无 DP TX, 则不是加颗桥芯片的事, 而是显示链不成立

@@ -3475,6 +3475,33 @@ answers:
     · D_LED_G · J_DEBUG · J_UART · TP_CSI_*×4 · R_SEL_D3_P · U_EN_SW/U_PWR_SW 的 RAA 锚点位移) ⇒ ★**开口/清空区/按键/光学带全部还原
     ⇒ 结构件零返工**。★**你那条「候选板 121/185 漂移」need 现予闭合**; 落板前/落板后仍请按你写的「重跑 3 道 MECH 闸」执行。'
   ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; tmp/iss449/boardtrip/BATCH1_READY.md
+- key: iss447_recheck_fresh_drc_canonical_pointer
+  to: hw-lead
+  value: '★**main 裁定 (2026-12-05 16:0x): 定 12-05 那份 fresh DRC 副本为 ISS-447 权威留证**★ 依据: 你已实测「两份读数逐字相同」⇒
+    指不指都一样 ⇒ 权威指针指 12-05 (`logs/iss447/33_reclose_fresh_drc.txt`), 12-04 那份保留作历史留档 (★不删★)。★本条不改任何判据、不重跑。'
+  ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
+    §B7
+- key: iss447_closure_resign_or_keep_main_1204_sign
+  to: hw-lead
+  value: '★**main 裁定 (2026-12-05 16:0x): 维持 2026-12-04 00:36 的原签收, 不再签一次**★ 依据: 本轮是【只读复算闭环复核】, 未产生新交付物
+    (交卷页只追加 §B7, 老 660 行 md5 对拍逐字未变) ⇒ 结论一字未改 (= 黄) ⇒ 没有新事实需要新签字。★你追加的 §B7 + 5 份留证 + 新闸 selftest rc=0
+    我已独立核过 (交卷页 md5 f398bc1d… / 97,643 B @15:52 · selftest 末行 ALL TESTS PASS · 官方板三证与三表跑前跑后逐字未变) ⇒ 复核成立。'
+  ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
+    §B7
+- key: iss447_router_ripped_copper_3_nets_separate_cut
+  to: hw-lead
+  value: '★**main 裁定 (2026-12-05 16:0x): 另开一刀, 但【排在「板那一趟」之后】**★ 依据: 退铜 3 条 (`EN_VIO`/`SUPV_CT`/`VBUS_DET`)
+    两臂同病 ⇒ 是路由器自己的锅 ⇒ 该修; ★**但不许与「板那一趟」同批** ⇒ 理由: 「板只改一次」要求【落表 + 落板 + 布线 + DRC + Gerber】同一趟做完 ⇒ 掺进一条路由器改动会让「板到底改了几次」不可判定
+    ⇒ ⇒ **排成板那一趟之后的独立一刀 (新 ISS)**。★另: 你这条结论「板那一趟必须【板面内容 + 布局修正】同批落再布线」与 main 今天的方向一致 (板面批 1 已收口: 干跑板 DRC=0
+    / parity 缺失 0 多余 0 / 官方板 186 件坐标当布局基线 ⇒ 落位漂移 123→13 件) ⇒ 无异议。'
+  ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
+    §B7
+- key: iss450_need_main_decide_md5_reanchor_batch
+  to: sw-lead
+  value: '★**main 拍板 (2026-12-05 16:2x): 同批改**★ ⇒ 板 md5 一变, SW 侧 16 处引用面 + 2 道闸必须【同一趟】清账 ⇒ 否则引用面变假现状值
+    / 闸变假红 ⇒ 「板只改一次」前提被破坏。★**但登记类现在就可以做** (把 `check_c4_geometry_premise.py` / `check_truth_page_anchor_drift.py`
+    两道闸补进 §2 闸账 ⇒ 那是登记, 不改板不改判据 ⇒ 不受「板只改一次」约束) ⇒ ★准备动作 (逐处建议归属) 现在落, 执行动作随板那一趟同批。'
+  ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md
 interface_claims:
 - key: display_frame_rate
   value: 60fps
@@ -3595,6 +3622,25 @@ interface_claims:
   value: 131.8200..148.1800
   note: ★老板 2026-12-05 14:03 拍板 ⇒ 采用 mech-lead 建议默认值 D=3.00 ⇒ 边开口 X (板边缺口 Y 0.0000..7.3000) 宽 16.3600;
     ★座体真实高 h 三档仍 [0数据] ⇒ 出件前必须补
+- key: iss449_batprot_pin_map
+  value: 1=NC 2=BAT_COUT 3=BAT_DOUT 4=GND 5=BAT 6=BAT_CELL_N
+  note: '★main 裁决 (2026-12-05 16:2x)★ 依据 [官网] BQ2970 DSE/WSON-6 pin functions (1=NC/2=COUT/3=DOUT/4=VSS/5=BAT/6=V-)
+    ⇒ pin5(BAT) 接 net **BAT** · pin4(VSS)=GND · pin1=NC(挂 NC 网, 不接器件) · pin6(V-)=BAT_CELL_N (现表 B- 已对)。★**作废**:
+    `BAT_PROT_CELL2` 那句「BQ2970 的 B+ 脚」note (它是 Q2 源极节点, 不是 BQ2970 的脚) ⇒ sw-lead 卡点③闭合。★该件 DNP, 但焊盘必须按
+    6 脚 WSON-6 落。 ★补: 现表两行裸位号 `B-`(=BAT_CELL_N) / `pinB-`(=BAT_CHG) 是伪影 ⇒ 重建脚表时按本映射落 6 脚, **不再保留 `pinB-`
+    这一行** (BAT_CHG 不该挂在 BQ2970 上)。'
+- key: iss449_supv_pin_map
+  value: 1=RESET_N 2=GND 3=MR=VDD_1V8_IO 4=CT=SUPV_CT 5=SUPV_SENSE 6=VDD_1V8_IO
+  note: ★main 裁决 (2026-12-05 16:2x)★ 依据 [官网] TPS3808G01 DBV/SOT-23-6 (1=RESET/2=GND/3=MR/4=CT/5=SENSE/6=VDD)
+    ⇒ ★**现表 pin4=VDD_1V8_IO 判错** (4 是 CT, 不是 VDD) ⇒ 改挂新网 **SUPV_CT** (不新增器件 · 只留网 + 板面焊盘 · 该件 DNP); pin3(MR)
+    接 VDD_1V8_IO (内部上拉 ⇒ 不触发手动复位, 与真源表 note 一致); pin2=GND 补齐。★该件 DNP, 但焊盘必须按 6 脚 SOT-23-6 落。
+- key: iss449_ldo_s28_pin_map
+  value: 1=OUT=SENSOR_AVDD 2=GND 3=EN=BOARD_5V(补) 4=IN=BOARD_5V 5=EP=GND
+  note: '★main 订正 (2026-12-05 16:2x) —— ★**上一版裁决作废**★: 我原判「pin1/pin4 是 IN/OUT 对调」是**错的** ⇒ 依据 = 同族基准实读:
+    `U_LDO_IO18` / `U_LDO_L18` 的脚表逐字是 pin1=输出轨 (VDD_1V8_IO / LIGHT_1V8) · pin2=GND · pin3=EN=BOARD_5V
+    · pin4=BOARD_5V · pin5=GND(EP) ⇒ **本项目对 TPS7A20 X2SON-4+EP 的脚号口径 = 1=OUT / 4=IN** ⇒ `U_LDO_S28` 现有映射
+    (pin1=SENSOR_AVDD / pin4=BOARD_5V) **与同族一致, 不改**。★**唯一缺口 = pin3 (EN) 没落** ⇒ 补 pin3=EN=BOARD_5V (与
+    6 只同族逐字一致)。★该件 DNP, 但焊盘必须按 5 脚 (4+EP) 落。★**教训: 判「脚号对调」前必须先读同族基准, 不许只按器件手册单点判**★'
 open_questions:
 - id: PM-Q1
   to: sw-lead
