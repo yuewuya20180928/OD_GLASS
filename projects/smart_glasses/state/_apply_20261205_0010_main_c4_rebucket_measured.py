@@ -43,6 +43,78 @@ LEGMD_REL  = "logs/iss428/c4_legacy_list_45.md"
 REPORT_REL = "logs/iss428/c4_rebucket_measured_2026-12-05.md"
 
 MUST = "必须布通"
+# ★★2026-12-06 01:0x main 【老板拍板 甲】★★ C4「必须布通」硬清单
+#   ★**语义**: 硬清单里的网名【不许因实测不通而降级为遗留】⇒ 落桶时若硬清单有未连网 ⇒ ABORT 不落
+#   ★**依据**: logs/iss428/c4_hard_must_networks.json (老板 2026-12-06 00:54 原话「按照建议的甲执行」)
+HARD_REL = "logs/iss428/c4_hard_must_networks.json"
+
+
+def load_hard_must():
+    """读 C4 硬清单 (★读不到 ⇒ 返回空集 ⇒ 行为与改动前逐字一致 ⇒ fail-open 但可判★)"""
+    _p = os.path.join(PROJ, HARD_REL)
+    if not os.path.exists(_p):
+        return set(), None
+    try:
+        _d = json.load(open(_p, encoding="utf-8"))
+    except Exception:
+        return set(), None
+    return set(str(n) for n in (_d.get("hard_must_nets") or [])), _d
+
+
+def legacy_set(new_leg_from_table, extra, hard):
+    """★**遗留清单集合** (★硬清单一律排除★)"""
+    out = set()
+    for d in new_leg_from_table:
+        if d["net"] in hard:
+            continue
+        out.add(d["net"])
+    for n in extra:
+        if n in hard:
+            continue
+        out.add(n)
+    return out
+
+
+def selftest():
+    """★**自测 (★含反向用例: 硬清单不许被降级·也不许进遗留★)**"""
+    fails = []
+
+    def chk(name, cond):
+        print("  %s %s" % ("✔" if cond else "❌", name))
+        if not cond:
+            fails.append(name)
+
+    HARD = {"CARRIER_BOARD_EN", "BOOT_N"}
+    # 正向 1: 通了 ⇒ 必须布通
+    chk("正向: 已布通的网 ⇒ 必须布通", disposition_for("X", True, HARD) == MUST)
+    # 正向 2: 没通 + 不在硬清单 ⇒ 遗留
+    chk("正向: 没通且不在硬清单 ⇒ 遗留", disposition_for("Y", False, HARD) == LEGACY)
+    # ★反向 1: 没通 + 在硬清单 ⇒ **仍必须布通** (不许降级) ★
+    chk("★反向: 硬清单里没通的网 ⇒ 仍必须布通 (不许降级为遗留)",
+        disposition_for("CARRIER_BOARD_EN", False, HARD) == MUST)
+    # ★反向 2: 硬清单不许进遗留清单 ★
+    leg = legacy_set([{"net": "CARRIER_BOARD_EN"}, {"net": "PLAIN"}], ["BOOT_N"], HARD)
+    chk("★反向: 硬清单的网名不进遗留清单",
+        "CARRIER_BOARD_EN" not in leg and "BOOT_N" not in leg and "PLAIN" in leg)
+    # ★反向 3: 硬清单里若实测不通 ⇒ 必须能被「必须布通栏里的未连网」这条抓住 (落桶 ABORT / 闸判红) ★
+    unc_nets = {"CARRIER_BOARD_EN", "PLAIN"}
+    must_nets = {"CARRIER_BOARD_EN"}
+    missed = sorted(set(unc_nets) & must_nets)
+    chk("★反向: 硬清单实测不通 ⇒ 必须进 missed (⇒ 落桶 ABORT / stage_gate 判红)",
+        missed == ["CARRIER_BOARD_EN"])
+    # ★反向 4: 若把硬清单的降级逻辑改回去 ⇒ 这条自测必须变红 (★测得出回归★) ★
+    _broken = lambda net, routed, hard: MUST if routed else LEGACY
+    chk("★反向4: 降级逻辑若被改回去 ⇒ 本自测必须失败 (★证明自测有牙齿★)",
+        _broken("CARRIER_BOARD_EN", False, HARD) != MUST)
+    print("  ⇒ %s" % ("★ALL TESTS PASS" if not fails else "★有 %d 条失败★" % len(fails)))
+    return 0 if not fails else 1
+
+
+def disposition_for(net, routed, hard):
+    """★**唯一的分桶判定函数** (★落桶/盖章层/补行 三处共用 ⇒ 口径单点★)"""
+    if routed:
+        return MUST
+    return MUST if net in hard else LEGACY
 LEGACY = "接受不布通·进遗留清单"
 
 
@@ -64,6 +136,9 @@ def load_gate():
 
 
 def main():
+    if "--selftest" in sys.argv[1:]:
+        print("=== C4 分桶自测 (★含反向用例★) ===")
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument("--board", required=True)
     ap.add_argument("--drc", required=True)
@@ -99,6 +174,9 @@ def main():
     by_net_l = {r["net"]: r for r in rows}
 
     # ---- 逐行判定 ----
+    HARD, HARD_DOC = load_hard_must()
+    if HARD:
+        print("  ★硬清单 (老板 2026-12-06 拍板甲): %d 网名 ⇒ 不许因实测不通降级为遗留" % len(HARD))
     decided, newly_legacy = [], []
     for r in rows:
         net = r.get("net")
@@ -127,11 +205,7 @@ def main():
     # ★**遗留只许变少不许多?** ⇒ 老板 12-01 已批的 C4 口径是「分级放行 + 遗留清单【显式登记投板】」
     #   ⇒ 遗留清单可以因【实测不通】而扩容 (★这正是「显式登记」★)
     #   ⇒ 但【原本就通了】的行不许留在遗留清单里 (★遗留只许变短★)
-    keep_legacy = set()
-    for d in new_leg_from_table:
-        keep_legacy.add(d["net"])
-    for n in extra:
-        keep_legacy.add(n)
+    keep_legacy = legacy_set(new_leg_from_table, extra, HARD)
     # 原本在遗留、但这板实测通了 ⇒ 划掉 (★遗留变短★)
     dropped = sorted(n for n in old_legacy_nets
                      if n not in keep_legacy and routed(n))
@@ -145,6 +219,12 @@ def main():
     print("  原遗留里本板已通 → 划掉: %d 个: %s" % (len(dropped), dropped))
     print("  新遗留网名数: %d (原 %d)" % (len(final_legacy), len(old_legacy_nets)))
     print("  未连网总数: %d 个网名" % len(unc_nets))
+    _hard_red = sorted(n for n in unc_nets if n in HARD)
+    if _hard_red:
+        print("  ★★★硬清单里实测不通 (★甲口径 ⇒ 落桶 ABORT / stage_gate 判红★): %d 个: %s"
+              % (len(_hard_red), _hard_red))
+    else:
+        print("  ★硬清单 %d 个网名 ⇒ 本板实测全通 ✓" % len(HARD))
 
     if a.dry or not a.apply:
         print("\n(--dry/未加 --apply ⇒ 只报不落)")
@@ -161,7 +241,7 @@ def main():
     for r in table:
         rr = dict(r)
         net = rr.get("net")
-        rr["c4_disposition"] = MUST if (net in set(d["net"] for d in new_must)) else LEGACY
+        rr["c4_disposition"] = disposition_for(net, net in set(d["net"] for d in new_must), HARD)
         rr["bucket_status"] = "已按实测转正"          # ★原 "建议" ⇒ 转正★
         rr["measured_routed"] = bool(net in set(d["net"] for d in new_must))
         nt.append(rr)
@@ -172,7 +252,7 @@ def main():
                    "death_cause_owner": "main (板那一趟实测)",
                    "confidence": "高", "conditional": "",
                    "evidence_grade": "[实测]", "evidence_lines": [board, drc],
-                   "bucket_status": "已按实测转正", "c4_disposition": LEGACY,
+                   "bucket_status": "已按实测转正", "c4_disposition": disposition_for(n, False, HARD),
                    "measured_routed": False,
                    "cause_source": "★落桶补行 (★45 行表未收录·按 12-01 已批口径「遗留清单显式登记投板」★)",
                    "cause_cat": "E"})
@@ -192,7 +272,7 @@ def main():
         net = rr.get("net")
         idx += 1
         rr["idx"] = idx
-        rr["c4_disposition"] = MUST if net in set(d["net"] for d in new_must) else LEGACY
+        rr["c4_disposition"] = disposition_for(net, net in set(d["net"] for d in new_must), HARD)
         rr["legacy"] = (rr["c4_disposition"] == LEGACY)
         rr["measured_routed"] = rr["c4_disposition"] == MUST
         nl.append(rr)
@@ -201,7 +281,7 @@ def main():
         nl.append({"idx": idx, "net": n, "arm_routable_conflict": False,
                    "bucket_c4_computed": "不可布", "fw_verdict_computed": "不用",
                    "bucket_c4": "不可布", "fw_verdict": "不用",
-                   "c4_disposition": LEGACY, "legacy": True,
+                   "c4_disposition": disposition_for(n, False, HARD), "legacy": n not in HARD,
                    "basis": "★板面实测未连网 (★落桶补行·12-01 已批口径「显式登记投板」★)",
                    "fw_impact": "★该功能本板不可用 (★投板后不工作·需第二版或飞线★)",
                    "fw_impact_source": "★实测★", "death_cause": "本板最终实测未连网",

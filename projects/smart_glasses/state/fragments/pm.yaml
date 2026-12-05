@@ -3502,6 +3502,11 @@ answers:
     / 闸变假红 ⇒ 「板只改一次」前提被破坏。★**但登记类现在就可以做** (把 `check_c4_geometry_premise.py` / `check_truth_page_anchor_drift.py`
     两道闸补进 §2 闸账 ⇒ 那是登记, 不改板不改判据 ⇒ 不受「板只改一次」约束) ⇒ ★准备动作 (逐处建议归属) 现在落, 执行动作随板那一趟同批。'
   ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md
+- key: iss449_c4_caliber_jia_execute
+  to: boss
+  value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
+    (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
+  ref: state/ROUND_LOG_main_2026-12-06_0110_c4_hardmust_jia.md
 interface_claims:
 - key: display_frame_rate
   value: 60fps
@@ -3641,6 +3646,12 @@ interface_claims:
     · pin4=BOARD_5V · pin5=GND(EP) ⇒ **本项目对 TPS7A20 X2SON-4+EP 的脚号口径 = 1=OUT / 4=IN** ⇒ `U_LDO_S28` 现有映射
     (pin1=SENSOR_AVDD / pin4=BOARD_5V) **与同族一致, 不改**。★**唯一缺口 = pin3 (EN) 没落** ⇒ 补 pin3=EN=BOARD_5V (与
     6 只同族逐字一致)。★该件 DNP, 但焊盘必须按 5 脚 (4+EP) 落。★**教训: 判「脚号对调」前必须先读同族基准, 不许只按器件手册单点判**★'
+- key: iss449_c4_hard_must_set
+  value: 硬清单 29 网名 (见 logs/iss428/c4_hard_must_networks.json)
+  note: '★老板 2026-12-06 00:54 拍板【甲】(原话「按照建议的甲执行」)★ ⇒ 把上电链(CARRIER_BOARD_EN/BOOT_N/PG_AND/CAM_RESET_N)+差分对N侧+其它实测未连网
+    共 29 网名纳入「必须布通」★ 依据: C4 实测 (干净臂 trip020g clrfix 终板) 未连网 29 网名 ⇒ 其中上电链断着=板不通电 ⇒ 「分级放行+遗留登记」对本板不成立 ★
+    落地机制: ①落桶不许降级硬清单 (脚本改动) ②布线旋钮: PCB_PAIR_BEFORE_PWR=0 + 29 网名前置 (臂 trip020h, 2026-12-06 01:0x 起跑) ★'
+  ref: logs/iss428/c4_hard_must_networks.json; DECISIONS.md 2026-12-06 行; state/ROUND_LOG_main_2026-12-06_0110_c4_hardmust_jia.md
 open_questions:
 - id: PM-Q1
   to: sw-lead

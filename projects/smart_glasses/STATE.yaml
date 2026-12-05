@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-06T00:24:24+08:00'
+  generated_at: '2026-12-06T05:24:19+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -19,9 +19,9 @@ meta:
       mtime_ns: 1796448296620249389
     main:
       file: pm.yaml
-      size: 436818
-      sha1: 376f7450e28e
-      mtime_ns: 1796457993299048077
+      size: 438052
+      sha1: 4480054addc9
+      mtime_ns: 1796489952104765473
     sw-lead:
       file: sw.yaml
       size: 931902
@@ -4573,6 +4573,11 @@ domains:
         / 闸变假红 ⇒ 「板只改一次」前提被破坏。★**但登记类现在就可以做** (把 `check_c4_geometry_premise.py` / `check_truth_page_anchor_drift.py`
         两道闸补进 §2 闸账 ⇒ 那是登记, 不改板不改判据 ⇒ 不受「板只改一次」约束) ⇒ ★准备动作 (逐处建议归属) 现在落, 执行动作随板那一趟同批。'
       ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md
+    - key: iss449_c4_caliber_jia_execute
+      to: boss
+      value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
+        (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
+      ref: state/ROUND_LOG_main_2026-12-06_0110_c4_hardmust_jia.md
     open_questions:
     - id: PM-Q1
       to: sw-lead
@@ -45438,6 +45443,19 @@ interface_claims:
     noncanonical_by:
     - main
     conflict: false
+  iss449_c4_hard_must_set:
+    values:
+      main: 硬清单 29 网名 (见 logs/iss428/c4_hard_must_networks.json)
+    notes:
+      main: '★老板 2026-12-06 00:54 拍板【甲】(原话「按照建议的甲执行」)★ ⇒ 把上电链(CARRIER_BOARD_EN/BOOT_N/PG_AND/CAM_RESET_N)+差分对N侧+其它实测未连网
+        共 29 网名纳入「必须布通」★ 依据: C4 实测 (干净臂 trip020g clrfix 终板) 未连网 29 网名 ⇒ 其中上电链断着=板不通电 ⇒ 「分级放行+遗留登记」对本板不成立
+        ★ 落地机制: ①落桶不许降级硬清单 (脚本改动) ②布线旋钮: PCB_PAIR_BEFORE_PWR=0 + 29 网名前置 (臂 trip020h, 2026-12-06 01:0x
+        起跑) ★'
+    by:
+    - main
+    noncanonical_by:
+    - main
+    conflict: false
   od_input_size:
     values:
       sw-lead: 640x640
@@ -57712,6 +57730,11 @@ lint:
   value: '★订正上一条★: ★真漏挂名单 = 1 条★ (★签核认领了 9 道 ⇒ 那 9 道不再「漏挂」·★上一条写的 10 是【签核前】读数★) · ★只剩 `HW/check_som_area_overlap.py`
     —— 它今天 rc=1 ⇒ 故意不签 ⇒ 真红不许被签核淹没★'
   hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
+- agent: main
+  key: iss449_c4_caliber_jia_execute
+  value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
+    (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
+  hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
 - agent: sw-lead
   key: demo_od_p0_1_rk3572_target
   value: '【实测·2026-11-11 21:2x·sw-lead】结论: rk3572 不是 rknn-toolkit2 的合法 target_platform ⇒ need 的前提成立, 但
@@ -61621,6 +61644,10 @@ lint:
   key: iss449_ldo_s28_pin_map
   value: 1=OUT=SENSOR_AVDD 2=GND 3=EN=BOARD_5V(补) 4=IN=BOARD_5V 5=EP=GND
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: main
+  key: iss449_c4_hard_must_set
+  value: 硬清单 29 网名 (见 logs/iss428/c4_hard_must_networks.json)
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: sw-lead
   key: s2_boot_entry_methods
   value: A:boot-pin+reset / B:key-combo / C:usb-trigger
@@ -63239,6 +63266,6 @@ summary:
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1071
+  lint: 1073
   agents_reporting: 4
   incomplete_fragments: 0
