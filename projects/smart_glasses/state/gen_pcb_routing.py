@@ -4414,8 +4414,19 @@ def route_diff_pair(router, net_p, net_n, width=W_SIG, allow_via=True,
     router.esc_avoid = set(router.esc_used_dirs.get(net_p, set())) if _esc_avoid_on else set()
     try:
         # ★每个 ring 一份引导图 (★route_net 内部逐脚挑 ⇒ 不重复布线)
+        # ★★★★★★2026-12-06 21:5x main 【★差分对走廊的【最小 ring】改成 env 门控 (★默认 2 = 逐位不变·★)★★★★★★
+        #   ★★**为什么加这个门控 (★本机实测·臂 trip020m 的 8 条 USB DRC 违规的根因★)**:
+        #     · ★官方板实测: ★所有差分对的铜-铜净距 = **0.2500mm** (USB / CSI_D0_CK 都精确是 0.25)
+        #     · ★臂 trip020h/m 实测: ★`NET_USB_D_P_TYPEC` ↔ `NET_USB_D_N_TYPEC` 净距 = **0.1140mm**
+        #       ⇒ ★臂日志自己打的就是 `[PAIR] ... 间距=0.125` ⇒ ★**路由器【知道】自己只留了 0.125 还是照布了** ★
+        #     · ★**根因**: ★ring 是【格数】(★栅格 0.125mm★) ⇒ ★ring 2 = 格距 0.25mm ⇒ 但铜-铜净距 = 0.25 - 0.125(半宽) - 0.125(半宽) = **0.0**,
+        #       而 A* 的判据比的是【格距】(0.25 ≥ CLEAR 0.2 ✔) ⇒ ★**比 DRC 判的【铜净距】松了整整一格** ⇒ ⇒ 布线期就放行了 DRC 会红的几何 ★
+        #     · ★⇒ 修法: ★**起始 ring 抬到 4** ⇒ 格距 0.5mm ⇒ 铜净距 0.25mm ⇒ ★**与官方板逐位一致** ⇒ ★那 8 条 USB DRC 违规应当消失 ★
+        #   ★★**默认值仍是 2** ⇒ ★**profiles 序列与改前逐位相同 (2,4,6,8) ⇒ 既有臂逐位可复现** ★
+        #   ★**用法**: `PCB_PAIR_RING_MIN=4` ⇒ ★差分对走廊从 ring 4 起步 (★仍会依次试 6 / 8★)
+        _ring_min = int(os.environ.get("PCB_PAIR_RING_MIN", str(PAIR_RING)))
         profiles = []
-        for ring in (2, 4, 6, 8):
+        for ring in (_ring_min, _ring_min + 2, _ring_min + 4, _ring_min + 6):
             guide, gdef = router.build_pair_guide(net_p, ring=ring)
             profiles.append((guide, gdef, ring))
         # ★★alpha 必须非 0 ⇒ ★**"耦合失败 ⇒ 不带走廊再试一次"的兵底才会触发**
