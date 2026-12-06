@@ -1542,3 +1542,12 @@
     21 行"的排期口径** (减行/改判据口径/分级放行/换布局) —— ★**不许自己拍, 挂 main+老板**★ ★ISS-442 跨域差集 / ISS-444 结构侧验收链红项 已交卷 ⇒
     本周报"还剩什么"即可 ③在 HANDOFF/2026-11-30_mech-lead_ISS444_结构侧验收链红项归零.md 末尾追加本周进展 (B1-B6 结构不许动 · 不许新建交接单文件)
     ④merge.py rc 必须 0 + gate_check.py 贴 Q1~Q4 (★跑 ~200s 不是卡死★)'
+- agent: main
+  at: 2026-12-06 10:3x
+  brief: '★★[main 板那趟主线 · 裁决 + 两臂起跑 · ISS-449] ★**「官方 stage-1 17022 段 vs 当前 3601 段 ⇒ 路由器漂移 ⇒ 两臂不同工艺 ⇒ 不许与官方板直接比」这条口径【作废】** ★★ (★本机实测: ★官方板自己 unc 45 / 无铜净 46 / DRC 0 ★· ★臂 trip020h unc 44 / 无铜净 42 / DRC 23 ★ ⇒ ★四轴上两臂口径一致且臂不劣 ⇒ ★禁令的依据不成立★; ★段数差是【段粒度】差 (每有铜网平均段数 201.0 vs 38.7 · 单网 229 vs 28) ⇒ ★段数是工艺指纹不是质量尺子★; ★仓里只有一份路由器代码 (317,215 B · 11-11 04:33 · 全仓副本逐字节同) ⇒ 「漂移」不成立★) ★★ ★**⇒ G1 的「布线 45→0」= 【超越官方板】(官方板自己 unc 就 45) ⇒ 老板拍板甲 = 要求比官方板更好 ⇒ 硬清单 29 网里【两板都没铜 7 个】= 真正的必攻项** ★★ ★**⇒ 瓶颈定性: 臂日志「布不动的脚 102 个 = 预算耗尽 39 + 真被堵死 63」, 硬清单那 8 个网【预算耗尽全为 0】⇒ 加预算无效 ⇒ 必须动机制/布局** ★★ ★**⇒ 两个单变量臂已起跑 (setsid 脱离进程组): trip020i = +`PCB_PAIR_LAYERSEL=1` (PID 501696 · 官方板实测两腿层占比互补 ⇒ 让 N 侧优先走 P 少用的层 · 该 env 默认关且全项目从未用过) · trip020j = +`PCB_PAIR_SWAP_RETRY=1` (PID 501956 · 末尾换边实测 0 赢 ⇒ 改在途换边 · 代码守卫让 `PAIR_SWAP_LAST` 自动退位) ⇒ 其余与 trip020h 逐位相同 ⇒ A/B 干净** ★★ ★**自证**: ★只读分析器 `state/_apply_20261206_1000_main_segcount_not_a_ruler.py` `--selftest` rc=0 末行 `★ALL TESTS PASS` (7 正向 + 3 反向) · B1~B6 全文 `state/ROUND_LOG_main_2026-12-06_1010_segcount_not_a_ruler.md` ★ ★★ ★**零写板 · 零落真源表 · 零外发 · 未替老板拍板 (甲口径是老板已拍) · 真板三证未动 (`611b869e…` / 4,940,213 B / 2026-11-06 07:07:17)** ★'
+  brief_file: state/ROUND_LOG_main_2026-12-06_1010_segcount_not_a_ruler.md
+  issue: ISS-449
+  job: 'main webchat 会话 (★非 cron 队列·★main 自跑臂·★零撞车窗口: ISS-449 本就 fixing/owner=main★)'
+  redispatch_zombie: false
+  status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 两个臂在飞 trip020i / trip020j (★沙盒·零写板★)
+  task_name: main_iss449_verdict_segcount_not_a_ruler_20261206
