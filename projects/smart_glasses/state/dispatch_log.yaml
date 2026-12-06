@@ -1551,3 +1551,12 @@
   redispatch_zombie: false
   status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 两个臂在飞 trip020i / trip020j (★沙盒·零写板★)
   task_name: main_iss449_verdict_segcount_not_a_ruler_20261206
+- agent: main
+  at: 2026-12-06 15:4x
+  brief: '★★[main 板那趟主线 · 三臂收口 + 根因 + 新臂 · ISS-449] ★**① 臂 i (`PCB_PAIR_LAYERSEL=1`) 逐项与基线相同 = 零改善 ⇒ 该杠杆作废; 臂 j (`PCB_PAIR_SWAP_RETRY=1`) 硬清单 21→22 (救回 `CSI_D0_D0_N_SRC`) · 未连网 42→40 · 遗留 23→22 ⇒ 有微弱改善但离 18 个欠账差得远 ⇒ 差分对机制这条路基本走到头** ★★ ★**② ★真根因在几何: `SOM_AREA=(8,6,68,50)` 下沿 y=56.0 ⇒ 官方板把 `TP_CSI_*` 放 y=55.2 (压在 SoM 模块底下) ⇒ 批1/B37 挪到 y=57.3 (框外净空 0.750 ≥ 0.60) ⇒ 结构对了, 但 TP↔AC 耦合电容的出脚走廊从 2.500mm 塌成 0.500mm ⇒ 所有 CSI 差分对必须横穿这条 0.5mm 带 ⇒ ⇒ 「P 通 N 不通」= 地不够, 不是路由器不行** ★★ ★**③ 修法 (两边都不牺牲那条): 不动 TP (结构硬约束) ⇒ 10 只 `C_AC_CSI_*` 整排下移 1.6mm (y 58.5 → 60.1) ⇒ 走廊 0.5 → 2.1mm ⇒ 结构真源一动不动 ⇒ 臂 `trip020k` 已起跑 (PID 530460 · 沙盒 · 零写板)** ★★ ★**④ 几何自检走 pcbnew API (新工具 `tmp/iss449/check_layout_geometry.py`): 186 器件 / 848 焊盘 / 异网搭接 0 / 净距<0.30 的 101 对 (与基线同数·未引入新贴近) / SOM 净空 0.750 不变 / 走廊 2.100** ★★ ★**⑤ 工具教训: KiCad 10 footprint 块可嵌套 ⇒ 文本正则会把焊盘重复计数 (实测 6899 焊盘 / 31357 对假贴近 vs 真值 848 / 101) ⇒ 焊盘级几何一律走 API** ★★ ★**⑥ 其余失败簇尚未逐个取证 (DSI 簇 / CAM_RESET_N / SPI_MISO_BOOT / CSI_MCLK_SRC 走几何; `I2C_A/B_SCL` 是唯一预算型失败簇 ⇒ 该簇要加预算而不是改布局 ⇒ 两类不许混在一个臂里)** ★★ ★**B1~B6 全文 `state/ROUND_LOG_main_2026-12-06_1530_csi_corridor_rootcause.md` · 铁律 `state/LESSONS.md` L-92** ★ ★★ ★**零写板 · 零落真源表 · 零外发 · 未替老板拍板 · 真板三证未动 (`611b869e…` / 4,940,213 B / 2026-11-06 07:07:17)** ★'
+  brief_file: state/ROUND_LOG_main_2026-12-06_1530_csi_corridor_rootcause.md
+  issue: ISS-449
+  job: 'main webchat 会话 (★非 cron 队列·★main 自跑臂·★零撞车窗口: ISS-449 本就 fixing/owner=main★)'
+  redispatch_zombie: false
+  status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 臂 trip020k 在飞 (★沙盒·零写板★)
+  task_name: main_iss449_csi_corridor_rootcause_20261206
