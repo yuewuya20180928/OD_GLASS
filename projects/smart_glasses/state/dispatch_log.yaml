@@ -1587,3 +1587,21 @@
   redispatch_zombie: false
   status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 三臂在飞 trip020n / trip020o / trip020p (★沙盒·零写板★)
   task_name: main_iss449_diff_pair_gate_and_correction_20261206
+- agent: main
+  at: 2026-12-07 01:2x
+  brief: '★★[main 板那趟主线 · 臂 n 终值 (负收益) + 臂 o/p 仍在飞 · ISS-449] ★**① 臂 `trip020n` 于 2026-12-07 00:49 收工 (★arm m 配方 + 「把臂 m 仍不通的 9 个硬清单网排到优先名单最前」★) ⇒ ★**终值: 硬清单有铜 25 (基线 h 21 / 臂 m 27) · unc 38 (44 / 36) · 无铜净 40 (41 / 33) · DRC 12 (23 / 18) · C4 甲口径「必须布通」24 行 (20 / 27) · 硬清单实测不通 11 个 (19 / 9)** ★ ⇒ ⇒ ★**⇒ 「把还没通的排最前」= 负收益: 几何上不可能的网提到最前 ⇒ 它占走廊 ⇒ 把本来能通的挤掉 (臂 m 通·臂 n 不通: `BOOT_N` `CSI_D0_D1_N` `CSI_D0_D1_P` `KEY_VOL_M` `USB_CC1` 等)** ★ ★★ ★**② 同轴并列看**: ★**臂 n 只有 DRC 一项比臂 m 好 (12 < 18), 其余全差** ⇒ ⇒ ★**⇒ 晋级仍是臂 m (硬清单轴最好); 而臂 n 的 DRC 轴更好 ⇒ ⇒ ★**⇒ 下一臂要两个都要 (臂 m 的顺序 + ring 4) ⇒ 正是臂 p** ★ ★★ ★**③ 新闸 `HW/check_diff_pair_copper_gap.py` 三方读数**: ★**臂 n 2 红 (USB 0.1000 + `CSI_D0_D2_P_SRC` 0.1750) · 臂 m 1 红 (USB 0.1000) · 官方板 0 红** ⇒ ⇒ ★**臂 n 的 DRC 变好【不是】因为差分对间距变好 ⇒ ⇒ 差分对间距这一项【只由 ring 参数管】, 与排队无关** ★ ⇒ ⇒ ★**臂 p (`PCB_PAIR_RING_MIN=4`) 是当前最有希望的那个: 中途硬清单 18 通 (三臂最好) + 它正是唯一动差分对间距的臂** ★ ★★ ★**④ 臂 o / 臂 p 仍在飞** (`trip020o` 20:46 起 · `trip020p` 21:13 起 · 途中硬清单 o 17 通 / p 18 通) ⇒ ★**终值预计 01:20~01:40** ★ ★★ ★**⑤ 铁律**: ★`state/LESSONS.md` **L-95** (★优先级重排不能只按「谁还没通」·要按【出脚敏感度】·且要多轴并列下结论★) ★ ★★ ★**⑥ 全文**: `state/ROUND_LOG_main_2026-12-07_0125_arm_n_verdict.md` ★ ★★ ★**零写板 · 零落真源表 · 零外发 · 未替老板拍板 · 真板三证未动 (`611b869e…` / 4,940,213 B / 2026-11-06 07:07:17)** ★'
+  brief_file: state/ROUND_LOG_main_2026-12-07_0125_arm_n_verdict.md
+  issue: ISS-449
+  job: 'main webchat 会话 (★非 cron 队列·★main 自跑臂·★零撞车窗口: ISS-449 本就 fixing/owner=main★)'
+  redispatch_zombie: false
+  status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 臂 trip020o / trip020p 仍在飞 (★沙盒·零写板★)
+  task_name: main_iss449_arm_n_verdict_20261207
+- agent: main
+  at: 2026-12-07 02:4x
+  brief: '★★[main 板那趟主线 · 臂 o/p 终值 + 晋级判决(臂 p) + CONN_LIGHT 栅栏取证 + 新起两臂 · ISS-449] ★**① 臂 o 终值 (预算升级)**: DRC 19 · unc 36 · 无铜净 33 · 硬清单 27/29 · 甲口径不通 9 ⇒ ⇒ **`PCB_BUDGET_ESCALATE=1` 对 `I2C_B_SCL` 无效** ★ **② 臂 p 终值 (臂 m 配方 + `PCB_PAIR_RING_MIN=4`)**: ★**DRC 10 (全臂最好·m 18 · o 19 · n 12 · h 23) · unc 35 (最好·m 36 · o 36) · 无铜净 34 · 硬清单 27/29 · 甲口径不通 8 个 (最少·m 9 · o 9)** ⇒ ⇒ ★**多轴并列 ⇒ 臂 p = 晋级臂** ★ ★**③ 新闸三方**: 官方板 0 红 · m/o/p 各 1 红 (USB 0.1000) ⇒ ⇒ ★**ring 4 没有修好 USB 出脚区 ⇒ ⇒ 根因在【USB 连接器出脚区几何】, 不在环形参数 ⇒ ⇒ ⇒ 臂 p 那 10 条 DRC 里 6 条属 USB 出脚区 ⇒ ⇒ ⇒ ★**USB 这簇是【布局问题】⇒ 可以在最终板一次改掉, 不需要布线臂** ★ ★**④ ★★取证突破: DSI 簇的根因 = CONN_LIGHT 的 GND 孔栅栏** ★★: ★**臂 p 逐网邻域取证: `DSI_D0_CK_N`/`DSI_D0_CK_P` 的第三只焊盘都在 `CONN_LIGHT` (pad5/pad6 相邻·★0.5mm pitch★) ⇒ ★**那里 GND 孔/铜挤在 0.175 / 0.225 / 0.246 / 0.250 / 0.255 / 0.275mm** ⇒ ⇒ **差分对出脚被栅栏挤死** ⇒ ★**而源码注释里现成的两个正解 (2026-11-06 的 v46/v47): `PCB_CONN_GND_ESCAPE=〔…;CONN_LIGHT:2.0:DOWN〕` (★必须带方向, 对称规则会打地鼠★) + `PCB_GND_SHARE_ROW=1` (★同排相邻 GND 焊盘合并下拉 ⇒ 8 个孔变 1~2 个⇒栅栏从根上消失★)** ⇒ ⇒ ★**两臂已起跑: 臂 q = 臂 p 配方 + `PCB_GND_SHARE_ROW=1` (PID 594520) · 臂 r = 臂 p 配方 + `PCB_CONN_GND_ESCAPE` 加 CONN_LIGHT:2.0:DOWN (PID 594657) ⇒ 各单变量对拍臂 p** ★ ★**⑤ 臂 p 仍不通的 8 个**: `CSI_D0_D3_N` `CSI_D0_D3_P` `DSI_D0_CK_N` `DSI_D0_CK_P` `DSI_D0_D0_N` `I2C_B_SCL` `LED_B` `LED_G` ★ ★**⑥ 铁律**: ★`state/LESSONS.md` **L-96** (★差分对出脚不通先量 GND 孔净距 + 翻源码注释找现成正解 + 改落位自由度只有 1 格时优先「少落孔/让方向/加走廊」而不是挪件★) ★ ★**⑦ 全文**: `state/ROUND_LOG_main_2026-12-07_0240_arm_p_promotion.md` ★ ★★ ★**零写板 · 零落真源表 · 零外发 · 未替老板拍板 · 真板三证未动 (`611b869e…` / 4,940,213 B / 2026-11-06 07:07:17)** ★'
+  brief_file: state/ROUND_LOG_main_2026-12-07_0240_arm_p_promotion.md
+  issue: ISS-449
+  job: 'main webchat 会话 (★非 cron 队列·★main 自跑臂·★零撞车窗口: ISS-449 本就 fixing/owner=main★)'
+  redispatch_zombie: false
+  status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 两臂在飞 trip020q / trip020r (★沙盒·零写板★)
+  task_name: main_iss449_arm_p_promotion_20261207
