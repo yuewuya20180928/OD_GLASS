@@ -1985,3 +1985,32 @@ items:
   redispatch_zombie: false
   status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 臂 trip020t
     在飞 (★沙盒·零写板·★PID 634922★)
+- at: 2026-12-07 18:2x
+  agent: main
+  issue: ISS-449
+  job: 'main webchat 会话 (★非 cron 队列·★main 自跑臂·★零撞车窗口: ISS-449 本就 fixing/owner=main★)'
+  task_name: main_iss449_arm_t_verdict_arm_u_20261207
+  brief: '★★[main 板那趟主线 · 臂 t 判词 + 臂 u 起跑 · ISS-449] ★**① 【臂 t 收工 = 零产物但机制级成功】** rc=124
+    (★timeout 28800 掐的·10:02:13→18:02:13★) · 没出板 · 零产物 ⇒ ★★但 rip-up 这刀【证实有效】: 臂 r
+    对照 = 回收 0/31 + 0/35, ★臂 t = 4 条逐条报出「拆了 6 条线 ⇒ 重布成功」(CARRIER_BOARD_EN / CSI_D0_CK_P
+    / CSI_D0_D0_P_SRC / CSI_D0_D1_P_SRC) ⇒ ⇒ 回收 0→4 ⇒ ⇒ 且这 4 条在臂 r 里逐条实读确认全是失败的 ⇒
+    ⇒ 「不是本来就能通」⇒ ⇒ ★★PCB_RIPUP_ESC 真的救回了网★★ ★ ★**② 【空转根因 (源码逐行读出)】** 日志 mtime 15:38:06
+    vs 收工 18:02:13 = 2h24m 零输出 + 臂 t 连 rip-up 汇总行都没有 (★臂 r 有两行★) ⇒ 卡在第一轮 rip-up 循环体内
+    ⇒ ★★根因 = A* 只有步数预算 (nexp > limit) 没有墙钟 deadline ⇒ ⇒ 第 5 个网吃掉剩 2h24m ⇒ ⇒ 「臂 t 失败」这句话本身是错的:
+    【成功验证机制】+【失败在调度】★★ ★ ★**③ 【臂 u 已起跑 = 干净单变量】** 臂 trip020u = 臂 r 完整配方 (★含 CONN_LIGHT:2.0:DOWN·臂
+    s 漏掉的就是这把★) + 只把优先名单按出脚敏感度重排 ⇒ ★★名单集合 40 项逐项相同·零新增零删除·已实算核过·脚本 diff + 运行时回显三重坐实⇒
+    ⇒ ★★排序刀终于第一次被单独判 (L-98 留下的唯一未判问题)★★ PID 673989 (★18:1x·setsid·100% CPU·预计 20:45~21:15
+    收·判据 = T1 15/21 / unc 29 / DRC 13 / 死腿 6 / 硬清单不通 6★) ★ ★**④ 【不带 RIPUP_ESC 的理由】**
+    改 state/gen_pcb_routing.py = 碰「零改真生成器」红线 (★要过 diff + 别人验·main 不擅自改★) ⇒ ⇒ 下一臂只能不改源码绕开它
+    ★ ★**⑤ 【铁律 L-99】** state/LESSONS.md 追加 (★老前缀 md5 a62c2a93… 233,374 B 逐字节未变★) ⇒
+    路由算法必须同时有步数预算和墙钟预算 · 零产物的臂 ≠ 零信息 (终值与机制读数分两栏写) · 「回收 0→4」这类机制级证据在臂没出板时依然有效且必须留档
+    ★ ★**⑥ 【G1 判据口径 (沿用上轮订正)】** G1 现在的布线判据不是「unc=0」(★12-03 21:4x 按老板 12-01「A组3=C4」改写★)
+    ⇒ 真判据 = ① DRC=0 ② 留证逐条给 unconnected_nets (fail-closed) ③ 未连网 ⊆ C4 遗留清单 (24 行/23
+    网名·老板已批) ④ 必须布通 21 条里不许有未连网 ⇒ 臂 r 当前: T1 15/21 · 未连网 28 网名(清单外 21) · DRC 13 ★
+    ★**⑦ 全文** state/ROUND_LOG_main_2026-12-07_1820_arm_t_verdict_and_arm_u.md (B1~B6)
+    ★★【零写板 · 零落真源表 · 零改真生成器 · 零外发 · 未替老板拍板 · 真板三证未动 (611b869e… / 4940213 B / 2026-11-06
+    07:07:17) ⇒ 31 天 ⇒ G1 仍开·不许投板】★★'
+  brief_file: state/ROUND_LOG_main_2026-12-07_1820_arm_t_verdict_and_arm_u.md
+  redispatch_zombie: false
+  status_note: ★ISS-449 status/owner/verify_by 一律不动 (★本条只是追加式注记 + 台账记录·★) ★ 臂 trip020u
+    在飞 (★沙盒·零写板·PID 673989★)
