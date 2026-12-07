@@ -20,16 +20,23 @@ PROJ = os.path.dirname(HERE)
 OUT = os.path.join(PROJ, "PROGRESS_SNAPSHOT.md")
 
 
-def sh(cmd, cwd=PROJ):
+def sh(cmd, cwd=PROJ, timeout=120):
+    """★跑一条命令取 stdout (★超时/异常都不许把整个快照废掉★)"""
     try:
         # ★**errors="replace" 是必须的 (★2026-11-16 09:4x main 实测发现的真缺陷★)**:
         # ★**下游命令按【字节】截断 (例: `head -c 600`) ⇒ 会把一个多字节 UTF-8 汉字劈成半个**
         # ★**⇒ text=True 用严格 utf-8 解码 ⇒ 直接抛 UnicodeDecodeError ⇒ §5 整段变成一行报错字符串**
         # ★**⇒ 快照的「阶段门原始输出」这一节就永久废掉了 (★断电续传凭据里少一块真信息★)**
         return subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True,
-                             errors="replace", timeout=120).stdout.strip()
+                             errors="replace", timeout=timeout).stdout.strip()
     except Exception as e:
-        return f"<{e}>"
+        # ★★★2026-12-07 10:1x main: 【超时/异常 ⇒ 降级成一句人话, 而不是把异常串漏进快照★】★★
+        #   ★**现象 (★本轮实测★)**: 臂 trip020t 在跑 (★100% CPU★) ⇒ `./status.sh` 跑不完
+        #     ⇒ 撞 120s timeout ⇒ ★**快照「阶段门」那一行变成 `<Command '...' timed out after 120 seconds>`**
+        #     ⇒ ★★**断电续传凭据在【机器正忙 = 正是最需要它的时候】反而少一块真信息** ★★
+        #   ★**修法**: ★**超时 ⇒ 返回一句人话 + 保留 §5 的 stage 段 (★stage_gate.py --json 那条是另一条命令★)**
+        #     ⇒ ★**降级而不是崩掉** ★★ ★
+        return f"★(本命令超时 {timeout}s · 机器正忙 · 详见 §五 阶段门原始输出)★"
 
 
 def main() -> int:
@@ -45,8 +52,9 @@ def main() -> int:
     open_main = [it for it in items if it.get("owner") == "main" and it.get("status") in ("open", "fixing")]
     internal = [it for it in items if it.get("owner") in ("hw-lead", "sw-lead", "mech-lead") and it.get("status") == "open"]
 
-    stage = sh("python3 state/stage_gate.py --json 2>/dev/null | head -c 600")
-    status_line = sh("./status.sh 2>/dev/null | sed -n '4p'")
+    # ★★2026-12-07 10:1x main: 这两条给更长的超时 (★臂在跑时 120s 不够·★status.sh 要跑多道闸★)
+    stage = sh("python3 state/stage_gate.py --json 2>/dev/null | head -c 600", timeout=300)
+    status_line = sh("./status.sh 2>/dev/null | sed -n '4p'", timeout=300)
     gate = sh("python3 state/gate_check.py 2>/dev/null | grep -E 'Q1' | head -1")
     merge_rc = subprocess.run("python3 state/merge.py >/dev/null 2>&1", shell=True, cwd=PROJ).returncode
     issue_rc = subprocess.run("python3 state/issue_check.py >/dev/null 2>&1", shell=True, cwd=PROJ).returncode
