@@ -1,0 +1,40 @@
+agent: hw-lead
+run_id: 2026-12-08_hw-lead_sign_iss347_348
+updates:
+  - id: ISS-347
+    set:
+      status: verified
+      verify_by: hw-lead
+      verify_date: "2026-12-08"
+      verify_result: pass
+    append_note: |-
+      ★2026-12-08 20:0x **hw-lead 独立验收 (★铁律: 自己修的必须别人验 · main 修 · hw-lead 验★)** ⇒ ★**签 (通过)**★ · 验收线 5/5 全绿。
+
+      ① `python3 state/test_advance_apply_dispatch_log.py` ⇒ **rc=0** + 末行逐字 `✅ ALL TESTS PASS (5/5)` (T1 list 形状落盘 / T2 dict 形状落盘 / T3 --only 过滤 / T4 空跑零 churn / T5 反向用例复现 AttributeError) [实测]
+      ② `python3 state/advance.py --json` ⇒ **rc=1** (正常口径: 无可派内部活) + stdout 93 B **合法 JSON** + **五段齐全** (internal / approvals / decisions / waiting / applied 各为 list) [实测]
+      ③ `state/advance.py` 实读 (贴关键行号) ⇒ **两种顶层形状都认**: L242-243 (`isinstance(dl_raw, list)` ⇒ 直接当列表) + L244-246 (`isinstance(dl_raw, dict)` ⇒ `dl_raw.setdefault("dispatches", [])`) + L248 (兜底空列表) ⇒ **写回是追加式 (不覆盖老条目)**: L261 `dl_list.append(entry)` + L264 (「只有 new_entries 或文件不存在才写盘」⇒ 空跑零写) + L271-275 (list 形状走 `open(dl_p, "a")` **追加模式** ⇒ 历史字节零 churn) + L277-278 (dict 形状整份 dump, 但 dl_dict 保留原全部键 ⇒ 老条目不丢) + L280-288 (写回后自检: 条目数 + 末条一致性, 不一致即 `sys.exit(2)`) [实测]
+      ④ `python3 state/merge.py` ⇒ **rc=0** (产出 1068 / 阻塞 43 高危 32 / 未闭合需求 553 / 冲突 0 / 健康度 red) [实测]
+      ⑤ 板 `HW/PCB/demo_mainboard.kicad_pcb` md5 **611b869e13518c3c023fb178f91a0075** + size 4,940,213 B + mtime `2026-11-06 07:07:17.362193413` ⇒ **逐字节未动 (零写板)** [实测]
+
+      ★**另做真盘形状沙盒复跑** (真 `state/dispatch_log.yaml` 拷进沙盒 + 合成 issue, 不碰真盘) ⇒ `--apply` **rc=0 不崩** + 老 100 条 `items` **逐条零丢失** [实测]
+      ★**口径差异登记 (不阻塞本单签收)**: 真盘 `state/dispatch_log.yaml` 顶层 = dict(`_schema` + `items` · 100 条历史) ⇒ advance.py 的 dict 分支新增条目落 **`dispatches`** 键 ⇒ 下次真盘 `--apply` 会出现 `items`(历史) 与 `dispatches`(新) **两个列表并存** ⇒ 老条目不丢但不与历史同列表 ⇒ 建议 main 决定是否统一键名 (★本单零改代码·只登记★)
+      ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`
+
+  - id: ISS-348
+    set:
+      status: verified
+      verify_by: hw-lead
+      verify_date: "2026-12-08"
+      verify_result: pass
+      fix_ref: "state/tmpdir.py (gate_tmpdir 统一入口) + state/check_sch_loadable.py + state/check_sch_pinfull.py + state/check_pcb_drc.py + state/check_pcb_nets.py (四道闸临时目录改落项目盘) + state/publish_github.sh (flock 锁 + 发布暂存搬离 /tmp) + /home/yuewuya/.openclaw/workspace/.publish_staging/od_glass_publish (发布暂存落项目盘·保留 .git)"
+    append_note: |-
+      ★2026-12-08 20:1x **hw-lead 独立验收 (★原 `verify_by=main` = 自验 = 不合法 ⇒ 本次改判 verify_by=hw-lead★)** ⇒ ★**签 (通过)**★ · 验收线 5/5 全绿。
+
+      ① `df -h /tmp` 实读 = tmpfs 7.5G / used 1.2G / **avail 6.4G** / **use 16%** (★用户配额已恢复·与本单给的读数一致★) + `python3 -c "import sys;sys.path.insert(0,'state');import tmpdir;print(tmpdir.gate_tmpdir())"` **rc=0** ⇒ 输出 **`/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/gate_tmp`** (★项目盘 · 非 /tmp★) [实测]
+      ② 四道闸源码实读 ⇒ 裸 `grep -n "/tmp"` 命中 **3 / 3 / 5 / 2** 条, ★**但全部命中都在注释与用法说明里** ⇒ ★token 级扫描 (剔除注释 + docstring 后) 可执行代码里的 `"/tmp"` 命中 = **0 / 0 / 0 / 0**★ ⇒ 实代码一律走 `gate_tmpdir()`: check_sch_loadable **L88** / check_sch_pinfull **L316** / check_pcb_drc **L106** / check_pcb_nets **L400** [实测]
+      ③ 发布暂存 **`/home/yuewuya/.openclaw/workspace/.publish_staging/od_glass_publish`** 存在 (drwxrwxr-x) + **`.git` 在** (`git rev-parse --is-inside-work-tree` = true) ⇒ ★**已落项目盘且保留 .git ⇒ 增量可推**★ [实测]
+      ④ `state/publish_github.sh` **L10 `LOCK=$WS/.publish_lock`** (WS=`/home/yuewuya/.openclaw/workspace`) + **L12 `exec 9>"$LOCK"`** ⇒ ★**flock 锁路径不在 /tmp**★ (锁文件实存 `/home/yuewuya/.openclaw/workspace/.publish_lock`) [实测]
+      ⑤ 板 md5 **611b869e13518c3c023fb178f91a0075** + size 4,940,213 B + mtime `2026-11-06 07:07:17.362193413` ⇒ **逐字节未动 (零写板)** [实测]
+
+      ★**残留风险登记 (不阻塞本单签收 · 留 main 处置)**: `state/publish_github.sh` **L81 / L89** 仍把 `git fetch` 的错误输出重定向到 **`/tmp/_fetch_err.log`** (L92 读它) ⇒ ★**配额再打满时这一条会 EDQUOT 失败** ⇒ 与本单「闸脚本临时目录落项目盘」同型残留 ⇒ 建议下一趟把 `_fetch_err.log` 一并落项目盘 (★本单零改脚本·只登记★) [实测]
+      ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`

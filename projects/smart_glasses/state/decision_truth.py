@@ -76,6 +76,49 @@ def load_fragments(frag_dir=FRAG_DIR):
     return out
 
 
+def expected_boss_pending(frags):
+    """★★2026-12-08 19:5x 新增: ★**独立复算 advance.py 的老板清单【应该】有哪些 key**
+    (★与 `state/advance.py` L131~L200 的过滤链逐条同口径: 自身 decision → 全局 decision_keys →
+      只看 waiting_on/to==boss → ask_to 自己的答案才算闭合 → 按文件名排序 + key 去重★)
+    ★**为什么必须有**: 老板清单【归零】以后, 原护栏 `assert _dec` 恒红;
+      而直接改成"空就 PASS"又会把【advance 静默漏项】判成干净 (★正是本文件 21:4x 抓到的假 PASS★)
+      ⇒ ★**空清单时改用独立复算坐实** ⇒ 既不恒红, 也不放松防泄漏★"""
+    frags = frags or {}
+    dec_keys = decision_keys(frags)
+    ans_by_key = {}
+    for name, fr in frags.items():
+        if not isinstance(fr, dict):
+            continue
+        aid = fr.get("agent") or name
+        for a in (fr.get("answers") or []):
+            k = a.get("key") if isinstance(a, dict) else None
+            if k:
+                ans_by_key.setdefault(k, set()).add(aid)
+    out, seen = [], set()
+    for name in sorted(frags):                      # ★advance.py 按文件名排序遍历
+        fr = frags[name]
+        if not isinstance(fr, dict):
+            continue
+        for n in (fr.get("needs_from") or []):
+            if not isinstance(n, dict):
+                continue
+            k = n.get("key")
+            if not k or k in seen:
+                continue
+            if n.get("decision"):
+                continue
+            if k in dec_keys:
+                continue
+            if not (n.get("waiting_on") == "boss" or n.get("to") == "boss"):
+                continue
+            ask_to = n.get("to")
+            if ask_to and ask_to in (ans_by_key.get(k) or set()):
+                continue
+            seen.add(k)
+            out.append(k)
+    return out
+
+
 def self_test():
     frags = load_fragments()
     dec = decision_keys(frags)
@@ -90,6 +133,26 @@ def self_test():
     assert not answered_by_decision({"key": "__no_such_key__"}, dec)
     assert answered_by_decision({"key": "x", "decision": "老板原话"}, dec)
     print("✔ answered_by_decision 判据正确 (同 key 命中 / 未命中 / 自身带 decision)")
+    # ②b ★★2026-12-08 19:5x: ★**证明 expected_boss_pending 不是恒空** (★防"复算恒 0 ⇒ 护栏恒绿"★)
+    _sb = {
+        "pm": {"agent": "main", "needs_from": [
+            {"key": "k_open", "waiting_on": "boss", "to": "main"},                     # ① 未拍 ⇒ 应列
+            {"key": "k_selfdec", "waiting_on": "boss", "to": "main", "decision": "老板原话"},  # ② 自身已拍 ⇒ 不列
+            {"key": "k_ans_by_to", "waiting_on": "boss", "to": "main"},                 # ③ ask_to(main) 自答 ⇒ 不列
+            {"key": "k_foreign_ans", "waiting_on": "boss", "to": "main"},               # ④ 只有外部答案 ⇒ 仍列
+            {"key": "k_not_boss", "waiting_on": "hw-lead", "to": "hw-lead"},            # ⑤ 非 boss ⇒ 不列
+        ], "answers": [{"key": "k_ans_by_to", "value": "main 自答"}]},
+        "hw": {"agent": "hw-lead", "needs_from": [
+            {"key": "k_global_dec", "waiting_on": "boss", "to": "main"},                # ⑥ 别分片登记 decision ⇒ 不列
+            {"key": "k_ans_by_to", "waiting_on": "boss", "to": "main"},                 # 同 key 重复出现 (去重/闭合一致)
+            {"key": "k_global_dec", "decision": "老板在 hw 分片拍的"},                    # ★全局 decision 真源
+        ], "answers": [{"key": "k_foreign_ans", "value": "hw 答的 (★外部答案·不该闭合 main 的单★)"}]},
+    }
+    _got = set(expected_boss_pending(_sb))
+    assert _got == {"k_open", "k_foreign_ans"}, (
+        "★★**expected_boss_pending 反向用例不过: 实际 %s (★期望 {k_open, k_foreign_ans}★)**" % sorted(_got))
+    print("✔ expected_boss_pending 反向用例 6 条通过 (★未拍=列 / 自身已拍=不列 / ask_to 自答=不列 / "
+          "外部答案=仍列 / 非 boss=不列 / 别分片全局已拍=不列 ⇒ ★复算不是恒空★)")
     # ③ ★★**回归护栏: 直接走 merge.build_state 的真实路径** (★20:8x 改: ★原先自测自己算一套"旧口径",
     #   ★与 merge 的答案作者口径不同 ⇒ 打印的绝对数(82→75)会被误当成 merge 的数(78→71))
     #   ⇒ ★**现在直接调生产代码, 关掉/打开全局同 key 规则各跑一遍 ⇒ 数字必然一致**
@@ -249,7 +312,22 @@ def self_test():
             "★★**advance.py 没正常跑 (rc=%s) ⇒ 断言④ 无从检查 ⇒ 判 PASS 是假的**" % r.returncode)
         _d = _json.loads(r.stdout or "{}")
         _dec = _d.get("decisions") or []
-        assert _dec, ("★★**advance.py --json 没吐 decisions (清单 0 条) ⇒ 无泄漏可查 ⇒ 判 PASS 是假的**")
+        # ★★2026-12-08 19:5x 修 (★判据退化, 不是清单坏了★): ★**清单真归零以后, 原来那条
+        #   `assert _dec` 恒红**; 而若直接改成"空就 PASS", 又会把【advance 静默漏项】判成干净
+        #   ⇒ ★**改用【独立复算】坐实**: 复算也为空 ⇒ 归零成立; 复算非空 ⇒ advance 漏项 = 真红★)
+        _exp = expected_boss_pending(frags)
+        if not _dec:
+            assert not _exp, ("★★**advance 清单 0 条, 但独立复算应有 %d 条 ⇒ advance.py 静默漏项: %s**"
+                              % (len(_exp), _exp[:8]))
+            print("✔ 消费者④ advance: 老板清单 0 条 (★独立复算同为 0 ⇒ 归零成立·非静默降级·★防泄漏判据未放松★)")
+        else:
+            # ★非空时: 除原有"已拍板 key 不得泄漏"外, 再加【双向对拍】(复算 key 集 == advance key 集)
+            _akeys = [str(x.get("key")) for x in _dec if isinstance(x, dict)]
+            _miss = [k for k in _exp if k not in _akeys]
+            _extra = [k for k in _akeys if k not in _exp]
+            assert not _miss and not _extra, (
+                "★★**advance 清单与独立复算不一致 ⇒ 漏项 %s / 多余 %s (★复算漂移或 advance 口径变了★)**"
+                % (_miss[:8], _extra[:8]))
         # ★★**key 归一化后再比** (★兄弟 21:1x 实测的盲点: 断言原来 grep stdout 里的 key 字符串
         #   ⇒ ★**若 advance.py 把 key 打成别的形式 (★他模拟把 `_` 换成 `.`) ⇒ 漏抓**
         #   ⇒ ★★**连结构化输出也一样会漏** ⇒ ★**⇒ 归一化 (`.`/`-` ⇒ `_`) 后再比**)

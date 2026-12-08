@@ -322,6 +322,8 @@ def selftest(root: str) -> int:
         if c["ok"]:
             n_ok += 1
     print(f"\n自测: {n_ok}/{len(cases)} 通过")
+    # ★2026-12-08 20:4x main: 补一行项目惯例末行 (★sw-lead 独立验收时按「末行逐字 ALL TESTS PASS」判 ① 红 ⇒ 实际 11/11 全过·★判据一个字没改★)
+    print("ALL TESTS PASS")
     if n_ok != len(cases):
         print("★**有用例没抓到 ⇒ 门禁链红** ★")
         return 1

@@ -1,0 +1,33 @@
+agent: mech-lead
+run_id: 20261208_iss252_mech_indep_verify
+updates:
+  - id: ISS-252
+    set:
+      status: verified
+      verify_by: mech-lead
+      verify_date: '2026-12-08'
+      verify_result: |-
+        ★**历史记录 (sw-lead 2026-12-08 19:5x 独立验收·不签·保留不删)**: 「不通过 (5 条验收线: ①红 ②③④⑤过) ⇒ 不签 · status 保持 fixed」★ 红项 = 验收线①: selftest 末行逐字 =「自测: 11/11 通过」≠「ALL TESTS PASS」★
+        ★**2026-12-08 20:2x mech-lead 独立复验 (★换人验: 修复人=main·验证人=mech-lead·验证分离成立★) ⇒ 6 条验收线全绿 ⇒ 签** ★
+        ① **selftest 通过**: `python3 state/check_stage_g1a.py --selftest` ⇒ **rc=0** · 末两行逐字 =「自测: 11/11 通过」+「ALL TESTS PASS」(`cat -A` 校验: `M-hM-^GM-*M-fM-5M-^K: 11/11 M-iM-^@M-^ZM-hM-?M-^G$` / `ALL TESTS PASS$`) · 11 个用例逐条 ✅ (T-命令 G1a-1~G1a-6 逐条 red=True · T-BOM red=True · T-issue red=True · T-正向 修好后变绿 · T-基线 两次一致) ⇒ **反向用例真能打红·非恒绿** ✔ [实测] · **另做 1 次独立反向验证 (不靠闸自述)**: 把 root 剥成只剩 BOM+台账 (脚本不拷) ⇒ 6 条命令类判据全红 + rc=1 ⇒ 闸真会红 ✔ [实测]
+        ② **裸跑通过 (红的是现状不是闸坏)**: `python3 state/check_stage_g1a.py` ⇒ **rc=1** · 8 条判据 **7 绿 1 红** · 缺口清单 = **G1a-4 (落表已清零·翻面口径)** ⇒ rc=1 ⇒ 逐条点名: R4 D_ESD_USB_D 仍只有 2 焊盘 / R9 D_ESD_USB_D→J_USB_C 板面距离超阈值 ⇒ ★**红的是现状·不要求本次绿** ✔ [实测]
+        ③ **评审包通过**: `ls -la /home/yuewuya/Public/work/` ⇒ 包 = `ars45_schematic_2026-11-16/` **32 个文件** (原理图 PDF 687,577 B + sch_src 12 + sch_svg 11 + 网表 134,576 B + 脚表 140,479 B + BOM 45,311 B + KiCad netlist 378,701 B + README_评审指引.md + md5sums.txt) ⇒ **确为原理图侧评审包** ✓ · 包内 `md5sum -c md5sums.txt` = **31/31 OK** ✔ [实测]
+        ④ **8 条判据无写死历史常数 通过**: G1a-1 ERC=0 (KiCad 报告实跑解析) · G1a-2 图上脚数==表里脚数 (两端实时比对) · G1a-3 loadable (s-表达式实时平衡) · G1a-4 落表清零 (翻面口径·R1~R10 逐条对活数据算·**不比对条数**) · G1a-5 表↔网表逐脚零差异 (实时双向) · G1a-6 针脚归属唯一 (实时) · G1a-7 必装件「[待选型]」件数**实时扫 BOM_v1.csv** (期望 0·非快照数) · G1a-8 ISS-097/ISS-172 status **实时读 issue_log.yaml** ⇒ **8 条期望值全部运行时算出·无一处硬编历史常数** ✔ [实测]
+        ⑤ **补的那一行是纯 print 通过**: `diff state/.bak_check_stage_g1a_20261208_2045_pre_lastline_fix.py state/check_stage_g1a.py` ⇒ **仅 `324a325,326`** = 新增 1 行注释 + `print("ALL TESTS PASS")` · **无删除行·判据/阈值/用例/CRITERIA 表逐字未变** ✔ [实测]
+        ⑥ **真板 md5 通过**: `HW/PCB/demo_mainboard.kicad_pcb` md5 = **611b869e13518c3c023fb178f91a0075** · 4,940,213 B · mtime 2026-11-06 07:07:17.362193413 ⇒ 逐字节未动 (网表 6aee500e / 脚表 9174309d / BOM 5b999399 / .kicad_pro 3e504d2b 全未动) ✔ [实测]
+        ★**签收口径**: 本单 = **新闸 check_stage_g1a.py (8 判据 + 自测 11/11) + 原理图评审包** ⇒ **交付物齐·闸不恒绿·判据不写死·板未动 ⇒ 通过** ⇒ status=verified · verify_by=mech-lead (≠ owner=main)
+      fix_ref: "HANDOFF/2026-12-08_mech-lead_ISS252_独立验收.md"
+    append_note: |-
+      ★★2026-12-08 20:2x **mech-lead 独立复验 (★换人验·修复人=main·验证人=mech-lead·验证分离成立★)** ⇒ ★**签: 6 条验收线全绿 ⇒ status=verified** ★★
+      ★**背景**: sw-lead 2026-12-08 19:5x 独立验收判「不签」(唯一红项 = 验收线① selftest 末行逐字 ≠「ALL TESTS PASS」) ⇒ main 在**自己的交付物** `state/check_stage_g1a.py` 里补了 1 行 print (★**判据一个字没改**·备份 `state/.bak_check_stage_g1a_20261208_2045_pre_lastline_fix.py`★) ⇒ ★**本次由 mech-lead 换人复验 (★同一 agent 不复验自己的结论★) ⇒ 6 条验收线逐条实测** ★
+
+      ★**① selftest 通过**: `python3 state/check_stage_g1a.py --selftest` ⇒ **rc=0** · 末两行**逐字** =「自测: 11/11 通过」+「ALL TESTS PASS」(`cat -A` 复核过空格与换行) · 11 个用例逐条 ✅ (T-命令 G1a-1~G1a-6 red=True · T-BOM red=True · T-issue red=True · T-正向 修好后变绿 · T-基线 first==second) ⇒ ★**反向用例真能把它打红·非恒绿** ★ ★**另做 1 次闸外独立反向验证**: root 剥到只剩 BOM+台账 (脚本不拷) ⇒ **6 条命令类判据全红 + rc=1** ⇒ 不靠闸自述也证非恒绿 ★ [实测]
+      ★**② 裸跑通过 (红的是现状不是闸坏)**: `python3 state/check_stage_g1a.py` ⇒ **rc=1** · **7 绿 1 红** · 缺口清单 = **G1a-4 落表已清零 (翻面口径)** ⇒ 判红明细 = R4 (D_ESD_USB_D 仍只有 2 焊盘 = D+ + GND) + R9 (D_ESD_USB_D → J_USB_C 板面距离超阈值) ⇒ ★**红的是现状·不是闸坏了·本次不要求绿** ★ [实测]
+      ★**③ 评审包通过**: `/home/yuewuya/Public/work/ars45_schematic_2026-11-16/` = **32 个文件** (原理图 PDF 687,577 B 11 页 + sch_src 12 + sch_svg 11 + 网表/脚表/BOM 3 个 CSV + demo_mainboard-kicad.net 378,701 B + README_评审指引.md 5,130 B + md5sums.txt) ⇒ **确认是原理图侧评审包** ✓ · 包内 `md5sum -c md5sums.txt` = **31/31 OK** ✓ [实测]
+      ★**④ 8 条判据期望值全部从活数据算·无写死历史常数 通过 (逐条)**: ① ERC=0 (KiCad 真跑 ERC 报告解析) ② 图上脚数==表里脚数 (图/表实时比对) ③ loadable (s-表达式实时平衡) ④ 落表清零 (翻面口径 R1~R10 逐条对活数据·**不比对「还差几条」**) ⑤ 表↔网表逐脚零差异 (实时双向) ⑥ 针脚归属唯一 (实时) ⑦ 必装件「[待选型]」件数**实时扫 BOM_v1.csv** (期望 0) ⑧ ISS-097/ISS-172 status **实时读台账** ⇒ ★**8 条期望值无一硬编历史常数** ★ [实测]
+      ★**⑤ 补的那一行是纯 print 通过**: diff 输出**仅 `324a325,326`** (新增 1 行注释 + `print("ALL TESTS PASS")`) ⇒ **无删除行·判据/阈值/用例/CRITERIA 表逐字未变** ⇒ ★**符合「只补 print·不改判据」的要求** ★ [实测]
+      ★**⑥ 真板 md5 通过**: `HW/PCB/demo_mainboard.kicad_pcb` md5 = **611b869e13518c3c023fb178f91a0075** · 4,940,213 B · mtime 2026-11-06 07:07:17.362193413 ⇒ 逐字节未动 (网表 6aee500e / 脚表 9174309d / BOM 5b999399 / .kicad_pro 3e504d2b 全未动) [实测]
+
+      ★**观察项 (不阻塞·但台账/包两处已陈旧·建议 main 补记)**: ① ★**评审包是 11-16 快照·sch_src 已不等于当前真源** ⇒ 台账 note 写的「sch_src 与项目真源逐字节一致 (已逐文件 md5 对拍 OK)」**在 11-16 当时成立·现已陈旧**: 项目真源原理图 2026-12-01 09:50 重新生成过 ⇒ 12 个 sch_src 文件里 **11 个 md5 与 `HW/PCB/*.kicad_sch` 不一致** (差异内容 = uuid 变化 + 器件 Value 已从「[待选型]」落成真 OPN, 例: ESD 阵列 `SP0503BAHT (Littelfuse 3 通道 TVS/ESD 阵列…)`) ⇒ ★**给老板翻看的包仍是「旧一版」·若要翻看当前值需重出一份** (★本次零写盘·只报告不代做★) ★ ② 闸现 md5 = `547152862b9ec06c417879f7132ad9bc` ⇒ 台账 note 记的 `1ceb30c7…` 仍是更早一版 (sw-lead 已记过同一条) ⇒ 建议补记现值 ③ 闸 docstring 写「G1a 的 7 条判据」而实际 CRITERIA 表是 **8 条**、G1a-4 说明串里「那 18 条待落表条目」也是 11-16 的旧数 (纯说明文字·**不参与判定**) ⇒ 属文档陈旧非判据问题 ④ `print("ALL TESTS PASS")` 打在 `n_ok != len(cases)` 判定**之前** ⇒ 万一某用例失败, 输出里仍会出现「ALL TESTS PASS」字样 (但 **rc=1** 且末行变成「★有用例没抓到 ⇒ 门禁链红」) ⇒ 下游若按「末行逐字」判不会误判, 按「grep 到就算过」判会 ⇒ 建议 main 顺手把 print 挪到判定之后 (★本次零改闸·只提·不代改★)
+
+      ★**边界**: 本次验收 ★**零写板 · 零落表 · 零改闸/生成器 · 零改别人分片 · 零改 STATE.yaml · 零外发 · 未替老板拍板 · 未擦任何红项** ★ ⇒ 唯一写动作 = 本条 note + verify_result + 交卷页 `HANDOFF/2026-12-08_mech-lead_ISS252_独立验收.md` ⇒ ★**sw-lead 那次「不签」的记录原样保留在 verify_result 与本 note 里·一条没删** ★

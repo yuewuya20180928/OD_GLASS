@@ -1,5 +1,5 @@
 # 项目状态快照 (自动生成)
-> 生成时间: **2026-12-08 15:20** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
+> 生成时间: **2026-12-08 20:25** | 数据源: `projects/smart_glasses/STATE.yaml` + `state/issue_log.yaml` + 各门禁实时输出
 > 本文件由脚本生成, **数字与真源一致** (不是手写)。
 ## 1. 一屏总览
 ```
@@ -12,13 +12,13 @@
 ==========================================================================
 
 【Q1 交付齐备率】 18/18 个必填验收块齐全
-   hw-lead    6/6  缺: 无   交接单: 2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
-   sw-lead    6/6  缺: 无   交接单: 2026-11-30_sw-lead_ISS441_真相页证据锚漂移.md
-   mech-lead  6/6  缺: 无   交接单: 2026-11-30_mech-lead_ISS444_结构侧验收链红项归零.md
+   hw-lead    6/6  缺: 无   交接单: 2026-12-08_hw-lead_板侧项全集闸排除判读验收.md
+   sw-lead    6/6  缺: 无   交接单: 2026-12-08_sw-lead_ISS252_独立验收.md
+   mech-lead  6/6  缺: 无   交接单: 2026-12-08_mech-lead_ISS330_独立验收.md
 
-【Q2 证据分级率】 3/3 个总工的交付做了证据分级
-   hw-lead    标签: ['实测', '官方', '推算', '0数据']
-   sw-lead    标签: ['实测', '推算', '0数据', '0 数据']
+【Q2 证据分级率】 2/3 个总工的交付做了证据分级
+   hw-lead    标签: ['实测', '推算', '0数据']
+   sw-lead    标签: ['实测']
    mech-lead  标签: ['实测', '官方', '推算', '0数据']
 
 【Q3 接口声明率】 全员 interface_claims 共 1581 条 (目标 ≥3 条/总工 → 冲突才能自动检出)
@@ -44,10 +44,10 @@
       iss206_mech_claim_mainboard_len_carrier_direct_scheme_choice: 发起方 ['main', 'mech-lead']
       iss236_boss_v_decision: 发起方 ['main', 'hw-lead']
 
-【Q5 硬指标覆盖】 1/3 个总工报出了 ≥3 类硬指标数字
-   hw-lead    1/5 类: ['镜腿/镜脚厚度(mm)']
-   sw-lead    4/5 类: ['功耗(W)', '皮肤温度(°C)', '镜腿/镜脚厚度(mm)', '端到端延迟(ms)']
-   mech-lead  1/5 类: ['镜腿/镜脚厚度(mm)']
+【Q5 硬指标覆盖】 0/3 个总工报出了 ≥3 类硬指标数字
+   hw-lead    0/5 类: []
+   sw-lead    2/5 类: ['功耗(W)', '镜腿/镜脚厚度(mm)']
+   mech-lead  0/5 类: []
 
 【Q6 硬件真源闸】 HW pinout 真源闸: ✅ 通过 (rc=0)
    全部检查项通过
@@ -64,8 +64,9 @@
    ✅ 钉板闸⑨ SW 侧合法改板通道闸: rc=0
    ✅ 钉板闸⑩ 板侧项全集重跑幂等闸: rc=0
 
-【缺口清单】(可直接转成下一轮派活项) —— 3 条
+【缺口清单】(可直接转成下一轮派活项) —— 4 条
    · hw-lead: 306 条需求确实还没人答 (等另一个总工)
+   · sw-lead: 关键结论未做证据分级 (实测/官方/推算/0数据)
    · sw-lead: 77 条需求确实还没人答 (等另一个总工)
    · mech-lead: 176 条需求确实还没人答 (等另一个总工)
 
@@ -76,9 +77,9 @@
 ==========================================================================
 问题闭环门 · Issue Gate
 ==========================================================================
-登记问题 443 条 | 状态: closed=101 deferred=15 verified=309 open=12 fixed=5 fixing=1
+登记问题 443 条 | 状态: closed=101 deferred=15 verified=313 open=12 fixed=1 fixing=1
   ├─ 内部可自行推进: 412 条 | 外部依赖 (等老板/原厂/JBD): 31 条
-  ├─ 逾期未闭环: 17 条
+  ├─ 逾期未闭环: 13 条
   └─ 未闭环 blocker 级: 10 条
 
 【问题清单】(按 severity + 逾期排)
@@ -568,6 +569,8 @@
        ★★[★新主线·PCB 线·MECH 域判据迁双口径·纯脚本改造+文档订正+机器闸·零写板] ★★【8 个 MECH 判定脚本迁【双
   🟠 ISS-354  verified  owner=hw-lead    due=2026-11-24  
        ★★[★新主线·PCB 线·demo 主板可制造性收口·纯查证·零写板] ★★【ISS-169 (open, owner=main)
+  🟠 ISS-348  verified  owner=main       due=2026-11-25  
+       ★★[★基础设施·跨 job·内部活·零写板] ★★【/tmp 是带 userquota 的 tmpfs (7.5G) 而用户配额已
   🟠 ISS-349  verified  owner=hw-lead    due=2026-11-25  
        ★★[★新主线·PCB 线·板侧项全集页被手改·生成器重跑会蒸发 E-1·纯脚本改造+新建机器闸·零写板] ★★【把 `B33_PI
   🟠 ISS-352  verified  owner=mech-lead  due=2026-11-25  
@@ -690,15 +693,14 @@
        ★★[★新主线·PCB 线·SW 侧·纯查证+新建真相页+新建机器闸·零写板·零落表] 「板那一趟」【SW 侧三道「真·静默跳过」闸
   🟠 ISS-417  verified  owner=hw-lead    due=2026-11-27  
        ★★[★新主线·PCB 线·HW 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表] 「板那一趟」S8 布线归零 (unc
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-418  verified  owner=mech-lead  due=2026-11-27  
        ★★[★新主线·PCB 线·MECH 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表] 「现读能力」可用性体检闸: ★★
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-419  verified  owner=sw-lead    due=2026-11-27  
        ★★[★新主线·PCB 线·SW 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表] 「板那一趟」改名漂移检测覆盖度闸: 
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-120  verified  owner=sw-lead    due=2026-11-30  
        ★S2 救砖链路板端实测 (量产一票否决项) —— 方案+自检已闭环 (ISS-080), 待 EVT 有板后真跑 (EVT-8/B
+  🟠 ISS-347  verified  owner=main       due=2026-11-30  
+       ★★[★主线·派活/门禁机制侧·内部活·零写板] ★★【`state/advance.py --apply` 的落盘路径一直是坏的:
   🟠 ISS-420  verified  owner=hw-lead    due=2026-12-01  
        ★★[★新主线·PCB 线·HW 侧·纯分析+新建机器闸+沙盒预演·零写板·零落表] 「板那一趟」S8 布线归零 (unc 45→0
   🟠 ISS-421  verified  owner=mech-lead  due=2026-12-01  
@@ -741,18 +743,14 @@
        ★★[★新主线·PCB 线·HW 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表·零改既有闸判据★] 「板那一趟」S8 
   🟠 ISS-441  verified  owner=sw-lead    due=2026-12-02  
        ★★[★新主线·PCB 线·SW 侧·纯查证+纯分析+新建真相页+新建扫描器+新建机器闸·零写板·零落表·零改既有闸判据★] 「板那
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-442  verified  owner=mech-lead  due=2026-12-02  
        ★★[★新主线·PCB 线·MECH 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表·零改既有脚本★] 「板那一趟」板侧
   🟠 ISS-443  verified  owner=hw-lead    due=2026-12-02  
        ★★[★新主线·PCB 线·HW 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表·零改既有闸判据★] 「板那一趟」HW 
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-444  verified  owner=mech-lead  due=2026-12-02  
        ★★[★新主线·PCB 线·MECH 侧·纯查证+纯分析+新建真相页+新建机器闸·零写板·零落表·零改既有闸判据★] 「板那一趟」结
-       ❌ verified 但没有 verify_date (闭环时间不可查)
   🟠 ISS-447  verified  owner=hw-lead    due=2026-12-04  
        ★[主线·PCB 线·沙盒预跑·纯查证+纯分析+新建机器闸·零写板·零落表] 「板那一趟」开工前·沙盒臂板【布局修正 → 布线】预跑
-       ❌ source_blocker=★G1 只差布线这一项 (unc 45 → 0·★C4 口径 = 21 必须布通 + 24 进遗留清单★) · ★但布局被改坏 ⇒ 四个臂 (v44/v46/v47/v48) 全部打死同样三条差分对 ⇒ 根因在布局不在路由算法 ⇒ ★必须先在沙盒臂板测通, 不许拿真板试错 (★「板只改一次」铁律★) ★ 在 STATE.yaml 里不存在 (幻觉引用)
   🟠 ISS-448  verified  owner=hw-lead    due=2026-12-05  
        「板那一趟」第 0.5 步 · ★条件模式★ 零写板沙盒验证臂 (板面内容 + 布局修正 + D1~D7 暂定值 + 布线 同批 ⇒
   🟠 ISS-041  open      owner=boss       due=2026-12-11   [外部]
@@ -783,15 +781,9 @@
   🟠 ISS-169  open      owner=main       due=2026-11-20   ⏰逾期
        ★★[demo 板可制造性] demo 主板的边界已定 (Type-C 供电 · 不装电池 · 板上只有这一块) + SoM 座的 
        ❌ ★逾期★ due=2026-11-20 已过, 仍 open
-  🟠 ISS-348  fixed     owner=main       due=2026-11-25   ⏰逾期
-       ★★[★基础设施·跨 job·内部活·零写板] ★★【/tmp 是带 userquota 的 tmpfs (7.5G) 而用户配额已
-       ❌ ★逾期★ due=2026-11-25 已过, 仍 fixed
   🟠 ISS-155  open      owner=main       due=2026-11-27   ⏰逾期
        ★★★★[demo 头号卡点] rk3572 不是 rknn-toolkit2 合法 target ⇒ 用 rk3576 targe
        ❌ ★逾期★ due=2026-11-27 已过, 仍 open
-  🟠 ISS-347  fixed     owner=main       due=2026-11-30   ⏰逾期
-       ★★[★主线·派活/门禁机制侧·内部活·零写板] ★★【`state/advance.py --apply` 的落盘路径一直是坏的:
-       ❌ ★逾期★ due=2026-11-30 已过, 仍 fixed
   🟠 ISS-449  fixing    owner=main       due=2026-12-05   ⏰逾期
        「板那一趟」本体 · ★★重出 + 补真差异 + 布局 + 布线 45→0 + Gerber/投产包·同一趟做完★★
        ❌ ★逾期★ due=2026-12-05 已过, 仍 fixing
@@ -902,6 +894,8 @@
        ★★[demo 触控收不到中断] display 触控的 TP_INT (pin26) 没接到 SoM 任何脚 ⇒ 触控中断收不到
   🟡 ISS-208  verified  owner=mech-lead  due=2026-11-18  
        ★★[主线内·显示侧·内部活] ISS-134 遗留: 旧 MECH 文档 33 处「走鹃」活动口径收口 + 光生物安全 V2 的眼
+  🟡 ISS-252  verified  owner=main       due=2026-11-18  
+       ★★[主线内·原理图侧·阶段门口径·内部活] ★★**G1「原理图定稿 / PCB 定稿」拆关** ⇒ 新闸 `state/chec
   🟡 ISS-095  verified  owner=main       due=2026-11-19  
        ★[待 TI 确认] BQ25896 的 VSYS 脚是否必须接 —— 决定'电池挪镜框'回退分支要不要多两根电源 pin
   🟡 ISS-131  verified  owner=main       due=2026-11-19  
@@ -942,6 +936,8 @@
        ★★[主线内·结构侧·板侧开口约束·纯分析·内部活] ★★检修口/调试口 `jd_y0` 的合法区间只剩 [3.57, 12.13]
   🟡 ISS-273  verified  owner=mech-lead  due=2026-11-21  
        ★★[主线内·MECH 侧·门禁机制收口·内部活] ★★**网表/脚表 md5 锚点已跳 6 跳 ⇒ 「一落表就红, 必人工重锚」*
+  🟡 ISS-330  verified  owner=main       due=2026-11-22  
+       ★把「MECH 侧位号可达性闸」挂进 `state/gate_check.py` (★设计稿已在盘·★owner=main·★改闸不
   🟡 ISS-350  verified  owner=sw-lead    due=2026-11-24  
        ★★[★新主线·PCB 线·存储轴 Q3 分档口径写回 SW 侧·纯口径·零写板] ★★【ISS-346 已签收 ⇒ Q3 从「整卡
   🟡 ISS-351  verified  owner=hw-lead    due=2026-11-24  
@@ -956,18 +952,12 @@
        ★★[★主线内·机制侧·分片卫生类·内部活] ★★【`state/fragments/hw.yaml` 有 2 组 answers 
   🟡 ISS-430  verified  owner=hw-lead    due=2026-12-02  
        ★★[★新主线·PCB 线·HW 侧·登记+纯查证+纯分析·零写板·零落表] `SOM_AREA` 真源框 (y→56.00) 与 
-  🟡 ISS-252  fixed     owner=main       due=2026-11-18   ⏰逾期
-       ★★[主线内·原理图侧·阶段门口径·内部活] ★★**G1「原理图定稿 / PCB 定稿」拆关** ⇒ 新闸 `state/chec
-       ❌ ★逾期★ due=2026-11-18 已过, 仍 fixed
   🟡 ISS-109  open      owner=main       due=2026-11-19   ⏰逾期
        ★R-GEO 六问全 0 答复: ISP 吞吐余量 1.9% vs 50.7% 完全相反 (一票否决级) + 采集链/散热结论都不能
        ❌ ★逾期★ due=2026-11-19 已过, 仍 open
   🟡 ISS-125  open      owner=main       due=2026-11-19   ⏰逾期
        ★R-GEO 六问的其余五问要按 RK3576 口径重写问询 (问 01/02/04/05/06 仍是 0 答复)
        ❌ ★逾期★ due=2026-11-19 已过, 仍 open
-  🟡 ISS-330  fixed     owner=main       due=2026-11-22   ⏰逾期
-       ★把「MECH 侧位号可达性闸」挂进 `state/gate_check.py` (★设计稿已在盘·★owner=main·★改闸不
-       ❌ ★逾期★ due=2026-11-22 已过, 仍 fixed
   🟡 ISS-059  closed    owner=mech-lead  due=2026-10-28  
        打印包 P 表口径漂移 + verify_pack 文案过时 + 测量清单要区分两类孔 (mech-lead 交卷自查发现的 3 个
   🟡 ISS-069  closed    owner=sw-lead    due=2026-10-28  
@@ -995,7 +985,7 @@
   🟡 ISS-360  verified  owner=mech-lead  due=2026-11-25  
        ★★[★主线内·口径订正类·文档一行·零写板] ★★【`MECH/BOARD_FRAME_FREEZE_DECISION_PACK.
 
-❌ 违规 25 条
+❌ 违规 14 条
 ```
 ## 4. 阶段门 (G0-G4)
 ```
@@ -1036,9 +1026,9 @@
       ▸ 本关内已延后的实测项 (1):
           - M-BATT 续航实测 (按 Q4 拍板的口径) → 延后: 整机阶段 (demo 板没有电池)
 
-【G4】体验验收 (DoD 全过)  —  ⏳ 未到   缺 33 项
+【G4】体验验收 (DoD 全过)  —  ⏳ 未到   缺 29 项
       为什么要这一关: 所有问题单关闭 + 质量门全绿 + DoD 清单逐条签
-      ▸ 问题单未闭环 (33):
+      ▸ 问题单未闭环 (29):
           - ISS-004 [deferred] 波导未选型 (等 JBD) → 卡镜框打印开工
           - ISS-013 [deferred] 波导未选型 → 缺 2D 外形图/容差角/彩虹纹 → 镜框不能开工
           - ISS-016 [deferred] 走鹃Ⅱ 长宽高未知 → 光机位姿/干涉检查做不了
@@ -1047,7 +1037,7 @@
           - ISS-048 [deferred] 光生物安全所需的光机参数缺失 (LED 波长/亮度/光通量/辐亮度) —— 已并
           - ISS-066 [deferred] 测量清单补 H14 (temple_cage 上的 ⌀2.4 PCB 定位间隙孔
           - ISS-076 [deferred] 新容量口径的尾巴 3 处 (3.1 对标表重量分两配置 / verify_bud
-          ... 另 25 条
+          ... 另 21 条
 
 ⏸  延后到整机/量产阶段的实测项 (**没删, 只是不在当期验收范围**):
     - M-SKIN: 整机/量产阶段做贴皮肤稳态温度 (43°C 是 ISO 13732-1 烧伤红线) —— 触发: 整机样机贴皮肤测试
@@ -1067,7 +1057,7 @@
    ✅ 共享状态源可用 (merge rc=0)
    ✅ gate ↔ merge 自动对账一致
    ❌ 问题闭环门无违规 (issue_check)
-        issue_check rc=1 · ★实测违规 25 条 (逾期/验证分离/缺 verify_date/幻觉引用)
+        issue_check rc=1 · ★实测违规 14 条 (逾期/验证分离/缺 verify_date/幻觉引用)
    ✅ 阶段门可判 (G0-G4)
    ✅ 每日巡检可跑 (漂移检测)
    ✅ 推进器可算下一步

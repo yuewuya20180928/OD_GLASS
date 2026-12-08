@@ -1,0 +1,29 @@
+# ★ISS-330 独立验收签收 patch (★mech-lead 签·非 owner·2026-12-08★)
+# ★格式见 state/issue_edit.py 文件头 · 只动白名单字段 ★
+agent: mech-lead
+run_id: 2026-12-08_mech-lead_sign_iss330
+updates:
+  - id: ISS-330
+    set:
+      status: verified
+      verify_by: mech-lead
+      verify_date: "2026-12-08"
+      verify_result: |-
+        ★2026-12-08 19:5x–20:1x mech-lead 独立验收 (★零写板·零改闸·零改闸脚本·只读+只落账★) · 6 条验收线逐条实测读数 ★
+        ① 【gate_check.py】rc=**1** (★main 11-18 声称 rc=0★) · 【Q7 钉板 md5 闸链】= **10/10 道绿** ✓ 与声称逐字一致 · ★rc=1 的唯一归因 = 「板侧项全集增量差集闸」(EXTRA_GATES #6 = HW/check_onepass_boardside_universe_delta.py · 2026-12-03 main 挂的 · rc=1) ⇒ 与 ISS-330 本单无关★ · ★`--json` 实读: extra_gates 共 **15** 道 ⇒ 第 **14** 道 = 「MECH 侧位号引用可达性闸 (ISS-326 设计稿 / ISS-333 实现)」**ok=True rc=0** · summary['extra_gate_ok::MECH 侧位号引用可达性闸 (ISS-326 设计稿 / ISS-333 实现)']=**True** ★ ⇒ 本单挂的这道闸在真链上【是绿的】 ★
+        ② 【--selftest】rc=**0** · 反向用例 **14/14 通过** (MC-1..MC-14 全 ✅ · 0 ❌) · 末行实测 = 「✅ 反向用例全抓到 ⇒ 判据真在被读 (★不是把红灯调没 ★)」★字面不是 "ALL TESTS PASS"·语义等价★ · ★该闸【有】--selftest 入口 ⇒ 不适用「无自测入口」降级★
+        ③ 【闸裸跑】rc=**0** · 【判决】✔ 绿 · DESIGNATOR_MISSING 实测 **10 条 = 允许上限 10** ⇒ 在基线内 · 【R5-④ 判据分支自检】**17/17** 全命中 · ★红项清单 = 【无超基线红项】(10 条真隐患逐条标「★基线内·已登记★」并带 文件+行号+出现次数) ★
+        ④ 【基线对拍·不许放宽】闸内 BASELINE_TOKENS 代码实读 = **10** 条 · 设计稿 16 条 = 由 logs/iss326/gate_design/mech_gate_baseline.json 的 baseline_detail_split 独立重算 (md_hit ∧ 非本单自污染 ∧ 非 py_only) ⇒ **16** 条 (与设计稿一致) · ★闸内 10 条里 **9** 条 ∈ 设计稿 16 (CONN_USB / C_VBUS_BULK / J_CHG_A / J_CHG_B / J_CHG_PWR / J_JTAG / J_USB / R_PU_STAT_L / U_SOM_RK3572) · 另 **1** 条 D_ESD_CHG 是设计稿「py-only 粗口径」扫掉的 ⇒ 本闸口径捡回来 = 更紧不是更松★ · ★被摘掉的 **7** 条逐条有书面理由 (★不许只改数字★): **6** 条进 MECH_NON_DESIGNATOR_REGISTRY (C17) 且每条带实物出处 (R_DCR / R_ILIM_VALUES / R_TIM / LED_G_WINDOW / LED_G_HOLE_A / LED_G_NOHOLE_B · 裸跑分类表实测全部 = DOC_INTERNAL C17 ✓) + **1** 条 J_CHG_SELECTION 走 C4 文档互引 (★盘上确有同名文档 HW/J_CHG_SELECTION.md 30,337 B ✓ · 裸跑分类实测 = DOC_INTERNAL C4 ✓)★ ⇒ ★上限 16 → 10 = 净收紧 **6** 条 (7 摘 + 1 捡 = 净 -6) · 方向正确★ · ★反放宽护栏机械化在位: BASELINE_COUNT_BUILDDAY=**10** 且「BASELINE_COUNT > 10 ⇒ 判红」+「BASELINE_COUNT != len(BASELINE_TOKENS) ⇒ 判红」· selftest MC-12 实测把 10 改 11 ⇒ **rc=1 判红** ✓★
+        ⑤ 【挂闸 diff】`diff state/.bak_gate_check_20261118_2020_pre_iss330_hook state/gate_check.py` = **67 行** (3 个 hunk: 211a212,238 / 231a259,292 / 255a317,319) · ★新增 '>' **64** 行 / 删除 '<' **0** 行 / 修改 'c' **0** 行 ⇒ 纯追加·既有闸一行未动·既有逻辑零修改★ · ★ISS-330 自己那 **16** 行 = hunk 2 内「★★2026-11-18 20:2x (main): 把 ISS-333 的「MECH 侧位号引用可达性闸」挂进门禁链」注释 14 行 + 元组 2 行★ · ★另 **51** 行是 11-23 / 12-03 / 12-04 main 之后追加的**别的**挂闸行 (ISS-349 钉板闸⑩ 等) ⇒ 「diff 只含挂闸那几行」这句【字面】不成立 (但纯追加·零删除零修改·不含本单之外的任何行为) ★
+        ⑥ 【真板 md5】HW/PCB/demo_mainboard.kicad_pcb = **611b869e13518c3c023fb178f91a0075** ✓ 与声称逐字节一致 · mtime **2026-11-06 07:07:17.362193413** (未动) · ★验收全程跑完 闸+selftest+gate_check 之后复检仍同值 ⇒ 零写板 ✓★
+        ★口径漂移记账 (不影响本单结论)★: ① EXTRA_GATES 现为 **15** 道 ⇒ 本闸今天排第 **14** (11-18 挂闸时是第 8/8) ⇒ main 的「第 8 道」是挂闸当时的序位·不是今天的序位 ② 扫描面今天实测 **82 md + 99 py = 181 份** / **361** 唯一 token (11-18 建闸日 48+65=113 份 / 230→246 token) ⇒ MECH 树已长到 **259** 份文件 ⇒ 需求④的 glob (MECH/**/*.md + MECH/**/*.py 递归) 仍逐字满足·数量是【增长】不是放宽 ③ 闸脚本自己的文件头 R3 段仍写「基线上限 = 15」(ISS-333 交付时口径) 而代码 BASELINE_COUNT=10 ⇒ 文档与代码口径不一致 (★本单只挂·不改它一个字节 ⇒ 故不改·只记账★) ★
+        ★结论: 6 条验收线全部通过 ⇒ 签收 (status=verified / verify_by=mech-lead / verify_date=2026-12-08) ★
+    append_note: |-
+      ★2026-12-08 mech-lead 独立验收签收 (★非 owner·main 自修·按铁律「自己修的必须别人验」·零写板·零改闸★)★:
+      ① gate_check.py rc=1 (★不是 0★) · Q7 钉板 md5 闸链 **10/10 绿** ✓ · rc=1 唯一归因 = 「板侧项全集增量差集闸」(EXTRA_GATES #6 · 12-03 挂的 · 与本单无关) · --json 实读本闸 = extra_gates 第 14 道 **ok=True rc=0** ✓
+      ② --selftest rc=0 · **14/14 通过** · 末行字面非 "ALL TESTS PASS" (语义等价)
+      ③ 裸跑 rc=0 绿 · 真隐患 10 = 上限 10 · 分支自检 17/17 · 红项清单 = 无超基线红项
+      ④ 基线 16→10 = 净收紧 6 条 · 9 条 ∈ 设计稿 + 1 条 D_ESD_CHG 更紧 · 7 条摘除逐条有书面理由 (6 条 C17 + J_CHG_SELECTION 走 C4) · 反放宽护栏 MC-12 实测判红 ✓
+      ⑤ 挂闸 diff 67 行 (64 增 / 0 删 / 0 改 · 3 hunk) · ISS-330 自己 16 行 · 余 51 行是 11-23/12-03/12-04 main 另挂的闸
+      ⑥ 真板 md5 611b869e13518c3c023fb178f91a0075 逐字节未变 ✓
+      ★交卷页: HANDOFF/2026-12-08_mech-lead_ISS330_独立验收.md ★

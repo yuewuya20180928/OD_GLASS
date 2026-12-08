@@ -54,6 +54,10 @@ LOCK = os.path.join(HERE, ".issue_log.lock")
 ALLOWED_FIELDS = {
     "status", "verify_by", "verify_date", "verify_result", "fix_ref",
     "due", "note", "need_keys", "external", "email_draft",
+    # ★2026-12-08 20:0x main 加: ★**source_blocker 也要能修** (★实测: ISS-447 的该字段被写成一段散文
+    #   ⇒ `issue_check.py` C5 判「幻觉引用」⇒ 违规 +1·★而该字段不在白名单 ⇒ 谁都修不了 (死锁)★)
+    #   ★**不放松任何判据**: `issue_check.py` 仍然校验该值必须真实存在于 STATE 阻塞或台账 issue id
+    "source_blocker",
 }
 # ★"修完了"的三种状态 ⇒ ★必须指定**别人**验 (★不许自己验自己★)
 NEEDS_OTHER_VERIFIER = {"fixed", "verified", "closed"}

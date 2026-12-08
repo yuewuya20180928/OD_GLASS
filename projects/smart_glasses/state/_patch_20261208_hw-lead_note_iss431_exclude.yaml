@@ -1,0 +1,31 @@
+agent: hw-lead
+run_id: 2026-12-08_hw-lead_note_iss431_exclude
+updates:
+  - id: ISS-431
+    append_note: |-
+      ★2026-12-08 20:2x **hw-lead 独立验收 (★铁律: 自己改的必须别人验 · main 改闸判读 · hw-lead 独立验★)** ⇒ ★**签: 认这次判读 (通过)·带 1 条已如实登记的代价**★ · 验收线 7/7 全跑完。
+
+      ★**main 2026-12-08 的排除判读 (逐字复述)**: 闸 `HW/check_onepass_boardside_universe_delta.py` 的 `NON_BOARDSIDE_EXCLUDE_TOKENS` 增加一个精确短语 `"证据行锚"`; 触发 = T1 判红「台账窗口内签收单 ISS-441 带出了板侧动作 (命中 LED_G,SARADC) 但【没被注册表登记】」; main 判 ISS-441 是 **SW 侧证据行锚漂移单** ⇒ 零板侧动作 ⇒ 若改走「注册进 delta_actions」, T2 会要求该动作被清单页 items 覆盖 ⇒ 等于给一条没有板侧动作的单**伪造板侧项** ⇒ 故走本闸既有的排除机制。改前原件留档 `state/.bak_universe_delta_20261208_2050_pre_exclude_fix.py`; ★改前 vs 改后 diff = **仅 1 行 token + 10 行注释**, 其余字节逐字相同★ [实测]
+
+      ① **事实核对 通过**: `state/issue_log.yaml` 里 ISS-441 (status=verified · owner=sw-lead · verify_by=main · verify_date=2026-12-03) 的 title 两处原文:
+      · 「`FET3572C_PIN_TABLE.csv:39` 现在是 SARADC_VIN5 行 ⇒ 该文件 BAT_DET 0 次」
+      · 「`SW/tools/check_sw_ref_reachability.py:178` ⇒ 那行现在是 `"C_BULK_LIGHT_3V3",`; 而 LED_G_D 在该文件全文件 0 次」
+      ⇒ 两处都是**被引证据行已经漂移的举例**, 不是板侧动作; 且 title 自己逐字写「SW 侧·纯查证+纯分析+新建真相页+新建扫描器+新建机器闸·零写板·零落表·零改既有闸判据」⇒ **零板侧动作 成立** [实测]
+
+      ② **排除范围够窄 通过**: 现状 `NON_BOARDSIDE_EXCLUDE_TOKENS = ["静默跳过", "改名漂移", "判决链", "死因源去硬编码", "证据行锚"]` ⇒ 新增项是**精确短语「证据行锚」**, **不含泛词**「漂移」「锚」; 台账全量实扫 (struct blob = title+need_keys+fix_ref+source_blocker): 含「证据行锚」的单 **只有 ISS-441 一条** ⇒ 排除面 = 1 单 [实测]
+
+      ③ **闸现在绿 通过**: `python3 HW/check_onepass_boardside_universe_delta.py` ⇒ **rc=0** + 判据汇总逐字 `T1=✔ | T2=✔ | T3=✔ | T4=✔ | T5=✔ | T6=✔ | T7=✔`; 增量窗口 42 单里「带出板侧动作」的由 6 单降为 **5 单 (ISS-427, ISS-430, ISS-431, ISS-435, ISS-442)** ⇒ ISS-441 已不进 T1 判红集合 [实测]
+      ★对照 (改前原件): `python3 state/.bak_universe_delta_20261208_2050_pre_exclude_fix.py` ⇒ **rc=1** + `T1=❌` + 判红行逐字「台账窗口内签收单 ISS-441 带出了板侧动作 (命中 LED_G,SARADC) 但【没被注册表登记】⇒ 漏项 ⇒ 判红」⇒ 改前红 / 改后绿 闭环成立 [实测]
+
+      ④ **闸自测没被打坏 通过**: `python3 HW/check_onepass_boardside_universe_delta.py --selftest` ⇒ **rc=0** + 末行逐字 `ALL TESTS PASS` + `反向用例 18/18 通过` (实测耗时 1m31.5s); 含不变式⑩「真盘板 md5 仍 = 611b869e13518c3c023fb178f91a0075」 [实测]
+
+      ⑤ **代价轴反向用例 (必做) 已跑 ⇒ 代价确认存在 (如实记)**: 沙盒 `/tmp/bsuniv_sandbox_20261208/` (真 `state/issue_log.yaml` **一字未动**, 只拷副本 + `BSUNIV_*` 环境变量指向沙盒)。造假单 **ISS-999**: title = 「★★真板侧动作: 把 D_LED_G 改成 R_LED_G 并重排 SARADC_VIN5 的取样电阻 【证据行锚】漂移面清账 ⇒ ★本单【真的写板】: 改位号 + 改阻值 + 改 net★」 + fix_ref=板文件 + status=verified + verify_date=2026-12-08 (⇒ 落在增量窗口内) ⇒ 跑闸 **rc=0 / T1=✔** ⇒ ★**它被静默排除 ⇒ 真板侧动作不会被 T1 抓到 = 本次修改的代价**★ [实测]
+      ★对照组 (同一条假单, 只把「【证据行锚】漂移面清账」改成「漂移面清账」) ⇒ **rc=1 / T1=❌** + 判红行逐字「台账窗口内签收单 ISS-998 带出了板侧动作 (命中 LED_G,SARADC) 但【没被注册表登记】⇒ 漏项 ⇒ 判红」⇒ 沙盒敏感度有效 (不是空跑) ⇒ **代价只由那 4 个字触发** [实测]
+      ★代价边界 (供 main 记档): 排除是**按 struct blob 文本**判的, **不区分文本里同时有没有真板侧动作** ⇒ 以后若出现「证据行锚 + 真写板」的混合单, **不能靠本闸兜** (要么改闸的排除条件, 要么把该单的字段改名/改写) [实测]
+
+      ⑥ **回归 通过**: `python3 state/gate_check.py` ⇒ **rc=0** + 【Q7 钉板 md5 闸链】**10/10 道绿**, 含「✅ 钉板闸⑩ 板侧项全集重跑幂等闸: rc=0」 [实测]
+
+      ⑦ **零写板 通过**: `md5sum HW/PCB/demo_mainboard.kicad_pcb` = **611b869e13518c3c023fb178f91a0075** + size **4,940,213** B + mtime **2026-11-06 07:07:17.362193413** ⇒ 逐字节未动 (真板 24 天零改) [实测]
+
+      ★**结论**: 认 main 的判读 (ISS-441 零板侧动作成立) + 认「走本闸既有排除机制而不是伪造板侧项」的处置 ⇒ **本次排除 token 判定 通过**; ★**带 1 条代价 (第⑤条) 已如实登记**: 建议 main 在下个窗口把排除条件收紧 (★如改成「含『证据行锚』**且不含**板侧动作 token 才排除」·★本单零改闸·零改台账字段·只登记★)。
+      ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_板侧项全集闸排除判读验收.md`
