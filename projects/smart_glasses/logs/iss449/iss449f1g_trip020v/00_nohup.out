@@ -3,3 +3,144 @@ GEN: /home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/iss449/boardtr
 ★臂 v 唯一变量: PCB_ABUDGET_MULT 6 → 1 (★臂 t 配方 RIPUP_ESC=1 不动★)
 PCB_ROUTE_RESERVE 已设 (md5=1950683f8f2981eb6e1141c3559c02a6 · 2676 字符)
 [iss449f1g_trip020v] ▶ 起跑 2026-12-08 19:46:11 (timeout 28800 = 8h · 最坏机时 4~6h 的 1.5~2 倍)
+[iss449f1g_trip020v] ◀ 布线收工 rc=0 2026-12-08 20:47:19
+── 拷工程文件 (★同名兄弟 + min width 0.20 = 项目规则★) ──
+  ✓ min track width → 0.20 (★项目规则·不放宽★)
+── fresh DRC (裸板) ──
+  裸板: 违规=16 · unc=45 · {'clearance': 16}
+── 套链 ──
+[iss449f1g_trip020v] ★自校准分档 = 档② (输入 md5=5ea7a6969d94693a6942bc17cea650f8 · 3391 段 ⇒ 不是官方 stage-1 ⇒ 只判 DRC/unc, 不许宣称与官方同工艺)
+[iss449f1g_trip020v] ── straight: iss449f1g_trip020v.kicad_pcb → s1_straight.kicad_pcb
+[iss449f1g_trip020v]    ⇒ 3395 段
+[iss449f1g_trip020v] ── nostub: s1_straight.kicad_pcb → s2_combo.kicad_pcb (grid=0.125 margin=0.20 )
+[iss449f1g_trip020v]    ⇒ 3498 段
+   ★自检闸: 未连接 34 → 32 条 · ★真救回 2 个签名 · 新断 0 个签名
+     ★救回: XTAL_IN|XTAL_IN, XTAL_OUT|XTAL_OUT
+[iss449f1g_trip020v] ── nostub: s2_combo.kicad_pcb → final_chain.kicad_pcb (grid=0.125 margin=0.03125 )
+[iss449f1g_trip020v]    ⇒ 3567 段
+   ★自检闸: 未连接 32 → 29 条 · ★真救回 3 个签名 · 新断 0 个签名
+     ★救回: BAT_SW|BAT_SW, LED_R_D|LED_R_D, PG_AND|PG_AND
+[iss449f1g_trip020v] ★链跑完 ⇒ 终板 /tmp/chain_iss449f1g_trip020v/final_chain.kicad_pcb
+[iss449f1g_trip020v]    段数 = 3567 (★官方终板 = 18092 ⇒ 不等于就不算数)
+  ❌ C3 DRC violations = 20 (要求 0)
+  ✅ C4 unconnected items = 34  ← 骨架阶段允许未布线 (布线完成后用 --strict 归零)
+❌ 不通过 1 项: C3 DRC 20 项违规
+[iss449f1g_trip020v] ★终板 fresh DRC = /tmp/chain_iss449f1g_trip020v/final_board.drc.json
+[iss449f1g_trip020v]    ★unc 条目 = 34
+[iss449f1g_trip020v]    ★违规数   = 20
+[iss449f1g_trip020v]    ★unc 网名 = 29
+[iss449f1g_trip020v]    ★已覆盖同名旧文件 ⇒ final_chain.kicad_pcb.drc.json 现在【就是终板的 DRC】(★不再有【上一步输入】歧义★)
+[iss449f1g_trip020v] ⚠️ 自校准闸(档②): 输入是【路由产物】(3391 段) ⇒ ★**链已跑完但产物不能与官方板直接比**
+[iss449f1g_trip020v]    ★原因: ★官方链的 stage-1 产物是 17022 段, 当前路由器只出 3391 段 ⇒ ★路由器代码已漂移 ⇒ ★两臂不同工艺
+[iss449f1g_trip020v]    ⇒ ★段数 3567 (★官方终板 18092) · ★unc/DRC 见上 ⇒ ★**只能用【四把尺子】对已晋级臂比, 不能拿这块直接对比官方**
+  ✅ 链凭据: /tmp/chain_iss449f1g_trip020v/final_chain.kicad_pcb.chain.json
+── 边际净距修复 (clrfix 迭代) ──
+── 第 1 轮: 修 /tmp/_clriter_iss449f1g_trip020v.kicad_pcb (DRC: /tmp/_clriter_iss449f1g_trip020v.kicad_pcb.drc.json)
+  clearance : 20 条 (目标 0.200 + 余量 0.005 · 最小线宽 0.200)
+  收窄了   : 259 条走线
+     · DSI_D0_D1_N      In4.Cu   (96.200,5.950)->(96.700,6.450)  宽 0.250 → 0.215
+     · DSI_D0_D1_P      F.Cu     (94.900,5.600)->(95.075,5.700)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (35.200,63.325)->(40.075,68.200)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (97.950,61.325)->(97.825,61.450)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (97.575,29.950)->(97.700,30.075)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (34.413,61.288)->(33.937,62.463)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (97.575,24.325)->(97.575,29.950)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (92.575,80.450)->(93.450,79.575)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (98.200,55.825)->(98.200,57.325)  宽 0.250 → 0.225
+     · DSI_D0_D1_P      F.Cu     (35.112,61.987)->(35.200,62.075)  宽 0.250 → 0.225
+   ⇒ fresh DRC: 违规 = 12 · unc = 34
+── 第 2 轮: 修 /tmp/_clriter_iss449f1g_trip020v.kicad_pcb (DRC: /tmp/_clriter_iss449f1g_trip020v.kicad_pcb.drc.json)
+  clearance : 12 条 (目标 0.200 + 余量 0.005 · 最小线宽 0.200)
+  收窄了   : 0 条走线
+  修不了   : 12 条
+     · 候选走线已是最小宽度 0.202 | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.110) | Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1138 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.059) | Clearance violation ( clearance 0.2000 mm; actual 0.1755 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1140 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+   ⇒ fresh DRC: 违规 = 12 · unc = 34
+── 第 3 轮: 修 /tmp/_clriter_iss449f1g_trip020v.kicad_pcb (DRC: /tmp/_clriter_iss449f1g_trip020v.kicad_pcb.drc.json)
+  clearance : 12 条 (目标 0.200 + 余量 0.005 · 最小线宽 0.200)
+  收窄了   : 0 条走线
+  修不了   : 12 条
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1138 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.110) | Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.059) | Clearance violation ( clearance 0.2000 mm; actual 0.1755 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1140 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.028) | Clearance violation ( clearance 0.2000 mm; actual 0.1910 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+   ⇒ fresh DRC: 违规 = 12 · unc = 34
+── 第 4 轮: 修 /tmp/_clriter_iss449f1g_trip020v.kicad_pcb (DRC: /tmp/_clriter_iss449f1g_trip020v.kicad_pcb.drc.json)
+  clearance : 12 条 (目标 0.200 + 余量 0.005 · 最小线宽 0.200)
+  收窄了   : 0 条走线
+  修不了   : 12 条
+     · 收窄会跌破最小宽度 0.202 (需 0.028) | Clearance violation ( clearance 0.2000 mm; actual 0.1910 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1140 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.110) | Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1138 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.059) | Clearance violation ( clearance 0.2000 mm; actual 0.1755 mm)
+   ⇒ fresh DRC: 违规 = 12 · unc = 34
+── 第 5 轮: 修 /tmp/_clriter_iss449f1g_trip020v.kicad_pcb (DRC: /tmp/_clriter_iss449f1g_trip020v.kicad_pcb.drc.json)
+  clearance : 12 条 (目标 0.200 + 余量 0.005 · 最小线宽 0.200)
+  收窄了   : 0 条走线
+  修不了   : 12 条
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1140 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.210) | Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.059) | Clearance violation ( clearance 0.2000 mm; actual 0.1755 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.110) | Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.182) | Clearance violation ( clearance 0.2000 mm; actual 0.1138 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.060) | Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)
+     · 收窄会跌破最小宽度 0.202 (需 0.028) | Clearance violation ( clearance 0.2000 mm; actual 0.1910 mm)
+   ⇒ fresh DRC: 违规 = 12 · unc = 34
+★最终板: /tmp/_clrfix_iss449f1g_trip020v_final.kicad_pcb (凭据 /tmp/_clrfix_iss449f1g_trip020v_final.kicad_pcb.clrfix.json)
+★最终 DRC json: /tmp/_clrfix_iss449f1g_trip020v_final.kicad_pcb.drc.json
+=== clrfix_iter 结束 (板=/tmp/chain_iss449f1g_trip020v/final_chain.kicad_pcb) 2026-12-08 20:54:23 ===
+  ✓ clrfix 终板 → tmp/iss449/iss449f1g_trip020v/final_clrfix_iss449f1g_trip020v.kicad_pcb
+── fresh DRC (clrfix 终板) ──
+── 闸读数 ──
+日志  : /home/yuewuya/.openclaw/workspace/projects/smart_glasses/logs/iss449/iss449f1g_trip020v/01_arm_route.log (★T10「退铜名单」按这份日志判·★没给就按板路径推断★)
+   ⇒ 通 14 / 21
+── T10 · 退铜名单 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★) ──
+   ⇒ 退铜 3 条: EN_VIO, SUPV_CT, VBUS_DET
+── T11 · 差分死腿名单 (★逐对点名·★P/N 侧板上零铜⇒那条高速通道根本不存在★) ──
+      ★死腿: CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC
+      ★死腿: CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC
+      ★死腿: CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_P,CSI_D0_D1_N
+      ★死腿: DSI_D0_CK_P / DSI_D0_CK_N 缺 DSI_D0_CK_N
+      ★死腿: DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC
+   ⇒ 死腿 5 条
+── T6 · 未连网 vs C4 遗留清单 ──
+   未连网 29 个网名: BAT_CELL_N, BOOT_N, CAM_RESET_N, CARRIER_BOARD_EN, CSI_D0_CK_N, CSI_D0_D0_N, CSI_D0_D0_N_SRC, CSI_D0_D0_P, CSI_D0_D1_N, CSI_D0_D1_N_SRC, CSI_D0_D1_P, CSI_MCLK, DSI_D0_CK_N, DSI_D0_CK_P, DSI_D0_D0_N, DSI_D0_D0_N_SRC, DSI_D0_D1_N, DSI_D0_D3_N, I2C_A_SCL, I2C_B_SCL, ID_DETECT_0, KEY_VOL_M, KEY_VOL_P, LED_B, LED_G, LIGHT_3V3, SPI_MISO_BOOT, UART_TX, USB_CC1
+   清单外 18 个: BAT_CELL_N, BOOT_N, CAM_RESET_N, CARRIER_BOARD_EN, CSI_D0_CK_N, CSI_D0_D0_P, CSI_MCLK, DSI_D0_D3_N, I2C_A_SCL, I2C_B_SCL, ID_DETECT_0, KEY_VOL_M, KEY_VOL_P, LED_B, LIGHT_3V3, SPI_MISO_BOOT, UART_TX, USB_CC1
+  T1 · 21 条「必须布通」逐条全通                          FAIL  (通 14 / 21 (未通 7))
+  T5 · DRC 违规数 = 0                             FAIL  (违规 20 条 ['clearance'])
+  T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)                  FAIL  (未连网 29 个网名 · 清单外 18 个 ['BAT_CELL_N', 'BOOT_N', 'CAM_RESET_N', 'CARRIER_BOARD_EN', 'CSI_D0_CK_N', 'CSI_D0_D0_P', 'CSI_MCLK', 'DSI_D0_D3_N', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_0', 'KEY_VOL_M', 'KEY_VOL_P', 'LED_B', 'LIGHT_3V3', 'SPI_MISO_BOOT', 'UART_TX', 'USB_CC1'])
+  T10 · 退铜名单为空 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★)      FAIL  (退铜 3 条 ['EN_VIO', 'SUPV_CT', 'VBUS_DET'] (★verdict 读数 49 条·逐条点名★))
+  T11 · 差分死腿名单 (★逐对点名·★差分对 P/N 侧板上零铜⇒那条高速通道根本不存在★) PASS  (死腿 5 条 ['CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_N_SRC', 'CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_N_SRC', 'CSI_D0_D1_P / CSI_D0_D1_N 缺 CSI_D0_D1_P,CSI_D0_D1_N', 'DSI_D0_CK_P / DSI_D0_CK_N 缺 DSI_D0_CK_N', 'DSI_D0_D0_P_SRC / DSI_D0_D0_N_SRC 缺 DSI_D0_D0_N_SRC'])
+── C4 实测分桶 (★--dry·不落★) ──
+  ★硬清单 (老板 2026-12-06 拍板甲): 29 网名 ⇒ 不许因实测不通降级为遗留
+=== 实测分桶 (★板=tmp/iss449/iss449f1g_trip020v/final_clrfix_iss449f1g_trip020v.kicad_pcb★) ===
+  必须布通 (实测通): 26 行
+  45 行内实测不通 → 遗留: 19 行
+  45 行之外实测未连网 → 补行登记: 12 个: ['BAT_CELL_N', 'BOOT_N', 'CARRIER_BOARD_EN', 'CSI_D0_CK_N', 'CSI_D0_D0_P', 'CSI_MCLK', 'DSI_D0_D3_N', 'KEY_VOL_M', 'KEY_VOL_P', 'LED_B', 'UART_TX', 'USB_CC1']
+  原遗留里本板已通 → 划掉: 12 个: ['CSI_D0_D2_N', 'CSI_D0_D2_P', 'CSI_D0_D3_N', 'CSI_D0_D3_N_SRC', 'DSI_D0_D0_P', 'DSI_D0_D0_P_SRC', 'DSI_D0_D1_N_SRC', 'DSI_D0_D1_P', 'DSI_D0_D1_P_SRC', 'DSI_D0_D2_N', 'DSI_D0_D2_N_SRC', 'LED_G_D']
+  新遗留网名数: 4 (原 23)
+  未连网总数: 29 个网名
+  ★★★硬清单里实测不通 (★甲口径 ⇒ 落桶 ABORT / stage_gate 判红★): 25 个: ['BOOT_N', 'CAM_RESET_N', 'CARRIER_BOARD_EN', 'CSI_D0_CK_N', 'CSI_D0_D0_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D0_P', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D1_P', 'DSI_D0_CK_N', 'DSI_D0_CK_P', 'DSI_D0_D0_N', 'DSI_D0_D0_N_SRC', 'DSI_D0_D1_N', 'I2C_A_SCL', 'I2C_B_SCL', 'ID_DETECT_0', 'KEY_VOL_M', 'KEY_VOL_P', 'LED_B', 'LED_G', 'LIGHT_3V3', 'SPI_MISO_BOOT', 'USB_CC1']
+
+(--dry/未加 --apply ⇒ 只报不落)
+[iss449f1g_trip020v] 真板 md5 前=611b869e13518c3c023fb178f91a0075 后=611b869e13518c3c023fb178f91a0075
+=== iss449f1g_trip020v 全流程结束 2026-12-08 20:54:25 ===
