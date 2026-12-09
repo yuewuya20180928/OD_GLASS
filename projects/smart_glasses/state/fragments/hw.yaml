@@ -3,15 +3,16 @@ role: 硬件总工
 updated_at: '2026-11-30'
 updated_by: hw-lead · ISS-443 · 2026-11-30
 status:
-  phase: iss446_delivered
+  phase: arm_y_geom_precheck_delivered
   progress_pct: 100
   health: yellow
-  summary: 'ISS-446 交卷完成 (2026-12-03): 真相页 HW/PCB/BOARD_ONEPASS_HW_GATE_RESPONSIBILITY_CLOSURE.md (§0~§7·每道
-    HW 闸四格对照表 + 真缺口 10 条 + 建台账规格 + 元闸红项逐条归因) + 新闸 HW/check_onepass_hw_gate_responsibility.py (T1~T5·--selftest
-    10 条用例 rc=0 末行 ALL TESTS PASS·裸跑 rc=1 ⇒ 红 T2/T3/T4 = 真缺口 10 条 + 人工签核台账不存在 + 口径差 5 条) + 交卷页 HANDOFF/2026-12-03_hw-lead_ISS446_HW侧闸责任三方闭环.md
-    (B0~B6) + 机制修法: 那两道新闸的挂链状态改由登记册声明 (★main 22:1x 授权·挂了不再自己红★) + 挂链状态登记册加 effective_running(24 道) + hook_status_registry(2
-    道) + 页级登记册登记本单真相页 (entries 35→36) + 重登被授权改过那道闸的 md5 · ★零写板 (板三证 611b869e/4940213/2026-11-06 07:07:17
-    未动) · 零落表 · 零挂链 · 零外发 · 未代拍★'
+  summary: '2026-12-07 周窗口: 交卷 1 件 (臂 y 起跑前置几何体检) — 新建机器闸 HW/check_arm_y_geom_precheck.py (T1~T9 · --selftest
+    6/6 rc=0 ALL TESTS PASS · 裸跑 rc=0) + 真相页 HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md + 交卷页 HANDOFF/2026-12-07_hw-lead_周更新.md
+    (B1~B6) · 核心结论: main 2026-12-09 09:5x 自裁的臂 y 落位 (38.00/42.80/57.20/62.00 @58.50) 在本机几何实测下三个判据全非最优
+    (框外 +1.950 最好但 CSI 走廊最长段 1.950 / TP↔AC 同列净距 0.900 最差) ⇒ 0.900 落进 trip020k 已实测判负的 0.500mm 形状区间 ⇒ 建议改判
+    B37 (39.50/44.30/58.70/63.50 @57.30: 框外 +0.750 / 走廊 2.100 / TP↔AC 2.100) ⇒ 与 Δ4 登记项 + batch1 已落位一致
+    ⇒ 落表作业包零改动 · ★零写板 (板三证 611b869e/4940213/2026-11-06 07:07:17 前后逐字未动) · 零落表 · 零改生成器 · 零改既有闸 · 零挂链 ·
+    零写别人分片 · 零外发 · 未代拍 (三选项交 main)★'
 artifacts:
 - path: HW/HARDWARE_BREAKDOWN.md
   kind: breakdown
@@ -2804,6 +2805,18 @@ artifacts:
   summary: 'ISS-447 闭环复核沙盒 (★项目盘内·零写系统 /tmp·官方板一个字节没碰★): 两块终板副本 (fix_clrfix_final.kicad_pcb 3,647,836
     B / ctrl_clrfix_final.kicad_pcb 2,864,141 B·含各自 .kicad_pro) + 各自的 fresh DRC (由既有机器 state/arm_fresh_readings.sh
     跑出·★不用同名 .drc.json 那份★)。★几何指纹: 修正臂 == 官方锚点臂基线 5fa163e25624edab·对照臂 = 5607f8f0008e402d ⇒ A/B 唯一变量仍是布局★'
+- path: HW/check_arm_y_geom_precheck.py
+  kind: 代码
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: '臂 y 起跑前置几何体检新闸 (T1~T9: 真板零改动 / 框外净空 / 异网净距 / CSI 走廊占用带分解 / AC 下方余量 / TP↔AC 同列净距 / J_SOM_P2
+    净空 · --selftest 6 条反向用例 rc=0 ALL TESTS PASS · 裸跑 rc=0 · 零写板零挂链)'
+- path: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md
+  kind: 文档
+  version: '1.0'
+  updated_at: '2026-10-25'
+  summary: 臂 y 几何体检真相页 §0~§9 (结论摘要 + 题面复现 + 判据口径 + 四组方案实测对照 + DRC 可用性自曝 + 三选项可执行规格 + 未决 5 条 + 边界 + 自证命令
+    + 证据分级)
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5833,6 +5846,14 @@ needs_from:
   item: '★ISS-447 闭环复核再确认 (两臂逐字相同): 退铜名单 3 条 (EN_VIO / SUPV_CT / VBUS_DET) ⇒ 路由器自身 verdict 报「通了」但落到板上零铜
     ⇒ ★【改路由器】是另一刀 (★不是布局的锅·不是板面内容的锅·是路由器自己的锅★) ⇒ 要不要另开一刀做路由器退铜修复? ★本单零改既有臂脚本·零代拍·只登记★ ★另: 落板后剔违规铜 = 负收益
     ⇒ 要拦就在落线前拦 (★本单零剔铜·零删走线·零删网★)'
+- key: army_tp_reloc_coordinate_choice
+  to: main
+  item: '★臂 y 起跑前请拍 4 只 TP_CSI_* 的落位: A=B37(39.50/44.30/58.70/63.50 @57.30, 框外+0.750/走廊2.100/TP↔AC 2.100)
+    或 B=main 提案(38.00/42.80/57.20/62.00 @58.50, +1.950/1.950/0.900) ⇒ B 的 TP↔AC 0.900 落进 trip020k 已判负的
+    0.500mm 形状区间且 x 左移 1.50 拉长伙伴引线 ⇒ ★hw-lead 建议 A (与 Δ4 登记项 + batch1 已落位一致 ⇒ 落表作业包零改动)· ★一件没代拍★'
+  since: '2026-12-09'
+  due: '2026-12-12'
+  waiting_on: agent
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -6662,6 +6683,28 @@ answers:
     26->87 · 作业包 §0.2 ③ 7->12 · 顺带修掉 veto 闸 T2 登记通道的真 bug (t in it 里 it 是 dict => 判的是键名 => 落完 9 条它照样红)
     · 板 md5 611b869e13518c3c023fb178f91a0075 一个字节没动 · 三张真源表 md5 == 落表台账登记值 · 零挂链 · 未代拍 · 未自签台账'
   ref: HANDOFF/2026-11-30_hw-lead_ISS437_板侧项全集收口.md
+- key: iss190_netlist_reset_n_held_low
+  to: sw-lead
+  value: 按现网表装板 RESET_N 恒低 (Q_AND 必装 + PG 两路源 U_DCDC_VCORE/VIO 全 DNP) ⇒ 三选一里 hw-lead 地界那条 = 落表批 Q_AND
+    改 DNP (零新增 IC) · 另两条需原厂 PG 极性 TBD-01/TBD-12 ⇒ 阻塞在外部
+  ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4 + §B5-3
+- key: iss190_netlist_supv_divider_0R_short
+  to: sw-lead
+  value: R_SUPV_DIV1/DIV2 必装 + U_SUPV 三行全 DNP ⇒ 按 BOM 装 0Ω 即 V_SOC_IO 对地短路 ⇒ 两颗 0Ω 位随 U_SUPV 改 DNP (零成本)
+  ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+- key: iss190_netlist_q_envc_dnp_mismatch
+  to: sw-lead
+  value: Q_ENVC 三行 dnp 自相矛盾 (L71 DNP / L72 L73 必装) ⇒ 统一为全 DNP (顺序链在 SoM 内部完成)
+  ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+- key: iss190_netlist_usb_dminus_no_esd
+  to: sw-lead
+  value: D_ESD_USB_D 仍只护 D+ 与 GND ⇒ D− 无 ESD ⇒ 换跨 D+/D− 的器件或加一颗 (落表批)
+  ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+- key: army_tp_reloc_geom_review
+  to: main
+  value: '臂 y 落位建议改判 B37 (39.50/44.30/58.70/63.50 @57.30): 框外 +0.750 / CSI 走廊 2.100 / TP↔AC 2.100 · main
+    提案 @58.50 的 TP↔AC 仅 0.900 落进 trip020k 判负区间'
+  ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §3-1 + §5
 interface_claims:
 - key: pcb_outline
   value: 60x30mm
@@ -10560,6 +10603,24 @@ interface_claims:
     改的工作包顺序一致·本节逐字复核后确认该顺序成立)★★ ★★仍要带进板那一趟的两条坑 (一句没改): ① 官方板现状 0/20 个「必须布通」网名一条都没通 ⇒ 工作包本来就没包含把官方板布通过
     ⇒ 光落表 + 布局修正不够 ② 沙盒臂板少 C_VBUS_GND + VBUS_5V_CHG ⇒ 沙盒读数带乐观偏差 ⇒ B02 必须与布局修正同批落 才与沙盒同构★'
   ref: HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md §B7-5 + logs/iss447/34_reclose_gate_arms.txt
+- key: army_tp_csi_reloc_pos_choice
+  value: A=39.50/44.30/58.70/63.50@57.30 | B=38.00/42.80/57.20/62.00@58.50 | C=39.50/44.30/58.70/63.50@57.00
+  note: ★臂 y 落位三候选 · hw-lead 建议 A (B37) · 理由 TP↔AC 同列净距 A=2.100 > B=0.900 (B 落进 trip020k 判负区间) · 交 main
+    拍
+  ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §5
+- key: tp_csi_frame_clearance_caliber
+  value: band_top_minus_SOM_bottom; CRIT=0.60mm; band=[cy-0.550,cy+0.350]
+  note: ★框外净空口径 (焊盘带【上沿】离 SOM 框下沿 y=56.000) · y=57.30⇒+0.750 恒过 D4 · y=57.00⇒+0.450 不过 · 解释 main 否决 y57.00
+    的 0.55 算式差 0.10mm
+  ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §2
+- key: army_csi_corridor_metric
+  value: band=[56.000, AC_pad_top]; longest_free_segment; baseline=armr 3.750mm
+  note: ★CSI 走廊度量口径 · 基线必须取【臂 r】不是官方板 (臂 y = 臂 r 改 TP 落位 ⇒ A/B 只对臂 r)
+  ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §3-2
+- key: armr_ac_csi_y_current
+  value: 60.100 (10x C_AC_CSI_* down 1.6 from 58.500); TP_CSI_* still 55.300 (in-frame)
+  note: ★臂 r 配方现状 · ⇒ 臂 r 也没执行 D4 (与 main 12-09 实读一致) · ISS-430 框外空位表按 AC@58.500 算 ⇒ 前提已变
+  ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §1-2
 open_questions:
 - id: HW-Q1
   to: main

@@ -1,0 +1,31 @@
+── 自测 (★反向用例: 逐条证明「它真在被读」★) ──
+  ✅ T-命令 G1a-1: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-1 red=True · 其余仍绿=['G1a-2', 'G1a-3', 'G1a-5', 'G1a-6', 'G1a-7', 'G1a-8']
+  ✅ T-命令 G1a-2: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-2 red=True · 其余仍绿=['G1a-1', 'G1a-3', 'G1a-5', 'G1a-6', 'G1a-7', 'G1a-8']
+  ✅ T-命令 G1a-3: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-3 red=True · 其余仍绿=['G1a-1', 'G1a-2', 'G1a-5', 'G1a-6', 'G1a-7', 'G1a-8']
+  ✅ T-命令 G1a-4: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-4 red=True · 其余仍绿=['G1a-1', 'G1a-2', 'G1a-3', 'G1a-5', 'G1a-6', 'G1a-7', 'G1a-8']
+  ✅ T-命令 G1a-5: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-5 red=True · 其余仍绿=['G1a-1', 'G1a-2', 'G1a-3', 'G1a-6', 'G1a-7', 'G1a-8']
+  ✅ T-命令 G1a-6: 命令指向不存在的脚本 ⇒ 该判据必须红
+      · G1a-6 red=True · 其余仍绿=['G1a-1', 'G1a-2', 'G1a-3', 'G1a-5', 'G1a-7', 'G1a-8']
+  ✅ T-BOM: 把 CHG_GND_STAR 的 value 改回「[待选型]」⇒ G1a-7 必须红
+      · G1a-7 red=True · detail=必装且仍写「[待选型]」= 1 件 ⇒ CHG_GND_STAR(单点汇流位 [待选型])
+  ✅ T-issue: 把 ISS-097 状态改回 open ⇒ G1a-8 必须红
+      · 改后读回=open · G1a-8 red=True · detail=ISS-097=open · ISS-172=verified
+  ✅ T-正向: 临时 root (数据照抄) ⇒ 数据类判据判定必须与真盘逐条一致
+      · 真盘={'G1a-7': True, 'G1a-8': True} · 临时={'G1a-7': True, 'G1a-8': True}
+  ✅ T-正向: 临时 root 里把「[待选型]」清掉 + ISS-097 改 verified ⇒ G1a-7/8 必须变绿
+      · ISS-097 改后读回=verified · G1a-7 green=True (必装且仍写「[待选型]」= 0 件) · G1a-8 green=True (ISS-097=verified · ISS-172=verified)
+  ✅ T-基线: 真盘连跑两次判定必须一致 (证明判据无随机性)
+      · first=[True, True, True, False, True, True, True, True] second=[True, True, True, False, True, True, True, True]
+
+自测: 11/11 通过
+ALL TESTS PASS
+
+real	6m49.374s
+user	6m0.154s
+sys	0m16.674s
+RC=0

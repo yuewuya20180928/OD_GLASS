@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-09T20:22:56+08:00'
+  generated_at: '2026-12-10T00:24:31+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -9,9 +9,9 @@ meta:
   fragments:
     hw-lead:
       file: hw.yaml
-      size: 982790
-      sha1: 1ccba092cf0c
-      mtime_ns: 1796457166016120671
+      size: 986878
+      sha1: ed36b62833db
+      mtime_ns: 1796826757623780069
     mech-lead:
       file: mech.yaml
       size: 977074
@@ -4665,16 +4665,16 @@ domains:
     updated_at: '2026-11-30'
     updated_by: hw-lead · ISS-443 · 2026-11-30
     status:
-      phase: iss446_delivered
+      phase: arm_y_geom_precheck_delivered
       progress_pct: 100
       health: yellow
-      summary: 'ISS-446 交卷完成 (2026-12-03): 真相页 HW/PCB/BOARD_ONEPASS_HW_GATE_RESPONSIBILITY_CLOSURE.md
-        (§0~§7·每道 HW 闸四格对照表 + 真缺口 10 条 + 建台账规格 + 元闸红项逐条归因) + 新闸 HW/check_onepass_hw_gate_responsibility.py
-        (T1~T5·--selftest 10 条用例 rc=0 末行 ALL TESTS PASS·裸跑 rc=1 ⇒ 红 T2/T3/T4 = 真缺口 10 条 + 人工签核台账不存在 +
-        口径差 5 条) + 交卷页 HANDOFF/2026-12-03_hw-lead_ISS446_HW侧闸责任三方闭环.md (B0~B6) + 机制修法: 那两道新闸的挂链状态改由登记册声明
-        (★main 22:1x 授权·挂了不再自己红★) + 挂链状态登记册加 effective_running(24 道) + hook_status_registry(2 道) + 页级登记册登记本单真相页
-        (entries 35→36) + 重登被授权改过那道闸的 md5 · ★零写板 (板三证 611b869e/4940213/2026-11-06 07:07:17 未动) · 零落表 ·
-        零挂链 · 零外发 · 未代拍★'
+      summary: '2026-12-07 周窗口: 交卷 1 件 (臂 y 起跑前置几何体检) — 新建机器闸 HW/check_arm_y_geom_precheck.py (T1~T9 ·
+        --selftest 6/6 rc=0 ALL TESTS PASS · 裸跑 rc=0) + 真相页 HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md
+        + 交卷页 HANDOFF/2026-12-07_hw-lead_周更新.md (B1~B6) · 核心结论: main 2026-12-09 09:5x 自裁的臂 y 落位 (38.00/42.80/57.20/62.00
+        @58.50) 在本机几何实测下三个判据全非最优 (框外 +1.950 最好但 CSI 走廊最长段 1.950 / TP↔AC 同列净距 0.900 最差) ⇒ 0.900 落进 trip020k
+        已实测判负的 0.500mm 形状区间 ⇒ 建议改判 B37 (39.50/44.30/58.70/63.50 @57.30: 框外 +0.750 / 走廊 2.100 / TP↔AC 2.100)
+        ⇒ 与 Δ4 登记项 + batch1 已落位一致 ⇒ 落表作业包零改动 · ★零写板 (板三证 611b869e/4940213/2026-11-06 07:07:17 前后逐字未动)
+        · 零落表 · 零改生成器 · 零改既有闸 · 零挂链 · 零写别人分片 · 零外发 · 未代拍 (三选项交 main)★'
     artifacts:
     - path: HW/HARDWARE_BREAKDOWN.md
       kind: breakdown
@@ -7504,6 +7504,18 @@ domains:
       summary: 'ISS-447 闭环复核沙盒 (★项目盘内·零写系统 /tmp·官方板一个字节没碰★): 两块终板副本 (fix_clrfix_final.kicad_pcb 3,647,836
         B / ctrl_clrfix_final.kicad_pcb 2,864,141 B·含各自 .kicad_pro) + 各自的 fresh DRC (由既有机器 state/arm_fresh_readings.sh
         跑出·★不用同名 .drc.json 那份★)。★几何指纹: 修正臂 == 官方锚点臂基线 5fa163e25624edab·对照臂 = 5607f8f0008e402d ⇒ A/B 唯一变量仍是布局★'
+    - path: HW/check_arm_y_geom_precheck.py
+      kind: 代码
+      version: '1.0'
+      updated_at: '2026-10-25'
+      summary: '臂 y 起跑前置几何体检新闸 (T1~T9: 真板零改动 / 框外净空 / 异网净距 / CSI 走廊占用带分解 / AC 下方余量 / TP↔AC 同列净距 / J_SOM_P2
+        净空 · --selftest 6 条反向用例 rc=0 ALL TESTS PASS · 裸跑 rc=0 · 零写板零挂链)'
+    - path: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md
+      kind: 文档
+      version: '1.0'
+      updated_at: '2026-10-25'
+      summary: 臂 y 几何体检真相页 §0~§9 (结论摘要 + 题面复现 + 判据口径 + 四组方案实测对照 + DRC 可用性自曝 + 三选项可执行规格 + 未决 5 条 + 边界 +
+        自证命令 + 证据分级)
     blockers:
     - id: HW-B1
       desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -15013,6 +15025,21 @@ domains:
         ref: state/ROUND_LOG_main_2026-12-05_1300_raa_land_official.md; HANDOFF/2026-12-03_hw-lead_ISS447_沙盒预跑布局与布线可行性.md
           §B7
       foreign_answers: []
+    - key: army_tp_reloc_coordinate_choice
+      to: main
+      item: '★臂 y 起跑前请拍 4 只 TP_CSI_* 的落位: A=B37(39.50/44.30/58.70/63.50 @57.30, 框外+0.750/走廊2.100/TP↔AC
+        2.100) 或 B=main 提案(38.00/42.80/57.20/62.00 @58.50, +1.950/1.950/0.900) ⇒ B 的 TP↔AC 0.900 落进 trip020k
+        已判负的 0.500mm 形状区间且 x 左移 1.50 拉长伙伴引线 ⇒ ★hw-lead 建议 A (与 Δ4 登记项 + batch1 已落位一致 ⇒ 落表作业包零改动)· ★一件没代拍★'
+      since: '2026-12-09'
+      state: pending
+      target_missing: false
+      waiting_on: agent
+      due: '2026-12-12'
+      overdue: false
+      decision: null
+      decided_at: null
+      answers: []
+      foreign_answers: []
     answers:
     - key: pcb_outline_confirm
       to: mech-lead
@@ -15863,6 +15890,29 @@ domains:
         26->87 · 作业包 §0.2 ③ 7->12 · 顺带修掉 veto 闸 T2 登记通道的真 bug (t in it 里 it 是 dict => 判的是键名 => 落完 9 条它照样红)
         · 板 md5 611b869e13518c3c023fb178f91a0075 一个字节没动 · 三张真源表 md5 == 落表台账登记值 · 零挂链 · 未代拍 · 未自签台账'
       ref: HANDOFF/2026-11-30_hw-lead_ISS437_板侧项全集收口.md
+    - key: iss190_netlist_reset_n_held_low
+      to: sw-lead
+      value: 按现网表装板 RESET_N 恒低 (Q_AND 必装 + PG 两路源 U_DCDC_VCORE/VIO 全 DNP) ⇒ 三选一里 hw-lead 地界那条 = 落表批 Q_AND
+        改 DNP (零新增 IC) · 另两条需原厂 PG 极性 TBD-01/TBD-12 ⇒ 阻塞在外部
+      ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4 + §B5-3
+    - key: iss190_netlist_supv_divider_0R_short
+      to: sw-lead
+      value: R_SUPV_DIV1/DIV2 必装 + U_SUPV 三行全 DNP ⇒ 按 BOM 装 0Ω 即 V_SOC_IO 对地短路 ⇒ 两颗 0Ω 位随 U_SUPV 改 DNP
+        (零成本)
+      ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+    - key: iss190_netlist_q_envc_dnp_mismatch
+      to: sw-lead
+      value: Q_ENVC 三行 dnp 自相矛盾 (L71 DNP / L72 L73 必装) ⇒ 统一为全 DNP (顺序链在 SoM 内部完成)
+      ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+    - key: iss190_netlist_usb_dminus_no_esd
+      to: sw-lead
+      value: D_ESD_USB_D 仍只护 D+ 与 GND ⇒ D− 无 ESD ⇒ 换跨 D+/D− 的器件或加一颗 (落表批)
+      ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
+    - key: army_tp_reloc_geom_review
+      to: main
+      value: '臂 y 落位建议改判 B37 (39.50/44.30/58.70/63.50 @57.30): 框外 +0.750 / CSI 走廊 2.100 / TP↔AC 2.100
+        · main 提案 @58.50 的 TP↔AC 仅 0.900 落进 trip020k 判负区间'
+      ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §3-1 + §5
     open_questions:
     - id: HW-Q1
       to: main
@@ -19284,14 +19334,18 @@ domains:
         的 F1_reset_rc.pg_source_devices 应显示两个 PG 源 populated=True。★同源文件: SW/SW_TIMING_REVIEW.md §7-2 (本单新发现的
         P0, 上一版评审看不到, 因为上一版网表里没有 Q_AND)。'
       since: '2026-11-11'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: hw-lead
+        value: 按现网表装板 RESET_N 恒低 (Q_AND 必装 + PG 两路源 U_DCDC_VCORE/VIO 全 DNP) ⇒ 三选一里 hw-lead 地界那条 = 落表批
+          Q_AND 改 DNP (零新增 IC) · 另两条需原厂 PG 极性 TBD-01/TBD-12 ⇒ 阻塞在外部
+        ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4 + §B5-3
       foreign_answers: []
     - key: iss190_netlist_supv_divider_0R_short
       to: hw-lead
@@ -19302,14 +19356,18 @@ domains:
         随 U_SUPV 一起改 dnp=DNP (零成本)。★机械判据: python3 SW/tools/timing_check.py 的 F2_supervisor.divider_dnp
         应为 [''DNP'',''DNP''] 且 divider_zero_risk=False。★同源文件: SW/SW_TIMING_REVIEW.md §7-3 (上一版的装配级灾难结论原样成立)。'
       since: '2026-11-11'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: hw-lead
+        value: R_SUPV_DIV1/DIV2 必装 + U_SUPV 三行全 DNP ⇒ 按 BOM 装 0Ω 即 V_SOC_IO 对地短路 ⇒ 两颗 0Ω 位随 U_SUPV 改 DNP
+          (零成本)
+        ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
       foreign_answers: []
     - key: iss190_netlist_q_envc_dnp_mismatch
       to: hw-lead
@@ -19320,14 +19378,17 @@ domains:
         并在 note 里写清 ''顺序链在 SoM 内部完成'')。★机械判据: python3 SW/tools/timing_check.py 的 F4_ctrl_pins.rows 里同一
         ref 的 row_dnp 应一致。★同源文件: SW/SW_TIMING_REVIEW.md §7-5。'
       since: '2026-11-11'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: hw-lead
+        value: Q_ENVC 三行 dnp 自相矛盾 (L71 DNP / L72 L73 必装) ⇒ 统一为全 DNP (顺序链在 SoM 内部完成)
+        ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
       foreign_answers: []
     - key: iss190_netlist_usb_dminus_no_esd
       to: hw-lead
@@ -19339,14 +19400,17 @@ domains:
         里写明通道归属。★机械判据: 网表里应有一行 ESD 器件跨在 NET_USB_D_P_TYPEC 与 NET_USB_D_N_TYPEC 上。★同源文件: SW/SW_TIMING_REVIEW.md
         §7-7 (上一版 H3 ''Type-C 侧 D+/D− 没有独立 ESD'' 仍然成立)。'
       since: '2026-11-11'
-      state: pending
+      state: answered
       target_missing: false
       waiting_on: agent
       due: null
       overdue: false
       decision: null
       decided_at: null
-      answers: []
+      answers:
+      - by: hw-lead
+        value: D_ESD_USB_D 仍只护 D+ 与 GND ⇒ D− 无 ESD ⇒ 换跨 D+/D− 的器件或加一颗 (落表批)
+        ref: HANDOFF/2026-12-07_hw-lead_周更新.md §B4
       foreign_answers: []
     - key: iss191_boss_pick_fix_option
       to: main
@@ -39418,6 +39482,48 @@ interface_claims:
     noncanonical_by:
     - hw-lead
     conflict: false
+  army_tp_csi_reloc_pos_choice:
+    values:
+      hw-lead: A=39.50/44.30/58.70/63.50@57.30 | B=38.00/42.80/57.20/62.00@58.50 | C=39.50/44.30/58.70/63.50@57.00
+    notes:
+      hw-lead: ★臂 y 落位三候选 · hw-lead 建议 A (B37) · 理由 TP↔AC 同列净距 A=2.100 > B=0.900 (B 落进 trip020k 判负区间)
+        · 交 main 拍
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
+  tp_csi_frame_clearance_caliber:
+    values:
+      hw-lead: band_top_minus_SOM_bottom; CRIT=0.60mm; band=[cy-0.550,cy+0.350]
+    notes:
+      hw-lead: ★框外净空口径 (焊盘带【上沿】离 SOM 框下沿 y=56.000) · y=57.30⇒+0.750 恒过 D4 · y=57.00⇒+0.450 不过 · 解释 main
+        否决 y57.00 的 0.55 算式差 0.10mm
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
+  army_csi_corridor_metric:
+    values:
+      hw-lead: band=[56.000, AC_pad_top]; longest_free_segment; baseline=armr 3.750mm
+    notes:
+      hw-lead: ★CSI 走廊度量口径 · 基线必须取【臂 r】不是官方板 (臂 y = 臂 r 改 TP 落位 ⇒ A/B 只对臂 r)
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
+  armr_ac_csi_y_current:
+    values:
+      hw-lead: 60.100 (10x C_AC_CSI_* down 1.6 from 58.500); TP_CSI_* still 55.300 (in-frame)
+    notes:
+      hw-lead: ★臂 r 配方现状 · ⇒ 臂 r 也没执行 D4 (与 main 12-09 实读一致) · ISS-430 框外空位表按 AC@58.500 算 ⇒ 前提已变
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
   temple_thickness:
     values:
       mech-lead: 7.30mm
@@ -53496,6 +53602,16 @@ needs_matrix:
       ★下游一律走 state/arm_fresh_readings.sh 取 fresh DRC★。'
     _by: hw-lead
     state: pending
+  - key: army_tp_reloc_coordinate_choice
+    to: main
+    item: '★臂 y 起跑前请拍 4 只 TP_CSI_* 的落位: A=B37(39.50/44.30/58.70/63.50 @57.30, 框外+0.750/走廊2.100/TP↔AC 2.100)
+      或 B=main 提案(38.00/42.80/57.20/62.00 @58.50, +1.950/1.950/0.900) ⇒ B 的 TP↔AC 0.900 落进 trip020k 已判负的
+      0.500mm 形状区间且 x 左移 1.50 拉长伙伴引线 ⇒ ★hw-lead 建议 A (与 Δ4 登记项 + batch1 已落位一致 ⇒ 落表作业包零改动)· ★一件没代拍★'
+    since: '2026-12-09'
+    due: '2026-12-12'
+    waiting_on: agent
+    _by: hw-lead
+    state: pending
   - key: sw_poweroff_semantics
     to: main
     item: '★请项目总工裁决 3 项: ① ''关机'' 语义 = 软件深睡 (硬件无断电通路) 是否接受 —— 连带 FRAMEWORK/AFTERSALES.md 的 ''长按10s=关机''
@@ -53551,53 +53667,6 @@ needs_matrix:
     decided_at: ''
     decided_by: ''
     since: '2026-11-02'
-    _by: sw-lead
-    state: pending
-  - key: iss190_netlist_reset_n_held_low
-    to: hw-lead
-    item: '★ISS-190 (sw-lead 时序复评) 副产物 2 —— ★只报, 不改网表★: **按现网表装板, RESET_N 会被永久拉低**。证据链: L65/L66/L67 **Q_AND
-      (N-MOS 硬件 AND, dnp=必装)**: 栅=PG_AND · 漏=RESET_N · 源=GND; L62/L63 **R_PG_PULL 10k ±1% (必装)** 把 PG_AND
-      上拉到 RAIL_VDD_1V8_IO; ★而 PG_AND 的两个来源 **U_DCDC_VCORE (L79, IC 行 dnp=DNP)** 与 **U_DCDC_VIO (L86, IC
-      行 dnp=DNP)** 都是不装的 (note: SoM 自带 PMIC ⇒ 主板不产 SoC 核心轨/IO 轨)。⇒ 按现网表装板: PG_AND 恒高 ⇒ Q_AND 栅高导通 ⇒ **RESET_N
-      恒为低 ⇒ SoC 起不来**。★三选一 (都不新增 IC): ① Q_AND 改 DNP (复位回到纯 RC+按键, 与 SoM 内部复位并存) ② PG_AND 改指 SoM 真实存在的
-      PG 输出 (需原厂球位/极性, TBD-01/TBD-12) ③ 两路 PG 改由 SoM 提供并落到网表。★机械判据: python3 SW/tools/timing_check.py 的
-      F1_reset_rc.pg_source_devices 应显示两个 PG 源 populated=True。★同源文件: SW/SW_TIMING_REVIEW.md §7-2 (本单新发现的
-      P0, 上一版评审看不到, 因为上一版网表里没有 Q_AND)。'
-    since: '2026-11-11'
-    _by: sw-lead
-    state: pending
-  - key: iss190_netlist_supv_divider_0R_short
-    to: hw-lead
-    item: '★ISS-190 (sw-lead 时序复评) 副产物 3 —— ★只报, 不改网表★: **监督器已 DNP, 分压两颗却仍标必装**。L404 **R_SUPV_DIV1** value=''[待选型]
-      分压上臂 (0Ω 跳线位)'' dnp=**必装**; L405/L406 **R_SUPV_DIV2** 同; 而 L407/L408/L409 **U_SUPV 三行全是 dnp=DNP**
-      (note: SoM 内部 PMIC 已做上电复位 ⇒ 主板不装监督器)。⇒ **按 BOM 装 0Ω ⇒ RAIL_V_SOC_IO → R_SUPV_DIV1 → R_SUPV_DIV2
-      → GND = 电源短路** (进限流 → IO 域塌陷 → 整机不启动 + 器件发热); 而监督器已经不装了 ⇒ 这两颗**没有任何理由装**。★建议: R_SUPV_DIV1/DIV2 随
-      U_SUPV 一起改 dnp=DNP (零成本)。★机械判据: python3 SW/tools/timing_check.py 的 F2_supervisor.divider_dnp 应为
-      [''DNP'',''DNP''] 且 divider_zero_risk=False。★同源文件: SW/SW_TIMING_REVIEW.md §7-3 (上一版的装配级灾难结论原样成立)。'
-    since: '2026-11-11'
-    _by: sw-lead
-    state: pending
-  - key: iss190_netlist_q_envc_dnp_mismatch
-    to: hw-lead
-    item: '★ISS-190 (sw-lead 时序复评) 副产物 5 —— ★只报, 不改网表★: **Q_ENVC 三行的 dnp 自相矛盾**。L71 (Q_ENVC → PG_AND)
-      dnp=**DNP**, 而 L72 (Q_ENVC → GND) 与 L73 (Q_ENVC → EN_VCORE) dnp=**必装**。⇒ 同一个位号两行必装一行 DNP: 装配表按 ''必装''
-      就会装上, 但栅极那一行不装 ⇒ 装配出来的板子与网表意图不一致; 若两颗都不装 ⇒ EN_VCORE 只剩 R_EN_VCORE 10k 上拉 ⇒ 恒高 ⇒ V_CORE 永远使能 ⇒ **V1.8
-      想要的顺序链 (VIO 先起 → PG 有效 → 再使能 VCORE) 被打掉**。★建议: 三行统一 (要么全必装 + 补 V1.8 顺序链, 要么全 DNP 并在 note 里写清 ''顺序链在
-      SoM 内部完成'')。★机械判据: python3 SW/tools/timing_check.py 的 F4_ctrl_pins.rows 里同一 ref 的 row_dnp 应一致。★同源文件:
-      SW/SW_TIMING_REVIEW.md §7-5。'
-    since: '2026-11-11'
-    _by: sw-lead
-    state: pending
-  - key: iss190_netlist_usb_dminus_no_esd
-    to: hw-lead
-    item: '★ISS-190 (sw-lead 时序复评) 副产物 7 —— ★只报, 不改网表★: **J_USB_C 的 D− 没有 ESD 保护**。L417/L418 **D_ESD_USB_D**
-      value=''ESD 阵列 [待选型] (USB 2.0 双通道)'', note 明写 ''紧贴 J_USB_C, **跨 D+ 与地**'' ⇒ 它只护 **D+ 与 GND**; L420/L421
-      **D_ESD_DEMO** 护的是 **RAIL_DEMO_5V (VBUS) 与地**。⇒ **J_USB_C 的 D− 全网表没有任何 ESD 器件**。★为什么要紧: 现网表上 J_USB_C
-      (板内 Type-C → 22Ω → J_SOM_P1 pin92/94) 是**唯一的刷写口** (跨铰链 USB 链已不存在: J_CHG 10pin 不带 D+/D−) ⇒ 一次 ESD
-      打到 D− 就没有第二张嘴 ⇒ 变砖 = 只能拆机 JTAG。★建议: 把 D_ESD_USB_D 换成跨 D+ 与 D− 的阵列 (或加一颗), 并在 note 里写明通道归属。★机械判据:
-      网表里应有一行 ESD 器件跨在 NET_USB_D_P_TYPEC 与 NET_USB_D_N_TYPEC 上。★同源文件: SW/SW_TIMING_REVIEW.md §7-7 (上一版
-      H3 ''Type-C 侧 D+/D− 没有独立 ESD'' 仍然成立)。'
-    since: '2026-11-11'
     _by: sw-lead
     state: pending
   - key: iss191_orig_som_pg_reset_spec
@@ -56053,8 +56122,8 @@ needs_matrix:
     waiting_on: agent
     _by: mech-lead
     state: pending
-  answered_count: 347
-  total: 900
+  answered_count: 351
+  total: 901
 blockers:
 - id: PM-B1
   desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -56869,6 +56938,11 @@ lint:
     全部 rc=0, 五个 --selftest 全部 rc=0 · SOURCES 11->16 (★不是题面写的 14: delta 闸 T1 与 T4b 的耦合逼出来的★) · MARKERS
     26->87 · 作业包 §0.2 ③ 7->12 · 顺带修掉 veto 闸 T2 登记通道的真 bug (t in it 里 it 是 dict => 判的是键名 => 落完 9 条它照样红)
     · 板 md5 611b869e13518c3c023fb178f91a0075 一个字节没动 · 三张真源表 md5 == 落表台账登记值 · 零挂链 · 未代拍 · 未自签台账'
+  hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
+- agent: hw-lead
+  key: army_tp_reloc_geom_review
+  value: '臂 y 落位建议改判 B37 (39.50/44.30/58.70/63.50 @57.30): 框外 +0.750 / CSI 走廊 2.100 / TP↔AC 2.100 · main
+    提案 @58.50 的 TP↔AC 仅 0.900 落进 trip020k 判负区间'
   hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
 - agent: mech-lead
   key: pcb_outline_confirm_2_cavity
@@ -60398,6 +60472,22 @@ lint:
   value: '黄 (不变): 差在【器件封装 / 板面内容】层 (B33 / B34 / B35 / B36 / B39~B41 / B42 + SW_KEY_CAM 不在板上); 布局层 / 板框层
     / 层数层 (8 层) 均不动 ⇒ 不与老板 12-01 拍的 C4 冲突'
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: army_tp_csi_reloc_pos_choice
+  value: A=39.50/44.30/58.70/63.50@57.30 | B=38.00/42.80/57.20/62.00@58.50 | C=39.50/44.30/58.70/63.50@57.00
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: tp_csi_frame_clearance_caliber
+  value: band_top_minus_SOM_bottom; CRIT=0.60mm; band=[cy-0.550,cy+0.350]
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: army_csi_corridor_metric
+  value: band=[56.000, AC_pad_top]; longest_free_segment; baseline=armr 3.750mm
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: armr_ac_csi_y_current
+  value: 60.100 (10x C_AC_CSI_* down 1.6 from 58.500); TP_CSI_* still 55.300 (in-frame)
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: mech-lead
   key: mech_reltest_cases
   value: 12类(8必选+盐雾/温循/插拔FPC/振动)
@@ -63299,15 +63389,15 @@ risks:
   owner: main
 summary:
   health: red
-  artifacts: 1068
+  artifacts: 1070
   blockers: 43
   high_blockers: 32
-  open_needs: 553
+  open_needs: 550
   waiting_external_needs: 7
   overdue_needs: 0
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1073
+  lint: 1078
   agents_reporting: 4
   incomplete_fragments: 0

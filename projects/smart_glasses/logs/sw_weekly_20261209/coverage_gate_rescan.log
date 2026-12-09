@@ -1,0 +1,39 @@
+================================================================================================
+ISS-392 · SW 域【门禁链覆盖率闸】 · 根 = /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+================================================================================================
+  [PASS] C0 · 零扰动 (板三项 + 三表 + 零挂链)
+  [FAIL] C1 · 账实一致 (盘上闸集合 ↔ 机器块登记·双向 + 逐道读数一致)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_c4_disposition_landing.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_c4_geometry_premise.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_c4_geometry_version.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_mustchange_face_impact.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_rename_detect_coverage.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_rename_detect_repair.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_silent_skip_guard.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_unc45_fw_usage.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_sw_unc45_unjudgeable_closure.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★盘上多出一道 SW 闸 SW/tools/check_truth_page_anchor_drift.py 而真相页机器块没有登记 ⇒ 判红★ (★明天新增一道闸, 本闸当场红·不是默默放过★)
+        ⚠ ★blind_spot_classes 的 A 类漂了: 账上 6 实测 7 ⇒ 判红★
+        ⚠ ★blind_spot_classes 的 B 类漂了: 账上 14 实测 23 ⇒ 判红★
+        ⚠ ★SW/tools/check_sw_board_md5_rebase_readiness.py 的登记 rc 漂了: 账上 1 实测 0 ⇒ 判红★ (★账漂了·不是闸坏了★)
+        ⚠ ★SW/tools/check_sw_board_md5_rebase_readiness.py 的登记末行漂了: 账上 '★有用例 FAIL ⇒ 本闸不可信 ⇒ rc=1★' 实测 'ALL TESTS PASS' ⇒ 判红★
+  [FAIL] C2 · 链内清单双向比对 (⇒ 覆盖率机器可判)
+        ⚠ ★链里挂了 SW/tools/check_c4_disposition_landing.py 而真相页的链内清单没有 ⇒ 判红★
+  [PASS] C3 · 收紧版挂链状态可算 (★不许写死「v2 没挂」★)
+  [FAIL] C4 · 元闸 ROSTER 盲区必须被登记
+        ⚠ ★元闸盲区数漂了: 账上 18 实测 28 ⇒ 判红★ (★「元闸自己看不见几道」必须被登记·没登记就是静默漏掉★)
+  [PASS] C5 · 第三道病闸 (v2) 基线读数必须被登记
+  [PASS] C6 · 证据分级 + 零挂起 + 零空洞 + 判据/事实分开
+------------------------------------------------------------------------------------------------
+★覆盖率 (机器可判): 盘上 41 道 · 链内 7 道 (17.1%) · 链外 34 道
+★元闸盲区: ISS-388 元闸 ROSTER 只扫 13 道 · 盘上另外 28 道它看不见
+★链上位号可达性闸: v1_in_chain_v2_not_hooked
+★第三道病闸 v2 --selftest: rc=0 · 末行: ALL TESTS PASS
+★★以上三点是【事实】· 本闸只判「账与事实是否一致」· ★切不切链是 main 的地界★
+------------------------------------------------------------------------------------------------
+判据结果 4/7 通过, rc=1
+
+real	16m15.292s
+user	17m6.985s
+sys	1m31.994s
+RC=1

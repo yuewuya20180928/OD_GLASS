@@ -6903,7 +6903,7 @@ issues:
     ④★**降级路径先想好**: AR0234CS 有 ROI/降帧率档 (全分辨率 120fps, 我们只用 60fps) ⇒ 若功耗超标, 可考虑 1080p ROI + 更低帧率, 但注意老板
     10-25「禁止 ROI/crop」的决策适用范围是 **FOV 取图**, 不是功耗策略 —— ★**这一点必须写清楚, 别自己把禁令扩大到功耗优化**。'
   dispatched_at: null
-  due: '2026-11-07'
+  due: 2026-12-22
   external: false
   fix_ref: HW/POWER_BUDGET_V3.md · PROJECT_TRACKER.md §(1.56)
   id: ISS-141
@@ -6912,7 +6912,17 @@ issues:
     onsemi 官方功耗值 (走 `state/outbox/onsemi_ar0234cs_query.md`, **未发**); ★**查不到时不要用 0.92W 那个模组数顶替**, 按 [0数据]
     留空并给出上下界估算区间 (明确标 [推算])。 ★★**2026-11-02 19:29 老板指示: 当前 demo 不考虑功耗 ⇒ 本单 defer 到整机阶段** (demo 板本来就不贴皮肤、不进皮肤温度账)。★**连带**:
     AR0234CS 的裸片功耗(U1)也不再是换料判据 ⇒ ISS-148 的 U1 检索取消。★**整机阶段再开时**: 要把 sensor 功耗并进整机功耗模型 ⇒ 皮肤 43°C / 电池 /
-    镜腿厚度三个联动量 (那时 AR0234CS 可能是主选)。'
+    镜腿厚度三个联动量 (那时 AR0234CS 可能是主选)。
+
+
+    ★2026-12-09 hw-lead 周窗口 顺延 (★原 due 2026-11-07 已过 · ★**状态仍 deferred·没关**★): 触发条件照旧逐字保留 —— ★**整机阶段再开**
+    (★老板 2026-11-02 19:29 指示「当前 demo 不考虑功耗」⇒ demo 板不贴皮肤、不进皮肤温度账⇒ 本单 defer 到整机阶段★) ⇒ ★**重开条件 = ① 整机阶段把
+    AR0234CS 裸片功耗并进整机功耗模型 (⇒ 皮肤 43°C / 电池 / 镜腿厚度三个联动量一起重算) 或 ② 老板拍板 demo 相机路线回到 AR0234CS** ★. ★**本周与本单无关
+    (★本单不卡 demo 板那一趟 ⇒ 不因本单延期而影响 ISS-449/ISS-181★)**: ① ★**外部依赖仍未解除**: onsemi 官方裸片功耗值 [0数据] (★query 稿
+    state/outbox/onsemi_ar0234cs_query.md 仍未发·★老板 11-12「不再发信, 全靠自己查资料」⇒ 走公开资料口径★) ⇒ ★**查不到不许用 0.92W 模组数顶替,
+    按 [0数据] 留空并给上下界区间 + 标 [推算]** ★ ② ★**本单是【账】不是【电路】⇒ 与 ISS-140 (同一换料的两条尾巴) 不同事** ★ ⇒ ★**板侧零动作 ⇒ 本周 hw-lead
+    板侧交付 (臂 y 几何体检) 与本单无关** ★. ★**新 due 2026-12-22 的依据**: ★**整机阶段未开工 ⇒ 本单不占用 demo 侧机时; 12-22 为整机阶段开工前的兜底复核点**
+    ★ ⇒ ★**整机阶段开工前本单必须回来 (不许丢)** ★. ★**边界**: 零写板 · 零落表 · 零改生成器 · 零挂链 · 零写别人的分片 · 零外发 · 未代拍★'
   owner: hw-lead
   raised: '2026-11-02'
   reporter: main
@@ -7562,7 +7572,7 @@ issues:
     PHY 1.8V 与其它信号共脚 (牺牲一个 I2C/复位脚) —— 需重排 FPC 针位。⇒ ★**注意**: 这条是**整机阶段 (AR0234CS) 的事** ⇒ demo 阶段 (IMX415)
     不涉及 ⇒ **deferred 到整机阶段**, 但 ★**Step2 自研主板时就要按 24p 留余量**, 别再把 CONN_CAM 做成 18p 满。'
   dispatched_at: null
-  due: '2026-11-12'
+  due: 2026-12-22
   external: false
   fix_ref: HW/AR0234CS_OPEN_SOURCE_FACTS.md (U4 + Note 10) · HW/DEMO_BOARD_HW_DECISION.md §4
   id: ISS-154
@@ -7577,7 +7587,19 @@ issues:
     (ISS-159 的 F14: 模组内部自己稳压 ⇒ 主板三条 sensor 轨全 DNP) ⇒ ★**AR0234CS 的 VDDIO_PHY 1.8V 轨在 demo 板上压根不需要** (demo
     用 IMX415 模组, 不上裸 sensor)。⇒ ★**触发重开条件 (写清楚, 不许丢)**: ① 整机阶段改上 **裸 AR0234CS** (不是模组) ⇒ 本单立刻 open; ② 老板拍板
     demo 相机路线回到 AR0234CS ⇒ 本单立刻 open; ③ ★**『按 24p 留余量』这条已由 31p 座自然满足** (31p ≥ 24p) ⇒ 无需另做。★**没关, 只是挪到整机阶段**
-    —— 整机阶段开工前, 本单必须回来。'
+    —— 整机阶段开工前, 本单必须回来。
+
+
+    ★2026-12-09 hw-lead 周窗口 顺延 (★原 due 2026-11-12 已过 · ★**状态仍 deferred·没关**★): ★**触发条件照旧逐字保留 —— ① 整机阶段改上【裸
+    AR0234CS】(不是模组) ⇒ 本单立刻 open; ② 老板拍板 demo 相机路线回到 AR0234CS ⇒ 本单立刻 open; ③ 「按 24p 留余量」已由 CONN_CAM 现役
+    31p/0.3mm (FH35C-31S-0.3SHW(50)) 自然满足 ⇒ 无需另做** ★. ★**本单的前提已变 (★11-04 复核网表逐字★): 原 desc 写的「CONN_CAM
+    18p 占满 ⇒ 加不出第 4 条轨」对 demo 不成立 (★现役 31p·不是 18p★); 且 camera 走模组级供电 (★ISS-159 的 F14: 模组内部自稳压 ⇒ 主板三条 sensor
+    轨全 DNP★) ⇒ ★**AR0234CS 的 VDDIO_PHY 1.8V 轨在 demo 板上压根不需要** (★demo 用 IMX415 模组·不上裸 sensor★) ⇒ ★**⇒ 本单【不是】板那一趟的前置,
+    不该挂在 demo 关键路径上** ★. ★**本周与本单无关 (★板侧零动作 ⇒ 不影响 ISS-449/ISS-181★)**: ★**但本单与 BUY-1 挂钩** (★DECISION_ASK_2026-12-09_GEOM_YIELD.md
+    §一 BUY-1: demo 相机按默认建议 = 公开现货 IMX415 模组 ⇒ 不依赖定制件·due 12-15·待老板拍★) ⇒ ★**若老板 12-15 前拍 BUY-1 = 「拍」(demo
+    走 IMX415 模组) ⇒ ★**本单的触发条件② 明确不会发生 ⇒ 可由 main 在整机阶段开工前正式 close 本单** ★ ⇒ ★**这依赖一个外部答复 (老板拍板), hw-lead
+    不代拍** ★. ★**新 due 2026-12-22 的依据**: ★**与 BUY-1 的 due 12-15 串接 (12-15 拍完 ⇒ 12-22 前正式收口或重开)★** ⇒ ★**整机阶段开工前本单必须回来
+    (不许丢)** ★. ★**边界**: 零写板 · 零落表 · 零改生成器 · 零挂链 · 零写别人的分片 · 零外发 · 未代拍★'
   owner: hw-lead
   raised: '2026-11-02'
   reporter: main
@@ -8967,7 +8989,7 @@ issues:
     (别一次塞满): 阶段 1 = 关键网络 (MIPI CSI/DSI 差分对 / USB 差分 / 电源大电流 / 地平面分割 / 复位与上电时序关键线) + 报告差分对长度差实测; 阶段 2 =
     其余低速信号批量布完 ⇒ unconnected 归零 ⇒ `--strict` 过 ⇒ 4 道门禁 + Gerber 重出并校验。'
   dispatched_at: '2026-11-04 20:00 (第二轮: 带 pcbnew API 用法 + 通用路由器要求)'
-  due: '2026-11-20'
+  due: 2026-12-22
   external: false
   fix_ref: HW/PCB/demo_mainboard.kicad_pcb (布线后) · state/gen_pcb_netlist_board.py (加布线生成段) · HW/PCB/.layout_done.json
     (unconnected/DRC 留证)
@@ -9030,7 +9052,20 @@ issues:
     \ + 负载开关选型追认 ★ ⇒ G1a-8 还红★) ② ★**ESD 型号轴 + D− 侧 (W-1b / W-1c / W-2) 还没拍** ③ ★**三件落表还没做完** (★A3 的 V-2\
     \ 被行号锚点守卫拦死 ⇒ ISS-283 · W-4 与 G-5 同单 ⇒ ISS-283★) ⇒ ★**另: 板那一趟必须带的新坑 (ISS-283 §③ 已列)**: V-2 的 net 改名\
     \ (`D_ESD_USB_D` pad1) · Q_PG land 重画 (pad1↔pad3 互换) · D− 侧 ESD 三件 (R4×2 + R9) ⇒ ★**这三条不清掉, G1a-4\
-    \ 的最后 4 条未落表项就还在**★"
+    \ 的最后 4 条未落表项就还在**★\n\n★2026-12-09 hw-lead 周窗口 处置 (★逾期 due 2026-11-20 · 状态仍 deferred · ★**没关, 只是顺延\
+    \ + 写清为什么还关不掉**★): ★**本单 = 真动板那一趟** (unconnected 45→0 + DRC 0 + Gerber 重出) ⇒ ★**板 md5 只允许变一次** ⇒ ★**必须等「板那一趟」本体\
+    \ (ISS-449 · owner=main · status=fixing) 的内容全部定稿后一次做完** ⇒ ★**本单不能提前关** ★. ★**本周实测进展 (★都在 hw-lead 自己的地界内·零写板★)**:\
+    \ ① ★**臂 y 起跑前置几何体检已交** (★HW/check_arm_y_geom_precheck.py + HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md\
+    \ + HANDOFF/2026-12-07_hw-lead_周更新.md★) ⇒ ★**把 main 12-09 09:5x 自裁的臂 y 落位 (38.00/42.80/57.20/62.00\
+    \ @58.50) 在 2~4 小时机时起跑之前先算清了三件事**: 框外净空 +1.950mm (D4 过) / ★**CSI 走廊最长自由段 1.950mm (臂 r 基线 3.750 ⇒ 砍\
+    \ 1.800) / TP↔AC 同列净距 0.900mm (落进 trip020k 已判负的 0.500mm 区间)** ★ ⇒ ★**建议改判 B37 @57.30 (框外 +0.750 /\
+    \ 走廊 2.100 / TP↔AC 2.100) ⇒ 与 Δ4 登记项一致 ⇒ 落表作业包零改动** ★ ⇒ ★**交 main 拍 (army_tp_reloc_coordinate_choice·due\
+    \ 2026-12-12)** ★ ② ★**4 只 TP_CSI_* 挪位的【坐标前提】已在本单 note 里订正** (★ISS-430 那组坐标是按官方板 AC@58.500 算的·臂 r/臂\
+    \ y 配方已把 AC 下移到 60.100 ⇒ 前提变了坐标没重算★) ★ ③ ★**板侧项全集的 Δ4/B37_TP_CSI_RELOC 早已登记在册** (★HW/PCB/BOARD_ONEPASS_BOARDSIDE_UNIVERSE_DELTA.md\
+    \ L365-370★) ⇒ **本趟不会漏做** ★. ★**新的 due 2026-12-22 的依据**: ★**跟 ISS-449 本体同批** (★ISS-449 due 也是 12-22\
+    \ 口径·★老板 12-06 拍「甲」的板面方案 + BUY-1 三件外购件 (due 12-15) 是前置★) ⇒ ★**12-22 前若 ISS-449 本体仍未定稿, 本单继续顺延, 不提前关**\
+    \ ★. ★**边界**: 零写板 (★板三证 611b869e13518c3c023fb178f91a0075 / 4,940,213 B / 2026-11-06 07:07:17.362193413\
+    \ 前后逐字未动★) · 零落表 · 零改生成器 · 零改既有闸 · 零挂链 · 零写别人的分片 · 零外发 · 未代拍★"
   owner: hw-lead
   raised: '2026-11-04'
   reporter: main
@@ -18187,7 +18222,94 @@ issues:
     \ (30 文件: sch_src 12 + sch_svg 11 + `demo_mainboard-sch.pdf` 690,186 B + `demo_mainboard-kicad.net`\
     \ 380,283 B + 三份指引文档 + `SNAPSHOT_NOTE.md` + `md5sums.txt`; PDF/net/svg 均由本机 `state/kicad.sh sch export`\
     \ 从 12-01 真源导出; `md5sum -c md5sums.txt` 全 OK) ⇒ ★**11-16 包保留不动 (历史快照)** ★ ⇒ ★**零写板**: `HW/PCB/demo_mainboard.kicad_pcb`\
-    \ md5 仍 `611b869e13518c3c023fb178f91a0075` ★"
+    \ md5 仍 `611b869e13518c3c023fb178f91a0075` ★\n\n★★2026-12-09 22:2x sw-lead 二次独立复核 (★零写板 · 零改闸/生成器\
+    \ · 零改别人分片 · 零外发 · 未替老板拍板 · 未擦任何红项 · 未夺签★) ⇒ ★**5 条验收线本机全绿 ⇒ 同意 pass (★status 保持 verified · verify_by\
+    \ 保持 mech-lead·我不夺签★)** ★★\n★**背景 (为什么是「二次复核」而不是「重新签收」)**: sw-lead 2026-12-08 19:5x 独立验收判「不签」(唯一红项\
+    \ = 验收线① selftest 末行逐字 ≠ `ALL TESTS PASS`) ⇒ main 在自己的交付物里补了 1 行 print (★判据/阈值/用例/CRITERIA 表逐字未变★)\
+    \ ⇒ ★**mech-lead 2026-12-08 20:2x 换人复验并已签收 (status=verified · verify_by=mech-lead · owner=main ⇒ 验证分离成立)**\
+    \ ★ ⇒ ★**本单已被合法签收 ⇒ 按项目惯例 (MEMORY 2026-11-17「没有重复签 verified ⇒ 改成补一条【独立复核 note】· 结论写『同意 pass』」) ⇒ sw-lead\
+    \ 本次不重复签、不改 verify_by/verify_result, 只补本条独立复核 note + 交卷页** ★\n★**① 验收线① selftest 通过**: `python3 state/check_stage_g1a.py\
+    \ --selftest` ⇒ ★**rc=0** ★ (本机实测耗时 6m49s · 并发跑另一次 7m33s 也 rc=0) · 末行**逐字** = `ALL TESTS PASS` (★`cat\
+    \ -A` 复核 = `ALL TESTS PASS$` · 全文件 grep `^ALL TESTS PASS$` 命中 1 · 上一行 = `自测: 11/11 通过`★) · 11 个用例逐条\
+    \ ✅ (★✅ 计 11 · ❌ 计 0★) · T-命令 G1a-1~G1a-6 逐条 `red=True` 且其余判据仍绿 · T-BOM `red=True` (CHG_GND_STAR)\
+    \ · T-issue `red=True` (ISS-097→open) · T-正向「清掉待选型 + ISS-097 改 verified ⇒ G1a-7/8 变绿」`green=True`\
+    \ · T-基线 两次判定一致 ⇒ ★**反向用例真能把它打红 ⇒ 非恒绿** ★ [实测] · ★**另做 1 次【闸外】独立反向验证 (不靠闸自述)**: root 剥到只剩 BOM+台账 (脚本不拷)\
+    \ ⇒ ★**6 条命令类判据全红 + rc=1** ★ (G1a-7/8 仍绿) ⇒ 闸真会红 [实测]\n★**② 验收线② 裸跑通过 (红的是现状·不是闸坏)**: `python3 state/check_stage_g1a.py`\
+    \ ⇒ ★**rc=1** ★ (实测 40.4s) · ★**7 绿 1 红** ★ · 缺口清单 = ★**G1a-4 落表已清零 (翻面口径)** ★ ⇒ 判红明细 2 条: ★**R4 `D_ESD_USB_D`\
+    \ 仍只有 2 个焊盘 (D+ + GND) ⇒ 仍不是双通道** ★ + ★**R9 `D_ESD_USB_D` → `J_USB_C` 板面距离超阈值 (3.0mm)** ★ ⇒ ★**红的是现状·本次不要求绿\
+    \ (G1a 现状 = 还差 1 条)** ★ [实测]\n★**③ 验收线③ 评审包通过**: `ls -la /home/yuewuya/Public/work/` ⇒ ★**两个原理图侧评审包\
+    \ (确认是原理图侧·不是别的东西)** ★: `ars45_schematic_2026-11-16/` (历史快照 · ★**32 个文件**★ · 原理图 PDF 687,577 B + sch_src\
+    \ 12 + sch_svg 11 + 网表 134,576 B + 脚表 140,479 B + BOM 45,311 B + `demo_mainboard-kicad.net` 378,701\
+    \ B + README_评审指引.md + PIN_REALITY_GAP.md + REVIEW_CHECKLIST_P2.md + md5sums.txt · `md5sum -c` ★**31/31\
+    \ OK**★) 与 `ars45_schematic_2026-12-08/` (★**当前版 (main 2026-12-08 20:2x 补出)**★ · ★**30 个文件**★ · `demo_mainboard-sch.pdf`\
+    \ 690,186 B + `demo_mainboard-kicad.net` 380,283 B + sch_src 12 + sch_svg 11 + SNAPSHOT_NOTE.md +\
+    \ 三份指引 + md5sums.txt · `md5sum -c` ★**29/29 OK**★) ⇒ ★**给老板翻看的当前版 = 12-08 包; 11-16 包保留为历史快照 (不删)**\
+    \ ★ [实测]\n★**④ 验收线④ 8 条判据期望值全部运行时从活数据算出 · 0 条硬编历史常数 通过 (逐条)**: ① ERC=0 (`check_sch_erc.py` 跑 KiCad\
+    \ 自己 ERC, 违规条数现算) ② 图上脚数==表里脚数 (逐器件求差集 K, 现算) ③ loadable (s-表达式最终深度=0 + 导出 rc, 现算) ④ 落表清零 (`HW/check_netlist_selfconsistency.py\
+    \ --expect-resolved` 的 `check_resolved()` 逐条 R1~R10 对活 netlist/pins/BOM/SPEC/板坐标求值, 期望 = errors 为空\
+    \ ⇒ ★**不比对「还差几条」**★) ⑤ 表↔网表逐脚零差异 (实时双向) ⑥ 针脚归属唯一 (实时) ⑦ 必装件「[待选型]」件数★**实时扫 `HW/BOM_v1.csv`**★ (期望\
+    \ 0) ⑧ ISS-097/ISS-172 status ★**实时读 `state/issue_log.yaml`**★ ⇒ ★**8 条期望值无一硬编历史常数** ★ [实测] · 闸内判定用的数字字面量只有\
+    \ `rc == 0` / `n == 0` / `n_red == 0` 三类 (期望=空集) ⇒ ★**grep 历史快照常数 (45 / 18 / 14) 命中 0**★ ⇒ 判据**无历史常数**\
+    \ (唯一提醒: G1a-6 下游 `SPEC_PINS` 是器件脚数规格表, 属器件规格非现状快照, 换封装需同步)\n★**⑤ 验收线⑤ 真板 md5 通过**: `HW/PCB/demo_mainboard.kicad_pcb`\
+    \ md5 = ★**`611b869e13518c3c023fb178f91a0075`** ★ · 4,940,213 B · mtime 2026-11-06 07:07:17.362193413\
+    \ ⇒ 逐字节未动 (网表 6aee500e60ba0732f83a9cf557ba90ab / 脚表 9174309df1ec9411ac8e8d9e80ee386a / BOM 5b9993992405904a60ac96a020b375d8\
+    \ / `.kicad_pro` 3e504d2be83152e337949723e909be1b 全未动) [实测]\n★**交付物字节指纹 (★L-27: 签收记录必须钉 md5·不许只钉 size★)**:\
+    \ `state/check_stage_g1a.py` md5 = ★**`547152862b9ec06c417879f7132ad9bc`** ★ · 17,516 B · mtime 2026-12-08\
+    \ 20:10:49 ⇒ ★**与 mech-lead 签收时记的指纹一致 ⇒ 交付物在签收后未被重写 ⇒ 无 L-27「指纹当场过期」风险** ★ [实测]\n★**观察项 (不阻塞·只提不代改)**:\
+    \ ① 闸 docstring 写「G1a 的 **7** 条判据」而 CRITERIA 表实为 **8** 条, 且 G1a-4 说明串里「那 **18** 条待落表条目」是 11-16 旧数\
+    \ ⇒ 纯说明文字·不参与判定 ⇒ 建议 main 顺手改 ② `print(\"ALL TESTS PASS\")` 打在 `n_ok != len(cases)` 判定**之前** ⇒ 万一有用例失败,\
+    \ 输出里仍会出现该字样 (但 rc=1 且末行变成「★有用例没抓到 ⇒ 门禁链红」) ⇒ 下游按「末行逐字」判不会误判 ⇒ 建议 main 顺手挪到判定之后 ③ 台账原 note 记的闸 md5\
+    \ `1ceb30c7…` 仍是更早一版 ⇒ 建议补记现值\n★**边界**: 本次复核 ★**零写板 · 零改闸/生成器 · 零改别人分片 · 零改 STATE.yaml · 零外发 · 未替老板拍板\
+    \ · 未擦任何红项 · 未夺签 (verify_by 保持 mech-lead·我的结论写在本 note 与交卷页)** ★ ⇒ 唯一写动作 = ★**本条 note**★ + 交卷页 `HANDOFF/2026-12-08_sw-lead_ISS252_独立验收.md`\
+    \ (★追加「2026-12-09 二次独立复核」小节 · 2026-12-08 原「不签」记录一字未删★)\n\n★★2026-12-09 22:0x~22:2x sw-lead 二次独立复核\
+    \ (★零写板 · 零落表 · 零改闸/生成器 · 零改别人分片 · 零改 STATE.yaml · 零外发 · 未替老板拍板 · 未擦任何红项 · 未夺签★) ⇒ ★**5 条验收线本机全绿 ⇒\
+    \ 同意 pass (★status 保持 verified · verify_by 保持 mech-lead · 按项目惯例不重复签 verified★)** ★★\n\n★★**背景 (为什么是「二次独立复核」而不是「重新签收」)**\
+    \ ★★\n★**sw-lead 2026-12-08 19:5x 独立验收判「不签」** (唯一红项 = 验收线① selftest 末行逐字 ≠ `ALL TESTS PASS`) ⇒ ★**main\
+    \ 在自己的交付物 `state/check_stage_g1a.py` 里补了 1 行 print** (★判据/阈值/用例/CRITERIA 表逐字未变 · 备份 `state/.bak_check_stage_g1a_20261208_2045_pre_lastline_fix.py`★)\
+    \ ⇒ ★**mech-lead 2026-12-08 20:2x 换人复验并已签收 (status=verified · verify_by=mech-lead · owner=main ⇒ 验证分离成立)**\
+    \ ★ ⇒ ★**本单已被合法签收** ⇒ ★**按项目惯例 (MEMORY 2026-11-17 11:0x 铁律: 「没有重复签 verified ⇒ 改成补一条【独立复核 note】, 自己\
+    \ rc 照样贴, 结论写『同意 pass』」) ⇒ sw-lead 本次不重复签、不改 verify_by/verify_result, 只补本条独立复核 note + 交卷页** ★\n★**2026-12-08\
+    \ 19:5x 我那条「不签」记录原样保留在 note 历史里, 一条没删** ★\n\n★★**① 验收线① selftest 通过**: `python3 state/check_stage_g1a.py\
+    \ --selftest` ⇒ ★**rc=0** ★ (★本机实测 real 7m33s · 另一次并发独立跑 6m49s 也 rc=0 · 两次都是 11/11 + ALL TESTS PASS★)\
+    \ · 末行**逐字** = `ALL TESTS PASS` (★`cat -A` 复核 = `ALL TESTS PASS$` · 上一行 = `自测: 11/11 通过`★) · 11 个用例逐条\
+    \ ✅ (✅ 计 11 · ❌ 计 0): T-命令 G1a-1~G1a-6 逐条 `red=True` 且其余 7 条仍绿 · T-BOM `red=True` (CHG_GND_STAR 改回「[待选型]」)\
+    \ · T-issue `red=True` (ISS-097 改 open) · T-正向「清掉待选型 + ISS-097 改 verified ⇒ G1a-7/8 变绿」`green=True`\
+    \ · T-基线 两次判定一致 ⇒ ★**反向用例真能把它打红 ⇒ 非恒绿** ★ [实测]\n★**另做 1 次【闸外】独立反向验证 (不靠闸自述)**: root 剥到只剩 `HW/BOM_v1.csv`\
+    \ + `state/issue_log.yaml` (脚本一个不拷) ⇒ ★**6 条命令类判据全红 (每条 rc=2) + 整体 rc=1** ★ (G1a-7/8 仍绿: 0 件待选型 ·\
+    \ ISS-097/ISS-172=verified) ⇒ 闸真会红 [实测]\n\n★★**② 验收线② 裸跑通过 (红的是现状·不是闸坏)**: `python3 state/check_stage_g1a.py`\
+    \ ⇒ ★**rc=1** ★ (实测 real 49.7s) · ★**7 绿 1 红** ★ · 缺口清单 = ★**G1a-4 落表已清零 (翻面口径)** ★ ⇒ 判红明细 3 行 (★全在板面侧★):\
+    \ ★**R4 板上仍然没有任何 ESD 位号挂在 D− 网 (USB_D_N_SRC / NET_USB_D_N_TYPEC) ⇒ D− 裸奔** ★ + ★**R4 `D_ESD_USB_D`\
+    \ 仍然只有 2 个焊盘 (D+ + GND) ⇒ 仍不是双通道** ★ + ★**R9 `D_ESD_USB_D` → `J_USB_C` 板面距离 = 47.99 mm > 3.0 mm**\
+    \ ★ ⇒ ★**红的是现状·本次不要求绿 (G1a 现状 = 还差 1 条)** ★ [实测]\n\n★★**③ 验收线③ 评审包通过**: `ls -la /home/yuewuya/Public/work/`\
+    \ ⇒ ★**两个原理图侧评审包 (确认是原理图侧·不是别的东西)** ★: `ars45_schematic_2026-11-16/` (★历史快照 · 32 个文件★ · 原理图 PDF 687,577\
+    \ B + sch_src 12 + sch_svg 11 + 网表 134,576 B + 脚表 140,479 B + BOM 45,311 B + `demo_mainboard-kicad.net`\
+    \ 378,701 B + README_评审指引.md 5,130 B + PIN_REALITY_GAP.md + REVIEW_CHECKLIST_P2.md + md5sums.txt ·\
+    \ `md5sum -c md5sums.txt` ★**31/31 OK**★) 与 `ars45_schematic_2026-12-08/` (★**当前版 (main 2026-12-08\
+    \ 20:2x 补出) · 30 个文件**★ · `demo_mainboard-sch.pdf` 690,186 B + `demo_mainboard-kicad.net` 380,283\
+    \ B + sch_src 12 + sch_svg 11 + SNAPSHOT_NOTE.md + 三份指引 + md5sums.txt · `md5sum -c md5sums.txt` ★**29/29\
+    \ OK**★) ⇒ ★**给老板翻看的当前版 = 12-08 包; 11-16 包保留为历史快照 (不删)** ★ · ★**另独立核过: 12-08 包 sch_src 12 个文件与真源 `HW/PCB/demo_mainboard*.kicad_sch`\
+    \ 逐个 md5 全同 (12/12 SAME) ⇒ 老板翻看的确实是当前原理图, 不是 11-16 老版** ★ [实测]\n\n★★**④ 验收线④ 8 条判据期望值全部运行时从活数据算出 ·\
+    \ 0 条硬编历史常数 通过 (逐条)** ★★\n① G1a-1 ERC=0 (`state/check_sch_erc.py` 真跑 KiCad ERC ⇒ 违规条数现算) ② G1a-2 图上脚数==表里脚数\
+    \ (逐器件求差集 K, 现算) ③ G1a-3 loadable (s-表达式实时平衡 + 导出 rc, 现算) ④ G1a-4 落表清零 (`HW/check_netlist_selfconsistency.py\
+    \ --expect-resolved` 的 `check_resolved()` 逐条 R1~R11 对活 netlist/pins/BOM/SPEC/板坐标求值 ⇒ 期望 = errors 为空\
+    \ ⇒ ★**不比对「还差几条」**★) ⑤ G1a-5 表↔网表逐脚零差异 (实时双向) ⑥ G1a-6 针脚归属唯一 (实时) ⑦ G1a-7 必装件「[待选型]」件数★**实时扫 `HW/BOM_v1.csv`**★\
+    \ (期望 0) ⑧ G1a-8 ISS-097/ISS-172 status ★**实时读 `state/issue_log.yaml`**★ ⇒ ★**8 条期望值无一硬编历史常数** ★ [实测]\n\
+    ★**机检佐证**: 闸内判定用的数字字面量**只有 `rc == 0` / `n == 0` / `n_red == 0`** 三类 (期望=空集 ⇒ 属「物理不可能的边界」才配硬编) ⇒ 把\
+    \ `== 0` 过滤掉后**再无任何数值比较命中 0** ⇒ ★**判据无历史常数** ★ · 历史快照数 (45 / 18 / 14 / 170 / 203) 在闸内只出现在 **docstring\
+    \ 与说明串** (第 9 行 `unconnected=45` 叙事 · 第 74 行 G1a-4 说明「那 18 条待落表条目」) ⇒ ★**纯说明文字 · 不参与判定** ★ [实测]\n\n\
+    ★★**⑤ 验收线⑤ 真板 md5 通过**: `HW/PCB/demo_mainboard.kicad_pcb` md5 = ★**`611b869e13518c3c023fb178f91a0075`**\
+    \ ★ · 4,940,213 B · mtime `2026-11-06 07:07:17.362193413` ⇒ ★**验收前后各打一次, 同值 (逐字节未动)** ★ · 同批四件亦全未动:\
+    \ 网表 `6aee500e60ba0732f83a9cf557ba90ab` · 脚表 `9174309df1ec9411ac8e8d9e80ee386a` · BOM `5b9993992405904a60ac96a020b375d8`\
+    \ · `.kicad_pro` `3e504d2be83152e337949723e909be1b` [实测]\n\n★★**交付物字节指纹 (签收记录钉 md5·不许只钉 size)**: `state/check_stage_g1a.py`\
+    \ md5 = ★**`547152862b9ec06c417879f7132ad9bc`** ★ · 17,516 B · mtime `2026-12-08 20:10:49` ⇒ ★**与\
+    \ mech-lead 签收时记的指纹一致 ⇒ 交付物在签收后未被重写** ★ [实测]\n\n★★**观察项 (不阻塞·只提不代改)**: ① 闸 docstring 写「G1a 的 **7**\
+    \ 条判据」而 CRITERIA 表实为 **8** 条 · 且 G1a-4 说明串里「那 **18** 条待落表条目」是 11-16 旧数 (现状已退到 3 行判红) ⇒ 纯说明文字·不参与判定\
+    \ ⇒ 建议 main 顺手改 ② `print(\"ALL TESTS PASS\")` 打在 `n_ok != len(cases)` 判定**之前** ⇒ 万一有用例失败, 输出里仍出现该字样\
+    \ (但 rc=1 且末行变成「★有用例没抓到 ⇒ 门禁链红」) ⇒ 下游按「末行逐字」判不会误判 ⇒ 建议 main 顺手挪到判定之后 ③ 台账原 note 记的闸 md5 `1ceb30c7…`\
+    \ 仍是更早一版 ⇒ 建议补记现值 `547152862b9ec06c417879f7132ad9bc`\n\n★★**边界**: 本次复核 ★**零写板 · 零落表 · 零改闸/生成器 · 零改别人分片\
+    \ · 零改 STATE.yaml · 零外发 · 未替老板拍板 · 未擦任何红项 · 未夺签 (verify_by 保持 mech-lead · 我的结论写在本 note 与交卷页)** ★ ⇒\
+    \ 唯一写动作 = ★**本条 note**★ + 交卷页 `HANDOFF/2026-12-08_sw-lead_ISS252_独立验收.md` (★追加「2026-12-09 二次独立复核」小节\
+    \ · 2026-12-08 原「不签」记录一字未删★)"
   owner: main
   raised: '2026-11-16'
   reporter: main
@@ -39324,6 +39446,61 @@ issues:
     的 dict 分支新增条目落 **`dispatches`** 键 ⇒ 下次真盘 `--apply` 会出现 `items`(历史) 与 `dispatches`(新) **两个列表并存** ⇒
     老条目不丢但不与历史同列表 ⇒ 建议 main 决定是否统一键名 (★本单零改代码·只登记★)
 
+    ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`
+
+
+    ★2026-12-09 22:0x **hw-lead 独立复验 (★2026-12-08 签收后 · 一次网关 reload 把子会话掐断 ⇒ 本次由 hw-lead 原样重跑全部验收线, 不吃
+    12-08 的旧读数★)** ⇒ ★**复验 5/5 仍全绿 ⇒ 原签收 (verified / verify_by=hw-lead / verify_result=pass) 维持不变, 不改
+    status·不改 verify_by★**。
+
+
+    ① `python3 state/test_advance_apply_dispatch_log.py` ⇒ **rc=0** + 末行逐字 `✅ ALL TESTS PASS (5/5)` (T1~T5
+    逐条 ✅) [实测]
+
+    ② `python3 state/advance.py --json` ⇒ **rc=1** ∈ {0,1} + stdout **1108 B** + `json.load` 成功 ⇒ dict,
+    **五段齐全** (internal / approvals / decisions / waiting / applied 各为 list) ⇒ ★**注: 12-08 那趟 stdout 是
+    93 B 且 internal=[] · 本次 decisions 有 3 条 (老板 12-12 到期三项) ⇒ 属数据自然演进, 非闸回归★** [实测]
+
+    ③ `state/advance.py` 源码行号复认 (逐行重读, 未变): L242-243 list 形状 / L244-246 dict 形状 (`setdefault("dispatches",
+    [])`) / L248 兜底 / **L261 `dl_list.append(entry)` 追加** / L264 「只有 new_entries 或文件不存在才写盘」⇒ 空跑零写 / **L271-275
+    list 形状走 `open(dl_p,"a")` 追加模式** ⇒ 历史字节零 churn / L277-278 dict 形状整份 dump 但保留原全部键 ⇒ 老条目不丢 / L280-288
+    写回后自检 (条目数 + 末条一致性, 不一致即 `sys.exit(2)`) [实测]
+
+    ④ `python3 state/merge.py` ⇒ **rc=0** (产出 1068 · 阻塞 43 高危 32 · 未闭合需求 553 · **冲突 0** · 健康度 red) [实测]
+
+    ⑤ 板 `HW/PCB/demo_mainboard.kicad_pcb` md5 **611b869e13518c3c023fb178f91a0075** + size **4,940,213
+    B** + mtime **2026-11-06 07:07:17.362193413** ⇒ 逐字节未动 [实测]
+
+
+    ★**结论不变: 签 (verified / verify_by=hw-lead / verify_result=pass)· 不改任何字段· 本次只追加复验留痕★**
+
+    ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md` (B1-B6 · ★本周进展小节已追加 12-09 复验行★)
+
+
+    ★2026-12-09 22:2x **hw-lead 第三次独立复验 (★一次网关 reload 掐断子会话 ⇒ 本子会话续跑, 全部验收线原样重跑, 不吃旧读数★)** ⇒ ★**ISS-347
+    五条验收线仍全绿 ⇒ 签收维持 verified / verify_by=hw-lead / verify_result=pass★**。★**verify_date 由 2026-12-08 更新为
+    2026-12-09 (最终独立验收日期) · status / verify_by / verify_result / fix_ref 一律不变★**。
+
+
+    ① `python3 state/test_advance_apply_dispatch_log.py` ⇒ **rc=0** + 末行逐字 `✅ ALL TESTS PASS (5/5)` (T1~T5
+    逐条 ✅) [实测]
+
+    ② `python3 state/advance.py --json` ⇒ **rc=1** ∈ {0,1} + stdout **1108 B** + `json.load` 成功 ⇒ dict,
+    **五段齐全** (internal / approvals / decisions / waiting / applied 各为 list) [实测]
+
+    ③ `state/advance.py` 源码行号复认 (逐行重读, 未变): L242-243 list 形状 / L244-246 dict 形状 (`setdefault("dispatches",
+    [])`) / L248 兜底 / **L261 `dl_list.append(entry)` 追加** / L264 「只有 new_entries 或文件不存在才写盘」⇒ 空跑零写 / **L271-275
+    list 形状走 `open(dl_p,"a")` 追加模式** ⇒ 历史字节零 churn / L277-278 dict 形状整份 dump 但保留原全部键 ⇒ 老条目不丢 / L280-288
+    写回后自检 (条目数 + 末条一致性, 不一致即 `sys.exit(2)`) [实测]
+
+    ④ `python3 state/merge.py` ⇒ **rc=0** (产出 1068 · 阻塞 43 高危 32 · 未闭合需求 553 · **冲突 0** · 健康度 red) [实测]
+
+    ⑤ 板 `HW/PCB/demo_mainboard.kicad_pcb` md5 **611b869e13518c3c023fb178f91a0075** + size **4,940,213
+    B** + mtime **2026-11-06 07:07:17.362193413** ⇒ 逐字节未动 [实测]
+
+
+    ★**结论不变: 签 (verified / verify_by=hw-lead / verify_result=pass)· 只更新 verify_date + 追加复验留痕· 零写板零改闸零改代码★**
+
     ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`'
   owner: main
   raised: '2026-11-23'
@@ -39348,7 +39525,7 @@ issues:
     顶层是 list ⇒ 旧代码 dl.setdefault(''dispatches'',[]) ⇒ AttributeError ⇒ 两个 cron job 的「派完标 fixing + 写派活日志」从来没自动跑通过
     ⇒ 修 (两种形状都认 + 追加式写回 + 写回后自检) + 端到端单测 5/5 (含反向用例: 旧备份跑同一沙盒必须复现 AttributeError)】★★'
   verify_by: hw-lead
-  verify_date: '2026-12-08'
+  verify_date: '2026-12-09'
   verify_result: pass
 - desc: '★**main 本机实读 + 实跑 (2026-11-23 01:1x)★** ⇒ ★**① 挂载**: `tmpfs on /tmp type tmpfs (rw,nosuid,nodev,nr_inodes=1048576,inode64,userquota)`
     · 7.5G · 系统层 df 仍显示 1.5G 可用 ⇒ ★**但用户配额已满** (df 看不出来·只有写的时候才炸) ★ ★**② 实测**: `cp` 14 KB 文件 ⇒ `Disk quota
@@ -39405,6 +39582,71 @@ issues:
     **`/tmp/_fetch_err.log`** (L92 读它) ⇒ ★**配额再打满时这一条会 EDQUOT 失败** ⇒ 与本单「闸脚本临时目录落项目盘」同型残留 ⇒ 建议下一趟把 `_fetch_err.log`
     一并落项目盘 (★本单零改脚本·只登记★) [实测]
 
+    ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`
+
+
+    ★2026-12-09 22:0x **hw-lead 独立复验 (★2026-12-08 签收后 · 网关 reload 掐断子会话 ⇒ 本次原样重跑全部验收线★)** ⇒ ★**复验 5/5
+    仍全绿 ⇒ 原签收 (verified / verify_by=hw-lead / verify_result=pass) 维持不变★**。★**原 `verify_by=main` (自验=不合法)
+    已在 12-08 改判为 `hw-lead` ⇒ 本次复认仍为 `hw-lead` · 不留 `main`★**。
+
+
+    ① `df -h /tmp` ⇒ tmpfs 7.5G · used **1.3G** · **avail 6.3G** · **use 17%** ⇒ ★**配额仍处低位 (远未打满) · 与
+    12-08 的 16% / 6.4G 属 ±1% 的自然漂移 (7.5G tmpfs 上 0.1G 差) · 不影响判读★** + `python3 -c "import sys;sys.path.insert(0,''state'');import
+    tmpdir;print(tmpdir.gate_tmpdir())"` **rc=0** ⇒ **`/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/gate_tmp`**
+    (★项目盘 · 非 /tmp★) [实测]
+
+    ② 四道闸源码复扫: 裸 `grep -n "/tmp"` 命中 **3 / 3 / 5 / 2** 条 (check_sch_loadable / check_sch_pinfull / check_pcb_drc
+    / check_pcb_nets) ⇒ ★**逐条核对仍全部落在注释与用法说明里** ⇒ **token 级扫描** (tokenize 剔 COMMENT + ast 剔 docstring)
+    可执行代码里的 `"/tmp"` 命中 = **0 / 0 / 0 / 0** ⇒ 实代码一律 `gate_tmpdir()`: L88 / L316 / L106 / L400 [实测]
+
+    ③ 发布暂存 `/home/yuewuya/.openclaw/workspace/.publish_staging/od_glass_publish` 存在 (drwxrwxr-x) + **`.git`
+    在** + `git rev-parse --is-inside-work-tree` = **true** [实测]
+
+    ④ `state/publish_github.sh` 复认: **L10 `LOCK=$WS/.publish_lock`** (WS=`/home/yuewuya/.openclaw/workspace`)
+    + **L12 `exec 9>"$LOCK"`** + **L13 `flock -w 120 9`** ⇒ ★**flock 锁路径不在 /tmp**★ [实测]
+
+    ⑤ 板 md5 **611b869e13518c3c023fb178f91a0075** + 4,940,213 B + mtime `2026-11-06 07:07:17.362193413`
+    ⇒ 逐字节未动 [实测]
+
+
+    ★**12-08 登记的两条残留风险复认仍在 (不阻塞本单签收 · 仍留 main 处置)**: ① `publish_github.sh` **L81 / L89** 仍写 `/tmp/_fetch_err.log`
+    (L92 读它) ⇒ 配额再打满会 EDQUOT 失败; ② **L26 `PUB=/tmp/od_glass_publish`** 是「项目盘发布暂存不可写 ⇒ 回退 /tmp」的**兜底分支**
+    (★非默认路径 · 属有意降级·不判违规★) [实测]
+
+    ★**结论不变: 签 (verified / verify_by=hw-lead / verify_result=pass)· 不改任何字段· 本次只追加复验留痕★**
+
+
+    ★2026-12-09 22:2x **hw-lead 第三次独立复验 (★网关 reload 后续跑 · 全部验收线原样重跑★)** ⇒ ★**ISS-348 五条验收线仍全绿 ⇒ 签收维持 verified
+    / verify_by=hw-lead / verify_result=pass★**。★**原 `verify_by=main` (自验=不合法) 已在 12-08 改判为 `hw-lead`
+    ⇒ 复认仍为 `hw-lead` · 不留 `main`★**。★**verify_date 由 2026-12-08 更新为 2026-12-09 (最终独立验收日期) · 其余字段不变★**。
+
+
+    ① `df -h /tmp` ⇒ tmpfs 7.5G · used **1.3G** · **avail 6.3G** · **use 17%** ⇒ ★**配额仍处低位 (远未打满) · 与本单给的
+    16% / 6.4G 属 ±1% 自然漂移 (7.5G tmpfs 上 0.1G 差) · 不影响判读★** + `python3 -c "import sys;sys.path.insert(0,''state'');import
+    tmpdir;print(tmpdir.gate_tmpdir())"` **rc=0** ⇒ **`/home/yuewuya/.openclaw/workspace/projects/smart_glasses/tmp/gate_tmp`**
+    (项目盘 · 非 /tmp) [实测]
+
+    ② 四道闸源码复扫: 裸 `grep -n "/tmp"` 命中 **3 / 3 / 5 / 2** 条 (check_sch_loadable / check_sch_pinfull / check_pcb_drc
+    / check_pcb_nets) ⇒ ★**逐条核对仍全部落在注释与用法说明里** ⇒ **token 级扫描** (tokenize 剔 COMMENT) 可执行代码里的 `"/tmp"` 命中
+    = **0 / 0 / 0 / 0** ⇒ 实代码一律 `gate_tmpdir()` [实测]
+
+    ③ 发布暂存 `/home/yuewuya/.openclaw/workspace/.publish_staging/od_glass_publish` 存在 (drwxrwxr-x) + **`.git`
+    在** + `git rev-parse --is-inside-work-tree` = **true** [实测]
+
+    ④ `state/publish_github.sh` 复认: **L10 `LOCK=$WS/.publish_lock`** (WS=`/home/yuewuya/.openclaw/workspace`)
+    + **L12 `exec 9>"$LOCK"`** + **L13 `flock -w 120 9`** ⇒ ★**flock 锁路径不在 /tmp**★ (锁文件实存 `/home/yuewuya/.openclaw/workspace/.publish_lock`)
+    [实测]
+
+    ⑤ 板 md5 **611b869e13518c3c023fb178f91a0075** + 4,940,213 B + mtime `2026-11-06 07:07:17.362193413**
+    ⇒ 逐字节未动 [实测]
+
+
+    ★**12-08 登记的两条残留风险复认仍在 (不阻塞本单签收 · 仍留 main 处置)**: ① `publish_github.sh` **L81 / L89** 仍写 `/tmp/_fetch_err.log`
+    (L92 读它) ⇒ 配额再打满会 EDQUOT 失败; ② **L26 `PUB=/tmp/od_glass_publish`** 是「项目盘发布暂存不可写 ⇒ 回退 /tmp」的**兜底分支**
+    (★非默认路径 · 属有意降级·不判违规★) [实测]
+
+    ★**结论不变: 签 (verified / verify_by=hw-lead / verify_result=pass)· 只更新 verify_date + 追加复验留痕· 零写板零改闸零改代码★**
+
     ⇒ 交卷页: `HANDOFF/2026-12-08_hw-lead_ISS347_348_独立验收.md`'
   owner: main
   raised: '2026-11-23'
@@ -39429,7 +39671,7 @@ issues:
     = /tmp/od_glass_publish 4.1G (5 小时 GitHub 同步 job 的发布暂存目录·01:15 还在被写 ⇒ 此刻正在跑·不许此刻动) + /tmp/adv_sandbox
     680M (子 agent 正在用) ⇒ 建议: 发布暂存改落项目盘或推完即清 + 子 agent 沙盒改落项目盘 (本 job 的单测已改) + 门禁输出不许重定向到 /tmp】★★'
   verify_by: hw-lead
-  verify_date: '2026-12-08'
+  verify_date: '2026-12-09'
   verify_result: pass
 - desc: '★**main 本机实读 + 实跑 (不抄任何 agent 报告)★** ⇒ ★**① 页不同源**: `HW/PCB/BOARD_ONEPASS_PREFLIGHT.md` §2 表
     = 32 行 (唯一 id B01_REF_SUFFIX..B32_V2_NET_RENAME) 而 §7 JSON = 33 条 (末条 `B33_PIN_LAND_1P27`) ⇒ 全页 grep
@@ -60425,7 +60667,22 @@ issues:
     ④ ★**hw-lead 槽位本轮仍被 ISS-425 (C3 板面侧, 在飞) 占着 ⇒ 本条先落台账排队, 下轮 advance.py 自动派**
 
     ★**性质**: ★**登记 + 纯查证 + 纯分析 (★排进「板那一趟」的板侧清单·不单独动板★)** ★ ⇒ ★**零写板 · 零落表 · 零改既有闸判据 · 零挂链 · 零外发 · 不代拍
-    · 不自签** ★'
+    · 不自签** ★
+
+
+    ★2026-12-09 hw-lead 周窗口 (臂 y 起跑前置几何体检) 追加留痕 (★不改本单状态 — 已 verified·★不改 due·★不改 verify_*★): ★**本单 §2-2
+    给的「框外合法空位」坐标 (TP_CSI_CK_P 38.00 / CK_N 42.80 / D0_P 57.20 / D0_N 62.00 @ y=58.50) 是按【官方板 AC 电容在 y=58.500】算的**
+    (★本单 §2-2 原文逐字: 「伙伴 C_AC_CSI_D0_CK_P @(39.50,58.50)」★) ⇒ ★**而 ISS-449「板那一趟」的臂 r / 臂 y 配方已把 10 只 C_AC_CSI_*
+    整排下移到 y=60.100** (★tmp/iss449/boardtrip/part_pos_trip020k_acdown.txt 现读★) ⇒ ★**那组坐标的前提已变, 坐标本身没重算**
+    ★ ⇒ ★**Δ4 落表前必须按实际配方重算, 否则 TP 会被摆到差分腿的正对位上** ★. ★**本单本机实测 (闸 HW/check_arm_y_geom_precheck.py · 真板只读副本):
+    ① 框外净空口径 = 焊盘带【上沿】离 SOM 框下沿 y=56.000 (★band = [cy-0.550, cy+0.350]·pad1 实测 at (39.700,55.200) size
+    0.180x0.900★) ⇒ ★y=57.30 ⇒ +0.750mm 恒过 CRIT 0.60 (两套口径下都过) / y=57.00 ⇒ +0.450mm 不过 ★ ⇒ ★**main 12-09
+    否决 y=57.00 的结论正确 (其算式 0.55 与真值 0.45 差 0.10mm·方向不变)★** ② ★**TP↔AC 同列 y 向净距 (trip020k 原口径): 臂 r 现状 4.100mm
+    ⇒ 那组 @58.50 坐标只有 0.900mm ⇒ 落进 trip020k 已实测判负的 0.500mm 形状区间 ★** ③ ★**CSI 走廊最长自由段 (臂 r 基线 3.750mm):
+    @58.50 只剩 1.950mm ⇒ 且恰好把 CK 对 + D0 对 (★arm r 死腿名单里的成员★) 的走廊从 3.750 砍半 ★** ⇒ ★**建议改判 B37 (39.50/44.30/58.70/63.50
+    @57.30: 框外 +0.750 / 走廊 2.100 / TP↔AC 2.100) ⇒ 与本单 Δ4 登记项 + boardtrip_batch1.py 的 B37_TP_CSI_POS 逐字一致
+    ⇒ 落表 / 作业包 / 清单页零改动 ★** ⇒ ★**交 main 拍 (needs_from key army_tp_reloc_coordinate_choice·due 2026-12-12)·本单零代拍·零写板
+    (板三证 611b869e13518c3c023fb178f91a0075 / 4,940,213 B / 2026-11-06 07:07:17.362193413 前后逐字未动) ★**'
   note_addendum: "★★2026-11-30 03:15 main 独立复核签收 (★追加式·老字一字未删★)★★\n★**本机实跑读数 (★零抄 agent 报告★)★**: ★**新闸\
     \ `HW/check_som_area_overlap.py --selftest` rc=0 · 末行逐字 \n`ALL TESTS PASS`** (★反向 **11 条全通过·0 失败**·含\
     \ R8「生成器删掉 SOM_AREA ⇒ C1 必须 fail-closed 判红」+ R9「真板副本基线: \nC1,C2,C3,C5,C6,C7,C8 绿 + C4 红 (★真缺陷在 C4★)」+\
