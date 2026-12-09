@@ -1,0 +1,10 @@
+═══ 分片 4 个 · 老板决策 key 74 个 ═══
+✔ 老板 10-25 拍过的 5 条都在全局决策集合里 (跨分片同 key 生效)
+✔ answered_by_decision 判据正确 (同 key 命中 / 未命中 / 自身带 decision)
+✔ expected_boss_pending 反向用例 6 条通过 (★未拍=列 / 自身已拍=不列 / ask_to 自答=不列 / 外部答案=仍列 / 非 boss=不列 / 别分片全局已拍=不列 ⇒ ★复算不是恒空★)
+★merge.build_state 真值: 等外部 17 → 11 (内部未闭合 553)
+  ℹ️ 7 个具名 key 里有 4 个已【不再有别名 need】(★被别处正常关闭/平账移走·★不再要求它们仍被规则闭合★): ['q1_latency_scope', 'q17_display_fps', 'q18_highspeed_cam', 'demo_od_p0_4_panel_init_code']
+✔ 假挂项减少 6 条 (= 算出来的期望降幅 6·★2026-11-23 起不再用历史常数★) ⇒ ★**回归护栏有效 (期望值自算 + 具名 key 结构性断言)**
+✔ 消费者④ advance: 老板清单 7 条, 已拍板的 5 条 key 全部不在 (★走 --json 结构化查, 不靠 grep)
+✔ 消费者⑤ gate_check: 自对账 ok=True (等外部 11)
+ALL TESTS PASS

@@ -139,6 +139,21 @@ ITEMS = [
             " ⇒ 那道闸恒红 ⇒ 摘的动作在 sw-lead 地界·main 零改别人的闸★)",
      "sugg": "★**做** (★main 建议·非已决定★) ⇒ 理由: 相机是 demo 端到端测量的必需件, CAM 键是自然入口; "
              "若拍「不做」⇒ 连带从 `SW/tools/check_debug_header_fw_impact.py` 必检网表摘掉 `KEY_CAM`★) "},
+    # ★★2026-12-09 09:4x (main): 补 3 条【只有老板能解 / 要花钱选型】的项 ★★
+    #   ★**为什么加** (★闭环闸 T3b 实测★): 一页纸 §㉟ 的表格行里写了「回函码」⇒ 那些 key 必须在 ITEMS 里
+    #   ⇒ 否则老板照页上回 = 本工具逐字拒收 = 白回一次 (★与 L-28 同族★)
+    #   ★**落表路径说明**: 这 3 条的 need 都在 main 自己的分片 pm.yaml (to=boss) ⇒ main 代录 `decision` 字段
+    {"code": "CL-1", "key": "boss_iss097_verify_separation_remedy_20261209", "path": "needs-decision (★main 代录 decision 字段★)",
+     "ask": "ISS-097 关机语义内容 12-01 已拍完 (G1a-8 已绿), 剩下的只是【验证分离】(owner=verify_by=boss 被闸判违规): "
+            "a = 允许 main 把 owner 改回 main + verify_by 改 hw-lead 独立验 / b = 保持现状 (闸留 1 条红)",
+     "sugg": "a (★main 建议·非已决定★)"},
+    {"code": "CL-2", "key": "boss_iss116_totalsheet_signoff_20261209", "path": "needs-decision (★main 代录 decision 字段★)",
+     "ask": "ISS-116 (GitHub 总表 + token 守护) 总表形态过目了没有? a = 过目了 ⇒ main 落 verified (只记账) / b = 还没 ⇒ due 顺延并写理由",
+     "sugg": "a (★main 建议·非已决定★)"},
+    {"code": "BUY-1", "key": "boss_iss156_three_buy_parts_default_20261209", "path": "needs-decision (★main 代录 decision 字段★)",
+     "ask": "demo 三件外购件按默认建议走吗? ①camera = 公开现货 IMX415 模组 ②屏 = 公开现货 8HD/10FHD DSI 一体屏 "
+            "③视涯 0.49\" 只在整机阶段 ⇒ demo 不依赖任何定制件",
+     "sugg": "拍 (★main 建议·非已决定★)"},
 ]
 # ★★撞码表: 老板若回这些裸字母 ⇒ 必须拒收并说明它真正的含义 ★★
 COLLIDE = {
@@ -223,7 +238,7 @@ def cmd_list():
         print("    老板要答 = %s" % it["ask"])
         print("    建议默认值 = %s" % it["sugg"])
     print("-" * 88)
-    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径 + 其余 9 条 need key 本身)★")
+    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径 / CL-1 / CL-2 / BUY-1 + 其余 need key 本身)★")
     print("  ★**不许回裸 A4 / A5** (★已被落表器占成 V-5 / V-6 ⇒ 会白回或落错项★)")
     print("  ★ 收到回函后 main 用 `python3 state/board_decision_reply_mapper.py --reply \"<原文>\"` 逐条对拍, 零错才落表 ★")
 
