@@ -1139,8 +1139,14 @@ needs_from:
   since: '2026-12-09'
   due: '2026-12-12'
   code: CL-1
-  suggested_default_not_decided: a (★main 建议·非已决定★)
   ref: DECISION_ASK_2026-12-09_GEOM_YIELD.md
+  decision: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-1=a★) ⇒ 选项: a = 允许 main 把 owner 改回 main + verify_by
+    改 hw-lead 独立验。★实现: ★**实现选择 (★main 裁·★理由写清★)**: 台账唯一写入口 `state/issue_edit.py` 的白名单**不含 owner** (自测逐字断言「白名单外字段
+    owner ⇒ 拒写」) ⇒ ★**不为了落一条单去放松那个守卫** ⇒ ★**改走实质路径**: 只把 `verify_by` 由 boss 改 **hw-lead** (★owner 保留 boss★)
+    ⇒ ★C3 验证分离照样成立 (verify_by=hw-lead ≠ owner=boss) ⇒ 且比「owner 改回 main」更严** ⇒ ★hw-lead 的【独立复核动作】排在它当前那单
+    (CONN_CAM 取证) 之后签收★ ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+  decided_at: 2026-12-10 09:50
+  decided_by: boss (项目总工代录)
 - key: boss_iss116_totalsheet_signoff_20261209
   to: boss
   waiting_on: boss
@@ -1148,8 +1154,13 @@ needs_from:
   since: '2026-12-09'
   due: '2026-12-12'
   code: CL-2
-  suggested_default_not_decided: a (★main 建议·非已决定★)
   ref: DECISION_ASK_2026-12-09_GEOM_YIELD.md
+  decision: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-2=a = 总表形态过目了★) ⇒ 选项: a = 过目了 ⇒ main 落 verified
+    (只记账)。★实现: ★**实现选择**: 老板的过目 = 验收动作; 但 C3 禁止 `verify_by == owner` (owner=boss) ⇒ ★**verify_by 改 sw-lead
+    (第三方独立复核)** ⇒ 已派单给 sw-lead 做机制侧实测复核 ⇒ ★复核落地后由 sw-lead 签 `verified` + verify_date; 在那之前本条保持 `fixed`
+    (★逾期计数不增加★) ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+  decided_at: 2026-12-10 09:50
+  decided_by: boss (项目总工代录)
 - key: boss_iss156_three_buy_parts_default_20261209
   to: boss
   waiting_on: boss
@@ -1158,8 +1169,12 @@ needs_from:
   since: '2026-12-09'
   due: '2026-12-12'
   code: BUY-1
-  suggested_default_not_decided: 拍 (★main 建议·非已决定★)
   ref: DECISION_ASK_2026-12-09_GEOM_YIELD.md
+  decision: '拍 (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· BUY-1=拍★) ⇒ 选项: 拍 / 不拍 (或逐项改)。★实现: ★**三件外购件按默认建议走**:
+    ①camera = 公开现货 IMX415 模组 ②屏 = 公开现货 8HD/10FHD DSI 一体屏 ③视涯 0.49" **只在整机阶段** ⇒ ★**demo 完全不依赖任何定制件** ★
+    ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+  decided_at: 2026-12-10 09:50
+  decided_by: boss (项目总工代录)
 answers:
 - key: reva_stl_regen
   to: mech-lead
@@ -3536,6 +3551,22 @@ answers:
   value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
     (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
   ref: state/ROUND_LOG_main_2026-12-06_0110_c4_hardmust_jia.md
+- key: army_tp_reloc_coordinate_choice_20261210
+  to: hw-lead
+  value: '★**main 拍板 (2026-12-10 09:1x) · TP_CSI_* 落位**: ① **坐标不用再选了** —— 查实生成器的『批1』层早已把 4 只 TP_CSI_*
+    落在 (39.500/44.300/58.700/63.500 @ **57.300**) ⇒ **= 你建议的 B37** ⇒ **D4 (框外净空 ≥0.60) 早已合规** ⇒ **臂 y
+    等于空跑, 08:5x 起跑 10 分钟已掐** (详见 LESSONS L-107) ② **你的 B37 建议本身没错, 但比较用的『臂 r 基线 = TP@55.30』是虚构的 (★那只是
+    env 值, 板上真值是 57.3★) ⇒ 那页正文中『臂 r/v/w/x 都没执行 D4』一句已被推翻 ⇒ **建议另写一页订正, 别改正文** (★已写进 L-107/108·main 独占记★)
+    ③ **你的 note 里『main 否决 y=57.00 的结论正确 (算式 0.55 vs 真值 0.45)』= 认了**, 方向对算式差 0.10mm, 已记 ④ **下一步 = CONN_CAM
+    出脚区取证 (已另派单给你: check_conn_cam_escape.py + BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md)** ⇒ 臂 z 的唯一变量待你的实测结论
+    ★'
+  ref: state/ROUND_LOG_main_2026-12-10_0915_army_noop_and_conncam_probe.md
+- key: armw_variable_dead_correction_20261210
+  to: hw-lead
+  value: '★**main 12-10 09:1x 订正 (★零代拍·只留痕★)**: 臂 w (12-08 23:50) 的『唯一变量 (优先名单前置 3 条)』**从未生效** —— 那两行写在
+    if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的 AC@60.100
+    配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
+  ref: state/LESSONS.md
 interface_claims:
 - key: display_frame_rate
   value: 60fps

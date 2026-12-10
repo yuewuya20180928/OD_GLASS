@@ -1,0 +1,83 @@
+═══ ARM-Y 起跑前置几何体检 (hw-lead · 2026-12-09) ═══
+真板 md5 前=611b869e13518c3c023fb178f91a0075 后=611b869e13518c3c023fb178f91a0075 ★零写板✔
+
+【T1 真板零改动】 ✔
+
+【T2 各方案的框外净空 / 最近异网焊盘净距 / CSI 走廊最长自由段(min)】
+方案                     框外净空(min)      异网焊盘(min)      走廊最长段(min)     被TP割断     
+official_incumbent     -1.250 mm      2.500 mm       2.150 mm       1         
+armr_baseline          -1.250 mm      3.513 mm       3.750 mm       1         
+proposal_5850_armsr    1.950 mm       1.280 mm       1.950 mm       1         
+b37_5730_armsr         0.750 mm       2.100 mm       2.100 mm       1         
+y5700_5700_armsr       0.450 mm       2.400 mm       2.400 mm       1         
+b37_5730_official      0.750 mm       0.500 mm       0.750 mm       1         
+
+【T3 框外净空 >= CRIT 0.60 mm (ISS-430 自定结构净空阈值)】
+  ★口径: 焊盘带【上沿】离 SOM 框下沿 (y=56.000) 的距离 · 官方板实测带 54.750..55.650 逐字一致★
+  official_incumbent     min=-1.250 mm  ❌ (在框内)
+  armr_baseline          min=-1.250 mm  ❌ (在框内)
+  proposal_5850_armsr    min=1.950 mm  ✔
+  b37_5730_armsr         min=0.750 mm  ✔
+  y5700_5700_armsr       min=0.450 mm  ❌ (在框内)
+  b37_5730_official      min=0.750 mm  ✔
+
+【T4 最近异网焊盘净距 >= DRC 0.20 mm】
+  official_incumbent     min=2.500 mm  ✔
+  armr_baseline          min=3.513 mm  ✔
+  proposal_5850_armsr    min=1.280 mm  ✔
+  b37_5730_armsr         min=2.100 mm  ✔
+  y5700_5700_armsr       min=2.400 mm  ✔
+  b37_5730_official      min=0.500 mm  ✔
+
+【T5 CSI 走廊最长自由段 (★基线 = 臂 r 现状 = 3.750 mm★)】
+  ★口径: 走廊 = y[56.000 (SOM 框下沿) → 同列 AC 焊盘上沿]·被 TP 焊盘带切开后取最长自由段★
+  ★基线选臂 r 而不是官方板: 臂 y = 臂 r 改 TP 落位 ⇒ A/B 只能对臂 r★
+  official_incumbent     min=2.150 mm  Δ=-1.600 mm  ❌ 比臂 r 窄 1.600 mm
+  armr_baseline          min=3.750 mm  Δ=+0.000 mm  ✔ 未收窄
+  proposal_5850_armsr    min=1.950 mm  Δ=-1.800 mm  ❌ 比臂 r 窄 1.800 mm
+  b37_5730_armsr         min=2.100 mm  Δ=-1.650 mm  ❌ 比臂 r 窄 1.650 mm
+  y5700_5700_armsr       min=2.400 mm  Δ=-1.350 mm  ❌ 比臂 r 窄 1.350 mm
+  b37_5730_official      min=0.750 mm  Δ=-3.000 mm  ❌ 比臂 r 窄 3.000 mm
+
+【T5b 提案方案 · 逐差分对走廊分解】
+  CSI_D0_CK_P/CSI_D0_CK_N            band=3.750  最长段=1.950  段数=2  割断=1  命中TP=TP_CSI_CK_N
+  CSI_D0_D0_P/CSI_D0_D0_N            band=3.750  最长段=1.950  段数=2  割断=1  命中TP=TP_CSI_D0_N
+  CSI_D0_D1_P/CSI_D0_D1_N            band=3.750  最长段=3.750  段数=1  割断=0  命中TP=-
+  CSI_D0_D2_P/CSI_D0_D2_N            band=3.750  最长段=3.750  段数=1  割断=0  命中TP=-
+  CSI_D0_D3_P/CSI_D0_D3_N            band=3.750  最长段=3.750  段数=1  割断=0  命中TP=-
+
+【T6 同配方(臂 r · AC@60.10)下 三个【框外】候选对比】
+  ★判据 = ① 框外净空 >= 0.60 (D4) ② 走廊最长段 ③ TP↔AC 同列净距 (trip020k 口径)★
+  proposal_5850_armsr    框外=+1.950  异网=+1.280  走廊最长段=1.950  TP↔AC=0.900
+  b37_5730_armsr         框外=+0.750  异网=+2.100  走廊最长段=2.100  TP↔AC=2.100
+  y5700_5700_armsr       框外=+0.450  异网=+2.400  走廊最长段=2.400  TP↔AC=2.400
+  ⇒ 走廊最长段: y57.00 (2.400) > B37 (2.100) > 提案 (1.950)
+  ⇒ ★提案在【三个判据里没有一个是最优】★
+
+【T7 AC 电容下方余量 (按列算 · 决定能不能把 AC 再往下推以腾走廊)】
+  official_incumbent     AC@58.50  最小列余量=4.000 mm
+  armr_baseline          AC@60.10  最小列余量=2.400 mm
+  proposal_5850_armsr    AC@60.10  最小列余量=2.400 mm
+  b37_5730_armsr         AC@60.10  最小列余量=2.400 mm
+  y5700_5700_armsr       AC@60.10  最小列余量=2.400 mm
+  b37_5730_official      AC@58.50  最小列余量=4.000 mm
+
+【T8 TP↔AC 同列 y 向净距 (★trip020k 原口径: 官方板 2.500mm · 结构修复后 0.500mm★)】
+  official_incumbent     min=2.500 mm (TP_CSI_CK_P)  逐条=CK_N=2.500 CK_P=2.500 D0_N=2.500 D0_P=2.500
+  armr_baseline          min=4.100 mm (TP_CSI_CK_P)  逐条=CK_N=4.100 CK_P=4.100 D0_N=4.100 D0_P=4.100
+  proposal_5850_armsr    min=0.900 mm (TP_CSI_CK_P)  逐条=CK_N=0.900 CK_P=0.900 D0_N=0.900 D0_P=0.900
+  b37_5730_armsr         min=2.100 mm (TP_CSI_CK_P)  逐条=CK_N=2.100 CK_P=2.100 D0_N=2.100 D0_P=2.100
+  y5700_5700_armsr       min=2.400 mm (TP_CSI_CK_P)  逐条=CK_N=2.400 CK_P=2.400 D0_N=2.400 D0_P=2.400
+  b37_5730_official      min=0.500 mm (TP_CSI_CK_P)  逐条=CK_N=0.500 CK_P=0.500 D0_N=0.500 D0_P=0.500
+
+【T9 离 J_SOM_P2 真铜排下沿净空 >= 0.60 mm (★Δ4/B37 登记判据原文★)】
+  official_incumbent     min=0.360 mm  ❌
+  armr_baseline          min=0.360 mm  ❌
+  proposal_5850_armsr    min=3.560 mm  ✔
+  b37_5730_armsr         min=2.360 mm  ✔
+  y5700_5700_armsr       min=2.060 mm  ✔
+  b37_5730_official      min=2.360 mm  ✔
+
+JSON → state/.verify/_army_geom_main_verify.json
+
+=== ALL GREEN ===

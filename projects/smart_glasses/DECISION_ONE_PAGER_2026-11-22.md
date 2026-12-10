@@ -3100,3 +3100,20 @@ python3 state/board_decision_reply_mapper.py --reply "SC=C4"
 
 ★**回函一行就够**: `CL-1=a CL-2=a BUY-1=拍` (★只回一部分也行, 没回的我不动★)
 ★**边界**: ★本块只登记待拍项 · 零写板 (板三证未变) · 零落表 · 零代拍 · 零外发★
+
+---
+
+## ★㉠ 2026-12-10 10:0x 追加 · 老板 09:50 拍板落地 (CL-1 / CL-2 / BUY-1 三条全过)
+
+> ★**老板原话 (★逐字·不加工★)**: 「**需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购**」 (2026-12-10 09:50 · webchat)
+> ★**机器对拍**: `python3 state/board_decision_reply_mapper.py --reply "CL-1=a CL-2=a BUY-1=拍"` ⇒ **3/3 ✅ 全对得上** ⇒ 才落表
+> ★**落表位置**: `state/fragments/pm.yaml` 的 `needs_from` 三条各加 `decision` / `decided_at` / `decided_by` ⇒ **「建议默认值 (非已决定)」标记已删** ⇒ **拍板面归零**
+
+| need key | 回函码 | 老板选 | 落表/落地位置 | ★实现说明 (★main 裁·理由写清★) | 现状 |
+|---|---|---|---|---|---|
+| ★`boss_iss097_verify_separation_remedy_20261209`★ | ★**CL-1**★ | ★**a**★ | `state/issue_log.yaml` ISS-097 · `verify_by` → **hw-lead** | ★**只换独立验方, owner 保留 boss** ⇒ ★**C3 验证分离成立 (verify_by=hw-lead ≠ owner=boss) ⇒ 比「owner 改回 main」更严** ★ ⇒ ★**不动 owner 的理由: 台账唯一写入口 `state/issue_edit.py` 白名单不含 owner (★自测逐字断言「owner 改写必须被拒写」★) ⇒ 不为一条单放松那个守卫** ★ | ★`status=verified` 保留 · `verify_date=2026-12-01` 保留 (★真实内容验收日, 不篡改★) · ★**hw-lead 的独立复核动作**排在它当前那单之后签收 ★ |
+| ★`boss_iss116_totalsheet_signoff_20261209`★ | ★**CL-2**★ | ★**a**★ | `state/issue_log.yaml` ISS-116 · `verify_by` → **sw-lead** · `due` → **2026-12-18** | ★**老板的过目 = 验收动作已发生** ⇒ ★**但 C3 禁 `verify_by==owner`(owner=boss) ⇒ verify_by 改 sw-lead (第三方独立复核)** ⇒ ★**status 不提前改 verified (★没真签就不许写 verified★)** ★ | ★`status=fixed` 保留 · ★**sw-lead 复核已派单** (runId `377be487`·`agent:sw-lead:subagent:140de5f0…`) ⇒ 复核落地后由 sw-lead 签 `verified` + `verify_date` ★ |
+| ★`boss_iss156_three_buy_parts_default_20261209`★ | ★**BUY-1**★ | ★**拍**★ | `state/issue_log.yaml` ISS-156 (note + fix_ref) | ★**三件外购件按默认建议走**: ①camera=公开现货 IMX415 模组 ②屏=公开现货 8HD/10FHD DSI 一体屏 ③视涯 0.49" 只在整机阶段 ⇒ ★**demo 完全不依赖任何定制件** ★ | ★`status=open` 保留 (★选型已定 ≠ 器件已定/已到手★) ⇒ 下一步 = 查公开在售具体型号 + 拿 FPC 针位表 (相机先选·屏次之·SOM 最后) ★ |
+| ★(执行面·非拍板)★ `ISS-041` 测试设备 | ★—★ | ★**老板本人采购**★ | `state/issue_log.yaml` ISS-041 (note) · `due` → **2026-12-18** | ★老板原话「数显卡尺、千分尺这些我会去采购」⇒ ★**① 量具 = 老板本人采购 (执行人已定)** ⇒ ★**② RK3572 板/模组 + 电源表/电流探头**: 原话里的「这些」按字面**可能同批** ⇒ main 已按【同批采购】登记, ★**若不含 ② 请老板一句推翻** ⇒ main 回填 (★未代拍: 登记里明写可推翻★) ★ | ★`status=open` 保留 (★东西没到手 ⇒ G3 那一关仍不可判通过★) ⇒ ★**due 顺延 = 催办时间 (7 天采购窗口), 不是已定时间** ★ |
+
+★**边界**: ★本块只登记已拍项与落地读数 · 零写板 (板三证 `611b869e…` / 4,940,213 B / `2026-11-06 07:07:17` 逐字节未动) · 零改生成器 · 零改既有闸 · 零外发 · ★**未代老板拍板 (逐字留痕)** ★

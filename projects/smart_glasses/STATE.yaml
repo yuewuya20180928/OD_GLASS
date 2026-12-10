@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-10T05:24:18+08:00'
+  generated_at: '2026-12-10T10:30:16+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -19,14 +19,14 @@ meta:
       mtime_ns: 1796448296620249389
     main:
       file: pm.yaml
-      size: 439441
-      sha1: db0a9e4864e4
-      mtime_ns: 1796779557677374160
+      size: 443293
+      sha1: df1781547932
+      mtime_ns: 1796867946297001808
     sw-lead:
       file: sw.yaml
-      size: 931902
-      sha1: cb214a31dc8a
-      mtime_ns: 1796461386985957158
+      size: 932145
+      sha1: 3c68cb5ae42d
+      mtime_ns: 1796869725183483777
   incomplete_fragments: []
 project:
   name: ARS45 智能眼镜
@@ -2145,42 +2145,71 @@ domains:
       item: '★[只有老板能解] ISS-097 关机语义内容 12-01 已拍完 (G1a-8 已绿), 剩验证分离违规 (owner=verify_by=boss): a=允许 owner
         改回 main + verify_by 改 hw-lead 独立验 / b=保持现状(闸留1条红)'
       since: '2026-12-09'
-      state: waiting_external
+      state: answered
       target_missing: false
       waiting_on: boss
       due: '2026-12-12'
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-1=a★) ⇒ 选项: a = 允许 main 把 owner 改回 main
+        + verify_by 改 hw-lead 独立验。★实现: ★**实现选择 (★main 裁·★理由写清★)**: 台账唯一写入口 `state/issue_edit.py` 的白名单**不含
+        owner** (自测逐字断言「白名单外字段 owner ⇒ 拒写」) ⇒ ★**不为了落一条单去放松那个守卫** ⇒ ★**改走实质路径**: 只把 `verify_by` 由 boss
+        改 **hw-lead** (★owner 保留 boss★) ⇒ ★C3 验证分离照样成立 (verify_by=hw-lead ≠ owner=boss) ⇒ 且比「owner 改回
+        main」更严** ⇒ ★hw-lead 的【独立复核动作】排在它当前那单 (CONN_CAM 取证) 之后签收★ ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过
+        / 数显卡尺、千分尺这些我会去采购」'
+      decided_at: 2026-12-10 09:50
+      answers:
+      - by: boss
+        value: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-1=a★) ⇒ 选项: a = 允许 main 把 owner 改回 main +
+          verify_by 改 hw-lead 独立验。★实现: ★**实现选择 (★main 裁·★理由写清★)**: 台账唯一写入口 `state/issue_edit.py` 的白名单**不含
+          owner** (自测逐字断言「白名单外字段 owner ⇒ 拒写」) ⇒ ★**不为了落一条单去放松那个守卫** ⇒ ★**改走实质路径**: 只把 `verify_by` 由 boss
+          改 **hw-lead** (★owner 保留 boss★) ⇒ ★C3 验证分离照样成立 (verify_by=hw-lead ≠ owner=boss) ⇒ 且比「owner 改回
+          main」更严** ⇒ ★hw-lead 的【独立复核动作】排在它当前那单 (CONN_CAM 取证) 之后签收★ ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过
+          / 数显卡尺、千分尺这些我会去采购」'
+        ref: 老板决策 2026-12-10 09:50 (项目总工代录)
       foreign_answers: []
     - key: boss_iss116_totalsheet_signoff_20261209
       to: boss
       item: ★[只有老板能解] ISS-116 (GitHub 总表 + token 守护) 总表形态过目了没有? a=过目了⇒main 落 verified(只记账) / b=还没⇒due
         顺延并写理由
       since: '2026-12-09'
-      state: waiting_external
+      state: answered
       target_missing: false
       waiting_on: boss
       due: '2026-12-12'
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-2=a = 总表形态过目了★) ⇒ 选项: a = 过目了 ⇒ main 落 verified
+        (只记账)。★实现: ★**实现选择**: 老板的过目 = 验收动作; 但 C3 禁止 `verify_by == owner` (owner=boss) ⇒ ★**verify_by 改
+        sw-lead (第三方独立复核)** ⇒ 已派单给 sw-lead 做机制侧实测复核 ⇒ ★复核落地后由 sw-lead 签 `verified` + verify_date; 在那之前本条保持
+        `fixed` (★逾期计数不增加★) ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+      decided_at: 2026-12-10 09:50
+      answers:
+      - by: boss
+        value: 'a (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· CL-2=a = 总表形态过目了★) ⇒ 选项: a = 过目了 ⇒ main 落 verified
+          (只记账)。★实现: ★**实现选择**: 老板的过目 = 验收动作; 但 C3 禁止 `verify_by == owner` (owner=boss) ⇒ ★**verify_by
+          改 sw-lead (第三方独立复核)** ⇒ 已派单给 sw-lead 做机制侧实测复核 ⇒ ★复核落地后由 sw-lead 签 `verified` + verify_date;
+          在那之前本条保持 `fixed` (★逾期计数不增加★) ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+        ref: 老板决策 2026-12-10 09:50 (项目总工代录)
       foreign_answers: []
     - key: boss_iss156_three_buy_parts_default_20261209
       to: boss
       item: ★[demo 供应链] ISS-156 三件外购件按默认建议走吗? ①camera=公开现货 IMX415 模组 ②屏=公开现货 8HD/10FHD DSI 一体屏 ③视涯 0.49"
         只在整机阶段 ⇒ demo 不依赖定制件
       since: '2026-12-09'
-      state: waiting_external
+      state: answered
       target_missing: false
       waiting_on: boss
       due: '2026-12-12'
       overdue: false
-      decision: null
-      decided_at: null
-      answers: []
+      decision: '拍 (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· BUY-1=拍★) ⇒ 选项: 拍 / 不拍 (或逐项改)。★实现: ★**三件外购件按默认建议走**:
+        ①camera = 公开现货 IMX415 模组 ②屏 = 公开现货 8HD/10FHD DSI 一体屏 ③视涯 0.49" **只在整机阶段** ⇒ ★**demo 完全不依赖任何定制件**
+        ★ ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+      decided_at: 2026-12-10 09:50
+      answers:
+      - by: boss
+        value: '拍 (★老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过」· BUY-1=拍★) ⇒ 选项: 拍 / 不拍 (或逐项改)。★实现: ★**三件外购件按默认建议走**:
+          ①camera = 公开现货 IMX415 模组 ②屏 = 公开现货 8HD/10FHD DSI 一体屏 ③视涯 0.49" **只在整机阶段** ⇒ ★**demo 完全不依赖任何定制件**
+          ★ ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
+        ref: 老板决策 2026-12-10 09:50 (项目总工代录)
       foreign_answers: []
     answers:
     - key: reva_stl_regen
@@ -4620,6 +4649,22 @@ domains:
       value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
         (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
       ref: state/ROUND_LOG_main_2026-12-06_0110_c4_hardmust_jia.md
+    - key: army_tp_reloc_coordinate_choice_20261210
+      to: hw-lead
+      value: '★**main 拍板 (2026-12-10 09:1x) · TP_CSI_* 落位**: ① **坐标不用再选了** —— 查实生成器的『批1』层早已把 4 只 TP_CSI_*
+        落在 (39.500/44.300/58.700/63.500 @ **57.300**) ⇒ **= 你建议的 B37** ⇒ **D4 (框外净空 ≥0.60) 早已合规** ⇒ **臂
+        y 等于空跑, 08:5x 起跑 10 分钟已掐** (详见 LESSONS L-107) ② **你的 B37 建议本身没错, 但比较用的『臂 r 基线 = TP@55.30』是虚构的
+        (★那只是 env 值, 板上真值是 57.3★) ⇒ 那页正文中『臂 r/v/w/x 都没执行 D4』一句已被推翻 ⇒ **建议另写一页订正, 别改正文** (★已写进 L-107/108·main
+        独占记★) ③ **你的 note 里『main 否决 y=57.00 的结论正确 (算式 0.55 vs 真值 0.45)』= 认了**, 方向对算式差 0.10mm, 已记 ④ **下一步
+        = CONN_CAM 出脚区取证 (已另派单给你: check_conn_cam_escape.py + BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md)**
+        ⇒ 臂 z 的唯一变量待你的实测结论 ★'
+      ref: state/ROUND_LOG_main_2026-12-10_0915_army_noop_and_conncam_probe.md
+    - key: armw_variable_dead_correction_20261210
+      to: hw-lead
+      value: '★**main 12-10 09:1x 订正 (★零代拍·只留痕★)**: 臂 w (12-08 23:50) 的『唯一变量 (优先名单前置 3 条)』**从未生效** ——
+        那两行写在 if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的
+        AC@60.100 配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
+      ref: state/LESSONS.md
     open_questions:
     - id: PM-Q1
       to: sw-lead
@@ -50757,6 +50802,16 @@ interface_claims:
     noncanonical_by:
     - sw-lead
     conflict: false
+  iss116_mechanism_reverify_20261210:
+    values:
+      sw-lead: 机制在跑; 4 项读数; 唯一真差异 = PROGRESS_SNAPSHOT.md 旧 38 小时; cron None 是读法问题
+    notes:
+      sw-lead: 交卷页 SW/HANDOFF/2026-12-10_sw-lead_ISS116_mechanism_verify.md
+    by:
+    - sw-lead
+    noncanonical_by:
+    - sw-lead
+    conflict: false
 needs_matrix:
   pending:
   - key: iss272_gap2_mode_watermark
@@ -57851,6 +57906,22 @@ lint:
   value: '★甲口径已执行 (2026-12-06 00:54 老板拍板)★: ①硬清单 29 网名落 logs/iss428/c4_hard_must_networks.json ②落桶不许降级硬清单
     (脚本改动待落) ③布线旋钮翻: PCB_PAIR_BEFORE_PWR=0 (MIPI 不再提前抢走廊) + 29 网名前置 ⇒ 臂 trip020h 起跑 (01:0x) ★'
   hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
+- agent: main
+  key: army_tp_reloc_coordinate_choice_20261210
+  value: '★**main 拍板 (2026-12-10 09:1x) · TP_CSI_* 落位**: ① **坐标不用再选了** —— 查实生成器的『批1』层早已把 4 只 TP_CSI_*
+    落在 (39.500/44.300/58.700/63.500 @ **57.300**) ⇒ **= 你建议的 B37** ⇒ **D4 (框外净空 ≥0.60) 早已合规** ⇒ **臂 y
+    等于空跑, 08:5x 起跑 10 分钟已掐** (详见 LESSONS L-107) ② **你的 B37 建议本身没错, 但比较用的『臂 r 基线 = TP@55.30』是虚构的 (★那只是
+    env 值, 板上真值是 57.3★) ⇒ 那页正文中『臂 r/v/w/x 都没执行 D4』一句已被推翻 ⇒ **建议另写一页订正, 别改正文** (★已写进 L-107/108·main 独占记★)
+    ③ **你的 note 里『main 否决 y=57.00 的结论正确 (算式 0.55 vs 真值 0.45)』= 认了**, 方向对算式差 0.10mm, 已记 ④ **下一步 = CONN_CAM
+    出脚区取证 (已另派单给你: check_conn_cam_escape.py + BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md)** ⇒ 臂 z 的唯一变量待你的实测结论
+    ★'
+  hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
+- agent: main
+  key: armw_variable_dead_correction_20261210
+  value: '★**main 12-10 09:1x 订正 (★零代拍·只留痕★)**: 臂 w (12-08 23:50) 的『唯一变量 (优先名单前置 3 条)』**从未生效** —— 那两行写在
+    if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的 AC@60.100
+    配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
+  hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
 - agent: sw-lead
   key: demo_od_p0_1_rk3572_target
   value: '【实测·2026-11-11 21:2x·sw-lead】结论: rk3572 不是 rknn-toolkit2 的合法 target_platform ⇒ need 的前提成立, 但
@@ -63282,6 +63353,10 @@ lint:
   key: iss449_v2_gen_reproducible
   value: 'V-2 已在真源生成器层可复现: D_ESD_USB_D = 3 行 TPD2EUSB30DRTR (pin1=D+/pin2=D-/pin3=GND)'
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: sw-lead
+  key: iss116_mechanism_reverify_20261210
+  value: 机制在跑; 4 项读数; 唯一真差异 = PROGRESS_SNAPSHOT.md 旧 38 小时; cron None 是读法问题
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 risks:
 - id: R-dsi-unknown
   text: ARS45 显示 TX 接口未确认 (媒体二手证据) — 若既无 DSI TX 也无 DP TX, 则显示链不成立
@@ -63393,11 +63468,11 @@ summary:
   blockers: 43
   high_blockers: 32
   open_needs: 550
-  waiting_external_needs: 7
+  waiting_external_needs: 4
   overdue_needs: 0
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1078
+  lint: 1081
   agents_reporting: 4
   incomplete_fragments: 0

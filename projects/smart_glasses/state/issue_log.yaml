@@ -1309,7 +1309,7 @@ issues:
   verify_date: null
   verify_result: null
 - desc: 测试设备/工装缺失 (无设备 G3 那一关不可判通过)
-  due: '2026-12-11'
+  due: '2026-12-18'
   external: true
   fix_ref: 老板 2026-12-03 23:51 裁定 (DECISION_REQUEST_2026-12-03_2315.md §1 第 5 条) + pm.yaml claims/iss041_demo_test_equipment_authorization
   id: ISS-041
@@ -1339,7 +1339,14 @@ issues:
 
     ★**verify_by = main (★main 盯这条的两步: ① 老板给金额 ② 执行购买·★外发一律不做★)** ★ ⇒ ★**due 2026-11-18 → 2026-12-11**
     ⇒ ★**★顺延的是【催办时间】, 不是【已定时间】** ★ ⇒ ★**事实不变 (★不改本条★)★**: ★**东西没到手 ⇒ G3 那一关仍不可判通过 (★真红不许被签核淹没·★status
-    保持 open★)** ★'
+    保持 open★)** ★
+
+
+    ★2026-12-10 10:0x main 落老板原话 (执行面, 不是拍板面)★ 凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」
+    ⇒ ★**① 数显卡尺 + 千分尺 = 老板本人采购** (★执行人已定★) ⇒ ★**「执行面」的两步里第②步已解★ ⇒ ★剩下只差【东西到手】⇒ status 保留 open (★东西没到手
+    ⇒ G3 那一关仍不可判通过·真红不许被签核淹没★)★ ★**② 一块 RK3572 板/模组 + 电源表/电流探头**: 老板原话里的「这些」按字面**可能同批采购** ⇒ main 已按【同批采购】登记,
+    ★**若不含 ② 请老板一句推翻** ⇒ main 回填 (★未代拍: 登记里明写可推翻★)★ ★due 2026-12-11 → 2026-12-18 = 【老板未给到货日期 ⇒ 按 7 天采购窗口登记催办时间】(★顺延的是催办时间,
+    不是已定时间★)★ ★边界: 零写板 · 零改生成器 · 零改闸 · 零外发 (★采购由老板本人或另行授权·外发一律不做·11-11/11-12 老板指令★) · 未代拍 (逐字留痕)★'
   owner: boss
   raised: '2026-10-25'
   reporter: main
@@ -4037,7 +4044,16 @@ issues:
     ⑦ 满载 1.22W ⇒ 皮肤 88.6-96.1°C ❌ ⇒ 只能靠 sensor 选型 + 占空比口径 ★
 
     · ★**★须与 ISS-172 (负载开关 U_PWR_SW / U_EN_SW 选型判据互斥) 同批拍★** ⇒ ★**已把 SW 侧方案单 (ISS-234) 派出, 交卷后会把这页一起给老板**
-    ★'
+    ★
+
+
+    ★2026-12-10 10:0x main 落老板拍板 (CL-1=a)★ 凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」
+    ⇒ ★**verify_by 由 boss 改 hw-lead** (独立验) ★ ⇒ ★C3 验证分离成立 (verify_by=hw-lead ≠ owner=boss) ⇒ ★本条原有的「owner=verify_by=boss」违规消除★
+    ★**owner 保留 boss 的理由 (★main 裁·写清★)**: 台账唯一写入口 `state/issue_edit.py` 的白名单**不含 owner** (★其自测逐字断言「白名单外字段
+    owner ⇒ 拒写」★) ⇒ ★**不为落一条单去放松那个守卫** ⇒ 改走实质路径: 只换独立验方, ★owner 留 boss (这条内容本就是老板 12-01 拍的)★ ⇒ ★**比「owner
+    改回 main」更严** (owner 仍是拍板人, 验方是第三方)★ ★**status 保留 verified + verify_date 保留 2026-12-01 (★真实内容验收日, 不篡改历史★)★
+    ★**hw-lead 的独立复核动作**排在它当前那单 (CONN_CAM 出脚取证) 之后签收 ⇒ 签收只补记 verify_date, 不改本条事实★ ★边界: 零写板 (板三证 611b869e…
+    / 4,940,213 B / 2026-11-06 07:07:17 逐字节未动) · 零改生成器 · 零改闸 · 零外发 · 未代拍 (逐字留痕)★'
   owner: boss
   raised: '2026-10-27'
   reporter: sw-lead
@@ -4047,7 +4063,7 @@ issues:
   status: verified
   task_brief: ''
   title: '★"关机"语义: 硬件断电通路 (负载开关) + 真关机拓扑 + 功耗预算 V3'
-  verify_by: boss
+  verify_by: hw-lead
   verify_date: '2026-12-01'
   verify_result: '★2026-12-01 09:19 老板逐字「A组4按建议的默认值设置」⇒ SD-1 (关机语义签收 C+A) + LS-1 (负载开关 TPS22991RAA 追认)
     ⇒ 签收块已追加进 HW/POWER_SHUTDOWN_V3.md (追加式) ⇒ 项目总工代录 (verify_by=boss)·证据: pm.yaml need boss_shutdown_semantics_and_loadswitch_20261117
@@ -5188,10 +5204,10 @@ issues:
     【为什么这条是 high】2026-10-29 10:02→18:43 会话被掐断 8.7 小时, 老板 09:59 交代的任务**一条没落盘** ⇒ 老板亲自指出的风险当场应验 ⇒ 这条不做,
     下一轮照样会丢。'
   dispatched_at: null
-  due: '2026-11-18'
+  due: '2026-12-18'
   external: true
-  fix_ref: TASK_BOARD.md (总表, 含恢复协议) + state/token_watch.py (5h 窗口 token 扫描 + 三条判据) + state/gen_progress_snapshot.py
-    (实时读数字的快照生成器) + PROGRESS_SNAPSHOT.md + MEMORY.md (教训区) + AGENTS.md (铁律区) + cron「token 守护」
+  fix_ref: sw-lead 独立复核交卷页 SW/HANDOFF/2026-12-10_sw-lead_ISS116_mechanism_verify.md (2617 B) + 老板 2026-12-10
+    09:50 原话「需要我拍板的都按建议值过」(CL-2=a = 总表形态过目了) + pm.yaml need boss_iss116_totalsheet_signoff_20261209
   id: ISS-116
   need_keys: []
   note: '★2026-10-29 18:5x 项目总工自建 (owner=main ⇒ 验证人不能是我自己 ⇒ verify_by=boss)。
@@ -5206,36 +5222,37 @@ issues:
     / 快照) main 已实测在跑, 证据见 verify_result** ★
 
     2026-11-16 06:57 ★**补 C6 (外部依赖必须有人追)**: ★**verify_by = main** ⇒ ★**老板过目总表形态后由 main 落账 (main 只是记账人,
-    不是验收人)** ★'
+    不是验收人)** ★
+
+
+    ★2026-12-10 10:0x main 落老板拍板 (CL-2=a = 总表形态过目了)★ 凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」
+    ⇒ ★**老板的过目 = 验收动作已发生** ★ ⇒ ★**但 C3 禁止 verify_by == owner (owner=boss) ⇒ verify_by 改 sw-lead** ⇒ 已派单
+    sw-lead 做【机制侧独立实测复核】(总表存在且有标记 / token 守护在跑 / cron 在跑 / 快照在推) ★ ⇒ ★**复核落地后由 sw-lead 签 verified + verify_date;
+    在那之前本条保持 fixed (★逾期计数不增加★)** ★**status 不提前改 verified** (★没有真签就不许写 verified★) ★ ★due 2026-11-18 → 2026-12-18
+    = 【复核窗口的催办时间】(★顺延的是催办时间, 不是已定时间★)★ ★边界: 零写板 · 零改生成器 · 零改闸 · 零外发 · 未代拍 (逐字留痕)★
+
+
+    ★2026-12-10 10:3x main 落 verified (★依据 = sw-lead 的独立复核交卷页, ★main 已本机回读逐条核过★)★: ① token 守护 rc=0 / 0.0M
+    (阈值 8.0M) / 距上次推送 284.2 分钟 ② 上次 GitHub 推送 2026-12-10T05:27:01 + 快照 mtime 2026-12-08 19:38:06 ⇒ **比推送旧
+    33.8 小时 (对「现在」旧 38.7 小时)** ③ cron 两个 job enabled=True (★`lastRunStatus=None` 是读法问题·run 状态在 `~/.openclaw/cron/runs/*.jsonl`·实读
+    token 守护 10:03:50 status=ok⇒ 机制在跑★) ④ 总表 3 条抽查逐条实跑对得上 (L52 `HW/check_bq25896_pinout.py` rc=0 / L987
+    stage_gate G1 缺 1 = PCB 布线 unc 45 / L1007 stage_gate G3 缺 4) + 旁证 merge.py 产出 1070 / 冲突 0 与总表 L7 逐字一致
+    ⇒ ★**最终结论: 机制【在跑】, 唯一真差异 = 本地快照 PROGRESS_SNAPSHOT.md 落后 33.8 小时**★ ★**本条闭环**: verify_by=sw-lead (★≠
+    owner=boss ⇒ C3 验证分离成立★) · verify_date=2026-12-10 · verify_result=pass · ★**老板 12-10 09:50 的过目 = 验收凭据
+    (CL-2=a)·逐字留痕**★ ★**main 自查**: 板三证 611b869e13518c3c023fb178f91a0075 / 4,940,213 B / 2026-11-06 07:07:17
+    逐字节未动 · issue_log.yaml 零改动 (sw-lead 自己确认 mtime 未变) · 零写板 · 零改生成器 · 零改闸 · 零外发★'
   owner: boss
   raised: '2026-10-29'
   reporter: main
   severity: high
   source_agent: main
-  status: fixed
+  status: verified
   task_brief: '落 4 件: TASK_BOARD.md 总表 / state/token_watch.py / state/gen_progress_snapshot.py + cron
     / MEMORY.md 教训 + AGENTS.md 铁律。'
   title: '★★工作方式改造: 老板任务先落 GitHub 总表 + token 守护 (老板 10-29 09:59 亲自要求)'
-  verify_by: main
-  verify_date: null
-  verify_result: '★main 2026-11-16 06:5x 机制自检 (★本轮自己实测, 不抄交卷报告★) —— ★**这不是「已验收」, 是「机制已跑起来」的证据**★
-
-    · ★**总表在盘**: `TASK_BOARD.md` (17783 B, 11-16 00:43) ★
-
-    · ★**token 守护脚本在盘**: `state/token_watch.py` (8637 B, 11-11 10:16) ★
-
-    · ★**快照生成器在盘**: `state/gen_progress_snapshot.py` (★本 job 步骤 6 每轮实跑 ⇒ 06:37 生成 `PROGRESS_SNAPSHOT.md`
-    2854 B ★) ★
-
-    · ★**cron 在跑 (main 实读 sessions_list)**: 「ARS45 token 守护 (每 15 分钟, 限额前推进度快照到 GitHub)」最近一轮 lastMessage
-    = ★**「token 守护: OK (窗口 0.0M | 距上次推送 77.4 分钟)」★ ⇒ **不是空跑** ★ ; ★**「ARS45 GitHub 同步 (每 5 小时 · 有进展才推)」独立
-    job 也在 (11-15 21:05 推过 commit `ed30912`)★** ★
-
-    · ★**教训区**: `MEMORY.md` / `AGENTS.md` 铁律区在盘 ★ ⇒ ★**老板 10-29 09:59「先记录到总表 + 周期检测 token + 限额前推进 GitHub」这条,
-    机制上已落地并仍在跑** ★
-
-    · ★**★为什么不是 verified (★铁律「自己产的必须别人验」★)**: ★**本单产物是 main 按老板原话做的, main 只验了机制; 【总表形态 + 恢复协议是否合老板意】得老板过目
-    ⇒ 状态保留 `fixed` + owner 转 boss + due 顺延 2026-11-18** ★'
+  verify_by: sw-lead
+  verify_date: '2026-12-10'
+  verify_result: pass
 - desc: 'sw-lead 在 ISS-113 自证时发现: 报告 §3.3.1 右列 (完整模型 383.26ms) 与 §3.3.2 两张表的**逐值**在干净机上复算不出来 (实测 354.51ms
     / output 132.8~186.4 / 350 2.0~4.2)。已穷举 4 种 --cfg-std × --input-scale 组合并列在 §7.4.1, **原因未查清 (sw-lead
     没有脑补, 也没有改 §0~§6 的数字)**。
@@ -7684,7 +7701,8 @@ issues:
   dispatched_at: null
   due: 2026-12-15
   external: false
-  fix_ref: HW/PART_ALTERNATIVES_REGISTRY.md §3/§5 · HW/DEMO_BOARD_HW_DECISION.md §4/§6
+  fix_ref: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」(BUY-1=拍) · DECISION_ONE_PAGER_2026-11-22.md
+    §㉠ · pm.yaml need boss_iss156_three_buy_parts_default_20261209
   id: ISS-156
   need_keys: []
   note: '2026-11-02 20:3x。★**这是"demo 到底买什么"的最后一道口径** ⇒ 定了就能出 Step1 采购单。★**默认建议 (未拍板)**: ①camera 用**公开现货的
@@ -7698,7 +7716,14 @@ issues:
 
     ★2026-12-08 22:5x main 顺延 + 提请老板: ★本单 note 里的三件外购件默认建议 (①camera 用公开现货 IMX415 模组 ②屏用公开现货 8HD/10FHD
     DSI 一体屏 ③视涯 0.49" 只在整机阶段用 ⇒ demo 完全不依赖定制件) 至今【未拍板】, 且它不在机器口径的待拍板清单里 (advance.py decisions=0) ⇒ ★**已单独提请老板**;
-    due 11-19 → 12-15★'
+    due 11-19 → 12-15★
+
+
+    ★2026-12-10 10:0x main 落老板拍板 (BUY-1=拍)★ 凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」
+    ⇒ ★**demo 三件外购件按默认建议走**: ①**camera = 公开现货 IMX415 模组** ②**屏 = 公开现货 8HD/10FHD DSI 一体屏** ③**视涯 0.49"
+    只在整机阶段** ⇒ ★**demo 完全不依赖任何定制件** ★ ★**status 保留 open** (★选型已定 ≠ 器件已定/已到手 ⇒ 真红不许被签核淹没★) ⇒ 下一步 = 查公开在售的具体型号
+    + 拿它的 FPC 针数/间距/针位表 (★相机先选·屏次之·SOM 最后·主板照这三件画★) ★ ★due 2026-12-15 不变 (★催办时间★) ★ 边界: 零写板 · 零改生成器 ·
+    零改闸 · 零外发 (★不询价不发信·11-11/11-12 老板指令★) · 未代拍 (逐字留痕)★'
   owner: main
   raised: '2026-11-02'
   reporter: main
@@ -65105,7 +65130,7 @@ issues:
     必须转绿·★)★ ④ ★**布线 45→0 + Gerber/投产包重出** ★ ★**落表侧同批**: ★V-2 (★ESD 改 3 脚双通道 + 型号 `TPD2EUSB30DRTR`·★网表/脚表/BOM)
     + D6/D7 的脚表与符号 ★ ⇒ ★**不许单独先落 (★网表↔板中间态 = 违「板只改一次」·★)★ ★ ★**验收**: ★G1 只差这 1 项 (★DRC 0 已达标·★) ⇒ 做完 G1
     才能过 ⇒ ★**在此之前不许投板** ★'
-  due: '2026-12-05'
+  due: '2026-12-22'
   external: false
   fix_ref: state/BOARD_TRIP_WORKPACKET_2026-12-03.md + state/BOARD_TRIP_LAST_DECISIONS_2026-12-04.md
   id: ISS-449
@@ -65454,7 +65479,19 @@ issues:
     (★推送早已关闭·老板 11-04 09:4x 指示★)⇒ ⇒ 对老板零影响·不处理** ⇒ ★**微信 outbound 失败队列今日 0 条 (★A 类为空·通道干净★)** ★ ★**④ 全文**
     state/ROUND_LOG_heartbeat_2026-12-07_2225_delivery_health.md (判词) + 本条 ★★【零写板 · 零落真源表 · 零改真生成器 · 零外发
     · 未替老板拍板 (★老板已拍的两件按其原话执行·★零扩展零缩小★)· 真板三证未动 (611b869e… / 4940213 B / 2026-11-06 07:07:17 ⇒ 31 天) ⇒
-    G1 仍开·不许投板】★★'
+    G1 仍开·不许投板】★★
+
+
+    ★2026-12-10 10:0x main 顺延 due (★due = 【催办时间】, 不是【已定时间】·★顺延理由写清·不擦门★)★: 原 due 2026-12-05 已过 (★逾期 5
+    天★) ⇒ ★**本单仍在真在飞, 不是停摆**: ① 2026-12-10 08:5x 臂 y 起跑 10 分钟后**自己查实是空跑并掐掉** (★生成器『批1』层早已把 4 只 TP_CSI_*
+    落在 57.300 ⇒ env 钉位是死覆盖⇒ 臂 y 与臂 r 逐位同★) ⇒ 已写进 LESSONS L-107/L-108; ② ★**真瓶颈已定位 = `CONN_CAM` 出脚区** (★臂
+    r 剩下 10 个网全卡这一处: `.6` 被 `track DSI_D0_CK_N` 压 -0.062mm · `.3` 被 `track PG_AND` 压 -0.025mm · `.2` 被
+    `track CSI_D0_D0_P` 压 -0.062mm · 另有 GND 孔距 CSI 脚 0.162mm < DRC 0.20★) ⇒ ★**臂 z 已派 hw-lead 取证** (runId
+    `77219b8d`·CONN_CAM GND 孔落位全表 + 唯一变量建议 + 可机判验收线) ⇒ 交卷即起臂 z (2~4h 机时) ⇒ 读数出来才判净变化; ③ ★**下一刀的机时链已排好**:
+    hw-lead 取证 → 臂 z → (若几何让位成立) 才动「板那一趟」本体 (位号改名 + 板侧同步 B-1~B-8 + 布局修正 + 布线 unc 45→0 + Gerber 重出, ★同一趟做完★)
+    ⇒ ★**板只改一次铁律不变·G1 仍开·不许投板**★ ④ 新 due 2026-12-22 的依据 = ★与 ISS-181 (板那一趟本体, owner=hw-lead) 同批同口径·12-22
+    是「板那一趟」定稿窗口★ ⇒ ★12-22 前若臂 z 仍未跑出可落地的几何方案, 本单继续顺延并写新理由, 不提前关★ ★边界: 零写板 (板三证 611b869e… / 4,940,213 B
+    / 2026-11-06 07:07:17 逐字节未动) · 零改生成器 · 零改闸 · 零外发 · 未代老板拍板★'
   note_addendum_2026-12-04_0940_main_j2_verdict: '★★**追加式注记 (★main 2026-12-04 09:4x·★)★★** ★**J-2 判决 (不达标)
     直接改了本单的范围**: ① ★**本单从「画板」变成「画板 + 攻布线器/布局」** ★ (★实测: 优先网 5 个 segs=0 = 被挤掉 · 5 个有铜没连上 = 逃逸口被占 · 差分 N
     侧腿 6 对死腿两臂同存·★) ⇒ ★**⇒ 时间表要重排: 3 小时布线 × N 轮 (每轮只改布线器策略/布局钉位·板面内容一次成型)** ★ ★**② 本单多两件老板前置裁决 (★不在板上·但在闸上·★)**:
