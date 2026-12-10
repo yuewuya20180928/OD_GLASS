@@ -59,13 +59,16 @@ ARM_R_BOARD = os.path.join(
 #         + state/gen_pcb_routing.py:62 `CLEAR = 0.20  # mm 铜间距 (KiCad 默认)`
 DRC_CLEARANCE = 0.20
 
-# ★CONN_CAM 的 CSI 逃逸走廊带 = 连接器【焊盘行下沿 → 走廊下沿】的 4.3mm 空带
+# ★CONN_CAM 的 CSI 逃逸走廊带 = 连接器【焊盘行下沿 → 走廊下沿】的 4.3mm 物理空带
 #   ★[实测] 出处: state/.router_src_v50.py:73-77 (v33_S 注释原文)
 #     「把连接器下方 4.3mm 的空带 (y 51.85→56.15, x 78..95) 切成一条条 0.75mm 的缝」
 #   ★**该带的 y 上下沿由 CONN_CAM 焊盘行实测反推**: 焊盘行 y=51.400, 焊盘高 0.900
-#     ⇒ 焊盘下沿 = 51.400 + 0.450 = 51.850  ⇒ 走廊带 = [51.850, 51.850+4.300] = [51.850, 56.150]
+#     ⇒ 焊盘下沿 = 51.400 + 0.450 = 51.850  ⇒ 物理空带 = [51.850, 51.850+4.300] = [51.850, 56.150]
+#   ★★2026-12-10 hw-lead **走廊带的口径已一分为二 (★见下方「两条口径」块★)★**
+#     ★① 判红用「规则保护带」= [51.850, 焊盘行中心 + MIN] (★随 --min-dy 走★)
+#     ★② 只报数「物理 4.3mm 空带」= [51.850, 56.150]
+#   ★**旧的单一常量 CORRIDOR_Y1 = 56.150 已废 (★它与规则口径不一致 ⇒ 测试 ④/⑦ 自相矛盾★)★
 CORRIDOR_Y0 = 51.850
-CORRIDOR_Y1 = 56.150
 # ★走廊带的 x 范围 (★[实测] 同上注释: x 78..95★)
 CORRIDOR_X0 = 78.0
 CORRIDOR_X1 = 95.0
@@ -75,6 +78,20 @@ CORRIDOR_X1 = 95.0
 #     「★连接器逃逸走廊禁放 GND 下拉孔: {'CONN_CAM': 4.0, 'CONN_LIGHT': 2.0}」
 #     + tmp/iss449/run_arm_trip020r.sh:173 `export PCB_CONN_GND_ESCAPE="CONN_CAM:4.0;CONN_LIGHT:2.0:DOWN"`
 ESC_MIN_DEFAULT = 4.0
+
+# ★★2026-12-10 hw-lead **走廊带的两条口径 (★两者都要报, 不许混用★)** ★★
+# ① ★**规则保护带** (★判红用★) = [焊盘行下沿, 焊盘行中心 + MIN]
+#    = [51.850, 51.400 + 4.000] = [51.850, 55.400]
+#    ★**为什么**: 路由器自己的规则 (`_gnd_drop_esc_ok`) 判的是 **|孔心y - 焊盘行中心y| >= MIN**
+#      ⇒ 规则真正保护到 y = 51.400 + MIN 为止 ⇒ ★**规则合规的孔必然落在本带之外**
+#      ⇒ ★**这是"判红"的唯一口径 (与路由器规则逐字一致)★**
+# ② ★**物理空带** (★只报数, 不单独判红★) = [51.850, 56.150] (4.300mm)
+#    ★出处: state/.router_src_v50.py:73-77 注释原文「连接器下方 4.3mm 的空带 (y 51.85→56.15, x 78..95)」
+#    ★**注意**: 规则带 (到 55.400) 比物理空带 (到 56.150) **窄 0.750mm**
+#      ⇒ ★**即使规则合规 (|Δy|>=4.0) 的孔, 孔盘仍会切进物理空带 0.700mm**
+#      ⇒ ★**臂 z 的验收线要比 MIN 更严 (★见交卷页 B4)★**
+CORRIDOR_Y0 = 51.850
+CORRIDOR_Y1_PHYS = 56.150
 
 # ★CONN_CAM 的封装几何 (★[实测] · 臂 r 终板与官方板逐字一致★)
 #   31 脚 · 0.5mm pitch · 焊盘 0.275 x 0.900 · 焊盘行 y=51.400 · x 78.900..93.900
@@ -228,14 +245,23 @@ def rect_of(pad):
 
 
 def seg_rect_gap(rect, x1, y1, x2, y2):
-    """线段 ⇒ 矩形的净距 (相交 = 0.0)"""
+    """线段 ⇒ 矩形的净距 (相交 = 0.0)
+       ★**2026-12-10 hw-lead 修**: 原实现只做了【单侧】跨线判据
+         (`_ccw(a,b,c) != _ccw(a,b,d)`) ⇒ ★**"平行且在线外"的线段被误判成相交 (返回 0.0)** ★
+         ⇒ 例: 线段 (2,0.5)->(3,0.5) 对矩形 (0,0,1,1) ⇒ 真值 1.0, 旧实现 0.0
+       ★**修法**: 用【双侧】完整相交判据 (与 `_seg_seg_dist` 同一套):
+         (a,b) 与 (c,d) 真相交 ⇔ a,b 分居直线 c→d 两侧 【且】 c,d 分居直线 a→b 两侧
+       ★**判据方向没变** (相交=0.0 / 相离=距离), ★**只修实现** ★
+    """
     rx0, ry0, rx1, ry1 = rect
     edges = (((rx0, ry0), (rx1, ry0)), ((rx1, ry0), (rx1, ry1)),
              ((rx1, ry1), (rx0, ry1)), ((rx0, ry1), (rx0, ry0)))
     a, b = (x1, y1), (x2, y2)
     best = 1e9
     for (ax, ay), (bx, by) in edges:
-        if _ccw(a, b, (ax, ay)) != _ccw(a, b, (bx, by)):
+        # ★双侧相交判据 (★a/b 跨 c→d 两侧 【且】 c/d 跨 a→b 两侧★)
+        if (_ccw(a, (ax, ay), (bx, by)) != _ccw(b, (ax, ay), (bx, by))) and \
+           (_ccw(a, b, (ax, ay)) != _ccw(a, b, (bx, by))):
             return 0.0
         best = min(best, _seg_seg_dist(x1, y1, x2, y2, ax, ay, bx, by))
     if rx0 <= x1 <= rx1 and ry0 <= y1 <= ry1:
@@ -284,6 +310,8 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
                 key=lambda z: int(z["num"]) if z["num"].isdigit() else 0)
     gnd_pads = [p for p in cc if p["net"] == "GND"]
     csi_pads = [p for p in cc if p["net"].startswith("CSI_")]
+    # ★规则保护带上沿 = 焊盘行中心 + MIN (★与 `_gnd_drop_esc_ok` 逐字一致★)
+    corr_y1 = CONN_CAM_PAD_ROW_Y + min_dy
 
     # ---------- ① GND 下拉孔落位全表 ----------
     drop_rows = []
@@ -304,7 +332,7 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
             g = via_gap(c, v)
             if g < 1e8:
                 csi_gaps.append(dict(pad=c["num"], net=c["net"],
-                                     x=c["x"], gap=round(g, 4)))
+                                     x=c["x"], y=c["y"], gap=round(g, 4)))
         csi_gaps.sort(key=lambda z: z["gap"])
         other_gaps = []
         for t in tracks:
@@ -329,7 +357,9 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
                      layers="/".join(v["layers"])),
             dy=round(v["y"] - p["y"], 4),
             in_corridor=bool(CORRIDOR_X0 <= v["x"] <= CORRIDOR_X1
-                              and CORRIDOR_Y0 <= v["y"] <= CORRIDOR_Y1),
+                              and CORRIDOR_Y0 <= v["y"] <= corr_y1),
+            in_phys_band=bool(CORRIDOR_X0 <= v["x"] <= CORRIDOR_X1
+                               and CORRIDOR_Y0 <= v["y"] <= CORRIDOR_Y1_PHYS),
             esc_ok_any=esc_ok(p["y"], v["y"], min_dy, "ANY"),
             esc_ok_up=esc_ok(p["y"], v["y"], min_dy, "UP"),
             esc_ok_down=esc_ok(p["y"], v["y"], min_dy, "DOWN"),
@@ -337,10 +367,16 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
             nearest_foreign=other_gaps[:3]))
 
     # ---------- ② 走廊带内的 GND 孔 ----------
+    #   ★① 规则保护带 (判红口径) = [CORRIDOR_Y0, 焊盘行中心+MIN] ★
     corridor_vias = [v for v in vias
                      if v["net"] == "GND"
                      and CORRIDOR_X0 <= v["x"] <= CORRIDOR_X1
-                     and CORRIDOR_Y0 <= v["y"] <= CORRIDOR_Y1]
+                     and CORRIDOR_Y0 <= v["y"] <= corr_y1]
+    #   ★② 物理 4.3mm 空带 (只报数) = [CORRIDOR_Y0, CORRIDOR_Y1_PHYS] ★
+    phys_vias = [v for v in vias
+                 if v["net"] == "GND"
+                 and CORRIDOR_X0 <= v["x"] <= CORRIDOR_X1
+                 and CORRIDOR_Y0 <= v["y"] <= CORRIDOR_Y1_PHYS]
 
     # ---------- ③ CONN_CAM 每个脚的异网铜压脚 (层感知) ----------
     pressed = []
@@ -373,6 +409,8 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
                  if r["via"] is not None and not r["esc_ok_any"])
     n_in_corridor = sum(1 for r in drop_rows
                         if r["via"] is not None and r["in_corridor"])
+    n_in_phys = sum(1 for r in drop_rows
+                     if r["via"] is not None and r["in_phys_band"])
     dys = [r["dy"] for r in drop_rows if r["via"] is not None]
     return dict(
         conn_cam=dict(
@@ -381,9 +419,10 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
             x0=cc[0]["x"] if cc else None, x1=cc[-1]["x"] if cc else None,
             gnd_pad_xs=[round(p["x"], 3) for p in gnd_pads]),
         drops=drop_rows,
-        corridor=dict(y0=CORRIDOR_Y0, y1=CORRIDOR_Y1,
+        corridor=dict(y0=CORRIDOR_Y0, y1=corr_y1, y1_phys=CORRIDOR_Y1_PHYS,
                       x0=CORRIDOR_X0, x1=CORRIDOR_X1,
                       n_gnd_vias=len(corridor_vias),
+                      n_gnd_vias_phys=len(phys_vias),
                       vias=[dict(x=v["x"], y=v["y"], d=v["d"],
                                  dy=round(v["y"] - CONN_CAM_PAD_ROW_Y, 4))
                             for v in sorted(corridor_vias,
@@ -392,6 +431,7 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
                      n_drop=len([r for r in drop_rows if r["via"]]),
                      n_drop_esc_violation=n_viol,
                      n_drop_in_corridor=n_in_corridor,
+                     n_drop_in_phys_band=n_in_phys,
                      dy_min=(min(dys) if dys else None),
                      dy_max=(max(dys) if dys else None),
                      n_pressed_pads=len(pressed)),
@@ -412,8 +452,12 @@ def report(pads, tracks, vias, res, board, min_dy):
           % (cc["n_pads"], cc["n_gnd"], cc["n_csi"], cc["pad_row_y"],
              cc["x0"], cc["x1"]))
     print("★ GND 焊盘 x = %s" % cc["gnd_pad_xs"])
-    print("★ 逃逸走廊带 = x %.1f..%.1f · y %.3f..%.3f (4.300mm) · 规则阈值 |Δy| >= %.3f"
-          % (CORRIDOR_X0, CORRIDOR_X1, CORRIDOR_Y0, CORRIDOR_Y1, min_dy))
+    print("★ 逃逸走廊带(规则保护口径) = x %.1f..%.1f · y %.3f..%.3f · 规则阈值 |Δy| >= %.3f"
+          % (CORRIDOR_X0, CORRIDOR_X1, res["corridor"]["y0"],
+             res["corridor"]["y1"], min_dy))
+    print("★ 物理 4.3mm 空带(只报数) = x %.1f..%.1f · y %.3f..%.3f"
+          % (CORRIDOR_X0, CORRIDOR_X1, res["corridor"]["y0"],
+             res["corridor"]["y1_phys"]))
     print()
     print("─" * 78)
     print("① GND 下拉孔落位全表 (★每孔: 属于哪个 GND 脚 / 落哪 / 距最近 CSI 脚 / 距最近异网铜★)")
@@ -428,6 +472,7 @@ def report(pads, tracks, vias, res, board, min_dy):
               % (r["pad"], r["pad_x"], r["pad_y"], v["x"], v["y"], v["d"], r["dy"]))
         flags = []
         flags.append("走廊内" if r["in_corridor"] else "走廊外")
+        flags.append("物理空带内" if r["in_phys_band"] else "物理空带外")
         flags.append("合规" if r["esc_ok_any"] else "★违反 |Δy|>=%.1f★" % min_dy)
         print("        判定: %s · %s"
               % (" · ".join(flags),
@@ -435,7 +480,7 @@ def report(pads, tracks, vias, res, board, min_dy):
                   ("★满足 DOWN 方向" if r["esc_ok_down"] else "★UP/DOWN 均不满足"))))
         for c in r["nearest_csi"]:
             print("        距 CSI 脚 CONN_CAM.%-3s (%s) @ (%.3f,%.3f)  净距 %+.4f mm"
-                  % (c["pad"], c["net"], c["x"], c["gap"]))
+                  % (c["pad"], c["net"], c["x"], c["y"], c["gap"]))
         if not r["nearest_csi"]:
             print("        距 CSI 脚: (无 <%.2fmm 的)"
                   % (DRC_CLEARANCE + 0.5))
@@ -447,7 +492,8 @@ def report(pads, tracks, vias, res, board, min_dy):
                   % (DRC_CLEARANCE + 0.5))
     print()
     print("─" * 78)
-    print("② 逃逸走廊带 (y %.3f..%.3f) 内的 GND 孔" % (CORRIDOR_Y0, CORRIDOR_Y1))
+    print("② 走廊带 (规则保护口径 y %.3f..%.3f) 内的 GND 孔"
+          % (res["corridor"]["y0"], res["corridor"]["y1"]))
     print("─" * 78)
     if not res["corridor"]["vias"]:
         print("  (无)")
@@ -472,7 +518,8 @@ def report(pads, tracks, vias, res, board, min_dy):
     print("─" * 78)
     print("  GND 下拉孔数                        = %d" % s["n_drop"])
     print("  违反 |Δy| >= %.3f 的孔数            = %d" % (min_dy, s["n_drop_esc_violation"]))
-    print("  落在逃逸走廊带内的孔数              = %d" % s["n_drop_in_corridor"])
+    print("  落在规则保护走廊带内的孔数          = %d" % s["n_drop_in_corridor"])
+    print("  落在物理 4.3mm 空带内的孔数          = %d" % s["n_drop_in_phys_band"])
     print("  Δy 范围                             = %s .. %s"
           % (s["dy_min"], s["dy_max"]))
     print("  被异网铜压住的 CONN_CAM 脚数        = %d / %d"
@@ -521,6 +568,11 @@ def run_selftest():
     add("★反向③· 逃逸规则语义 (ANY/UP/DOWN 三向各自判)", c3)
 
     # ④ ★反向用例: 造一块"合规"的假板 ⇒ 必须判绿 (★证明闸不是恒红★)
+    #   ★★2026-12-10 hw-lead: ★**口径一分为二** (★判据方向没变, 只把两个口径对齐★)
+    #     · 「规则保护带」= [焊盘下沿 51.850, 焊盘行中心 51.400 + MIN 4.000 = 55.400] (★判红用★)
+    #       ⇒ 规则合规 (|Δy|>=4.0) 的孔**必然**落在本带之外 ⇒ 「0 违规 + 0 走廊内」自洽 ★
+    #     · 「物理 4.3mm 空带」= [51.850, 56.150] (★只报数★)
+    #       ⇒ Δy=+4.05 的孔 (y=55.450) **仍在物理空带内** ⇒ 本测试把这条**也钉死** (不许糊过去) ★
     def c4():
         pads = [
             dict(ref="CONN_CAM", num="1", x=78.9, y=51.4, w=0.275, h=0.9,
@@ -532,8 +584,10 @@ def run_selftest():
         r = analyse(pads, [], vias, 4.0)
         assert r["summary"]["n_drop_esc_violation"] == 0, r["summary"]
         assert r["summary"]["n_drop_in_corridor"] == 0, r["summary"]
+        # ★**物理空带口径必须仍报「在带内」** (★不许为了好看把这条改成 0★)
+        assert r["summary"]["n_drop_in_phys_band"] == 1, r["summary"]
         return True
-    add("★反向④· 合规假板 (Δy=+4.05) ⇒ 0 违规 0 走廊内", c4)
+    add("★反向④· 合规假板 (Δy=+4.05) ⇒ 0 违规 0 规则走廊内 (物理空带内 1)", c4)
 
     # ⑤ ★反向用例: 造一块"臂 r 同款"的假板 ⇒ 必须判红 (★证明闸不是恒绿★)
     def c5():
@@ -564,16 +618,26 @@ def run_selftest():
         return True
     add("★反向⑥· 压脚判定层感知 (In2.Cu 不压 F.Cu 焊盘 · F.Cu 压)", c6)
 
-    # ⑦ ★反向: 走廊带边界必须按【实测的 51.850..56.150】判定
+    # ⑦ ★反向: 走廊带边界必须按【实测的 51.850..55.400 (规则保护口径)】判定
+    #   ★★2026-12-10 hw-lead: 旧版用单一走廊带 [51.850..56.150] ⇒ 「55.45 算带内」
+    #     ⇒ 与测试 ④ (「55.45 算带外」) **自相矛盾** ⇒ 旧版 ④/⑦ 不可能同时通过 ★
+    #     ⇒ ★**现在两个口径分开钉死** (★判据方向没变★) ★
     def c7():
         pads = [dict(ref="CONN_CAM", num="1", x=78.9, y=51.4, w=0.275, h=0.9,
                      net="GND", layers=["F.Cu"])]
-        for y, want in ((52.30, 1), (55.45, 1), (56.20, 0), (51.80, 0)):
+        # ★规则保护带 = [51.850, 55.400] (边界值 55.35 在内 / 55.45 在外)
+        for y, want in ((52.30, 1), (55.35, 1), (55.45, 0), (56.20, 0),
+                        (51.80, 0)):
             v = dict(x=78.9, y=y, d=0.6, layers=["F.Cu", "B.Cu"], net="GND")
             r = analyse(pads, [], [v], 4.0)
             assert r["summary"]["n_drop_in_corridor"] == want, (y, r["summary"])
+        # ★物理 4.3mm 空带 = [51.850, 56.150] (边界值 55.45 在内 / 56.20 在外)
+        for y, want in ((55.45, 1), (56.15, 1), (56.20, 0)):
+            v = dict(x=78.9, y=y, d=0.6, layers=["F.Cu", "B.Cu"], net="GND")
+            r = analyse(pads, [], [v], 4.0)
+            assert r["summary"]["n_drop_in_phys_band"] == want, (y, r["summary"])
         return True
-    add("★反向⑦· 走廊带边界 51.850..56.150 (四档边界值)", c7)
+    add("★反向⑦· 走廊带双口径边界 (规则带 51.850..55.400 / 物理带 ..56.150)", c7)
 
     # ⑧ ★反向: Δy 汇总必须取真实 min/max
     def c8():

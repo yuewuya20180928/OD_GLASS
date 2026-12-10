@@ -163,3 +163,37 @@ python3 state/issue_check.py --json | python3 -c "import json,sys;d=json.load(sy
 - ★**sw-lead 子会话「ISS116 机制独立复核」** — running · runId `377be487` · child `agent:sw-lead:subagent:140de5f0…` ⇒ 交卷后 main 落 ISS-116 `verified` ★
 
 ★**零写板 · 零改生成器 · 零改闸 · 零改别人分片 (只写 main 自己的 pm.yaml) · 零外发 · 未代老板拍板 (逐字留痕) ★**
+
+
+---
+
+## ★追加 · 第三段 (2026-12-10 10:1x~10:5x) · ★**臂 z 起跑 (唯一变量 = `PCB_GND_ESC_FIX=1`)· 零改源码** ★
+
+### ★① 臂 z 的设计 (★证据链四层·★全是本机实读实跑★)★
+
+| 层 | 证据 | 出处 |
+|---|---|---|
+| ① 现象 | ★**CONN_CAM 的 8 个 GND 下拉孔全部 Δy=+0.900** ⇒ 违反 `|Δy|≥4.0` (8/8) ⇒ **8 个全落在 CSI 逃逸走廊带内** (规则带 y 51.850..55.400 / 物理空带 ..56.150) ⇒ **走廊被切成 0.9mm 的缝** | ★`HW/check_conn_cam_escape.py` (hw-lead 交) · ★**main 10:4x 本机实跑: selftest 8/8 `ALL TESTS PASS` + 对臂 r 终板实跑读数逐字 (8 孔 / 8 违规 / 8 在走廊内 / Δy 0.9..0.9)★** ★ |
+| ② 根因 | ★**GND 下拉孔不落环格, 而是落 `escape_stub()` 出脚直道的末端 (anchor); 而 escape_stub 只查 `_stub_clear`/`_stub_vs_routed` ⇒ 不查 `_gnd_drop_esc_ok` ⇒ 逃逸规则只在环格路径上生效 ⇒ 最常见的路径绕过了它** | ★`state/gen_pcb_routing.py:2203-2226` (源码注释逐字) ★ |
+| ③ 现成修法 | ★**`PCB_GND_ESC_FIX=1` (env 门控, 默认关 ⇒ 逐位不变)** ⇒ 「anchor 违反走廊 ⇒ 改走『长出脚』: 沿垂直方向走到满足 `|Δy|≥MIN` ⇒ 再不行就落回环格路径 (那里有检查)」 | ★`state/gen_pcb_routing.py:184` (`GND_ESC_FIX = os.environ.get("PCB_GND_ESC_FIX","0")=="1"`) ★ |
+| ④ 防回归 | ★**`state/_test_gnd_esc_fix.py` ⇒ 12 条断言 `ALL PASS`** ⇒ 打印「★★GND 下拉孔逃逸走廊修正: ON」⇒ 历史基线「CONN_CAM 的 GND 下拉孔违反 [Δy≥4.0mm] = 7 个; 卡死 A2 五条端点的 4 个 = .13/.16/.19/.21 (Δy=0.900)」 | ★**main 10:5x 用 `state/pcbnew_py.sh` 本机实跑 (★裸 python 缺 pcbnew 模块, 必须走 kicad python★)** ★ |
+
+### ★② 臂 z 的 A/B 洁净度 (★逐项实测)★
+- ★**唯一变量** = `PCB_GND_ESC_FIX=1` ⇒ 其余配方与臂 r 逐位同 (29 网名前置 / PRIO_SPAN_SORT=0 / 优先名单改序 / CONN_LIGHT:DOWN / `PCB_W_MIN=0.20` / RESERVE md5 `1950683f…`) ★
+- ★**PP 逐字节相同**: 臂 r env `PCB_PART_POS` md5 `0912c40fa378667b62a03a896aca3fda` (5095 B) = 臂 z PP (acdown 文件) md5 **同值** ✔
+- ★**生成器副本 md5 与臂 r 逐字节相同**: `12b90d0933ab0ab063ac38ddefc86bb8` ✔ ⇒ ★**零改生成器·零改路由器源码** ★
+- ★**板上布局逐位同臂 r**: 臂 z 日志逐字「[批1] 与 env PCB_PART_POS 冲突 **7** 处」(= 臂 r 同 7 处, 含 4 只 `TP_CSI_*`) ✔
+- ★**起跑**: 2026-12-10 **10:42:55** · PID **1193444** (setsid 脱离进程组) · timeout 28800s
+- ★**★变量生效的现场铁证 (臂 z 路由日志第 32 行逐字)★**: 「★★GND 下拉孔逃逸走廊修正: **ON** (★anchor 违规 ⇒ 改走长出脚/落回环格★)」+ 第 31 行「连接器逃逸走廊禁放 GND 下拉孔: {'CONN_CAM': 4.0, 'CONN_LIGHT': 2.0}」+ ★**开局三条 CSI 网已 ok=True 失败脚=0** (臂 r 的 CSI 簇是主要堵点) ★
+- ★**板三证**: 起跑前 `611b869e13518c3c023fb178f91a0075` / 4,940,213 B / `2026-11-06 07:07:17.362193413` ⇒ **零写板** (留证 `state/.verify/_board_before_armz.txt`) ★
+
+### ★③ 另一件实事: ISS-116 独立复核落地 (★sw-lead·★main 已回读逐条核过★)★
+- ★**sw-lead 三趟**: 前两趟 ~9m50s 超时且**零产物** ⇒ ★**收窄后第三趟 (cont2, 只补尾巴) 7m8s 交卷成功** ★ ⇒ 交卷页 `SW/HANDOFF/2026-12-10_sw-lead_ISS116_mechanism_verify.md` (990 → **2617 B**, 追加式·原页一字未删) + 分片 claim (`sw.yaml` L7505, frag_write rc=0) ★
+- ★**main 复核读数**: ① token 守护 rc=0 / 0.0M (阈值 8.0M) ② 上次推送 12-10 05:27:01 ③ cron 两 job enabled=True (`lastRunStatus=None` = **读法问题**, run 状态在 `~/.openclaw/cron/runs/*.jsonl`) ④ 总表 3 条抽查逐条实跑对得上 (pinout 闸 rc=0 / stage_gate G1 缺 1 = unc 45 / G3 缺 4) + 旁证 merge.py 产出 1070 / 冲突 0 与总表逐字一致 ⇒ ★**结论: 机制在跑; 唯一真差异 = 本地快照落后 33.8 小时** ★
+- ★**⇒ 落 `ISS-116` = `verified`** (verify_by=sw-lead ≠ owner=boss ⇒ C3 成立 · verify_date=2026-12-10 · verify_result=pass) ⇒ ★**其余 442 条逐字未变 · 总条数 443 不变** ★
+- ★**并发写会话收尸**: ★`subagents list` 实读 sw-lead 当时有 **3 条 running** ⇒ ★**掐掉 2 条只留 1 条** (★铁律: 一个 agent 同时只允许一个写会话★) ⇒ 已写进 LESSONS **L-109** ★
+
+### ★④ 顺手修掉的一处真缺陷 (★sw-lead 查出来的唯一真差异★)★
+- ★**`PROGRESS_SNAPSHOT.md`** (★老板 09:59 要求的"断电可恢复快照"★) 停在 12-08 19:38 ⇒ ★**比上次推送旧 33.8 小时** ⇒ ★**根因 = 10 分钟播报 job 的 NO_REPLY 快路径把"落本地快照"一起跳过了** ⇒ ★**已当场重刷 (4044 B @12-08 19:38 → 2949 B @10:10 10:33:40)** ★ ⇒ 结构性修法待做 (★已写进 LESSONS **L-110**★) ★
+
+★**零写板 · 零改生成器 · 零改路由器源码 · 零改闸 · 零改别人分片 · 零外发 · 未代老板拍板** ★
