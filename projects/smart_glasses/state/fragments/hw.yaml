@@ -10621,6 +10621,13 @@ interface_claims:
   value: 60.100 (10x C_AC_CSI_* down 1.6 from 58.500); TP_CSI_* still 55.300 (in-frame)
   note: ★臂 r 配方现状 · ⇒ 臂 r 也没执行 D4 (与 main 12-09 实读一致) · ISS-430 框外空位表按 AC@58.500 算 ⇒ 前提已变
   ref: HW/PCB/BOARD_ONEPASS_ARM_Y_GEOM_PRECHECK.md §1-2
+- key: conn_cam_escape_probe_20261210
+  value: '8 个 CONN_CAM GND 孔全落 Δy=+0.900 (孔心 y=52.300) 8/8 在 CSI 逃逸走廊带内 (规则带+物理带); 根因=逃逸规则只在环格路径 gen_pcb_routing.py:2277
+    生效, escape_stub 的 anchor 路径 (L2199) 绕过它 (L178-186 生成器自述), 臂 r 未开 PCB_GND_ESC_FIX; 臂 z 唯一变量=加 PCB_GND_ESC_FIX=1
+    (env 够得着: trip020z 实测 3 孔 Δy=+5.200, 0违反/0规则带/0物理带), 但单旋钮清不掉缝合铜 (trip020z 压脚 9 处/被压 5 脚) ⇒ 孔清了铜没清;
+    闸脚本 8/8 ALL TESTS PASS + 对臂 r 终板报出 3 处出脚区压脚(非恒绿); 交卷页 HW/PCB/BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md'
+  note: 交卷页 HW/PCB/BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md (54 行 · B1~B6 六块)
+  ref: ''
 open_questions:
 - id: HW-Q1
   to: main

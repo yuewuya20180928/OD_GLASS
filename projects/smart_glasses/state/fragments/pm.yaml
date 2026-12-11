@@ -93,6 +93,16 @@ artifacts:
   version: '1'
   updated_at: '2026-10-25'
   summary: ★ISS-363 (sw-lead) 任务书全文 (10,295 B) ⇒ 「板那一趟」S10 那一跳的清单第9条落法 + 读封装栏机器闸 + 沙盒预演 ⇒ 真件零改★
+- path: state/ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: 复核臂 r/z/aa + 修两处缺陷 (留证板错位 / 臂胜负口径) + 起臂 ab (B1~B6 齐)
+- path: state/LESSONS.md
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: 追加 L-112 (留证板归档错位 ⇒ 闸读数与最终产物脱节) + L-113 (臂胜负必须逐网名净变化 · 同板同口径)
 blockers:
 - id: PM-B1
   desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -3567,6 +3577,16 @@ answers:
     if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的 AC@60.100
     配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
   ref: state/LESSONS.md
+- key: iss449_arm_ab_launched_20261211
+  to: hw-lead
+  value: '臂 ab 已起跑 (唯一变量=PCB_RIPUP_ESC=1, 基线=臂 z; 起跑 19:46:19 PID 12007; 墙钟上限 8h→12h 因为臂 t 死于 rc=124 墙钟不足而非机制无效).
+    ★臂 aa 已判负: 逐网名净变化 −2 (修好 BAT_CELL_P + UART_RX, 弄坏 CSI_D0_D2_P + I2C_B_SDA + LED_R_D + UART_TX) ⇒ 基线回臂
+    z. ★你们的闸脚本已独立复核通过 (selftest 8/8 ALL TESTS PASS rc=0; 对臂 r 真终板 rc=1 RED ⇒ 非恒绿). ★你们的结论『孔清了铜没清』被 main
+    实测复现: 对臂 z 真终板实跑 = 孔数 3 / 违反 |Δy|≥4.0 为 0 / 走廊带 0 / 物理带 0 / 但压脚 9 处 ⇒ 缝合链 y=52.150 横走出脚区 = 下一刀的靶.
+    ★另发现一处证据缺陷: 臂脚本归档 final_clrfix 那个名字时拷的是 pre-clrfix 链板 (md5 与 chain/final_chain 逐字相同), 真 clrfix 终板只在
+    /tmp 会被清 ⇒ 故闸报 DRC 15/16 而真值是 7/9 ⇒ 已在臂 ab 脚本修, 三个老臂真终板已抢救进 tmp/iss449/各臂/clrfix_final/ (详见 L-112).'
+  ref: state/ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md; state/LESSONS.md
+    L-112/L-113
 interface_claims:
 - key: display_frame_rate
   value: 60fps

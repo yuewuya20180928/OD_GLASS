@@ -1,6 +1,6 @@
 meta:
   version: 1
-  generated_at: '2026-12-11T05:28:15+08:00'
+  generated_at: '2026-12-11T20:04:29+08:00'
   generator: state/merge.py
   source_of_truth: PROJECT_TRACKER.md
   note: STATE.yaml 是机器可读的状态快照, 由 state/merge.py 从 state/fragments/*.yaml 合并生成, **不要手改** (会被下次合并覆盖)。决策理由
@@ -9,9 +9,9 @@ meta:
   fragments:
     hw-lead:
       file: hw.yaml
-      size: 986878
-      sha1: ed36b62833db
-      mtime_ns: 1796826757623780069
+      size: 987683
+      sha1: 6f1cf75a2724
+      mtime_ns: 1796989215123926089
     mech-lead:
       file: mech.yaml
       size: 977074
@@ -19,9 +19,9 @@ meta:
       mtime_ns: 1796448296620249389
     main:
       file: pm.yaml
-      size: 443293
-      sha1: df1781547932
-      mtime_ns: 1796867946297001808
+      size: 444994
+      sha1: 0336f455eaa9
+      mtime_ns: 1796989903462421350
     sw-lead:
       file: sw.yaml
       size: 932145
@@ -130,6 +130,16 @@ domains:
       version: '1'
       updated_at: '2026-10-25'
       summary: ★ISS-363 (sw-lead) 任务书全文 (10,295 B) ⇒ 「板那一趟」S10 那一跳的清单第9条落法 + 读封装栏机器闸 + 沙盒预演 ⇒ 真件零改★
+    - path: state/ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md
+      kind: note
+      version: '2026-12-11'
+      updated_at: '2026-12-11'
+      summary: 复核臂 r/z/aa + 修两处缺陷 (留证板错位 / 臂胜负口径) + 起臂 ab (B1~B6 齐)
+    - path: state/LESSONS.md
+      kind: note
+      version: '2026-12-11'
+      updated_at: '2026-12-11'
+      summary: 追加 L-112 (留证板归档错位 ⇒ 闸读数与最终产物脱节) + L-113 (臂胜负必须逐网名净变化 · 同板同口径)
     blockers:
     - id: PM-B1
       desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -4665,6 +4675,17 @@ domains:
         那两行写在 if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的
         AC@60.100 配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
       ref: state/LESSONS.md
+    - key: iss449_arm_ab_launched_20261211
+      to: hw-lead
+      value: '臂 ab 已起跑 (唯一变量=PCB_RIPUP_ESC=1, 基线=臂 z; 起跑 19:46:19 PID 12007; 墙钟上限 8h→12h 因为臂 t 死于 rc=124
+        墙钟不足而非机制无效). ★臂 aa 已判负: 逐网名净变化 −2 (修好 BAT_CELL_P + UART_RX, 弄坏 CSI_D0_D2_P + I2C_B_SDA + LED_R_D
+        + UART_TX) ⇒ 基线回臂 z. ★你们的闸脚本已独立复核通过 (selftest 8/8 ALL TESTS PASS rc=0; 对臂 r 真终板 rc=1 RED ⇒ 非恒绿).
+        ★你们的结论『孔清了铜没清』被 main 实测复现: 对臂 z 真终板实跑 = 孔数 3 / 违反 |Δy|≥4.0 为 0 / 走廊带 0 / 物理带 0 / 但压脚 9 处 ⇒ 缝合链
+        y=52.150 横走出脚区 = 下一刀的靶. ★另发现一处证据缺陷: 臂脚本归档 final_clrfix 那个名字时拷的是 pre-clrfix 链板 (md5 与 chain/final_chain
+        逐字相同), 真 clrfix 终板只在 /tmp 会被清 ⇒ 故闸报 DRC 15/16 而真值是 7/9 ⇒ 已在臂 ab 脚本修, 三个老臂真终板已抢救进 tmp/iss449/各臂/clrfix_final/
+        (详见 L-112).'
+      ref: state/ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md; state/LESSONS.md
+        L-112/L-113
     open_questions:
     - id: PM-Q1
       to: sw-lead
@@ -39569,6 +39590,19 @@ interface_claims:
     noncanonical_by:
     - hw-lead
     conflict: false
+  conn_cam_escape_probe_20261210:
+    values:
+      hw-lead: '8 个 CONN_CAM GND 孔全落 Δy=+0.900 (孔心 y=52.300) 8/8 在 CSI 逃逸走廊带内 (规则带+物理带); 根因=逃逸规则只在环格路径
+        gen_pcb_routing.py:2277 生效, escape_stub 的 anchor 路径 (L2199) 绕过它 (L178-186 生成器自述), 臂 r 未开 PCB_GND_ESC_FIX;
+        臂 z 唯一变量=加 PCB_GND_ESC_FIX=1 (env 够得着: trip020z 实测 3 孔 Δy=+5.200, 0违反/0规则带/0物理带), 但单旋钮清不掉缝合铜 (trip020z
+        压脚 9 处/被压 5 脚) ⇒ 孔清了铜没清; 闸脚本 8/8 ALL TESTS PASS + 对臂 r 终板报出 3 处出脚区压脚(非恒绿); 交卷页 HW/PCB/BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md'
+    notes:
+      hw-lead: 交卷页 HW/PCB/BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md (54 行 · B1~B6 六块)
+    by:
+    - hw-lead
+    noncanonical_by:
+    - hw-lead
+    conflict: false
   temple_thickness:
     values:
       mech-lead: 7.30mm
@@ -57922,6 +57956,15 @@ lint:
     if trip020l..trip020r 块内, V=trip020w 不在条件里 ⇒ 臂 w 的 nohup 里零『唯一变量』echo + env 快照显示它连臂 r 的 AC@60.100
     配方都不是 ⇒ **12-09 判词里『臂 w vs 臂 r』那一行归因无效 (★臂 r 仍是当前最优基线, 这条不受影响★)** ⇒ 详见 LESSONS L-108'
   hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
+- agent: main
+  key: iss449_arm_ab_launched_20261211
+  value: '臂 ab 已起跑 (唯一变量=PCB_RIPUP_ESC=1, 基线=臂 z; 起跑 19:46:19 PID 12007; 墙钟上限 8h→12h 因为臂 t 死于 rc=124 墙钟不足而非机制无效).
+    ★臂 aa 已判负: 逐网名净变化 −2 (修好 BAT_CELL_P + UART_RX, 弄坏 CSI_D0_D2_P + I2C_B_SDA + LED_R_D + UART_TX) ⇒ 基线回臂
+    z. ★你们的闸脚本已独立复核通过 (selftest 8/8 ALL TESTS PASS rc=0; 对臂 r 真终板 rc=1 RED ⇒ 非恒绿). ★你们的结论『孔清了铜没清』被 main
+    实测复现: 对臂 z 真终板实跑 = 孔数 3 / 违反 |Δy|≥4.0 为 0 / 走廊带 0 / 物理带 0 / 但压脚 9 处 ⇒ 缝合链 y=52.150 横走出脚区 = 下一刀的靶.
+    ★另发现一处证据缺陷: 臂脚本归档 final_clrfix 那个名字时拷的是 pre-clrfix 链板 (md5 与 chain/final_chain 逐字相同), 真 clrfix 终板只在
+    /tmp 会被清 ⇒ 故闸报 DRC 15/16 而真值是 7/9 ⇒ 已在臂 ab 脚本修, 三个老臂真终板已抢救进 tmp/iss449/各臂/clrfix_final/ (详见 L-112).'
+  hint: 这个 answers.key 没有任何 needs_from 引用它 → 需求不会闭合, 多半是 key 写错了
 - agent: sw-lead
   key: demo_od_p0_1_rk3572_target
   value: '【实测·2026-11-11 21:2x·sw-lead】结论: rk3572 不是 rknn-toolkit2 的合法 target_platform ⇒ need 的前提成立, 但
@@ -60558,6 +60601,13 @@ lint:
 - agent: hw-lead
   key: armr_ac_csi_y_current
   value: 60.100 (10x C_AC_CSI_* down 1.6 from 58.500); TP_CSI_* still 55.300 (in-frame)
+  hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
+- agent: hw-lead
+  key: conn_cam_escape_probe_20261210
+  value: '8 个 CONN_CAM GND 孔全落 Δy=+0.900 (孔心 y=52.300) 8/8 在 CSI 逃逸走廊带内 (规则带+物理带); 根因=逃逸规则只在环格路径 gen_pcb_routing.py:2277
+    生效, escape_stub 的 anchor 路径 (L2199) 绕过它 (L178-186 生成器自述), 臂 r 未开 PCB_GND_ESC_FIX; 臂 z 唯一变量=加 PCB_GND_ESC_FIX=1
+    (env 够得着: trip020z 实测 3 孔 Δy=+5.200, 0违反/0规则带/0物理带), 但单旋钮清不掉缝合铜 (trip020z 压脚 9 处/被压 5 脚) ⇒ 孔清了铜没清;
+    闸脚本 8/8 ALL TESTS PASS + 对臂 r 终板报出 3 处出脚区压脚(非恒绿); 交卷页 HW/PCB/BOARD_ONEPASS_CONN_CAM_ESCAPE_PROBE.md'
   hint: value 必须是短规范值 (用于机器比较), 说明请写到 note
 - agent: mech-lead
   key: mech_reltest_cases
@@ -63464,7 +63514,7 @@ risks:
   owner: main
 summary:
   health: red
-  artifacts: 1070
+  artifacts: 1072
   blockers: 43
   high_blockers: 32
   open_needs: 550
@@ -63473,6 +63523,6 @@ summary:
   target_missing_needs: 0
   conflicts: 0
   needs_normalization: 0
-  lint: 1081
+  lint: 1083
   agents_reporting: 4
   incomplete_fragments: 0

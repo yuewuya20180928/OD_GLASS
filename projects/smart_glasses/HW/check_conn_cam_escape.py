@@ -18,6 +18,16 @@
   · 但 ★**没有任何闸在管"CONN_CAM 的 GND 孔落位"** ⇒ ⇒ ★**臂 z 起跑前必须先把这条线钉死** ★
   · ★**这一闸必须能报红** (★臂 r 实读就是红的★) ⇒ ★**不能是恒绿**★
 
+★**2026-12-10 hw-lead 增补 (★只加严·不放宽★)**: ★**出脚区"异网互压"判据 (③b)★**
+  · ★**为什么**: ③ 只查「CONN_CAM 的**脚**被异网铜压住」⇒ ★**臂 r 终板上 = 0 处** ★
+    ⇒ 但臂 r 终板的 KiCad DRC (13 条) 里有 ★**2 条落在 CONN_CAM 出脚区** ★
+      (① CSI_D0_D0_P 走线 × CSI_D0_D0_N 过孔 @ (85.325,50.325) ⇒ 实际净距 0.1760mm
+        ② DSI_D0_CK_N 走线 × DSI_D0_CK_P 过孔 @ (87.700,50.200) ⇒ 实际净距 0.1937mm)
+    ⇒ ★**这 2 条是"逃逸走廊被切成 0.9mm 缝"的直接代价** ⇒ ★**闸必须能报出来 (★否则闸对臂 r 是"假绿"★)★**
+  · ★**判据**: 出脚区 (x 78..95 · y = 焊盘行 ± min_dy) 内 ★**跨网铜对净距 < 0.20mm** ★
+    ⇒ 走线×走线(同层) / 走线×过孔(通孔贯穿所有层) / 过孔×过孔 / CONN_CAM 焊盘×异网铜(层感知) ★
+  · ★**判据方向没变** (阈值仍是 DRC_CLEARANCE 0.20mm · 只加严) ★
+
 ★**硬边界 (★本闸自己也要守★)**:
   · ★**零写板** —— 只读; 前后双读 `HW/PCB/demo_mainboard.kicad_pcb` 的 md5/size/mtime 并打印
   · ★**零落表** —— 不碰 `state/issue_log.yaml` / `state/fragments/*` / 任何台账
@@ -292,6 +302,96 @@ def via_gap(pad, via):
     return rect_circle_gap(rect_of(pad), via["x"], via["y"], via["d"] / 2.0)
 
 
+def zone_box(min_dy=ESC_MIN_DEFAULT):
+    """★CONN_CAM 出脚区 (★判"压脚"的区域★) = 走廊 x 范围 × 焊盘行 ± min_dy ★"""
+    return (CORRIDOR_X0, CONN_CAM_PAD_ROW_Y - min_dy,
+            CORRIDOR_X1, CONN_CAM_PAD_ROW_Y + min_dy)
+
+
+def zone_presses(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
+    """★出脚区内的【跨网铜互压】(★净距 < DRC_CLEARANCE★) ⇒ 机器可判的"压脚"清单 ★
+       ★**层感知**: 走线×走线只比同层; 过孔是通孔 ⇒ 贯穿所有层 ⇒ 与任何层都冲突 ★
+       ★**同网不算** (同网铜本来就该挨着) ★
+       ★**只加严, 不放宽** (阈值 = DRC_CLEARANCE 0.20mm) ★"""
+    x0, y0, x1, y1 = zone_box(min_dy)
+
+    def _inbox(x, y):
+        return x0 <= x <= x1 and y0 <= y <= y1
+
+    def _thit(t):
+        return not (max(t["x1"], t["x2"]) < x0 or min(t["x1"], t["x2"]) > x1
+                    or max(t["y1"], t["y2"]) < y0 or min(t["y1"], t["y2"]) > y1)
+
+    tz = [t for t in tracks if _thit(t)]
+    vz = [v for v in vias if _inbox(v["x"], v["y"])]
+    pz = [p for p in pads if p.get("ref") == CONN_CAM_REF and _inbox(p["x"], p["y"])]
+    out = []
+
+    def _add(g, kind, a_net, b_net, layer, geom):
+        out.append(dict(gap=round(g, 4), kind=kind, net=a_net, other=b_net,
+                        layer=layer, geom=geom))
+
+    # ① 走线 × 走线 (同层)
+    for i in range(len(tz)):
+        a = tz[i]
+        for j in range(i + 1, len(tz)):
+            b = tz[j]
+            if a["layer"] != b["layer"] or not a["net"] or a["net"] == b["net"]:
+                continue
+            g = _seg_seg_dist(a["x1"], a["y1"], a["x2"], a["y2"],
+                              b["x1"], b["y1"], b["x2"], b["y2"]) \
+                - a["w"] / 2.0 - b["w"] / 2.0
+            if g < DRC_CLEARANCE:
+                _add(g, "track-track", a["net"], b["net"], a["layer"],
+                     "(%.3f,%.3f)->(%.3f,%.3f) vs (%.3f,%.3f)->(%.3f,%.3f)"
+                     % (a["x1"], a["y1"], a["x2"], a["y2"],
+                        b["x1"], b["y1"], b["x2"], b["y2"]))
+    # ② 走线 × 过孔 (过孔贯穿所有层)
+    for t in tz:
+        for v in vz:
+            if not t["net"] or t["net"] == v["net"]:
+                continue
+            g = _pt_seg_dist(v["x"], v["y"], t["x1"], t["y1"], t["x2"], t["y2"]) \
+                - v["d"] / 2.0 - t["w"] / 2.0
+            if g < DRC_CLEARANCE:
+                _add(g, "track-via", t["net"], v["net"], t["layer"],
+                     "(%.3f,%.3f)->(%.3f,%.3f) vs via(%.3f,%.3f) d=%.2f"
+                     % (t["x1"], t["y1"], t["x2"], t["y2"], v["x"], v["y"], v["d"]))
+    # ③ 过孔 × 过孔
+    for i in range(len(vz)):
+        a = vz[i]
+        for j in range(i + 1, len(vz)):
+            b = vz[j]
+            if not a["net"] or a["net"] == b["net"]:
+                continue
+            g = math.hypot(a["x"] - b["x"], a["y"] - b["y"]) \
+                - a["d"] / 2.0 - b["d"] / 2.0
+            if g < DRC_CLEARANCE:
+                _add(g, "via-via", a["net"], b["net"], "/".join(a["layers"]),
+                     "via(%.3f,%.3f) vs via(%.3f,%.3f)"
+                     % (a["x"], a["y"], b["x"], b["y"]))
+    # ④ CONN_CAM 焊盘 × 异网铜 (层感知)
+    for p in pz:
+        for t in tz:
+            if not t["net"] or t["net"] == p["net"]:
+                continue
+            g = pad_gap(p, t)
+            if g < 1e8 and g < DRC_CLEARANCE:
+                _add(g, "pad-track", p["net"], t["net"], t["layer"],
+                     "CONN_CAM.%s @(%.3f,%.3f) vs (%.3f,%.3f)->(%.3f,%.3f)"
+                     % (p["num"], p["x"], p["y"], t["x1"], t["y1"], t["x2"], t["y2"]))
+        for v in vz:
+            if not v["net"] or v["net"] == p["net"]:
+                continue
+            g = via_gap(p, v)
+            if g < 1e8 and g < DRC_CLEARANCE:
+                _add(g, "pad-via", p["net"], v["net"], "/".join(v["layers"]),
+                     "CONN_CAM.%s @(%.3f,%.3f) vs via(%.3f,%.3f) d=%.2f"
+                     % (p["num"], p["x"], p["y"], v["x"], v["y"], v["d"]))
+    out.sort(key=lambda z: z["gap"])
+    return out
+
+
 def esc_ok(pad_y, via_y, minimum, direction="ANY"):
     """★复刻 `state/.router_src_v50.py` 的 `_gnd_drop_esc_ok` 语义★
        ★UP = 往 y 减小方向躲 · DOWN = 往 y 增大方向躲 · ANY = 对称 ★"""
@@ -404,6 +504,9 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
             pressed.append(dict(pad=p["num"], net=p["net"], x=p["x"], y=p["y"],
                                 hits=hits[:6]))
 
+    # ---------- ③b 出脚区"异网互压" (★机器可判的压脚清单★) ----------
+    zp = zone_presses(pads, tracks, vias, min_dy)
+
     # ---------- ④ 汇总 ----------
     n_viol = sum(1 for r in drop_rows
                  if r["via"] is not None and not r["esc_ok_any"])
@@ -434,8 +537,10 @@ def analyse(pads, tracks, vias, min_dy=ESC_MIN_DEFAULT):
                      n_drop_in_phys_band=n_in_phys,
                      dy_min=(min(dys) if dys else None),
                      dy_max=(max(dys) if dys else None),
-                     n_pressed_pads=len(pressed)),
+                     n_pressed_pads=len(pressed),
+                     n_zone_press=len(zp)),
         pressed=pressed,
+        zone_press=zp,
     )
 
 
@@ -514,6 +619,19 @@ def report(pads, tracks, vias, res, board, min_dy):
                   % (h["gap"], h["kind"], h["net"], h["layer"], h["geom"]))
     print()
     print("─" * 78)
+    print("③b CONN_CAM 出脚区压脚 (★跨网铜净距 < %.2fmm · 区 = x %.1f..%.1f · y %.3f..%.3f★)"
+          % (DRC_CLEARANCE, CORRIDOR_X0, CORRIDOR_X1,
+             CONN_CAM_PAD_ROW_Y - min_dy, CONN_CAM_PAD_ROW_Y + min_dy))
+    print("─" * 78)
+    if not res.get("zone_press"):
+        print("  (无)")
+    for z in res.get("zone_press", [])[:20]:
+        print("  ★ %+0.4fmm  %-11s %-16s × %-16s [%s]  %s"
+              % (z["gap"], z["kind"], z["net"], z["other"], z["layer"], z["geom"]))
+    if len(res.get("zone_press", [])) > 20:
+        print("  ... (共 %d 处)" % len(res["zone_press"]))
+    print()
+    print("─" * 78)
     print("④ 汇总读数 (★机器可判★)")
     print("─" * 78)
     print("  GND 下拉孔数                        = %d" % s["n_drop"])
@@ -524,9 +642,11 @@ def report(pads, tracks, vias, res, board, min_dy):
           % (s["dy_min"], s["dy_max"]))
     print("  被异网铜压住的 CONN_CAM 脚数        = %d / %d"
           % (s["n_pressed_pads"], cc["n_pads"]))
+    print("  出脚区跨网铜互压处数 (★压脚★)      = %d"
+          % s.get("n_zone_press", 0))
     print()
     red = (s["n_drop_esc_violation"] > 0) or (s["n_drop_in_corridor"] > 0) \
-        or (s["n_pressed_pads"] > 0)
+        or (s["n_pressed_pads"] > 0) or (s.get("n_zone_press", 0) > 0)
     print("=== %s ===" % ("RED (有红)" if red else "ALL GREEN"))
     return red
 
@@ -615,8 +735,23 @@ def run_selftest():
         t_f = dict(t_in, layer="F.Cu")
         r2 = analyse(pads, [t_f], [], 4.0)
         assert r2["summary"]["n_pressed_pads"] == 1, r2["summary"]
+        # ★★2026-12-10 hw-lead 增补: ★**出脚区"跨网互压"必须可判 (★层感知 + 同网不算★) ★★
+        _p = [dict(ref="CONN_CAM", num="1", x=78.9, y=51.4, w=0.275, h=0.9,
+                   net="GND", layers=["F.Cu"])]
+        _ta = dict(x1=80.0, y1=50.0, x2=81.0, y2=50.0, w=0.25,
+                   layer="F.Cu", net="NET_A")
+        _tb = dict(x1=80.0, y1=50.3, x2=81.0, y2=50.3, w=0.25,
+                   layer="F.Cu", net="NET_B")
+        rz = analyse(_p, [_ta, _tb], [], 4.0)
+        assert rz["summary"]["n_zone_press"] >= 1, rz["summary"]
+        # ★同网 ⇒ 不算压脚
+        rz2 = analyse(_p, [_ta, dict(_tb, net="NET_A")], [], 4.0)
+        assert rz2["summary"]["n_zone_press"] == 0, rz2["summary"]
+        # ★异层 ⇒ 不算压脚 (层感知)
+        rz3 = analyse(_p, [_ta, dict(_tb, layer="In2.Cu")], [], 4.0)
+        assert rz3["summary"]["n_zone_press"] == 0, rz3["summary"]
         return True
-    add("★反向⑥· 压脚判定层感知 (In2.Cu 不压 F.Cu 焊盘 · F.Cu 压)", c6)
+    add("★反向⑥· 压脚判定层感知 + 出脚区跨网互压可判", c6)
 
     # ⑦ ★反向: 走廊带边界必须按【实测的 51.850..55.400 (规则保护口径)】判定
     #   ★★2026-12-10 hw-lead: 旧版用单一走廊带 [51.850..56.150] ⇒ 「55.45 算带内」
