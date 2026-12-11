@@ -1,0 +1,19 @@
+agent: main
+run_id: 2026-12-11_2055_sign_iss452_453_week_window
+updates:
+- id: ISS-452
+  set:
+    status: verified
+    verify_by: main
+    verify_date: '2026-12-11'
+    verify_result: pass
+    fix_ref: state/_week_20261211_sw-lead_fix_h1.py (★补登记·用闸自己的 scan_refs 现算★) + SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md §10 (★追加式·原 §1~§9 一行未删★) + HANDOFF/2026-12-11_sw-lead_周更新.md#B1-1+#B6-1
+  append_note: '★2026-12-11 20:55 main 独立复核签收 (★L-1 判据: 交卷页 + 分片 + 会话文件 三者 mtime 静默 ≥3 分钟·实测 10.1/9.9/7.4 分钟 ✅★)★: ① 闸源码 md5 `2099ca42a946f64b620e896ba8d2be0b` 逐字未动 (★与交卷声明一致 ⇒ 判据一个字没改·方向未放宽★) ② 闸实跑 `python3 SW/tools/check_sw_board_md5_rebase_readiness.py` ⇒ **7/7 通过 rc=0** (H1 引用面逐处覆盖 / H2 三类归属+处置+备注 / H3 历史留证不许改 / H4 判据脚本在册 / H5 合法改板通道 / H6 板面零写板自证 / H7 证据等级白名单+零挂起措辞) ③ 追加式符合口径 (原 §1~§9 零删除零改写) ⇒ ★**本周这一处确已补齐·签收** ★ ★**遗留缺口 (不因签收而消失)**: ★**§1 清单仍是【手写快照】⇒ SW 域每新增一份提到板 md5 的文档 ⇒ H1 必然复发★ ⇒ ★**main 已拍: 甲 = 清单自动生成** (★从扫描面现算 + 逐条人工裁决·三类归属/处置/备注三列仍须人工裁决·自动生成不许替人判「历史留证 vs 活判据」★) ⇒ 已开 need `iss452_md5_manifest_autogen_tool` (含 5 条机械验收线·★其中第⑤条是「新增一份提到板 md5 的 SW 文档后闸仍绿」= 复发被机制堵死的真判据·不是「今天绿」★·期望时限 12-18) ★ ★**边界**: ★**签收只认【本周这一处补齐】·不许被读成「结构缺口已闭合」★** · ★**main 自查**: 板三证 611b869e…/4,940,213 B/2026-11-06 07:07:17 逐字节未动 · 零写板 · 零落表 · 零挂链 (★grep -c state/gate_check.py = 0 ⇒ 守住了 main 的地界★) · 零外发 · 未替老板拍板 ★'
+- id: ISS-453
+  set:
+    status: verified
+    verify_by: main
+    verify_date: '2026-12-11'
+    verify_result: pass
+    fix_ref: SW/tools/check_model_asset_isolation_bypass.py (★新建闸·C1 工具层/C2 CLI-exec/C3 中间产物逃逸/C4 判据来源自证 四条判据·selftest 5/5·主跑 rc=1 逐条点名·--trace 加跑 C3b 字节级溯源★) + HANDOFF/2026-12-11_sw-lead_周更新.md#B1-2+#B4-2+#B6-3
+  append_note: '★2026-12-11 20:55 main 独立复核签收 (★L-1: 交卷页+分片+会话 三者静默 10.1/9.9/7.4 分钟 ≥3 ✅★)★: ① 新闸 `--selftest` ⇒ **5/5 通过 rc=0 末行 `ALL TESTS PASS`** (★含「改台账状态 ⇒ C2 命中集合必须跟着变」这条自证★) ② 主跑 ⇒ **rc=1 · 2/4 通过 · 红 = [C2, C3] 且逐条点名**: C2a 禁入资产 `MOD-YOLOV5S-640-ARS45-REBUILD` (state=licensing-hold) 的绝对路径/文件名/sha16 出现在 `SW/tools/int8_chain.py:67` / `iss263_extra_probe.py:8` / `rk3572_model_rebuild.sh:64` / `rknn_bench.py:121,124` ⇒ 含 `load_onnx`/`.build(`/`export_rknn` 原语 ⇒ CLI/exec 层无拦截; C3 `model_heads.onnx` sha16=adac68f8 台账里找不到 ⇒ 台账外中间产物 ⇒ 绕过台账的通道; C1 工具层 PASS + C4 判据来源自证 PASS ⇒ **闸非恒绿 + 判据来源是真源台账不是硬编码路径表** ⇒ ★**闸可签** ★ ★**闸红 ≠ 模型文件坏了** ★ ⇒ ★**红 = 「禁入交付物」这个隔离在 CLI/exec 层没有被执行 ⇒ 隔离是纸上的** ⇒ ★**处置权在 main/老板 (许可买 or 换栈 = ISS-087 老问题)·sw-lead 只报不改·main 不代拍许可** ★ ★**main 自查**: 板三证逐字节未动 · 零写板 · 零落表 · 零挂链 (★grep -c state/gate_check.py = 0★) · 零外发 · 未代拍 ★'

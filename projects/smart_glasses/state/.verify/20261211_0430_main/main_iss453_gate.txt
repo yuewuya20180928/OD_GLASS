@@ -1,0 +1,26 @@
+============================================================================================
+2026-12-11 周窗口 · 模型资产隔离绕道闸 (★铁律三: 工具层 + CLI/exec 层 两通道验法★)
+============================================================================================
+  根     = /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+  台账   = SW/tools/model_asset_check.py 的 MANIFEST 块 (★只读·不 import·零副作用★)
+  扫描面 = SW/**/*.{py,sh} (★不含 .md —— 文档提到一条禁入资产是【说明】不是【加载】★)
+--------------------------------------------------------------------------------------------
+  [PASS] C1 · 工具层通道 (★台账自己有没有真的执行隔离★)
+  [FAIL] C2 · CLI/exec 层通道 (★跑脚本的那条路上有没有拦截★)
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的绝对路径 '/home/yuewuya/Public/radxa_yolo/acuity_pipeline/model/yolov5s-sim.onnx' 出现在 SW/tools/int8_chain.py:67 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的文件名 'yolov5s-sim.onnx' 出现在 SW/tools/int8_chain.py:67 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的文件名 'yolov5s-sim.onnx' 出现在 SW/tools/iss263_extra_probe.py:8 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx', '.build(', 'export_rknn'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5N-640-ARS45-REBUILD (state=licensing-hold) 的文件名 'yolov5n-sim.onnx' 出现在 SW/tools/rk3572_model_rebuild.sh:64 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx', '.build(', 'export_rknn'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的绝对路径 '/home/yuewuya/Public/radxa_yolo/acuity_pipeline/model/yolov5s-sim.onnx' 出现在 SW/tools/rknn_bench.py:124 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx', '.build(', 'export_rknn'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的文件名 'yolov5s-sim.onnx' 出现在 SW/tools/rknn_bench.py:124 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx', '.build(', 'export_rknn'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        ⚠ ★[C2a] 禁入资产 MOD-YOLOV5S-640-ARS45-REBUILD (state=licensing-hold) 的sha16 '1e2c716bd16ed9d3' 出现在 SW/tools/rknn_bench.py:121 ⇒ 该脚本含【能变成产物】的原语 ['load_onnx', '.build(', 'export_rknn'] ⇒ CLI/exec 层【没有拦截】⇒ 判红★
+        · [豁免·审计工具] SW/tools/license_probe.py (★审计工具 (★源码认识隔离词汇⇒列举/探测是本职工作★) ⇒ 豁免)
+        · [豁免·审计工具] SW/tools/model_asset_check.py (★审计工具 (★源码认识隔离词汇⇒列举/探测是本职工作★) ⇒ 豁免)
+  [FAIL] C3 · 中间产物逃逸面 (★产物源必须在台账里·--trace 加跑字节级溯源★)
+        ⚠ ★产物源 model_heads.onnx (sha16=adac68f888bf61c2) 在台账里【找不到对应资产】⇒ 它是个【台账外的中间产物】⇒ 是一条【绕过台账的通道】⇒ 判红★
+  [PASS] C4 · 判据来源自证 (★C2 的判据来源必须是台账·不是硬编码路径表★)
+--------------------------------------------------------------------------------------------
+★闸结果: 2/4 通过 · 红 = ['C2', 'C3']
+★★**判读**: ★**红 ≠ 模型文件坏了** ★ ⇒ ★**红 = 「禁入交付物」这个隔离, 在 CLI/exec 层没有被执行** ★
+★★**⇒ 那条禁入资产随时可以被转成产物 ⇒ 隔离是纸上的** ★
+★★**处置权在 main / 老板 (许可买 or 换栈 = ISS-087 老问题) —— sw-lead 只报不改★ ★

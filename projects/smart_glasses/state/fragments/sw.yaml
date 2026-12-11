@@ -1,15 +1,13 @@
 agent: sw-lead
 role: 软件总工
-updated_at: '2026-12-04'
+updated_at: '2026-12-11'
 updated_by: sw-lead
 status:
-  phase: weekly_2026-12-04
+  phase: weekly_2026-12-11
   progress_pct: 100
   health: yellow
   updated_at: '2026-12-04'
-  summary: '周窗口(12-04)落盘完成: answers 78→82 (4条待答need全答) · claims 431→435 (+4) · artifacts 341→343 (+2)
-    · needs 138→141 (+3) · blockers 15条逐条复核(1条降级·14条写清客观卡点·8条卡板不可达) · 新登记并修完 ISS-450 (owner=sw-lead·status=fixed·verify_by=main·闸
-    rc=1→0 7/7 · selftest 10/10) · 交接单追加本周进展+B1-3/B2-5 · 零写板零落表零挂链零外发不代拍不自签台账'
+  summary: '周窗口(12-11)落盘完成:'
 artifacts:
 - path: SW/SW_REQUIREMENTS.md
   kind: requirements
@@ -2496,17 +2494,48 @@ artifacts:
   updated_at: '2026-10-25'
   summary: V-2/A3 落真源生成器的补丁 (幂等 · --dry-run/--apply · 旧块从目标自身切 · fail-closed) ⇒ 落表后重跑 gen_netlist.py 不再把
     D_ESD_USB_D 退回 2 脚件
+- path: SW/tools/check_model_asset_isolation_bypass.py
+  kind: tool
+  version: v1.0
+  updated_at: '2026-12-11'
+  summary: '★铁律三两通道验法闸 (ISS-451)★ 四条判据: C1 工具层通道 (台账自己有没有真执行隔离·含许可面自洽) · C2 CLI/exec 层通道 (非审计脚本引用禁入资产路径/sha
+    + 含 load_onnx/.build(/export_rknn 原语 ⇒ 判红并点名) · C3 中间产物逃逸面 (产物源必须能在台账里找到 + --trace 字节级溯源) · C4 判据来源自证
+    (C2 必须读台账不是写死路径表) · ★**实测 rc=1 (2/4 通过·C2+C3 红)·--selftest 5/5 (含[改台账状态 ⇒ C2 命中集合必须跟着变]这条自证) ★ · ★**只读
+    · 零写台账 · 零改既有闸判据 · 零挂链 (grep -c = 0) · 不代拍许可 ★** ★'
+- path: SW/tools/sw_hard_metrics_report.py
+  kind: tool
+  version: v1.0
+  updated_at: '2026-12-11'
+  summary: '★SW 侧硬指标真源报告器 (ISS-451)★ §1 端到端延迟 ms 用【框龄 (age) 模型】(age=ceil(T_od/帧周期)·三口径 A/B/C 单列·两基线 整机/demo
+    单列) 并同时算出【环节相加】的数做反例对照 (★铁律二: 相加那个一律作废·实测 yolov5n@640 口径A 相加 52.91 判过 vs age 67.34 判不过 ⇒ 结论翻转★) ·
+    §2 功耗 W × 皮肤侧温度 °C 【成对给出】(T_skin=35.0+50.13×P_W·ISO 13732-1 43°C 红线·铁律一) · §3 各段证据等级逐段列出 (S5/S10 =
+    0数据 ⇒ 整条结论 = 推算) · ★**--selftest 16/16 rc=0 (含值型护栏: 逐字复现已发布整机账 8/8 + demo 账 3/3 ⇒ 防止口径漂移) ★ · ★**板端实测
+    0 次 ⇒ 本脚本不产出任何板端实测值★ ★'
+- path: HANDOFF/2026-12-11_sw-lead_周更新.md
+  kind: handoff
+  version: v1.0
+  updated_at: '2026-12-11'
+  summary: '★2026-12-11 周窗口 SW 侧交接单 (B1~B6 六块 + 四段追加)★ B1 结论摘要 5 条(每条带数字) · B2 验收标准自评 16 条 (逐条 ✅/❌/⚠️
+    + 依据章节号) · B3 证据分级 (实测/官方/推算/0数据) · B4 接口取值声明 6 条 · B5 未决项与卡点 (含需谁回答什么 + 期望时限 + 外部对象写明走谁) · B6 自证复现命令
+    (别人一条命令能复现关键数字) · 追加: 本周新增 needs / 本周新增产出 / blockers 变化 / 边界声明'
 blockers:
 - id: SW-B1
   desc: 'NPU 纯硬件耗时未知 (ARS45 从没公开跑过 YOLO) → 框龄 age 算不准 → 端到端预算有 ±16.67ms 的台阶不确定性 ★2026-12-04 周窗口复核 (sw-lead):
-    口径已写死 (纯 NPU 耗时 vs SDK 总耗时【分开报】· A733 27.19 vs 36.51ms) ⇒ 本条只剩板端一个数 ⇒ 卡【板不可达】(不卡外部回复) · 板到手即跑 SW/tools/iss263_roundtrip_probe.py'
+    口径已写死 (纯 NPU 耗时 vs SDK 总耗时【分开报】· A733 27.19 vs 36.51ms) ⇒ 本条只剩板端一个数 ⇒ 卡【板不可达】(不卡外部回复) · 板到手即跑 SW/tools/iss263_roundtrip_probe.py
+    ★【2026-12-11 周窗口复核 (sw-lead)】★ 口径仍写死 (纯 NPU 耗时 vs SDK 总耗时【分开报】) ⇒ ★**板端那个数仍拿不到 (板不可达)·本周无进展** ★ ⇒
+    ★**但本周把 age 模型从[文档里的表]做成了[可复算的真源脚本]**: SW/tools/sw_hard_metrics_report.py (★--selftest 16/16 rc=0·含值型护栏:
+    逐字复现已发布整机账 8/8 + demo 账 3/3★) ⇒ ★**⇒ 端到端结论现在一条命令可复算, 不再靠人抄文档** ★ ⇒ ★**⇒ 板端一旦有那个数, 结论当场就能出** ★ ⇒ ★**卡点不变:
+    卡【板不可达】(不卡外部回复)·板到手即跑 SW/tools/iss263_roundtrip_probe.py** ★'
   severity: high
   needs_from:
   - vendor
   waiting_since: '2026-10-21'
 - id: SW-B2
   desc: '光机逐帧延迟 = 完全 0 数据 (走鹃Ⅱ 只公开 480Hz 刷新率; 光机出光没法用软件打点, 需高速摄影/示波器) ★2026-12-04 周窗口复核 (sw-lead): 仍 0
-    数据 ⇒ 光机出光【无法软件打点】⇒ 需高速摄影/示波器 ⇒ 老板器材清单 11-04 已收窄成只剩逻辑分析仪 ⇒ 卡【老板器材】· 本周无进展'
+    数据 ⇒ 光机出光【无法软件打点】⇒ 需高速摄影/示波器 ⇒ 老板器材清单 11-04 已收窄成只剩逻辑分析仪 ⇒ 卡【老板器材】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★
+    ★**仍 0 数据 · 本周无进展** ★ ⇒ ★**光机逐帧延迟仍无法软件打点 (★出光是物理过程·没有可打点的信号★)** ⇒ 仍需高速摄影/示波器 ⇒ ★**老板器材清单 11-04 已收窄成只剩逻辑分析仪
+    ⇒ 但逻辑分析仪【测不了光机出光】(★它测的是电信号·不是光★)** ★ ⇒ ★**⇒ 这一条卡得比上周记录的更死: 连器材方向都需要重新确认 (高速摄影 OR 示波器+光电探头) ⇒ 已并入 needs_from【待
+    main 重新确认器材口径】** ★ ⇒ ★**卡点不变: 卡【老板器材】·外部对象 = 老板 (经 main 转达)** ★'
   severity: high
   needs_from:
   - boss
@@ -2514,7 +2543,12 @@ blockers:
   waiting_since: '2026-10-25'
 - id: SW-B3
   desc: 'NPU 输出是否强制 FP32 未知 → A733 上 tensor_to_fp 9.29ms 占 SDK 总 25%; 若强制则端到端多 7.3ms, 框龄跳档 ★2026-12-04
-    周窗口复核 (sw-lead): A733 的 tensor_to_fp 9.29ms = SDK 总 25% 已量化 ⇒ RK3572 的对应数仍是 [0数据] ⇒ 卡【板不可达】· 本周无进展'
+    周窗口复核 (sw-lead): A733 的 tensor_to_fp 9.29ms = SDK 总 25% 已量化 ⇒ RK3572 的对应数仍是 [0数据] ⇒ 卡【板不可达】· 本周无进展
+    ★【2026-12-11 周窗口复核 (sw-lead)】★ ★**仍 0 数据 · 本周无进展 (板不可达)** ★ ⇒ ★**本周补了一条[跨档代价]的量化**: 若 RK3572 也强制 FP32
+    ⇒ S6 从 2.0ms 涨到 9.3ms ⇒ T_od 18.91→26.21ms ⇒ ★**age 仍=2** (26.21 < 33.34) ⇒ ★**在 yolov5n@640 这一档上
+    FP32 不跳档 (差 7.30ms 被 16.67ms 的台阶吸收)** ★ ⇒ ★**但在 yolov5s@640 那一档上 (T_od 31.69→38.99) ⇒ age 从 2 跳到 3
+    ⇒ 端到端 67.34→84.01ms** ★ ⇒ ★**⇒ [INT8 直通] 这件事的价值是【方案相关】不是【全局】**: 对小模型档无关, 对 yolov5s@640 档值一整个帧周期 ★
+    ⇒ ★**卡点不变: 卡【板不可达】** ★'
   severity: high
   needs_from:
   - vendor
@@ -2523,7 +2557,11 @@ blockers:
   desc: 'Q1 60ms 口径 + Q17 显示帧率 待老板拍板 (needs: q1_latency_scope / q17_display_fps, waiting_on=boss, due
     2026-10-25) → 端到端 ''达标/不达标'' 结论定不下来: 口径A=67.0ms 不达标 / 口径C=42.3ms 达标, 同一套硬件两个口径 ★2026-12-04 周窗口复核 (sw-lead):
     ★**逾期 40 天** (due 10-25) ⇒ 口径A=67.0ms 不达标 / 口径C=42.3ms 达标 ⇒ ★**端到端 达标/不达标 的唯一闸门**⇒ 卡【老板拍板】(q1_latency_scope
-    / q17_display_fps 已挂) · 本周无进展'
+    / q17_display_fps 已挂) · 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ ★**逾期 47 天** (due 2026-10-25 → 2026-12-11)
+    ⇒ ★**本周仍无进展·口径仍待老板拍** ★ ⇒ ★**但本周把[同硬件两个口径]的数做实了 (★SW/tools/sw_hard_metrics_report.py 现算★)**: 口径A 67.34ms
+    ❌ / 口径B 59.04ms ✅ / 口径C 42.67ms ✅ (★口径A·模式B·age=2·RK3572+yolov5n@640★) ⇒ ★**⇒ 一句话: 同一套硬件, 口径A 不过、口径C
+    过 ⇒ [端到端达标/不达标]确实只等 Q1 这一句** ★ ⇒ ★**卡点不变: 卡【老板拍板】(q1_latency_scope / q17_display_fps 已挂)** ★ ⇒ ★**外部对象:
+    老板 (经 main 转达·sw-lead 不外发)** ★'
   severity: high
   needs_from:
   - boss
@@ -2531,7 +2569,8 @@ blockers:
   waiting_since: '2026-10-25'
 - id: SW-FW-B1
   desc: '6 个烧录失败注入用例 (FI-1~FI-6) 一个都没跑过 (无板) -> 断电原子性/版本块校验/模型格式版本拦截全部未验证 ★2026-12-04 周窗口复核 (sw-lead):
-    6 条用例【一条没跑过】⇒ 卡【板不可达】· 本周无进展'
+    6 条用例【一条没跑过】⇒ 卡【板不可达】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ 6 条烧录失败注入用例 (FI-1~FI-6) 【一条没跑过】⇒ 卡【板不可达】·
+    本周无进展'
   severity: high
   needs_from:
   - vendor
@@ -2540,7 +2579,8 @@ blockers:
   desc: 'S2 救砖链路 (进 BOOT 模式 -> 厂商下载工具识别 -> 刷回来) **板端从未实测** —— 量产前的一票否决项: 没实测就量产 = 砖了没法救。★10-27 已把方案落成可执行实测方案
     (SW/FLASH_AND_VERSION §4.5, ISS-080): 软件层先验 (L0 布局 8/8 + L1 写入回读 15/15 + 断电注入 2 例 + 探针自测 10/10) 已实跑,
     并抓到 4 个版本块真 bug; 但 **板端 0 次**, 且 4 个 0 数据项 (P1~P4) 仍未填 ★2026-12-04 周窗口复核 (sw-lead): 板端 0 次 ⇒ ★**量产一票否决项**⇒
-    卡【板不可达】· 软件层先验 L0+L1 已 10/10 实跑 · 本周无进展'
+    卡【板不可达】· 软件层先验 L0+L1 已 10/10 实跑 · 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ S2 救砖链路 板端从未实测 (★量产一票否决项★)
+    ⇒ 卡【板不可达】· 本周无进展 (软件层先验 10/10 仍有效)'
   severity: high
   needs_from:
   - vendor
@@ -2548,7 +2588,8 @@ blockers:
   waiting_since: '2026-10-26'
 - id: SW-FW-B3
   desc: 'rootfs 实际体积未知 -> §4 回滚方案推荐 (C vs B vs A) 的容量测算全是区间估计, 方案选择未定 ★2026-12-04 周窗口复核 (sw-lead): 容量矩阵生成器已就位
-    (SW/tools/gen_storage_capacity_matrix.py) ⇒ ★**真体积要板**⇒ 卡【板不可达】· 本周无进展'
+    (SW/tools/gen_storage_capacity_matrix.py) ⇒ ★**真体积要板**⇒ 卡【板不可达】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★
+    rootfs 实际体积未知 ⇒ 容量测算仍全是区间估计 ⇒ 卡【板不可达】· 本周无进展'
   severity: medium
   needs_from:
   - hw-lead
@@ -2585,7 +2626,8 @@ blockers:
     ★本单动作: severity medium ⇒ low (不再卡外部方, 只卡板) + 追加本段; **老字一个字节没删**。详见 `SW/EXTERNAL_DEPENDENCY_SELFCHECK.md`
     §1 / §2 / §4。
 
-    ★订正结束★〕 ★2026-12-04 周窗口复核 (sw-lead): 11-17 已降级 low ⇒ ★**只卡板, 不挂外部回复**⇒ 本周无变化'
+    ★订正结束★〕 ★2026-12-04 周窗口复核 (sw-lead): 11-17 已降级 low ⇒ ★**只卡板, 不挂外部回复**⇒ 本周无变化 ★【2026-12-11 周窗口复核 (sw-lead)】★
+    S2 无板先验的 L2 层器材未定 ⇒ 卡【老板器材】· 本周无进展'
   severity: low
   needs_from:
   - main
@@ -2598,8 +2640,17 @@ blockers:
     (10 步: READY 2 / PARTIAL 4 / BLOCKED 4, 带 --build 真跑 READY 4, SW/ARS45_INT8_CHAIN.md + SW/tools/int8_chain.py),
     5 个 BLOCKED 全部卡在原厂工具链 + 无板 → **板端 INT8 模型仍 0 个, 转换 0 次, 板端实测 0 次**; ★另查出台账原''主模型候选'' (320 版) **PC
     侧推理即失败** (C9) → 已隔离 ★2026-12-04 周窗口复核 (sw-lead): 转换链 BLOCKED 项已减少 (rknn3-toolkit 1.2.0 + target_platform=''rk3572''
-    · 3 次 rc=0) ⇒ ★**板端 INT8 模型仍 0 个**⇒ 卡【板不可达 + 采购裁决 (boss)】'
-  severity: high
+    · 3 次 rc=0) ⇒ ★**板端 INT8 模型仍 0 个**⇒ 卡【板不可达 + 采购裁决 (boss)】 ★★【2026-12-11 周窗口复核 (sw-lead) · ★★严重性升级
+    high → critical·依据是本单亲手实测★★】★ ★**本周用铁律三两通道验法实测出: 许可隔离【只在工具层生效】** ★ (★台账 SW/tools/model_asset_check.py
+    把 3 条 licensing-hold + 4 条 quarantined 判得清清楚楚 ⇒ 工具层这一侧是真有执行的★) ⇒ ★**但 CLI/exec 层【一处拦截都没有】** ★ (★新闸
+    SW/tools/check_model_asset_isolation_bypass.py 实跑 rc=1·C2 红 7 处) ★ ⇒ ★**四处直接引用禁入资产路径且含[能变成产物]的原语**:
+    SW/tools/rknn_bench.py:124 · SW/tools/int8_chain.py:67 · SW/tools/iss263_extra_probe.py:8 · SW/tools/rk3572_model_rebuild.sh:64
+    ★ ⇒ ★**--trace 字节级溯源 (本单亲手跑)**: 盘上 model_heads.onnx (sha256 adac68f8…) = cut_postprocessor.py 剪 yolov5n-sim.onnx
+    的产物 sha256 **逐字节相同** ⇒ ⇒ ★**ISS-263 旗舰产物 (249,360 B · md5 97a34fff0b855b92681f26627dba5354) 的源头是 MOD-YOLOV5N-640-ARS45-REBUILD
+    (state=licensing-hold ⇒ 禁入交付物)** ⇒ ★**那条被全项目当作[转换链已通]证据的产物, 源头是禁入的** ★ ⇒ ★**所以这条不再只是[许可没定], 升级成[许可没定
+    + 隔离没在第二通道执行]** ★ ⇒ ★**处置权在 main/老板 (许可买 or 换栈 = ISS-087 老问题)·sw-lead 只报不拍** ★ ⇒ ★**已登记 needs_from
+    `iss451_license_isolation_cli_bypass` (to=main·due=2026-12-18)** ★'
+  severity: critical
   needs_from:
   - vendor
   - main
@@ -2609,7 +2660,8 @@ blockers:
   desc: '★ISS-090: 复位释放时刻不由已画出的器件决定 —— 监督器只监督 V_SOC_IO 不监督 V_CORE; 两路 DC-DC 的 PG 只引到测试点 (无上拉/不参与复位); 9
     颗供电器件的 EN/SS 脚与监督器 CT 脚 在网表里 0 条; U_SUPV 分压是两颗 0Ω 位 (同时装 = V_SOC_IO 短路); 网表 RC 注记 ''τ=100ms'' 实为 1.1ms
     (差 90.9×) ⇒ SW 的 S2 救砖时序表与启动自检都要按保守假设重写 ★2026-12-04 周窗口复核 (sw-lead): 网表侧仍需改 (监督器 DNP + 分压两颗 0Ω 必装
-    + 9 颗 EN/SS/CT 脚 0 条) ⇒ 卡【hw-lead 改网表 + 原厂 PG 规格 TBD-01/TBD-12】· 本周无进展'
+    + 9 颗 EN/SS/CT 脚 0 条) ⇒ 卡【hw-lead 改网表 + 原厂 PG 规格 TBD-01/TBD-12】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★
+    复位释放链的 9 颗器件 EN/SS/CT 脚在网表里 0 条 ⇒ 卡【hw-lead 改网表 + 原厂 PG 规格】· 本周无进展'
   severity: high
   needs_from:
   - hw-lead
@@ -2618,7 +2670,8 @@ blockers:
 - id: SW-TIM-B2
   desc: '★ISS-090: 网表里没有任何硬件断电通路 (负载开关/电源开关 = 0 颗, 电池经 BQ2970 直连 SYS) ⇒ ''关机''只能是软件深睡, 所有轨带电 ⇒ 售后 ''长按10s=关机''
     / 老板锁死的 ''待机<0.05W'' / 关机充电指示灯 三条口径都要重定义 (待项目总工裁决) ★2026-12-04 周窗口复核 (sw-lead): ★**已挂 needs_from `sw_poweroff_semantics`
-    to=main 等裁决**⇒ 卡【main 裁决】· 本周无进展'
+    to=main 等裁决**⇒ 卡【main 裁决】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ 网表里没有任何硬件断电通路 ⇒ 关机语义三条口径待重定义 ⇒ 卡【main
+    裁决】· 本周无进展'
   severity: high
   needs_from:
   - main
@@ -2626,7 +2679,8 @@ blockers:
 - id: SW-TIM-B3
   desc: '★ISS-090: SoC 侧没有任何 USB VBUS 连接 (网表只有 D+/D−) ⇒ USB 枚举前提缺失 ⇒ S2 救砖链路 的成立性未验; 且 CONN_USB 只有 1 个
     GND pin (违反 ISS-085 自定规则), Type-C 侧 D+/D− 无独立 ESD (一次 ESD 就能打死唯一的救砖口) ⇒ 三个硬伤修掉前, S2 只能判未验 ★2026-12-04
-    周窗口复核 (sw-lead): 三个硬伤未修 ⇒ S2 仍只能判未验 ⇒ 卡【hw-lead 改网表 + 原厂】· 本周无进展'
+    周窗口复核 (sw-lead): 三个硬伤未修 ⇒ S2 仍只能判未验 ⇒ 卡【hw-lead 改网表 + 原厂】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ SoC
+    侧无 USB VBUS 连接 ⇒ S2 救砖链路成立性未验 ⇒ 卡【hw-lead 改网表 + 原厂】· 本周无进展'
   severity: high
   needs_from:
   - vendor
@@ -2645,12 +2699,14 @@ blockers:
     §1 记: Apache-2.0 候选 TF SavedModel→ONNX ★**实测 rc=0**★ (tf2onnx 1.16.1+TF2.20 · 12259298 B / 3304 节点
     / 33 算子 / opset13) + 裁 NMS 后 head 子图 ★**299 节点 / 18 算子**★ · 与全图输出 ★**max_abs_diff = 0.000e+00 逐位相同**★
     · 首组精度 P=0.4521 R=0.4184 F1=0.4346 ⇒ ★**「许可干净」与「NPU 可用」在本地【已有交集】**★ ⇒ 原文那句「NPU 可转换性 = 0 数据 / 必须等 Art.Galaxy
-    工具链才能定主模型」**已不成立**'
+    工具链才能定主模型」**已不成立** ★【2026-12-11 周窗口复核 (sw-lead)】★ 交付集里唯一的许可干净候选 (TF OD API SSD-MobileNetV2-FPNLite·Apache-2.0)
+    NPU 可转换性仍 0 数据 ⇒ 卡【板不可达 + 原厂工具链】· 本周无进展'
 - id: SW-B14
   desc: '★ISS-145 demo: 视涯 0.49" SiOLED 的 DSI init code / 时序 / DSC / 单色全彩 全未拿到 (问询函草稿未发) ⇒ 显示侧只能做阶段1 (DRM/KMS
     plane 通路 + 假画面 + DSI PHY 层抓包), 阶段2 (真面板上色/亮度/TE撕裂) 全阻塞 ⇒ 且''屏上有画面''不需要 camera ⇒ 这是整个 demo 最长的关键路径
     ★2026-12-04 周窗口复核 (sw-lead): 显示侧仍只能做阶段1 (DRM/KMS plane 通路 + 假画面 + DSI PHY 抓包) ⇒ ★**demo 最长关键路径**⇒
-    卡【外发问询 · 经项目总工】· 本周无进展'
+    卡【外发问询 · 经项目总工】· 本周无进展 ★【2026-12-11 周窗口复核 (sw-lead)】★ 视涯 0.49" SiOLED 的 DSI init code / 时序 / DSC /
+    单色全彩 未拿到 ⇒ 显示侧只能阶段1 ⇒ 卡【老板/原厂】· 本周无进展'
   needs_from:
   - vendor
   - boss
@@ -2661,7 +2717,8 @@ blockers:
     目标); 且本机无 RKNN 工具链/源模型/校准集 ⇒ ''复用 A7S 现成 .rknn'' 这条最快路线的前置未落实 ★★2026-12-04 周窗口复核 (sw-lead): ★★**已解一半
     (本周)**★★ ⇒ 「toolkit2 不支持 rk3572」已被 [官网] 反证 ⇒ 主路线 = ★**rknn3-toolkit 1.2.0 + target_platform=''rk3572''**★
     (ISS-263 · 3 次 rc=0 · 产物 249360 B · md5 97a34fff0b855b92681f26627dba5354) ⇒ ★**本条 needs_from 里那个自指的
-    sw-lead 那一半本周解掉了**★ ⇒ 剩【板端 librknnrt 版本兼容】⇒ 卡【板不可达】'
+    sw-lead 那一半本周解掉了**★ ⇒ 剩【板端 librknnrt 版本兼容】⇒ 卡【板不可达】 ★【2026-12-11 周窗口复核 (sw-lead)】★ RK3572 上 rknn-toolkit2
+    是否支持 + 板端 librknnrt 版本兼容 未核 ⇒ 本周已由 rknn3-toolkit 1.2.0 路线绕开大半 (转换链已通) ⇒ 剩【板端接受性】卡【板不可达】· 本周无进展'
   needs_from:
   - sw-lead
   - vendor
@@ -3818,6 +3875,40 @@ needs_from:
     vs ''U_BATPROT pinB-'' 双前缀伪影 1 行 + D_ESD_LIGHT 型号 2 行) + 7 行只在落地副本 (U_LIGHT_SW 4 行 + 上述伪影/型号 3 行)
     ⇒ 净 4 行 = main 甲组投影层 (B35/D2) · 请 main 裁决甲组投影层要不要也进真源生成器 (否则同一条『重跑丢成果』的坑对甲组照样在) · due=落表批次执行前'
   since: '2026-10-25'
+- key: iss451_license_isolation_cli_bypass
+  to: main
+  item: '★【ISS-451 · 2026-12-11 周窗口 · sw-lead · 铁律三实测撞出来的新问题】★ 模型资产隔离在【CLI/exec 层】没有执行 ⇒ 禁入交付物随时能被转成产物
+    ⇒ ★**本单只报不拍, 请 main 拍三件事** ★: ① **许可路线** (老问题 ISS-087 的下游): ★**已产出的 ISS-263 旗舰 .rknn (249,360 B ·
+    md5 97a34fff…) 源头是 licensing-hold 的 MOD-YOLOV5N-640-ARS45-REBUILD** ⇒ ★**它算不算交付物? 算的话它必须先有许可结论** ★
+    · ② **闸的落点**: 新闸 SW/tools/check_model_asset_isolation_bypass.py (rc=1 · selftest 5/5) ★**挂不挂 state/gate_check.py**
+    ★ (★挂链是 main 的地界·本单零挂链·grep -c = 0★) · ③ **修法取向**: ★**在 CLI 层加一道【加载前查台账 state】的闸** (改既有脚本 · 那是 main
+    的派单地界) ★ vs ★**把隔离资产移出可达路径** (换栈/采购) ★ ⇒ 后者才是根治 · 前者只堵今天这四个点 ⇒ ★**两条路请 main 拍** ★ ★**期望时限: 2026-12-18**
+    (★本周四) ★ · ★**外部对象: 许可采购/换栈走 boss (经 main 转达·我不外发)★ ★**依据**: SW/tools/check_model_asset_isolation_bypass.py
+    (--trace 字节级溯源可一条命令复现) · HANDOFF/2026-12-11_sw-lead_周更新.md#B1-2'
+  since: '2026-12-11'
+  due: '2026-12-18'
+  waiting_on: main
+- key: iss452_md5_manifest_recurrence
+  to: main
+  item: '★【ISS-452 · 2026-12-11 周窗口 · sw-lead · ISS-450 复发·结构性缺口】★ ★**§1 清单是【手写快照】⇒ SW 域每新增一份提到板 md5 的文档
+    ⇒ H1 立刻红** ★ ⇒ ★**这不是一次性漏登记, 是必然复发** ★ ⇒ ★**本单已修掉本周这一处 (补登 1 条 ⇒ 闸 6/7→7/7)**, 但**修法要 main 拍** ★:
+    甲 = ★**清单自动生成** (从扫描面现算 + 逐条人工裁决后落表 ⇒ 不可能再漏) ★ · 乙 = ★**承认手写 + 规定【SW 域任何新增文档后必跑该闸】+ 把它挂进门禁链** ★ ·
+    ★**我建议甲** (★它把[必然复发]从机制上堵死·而不是靠流程纪律·流程纪律本单已经证明会被漏——本周这次就是漏的★) ★ · ★**期望时限: 2026-12-18** ★ · ★**依据**:
+    state/_week_20261211_sw-lead_fix_h1.py (本单亲手实跑) · SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md §10
+    (★追加式·原 §1~§9 一行未删★) · HANDOFF/2026-12-11_sw-lead_周更新.md#B1-1'
+  since: '2026-12-11'
+  due: '2026-12-18'
+  waiting_on: main
+- key: iss451_hard_metrics_gate_hookup
+  to: main
+  item: '★【ISS-451 · 2026-12-11 周窗口 · sw-lead · Q5 硬指标要能机器复算】★ 新闸/真源 SW/tools/sw_hard_metrics_report.py
+    (★端到端ms 框龄模型 + 皮肤侧°C + 功耗W 成对·selftest 16/16·逐字复现已发布整机账 8/8 + demo 账 3/3★) ⇒ ★**挂不挂 state/gate_check.py**
+    ★ (★挂链是 main 的地界·本单零挂链★) ⇒ ★**挂了之后 Q5 的硬指标数就不再靠人写文档, 而是靠脚本现算** ★ · ★**另请 main 拍一件事**: ★**§1 清单自动生成
+    vs 承认手写** (见 need iss452_md5_manifest_recurrence) ★ · ★**期望时限: 2026-12-18** ★ · ★**依据**: SW/tools/sw_hard_metrics_report.py
+    · HANDOFF/2026-12-11_sw-lead_周更新.md#B1-3'
+  since: '2026-12-11'
+  due: '2026-12-18'
+  waiting_on: main
 answers:
 - key: debug_port_form
   to: hw-lead
@@ -4673,6 +4764,13 @@ answers:
     post 逐条点名 23 条零铜网, 含这 9 条里的 8 条必需脚 ⇒ 【板那一趟要把这 8 条真布出来, 不是标 NC】。★判据边界 (ISS-344 原文): 固件零引用只适用于固件信号,
     不适用于调试口/预留位 ⇒ JTAG_TDI / UART_RX 不因零引用而可悬空。证据等级 [实测]。'
   ref: SW/ONETRIP_ZERO_COPPER_SINGLE_END_FW_USAGE.md + logs/iss450_weekly/01_false_connectivity_gate.txt
+- key: iss392_n1_switch_chain_v1_to_v2
+  to: main
+  value: v2 现状=v1绿/v2红(22条真患>基线3)·本单2026-12-11实测23条(又+1·来源SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md新增行)
+    ⇒ v2 长期红的根因=[别人在SW/*.md里新增【位号形状举例】⇒ 真患数只增不减] ⇒ 切链前须先定[基线随扫描面自动重锚]还是[举例表移出扫描面] ⇒ sw-lead建议=[举例表(BOARD_ONEPASS_SW_MUSTCHANGE_FACE_IMPACT.md:62/:119等)属于[文档里画形状的表]·不是真引用]
+    ⇒ 改法甲=把[形状举例表]从 v2 扫描面排除(声明式·可审) ⇒ 成本最低且不动判据; 改法乙=基线随扫描面自动重锚(结构性地堵死复发) ⇒ ★两法都要 main 拍·sw-lead 不代拍★
+  ref: SW/tools/check_sw_ref_reachability_v2.py (本单2026-12-11实跑 rc=1·真患23条 vs 基线上限3) ; HANDOFF/2026-12-11_sw-lead_周更新.md#B1-4
+    ; SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md §1 (90处/90条)
 interface_claims:
 - key: latency_budget
   value: 口径A:55.7/67.0/83.7ms,口径C:42.3/50.3ms
@@ -7506,6 +7604,50 @@ interface_claims:
   value: 机制在跑; 4 项读数; 唯一真差异 = PROGRESS_SNAPSHOT.md 旧 38 小时; cron None 是读法问题
   note: 交卷页 SW/HANDOFF/2026-12-10_sw-lead_ISS116_mechanism_verify.md
   ref: ''
+- key: model_license_isolation_enforced
+  value: tool-layer-only(C1绿)
+  note: ★铁律三实测 (2026-12-11 本机实跑)★ 工具层台账 SW/tools/model_asset_check.py 把 3 条 licensing-hold + 4 条 quarantined
+    判得清清楚楚 ⇒ ★**工具层这一侧是真有执行的** (C1 绿) ⇒ ★**但那不等于隔离成立** ⇒ ⇒ 隔离成不成立取决于【第二通道 (CLI/exec 层)】有没有拦 ⇒ 见 model_license_isolation_bypass
+    ★
+  ref: SW/tools/check_model_asset_isolation_bypass.py#C1
+- key: model_license_isolation_bypass
+  value: cli-layer-4-sites-open
+  note: '★铁律三实测 (2026-12-11 本机实跑·可一条命令复现)★ 工具层判隔离绿 ⇒ ★**CLI/exec 层无任何拦截** ⇒ 四处直接引用禁入资产路径且含[能变成产物]的原语 (load_onnx
+    / .build( / export_rknn): SW/tools/rknn_bench.py:124 · SW/tools/int8_chain.py:67 · SW/tools/iss263_extra_probe.py:8
+    · SW/tools/rk3572_model_rebuild.sh:64 ⇒ ★**--trace 字节级溯源**: 盘上 model_heads.onnx (sha256 adac68f8…)
+    = cut_postprocessor.py 剪 yolov5n-sim.onnx 的产物 sha256 逐字节相同 ⇒ ⇒ ISS-263 旗舰产物 (249,360 B · md5 97a34fff0b855b92681f26627dba5354)
+    的源头是 MOD-YOLOV5N-640-ARS45-REBUILD (state=licensing-hold ⇒ 禁入交付物) ⇒ ★**那条被全项目当作[转换链已通]证据的产物, 源头是禁入的**
+    ★ 闸 rc=1 (2/4 通过) · --selftest 5/5 · ★**处置权在 main/老板 (许可买 or 换栈 = ISS-087 老问题)·sw-lead 只报不改** ★'
+  ref: SW/tools/check_model_asset_isolation_bypass.py (--trace 可复现) ; logs 见 HANDOFF/2026-12-11_sw-lead_周更新.md#B6
+- key: e2e_age_model_hard_metrics
+  value: 口径A/age模型/60fps=67.34ms
+  note: ★铁律二口径 (2026-12-11 本机实跑·自测 16/16)★ age = ceil(T_od/16.67) 是台阶函数不是线性; RK3572+yolov5n@640 口径A 模式B
+    age=2 ⇒ 端到端 67.34ms ❌ 超 7.34ms (口径B 59.04 ✅ / 口径C 42.67 ✅); 模式A (显示等 OD·age=0) 52.91ms ✅ 但显示帧率掉到 ~25.6fps
+    (代价); 30fps 兜底档 67.33ms; ★**环节相加给 52.91ms 判[过] ⇒ 与 age 模型差 +14.43ms ⇒ 结论翻转** ⇒ ⇒ 相加那个数一律作废; 各段证据等级逐段标出
+    (S5 纯NPU 与 S10 光机逐帧延迟 = 0数据 ⇒ 整条结论 = 推算)
+  ref: 'SW/tools/sw_hard_metrics_report.py (§1 + §1b) ; 已发布锚点: HW/e2e_budget_rk3572.py + SW/tools/demo_e2e_budget.py'
+- key: skin_temp_per_watt_pairing
+  value: T_skin=35.0+50.13*P_W 红线43C
+  note: '★铁律一 (2026-12-11 本机实跑)★ 报功耗必须同时报皮肤侧温度 (ISO 13732-1 硬上限 43°C) ⇒ 成对给: 0.127W→41.4°C 进红线 · 0.147W→42.4°C
+    进红线 · 0.217W→45.9°C 超 · 0.237W→46.9°C 超 · 0.823W→76.3°C 超 · 1.023W→86.3°C 超; 贴皮肤镜腿持续发热量上限 P=0.16W
+    对应 43.0°C; 模型常数出处 = MECH/MECH_BUDGET.md §2.3 热模型 [实测·模型常数]; 43°C 红线 = ISO 13732-1 [官方]; ★**结论: 只有待机-B
+    (0.127/0.147W) 进红线; 待机-A 与满载全部超** ★'
+  ref: SW/tools/sw_hard_metrics_report.py (§2) ; HW/POWER_BUDGET_V3.md §4.2/§4.4 ; MECH/MECH_BUDGET.md
+    §2.3
+- key: sw_md5_manifest_coverage
+  value: 90处/90条·闸7/7·selftest10/10
+  note: '★ISS-450 H1 复发已修 (2026-12-11 本机实跑)★ §1 清单补登 SW/HANDOFF/2026-12-10_sw-lead_ISS116_mechanism_verify.md:17
+    (三类归属=历史留证/处置=不许改 ⇒ 记的是 2026-12-10 当时的板三证读数) ⇒ 现算命中 90 处 / 登记 90 条 ⇒ ★**闸从 6/7 转 7/7 rc=0 · --selftest
+    10/10 · 闸源码 md5 2099ca42a946f64b620e896ba8d2be0b 逐字未动** ★ ★**顺手修掉一个 writer bug**: 补登记脚本用 txt[j:] 切片
+    ⇒ 每跑一次多挂一个 END 标记 (ISS-450 埋下 1 个 · 本单又挂 1 个 ⇒ 已归一为 1 个) ⇒ 正解 = txt[j+len(END):] (★照闸自己的 writer 抄★)'
+  ref: state/_week_20261211_sw-lead_fix_h1.py ; SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md §10
+- key: sw_hard_metrics_classes_reported
+  value: 4of5
+  note: '本周报出 4 类【带数字的】硬指标: 端到端延迟 ms (框龄模型) + 皮肤侧温度 °C (ISO 13732-1 43°C) + 功耗 W (与 °C 成对) + 镜腿厚度 mm (7.3mm
+    老板锁死值); ★**缺的第 5 类 = FCCSP 球间距 pitch** ⇒ ★**属 hw-lead 域, SW 侧不产 ⇒ 标 [0数据]·不猜** ★ ★★**必读**: gate_check.py
+    的 Q5 会把 sw-lead 记成【5/5 类】⇒ ★**那第 5 类是正则假命中** (它扫到了交接单里『标 [0数据]·不猜』这句话本身·不是我报出了 pitch 数字) ⇒ ★**真实带数字的仍只有
+    4 类·请 main 按 4 类读** ★ 真源脚本 = SW/tools/sw_hard_metrics_report.py (--selftest 16/16)'
+  ref: SW/tools/sw_hard_metrics_report.py ; HANDOFF/2026-12-11_sw-lead_周更新.md#B1-3
 open_questions:
 - id: SW-Q1
   to: main

@@ -1,6 +1,6 @@
 agent: main
 role: 项目总工
-updated_at: 2026-11-22 21:00
+updated_at: 2026-12-11 21:25
 updated_by: main
 status:
   phase: in_progress
@@ -103,6 +103,56 @@ artifacts:
   version: '2026-12-11'
   updated_at: '2026-12-11'
   summary: 追加 L-112 (留证板归档错位 ⇒ 闸读数与最终产物脱节) + L-113 (臂胜负必须逐网名净变化 · 同板同口径)
+- path: state/.verify/20261211_0430_main/dnp_gate.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-451 DNP 隔离闸 main 实跑读数 (rc=1 · 1/6 · 5 条违规 · 板三证未动)
+- path: state/.verify/20261211_0430_main/iss453_gate.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-453 模型资产隔离闸 main 实跑 (selftest 5/5 · 主跑 rc=1 · C2/C3 红逐条点名)
+- path: state/.verify/20261211_0430_main/iss452_gate.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-452 SW md5 引用面闸 main 实跑 (7/7 rc=0 · 闸源码 md5 逐字未动)
+- path: state/.verify/20261211_0430_main/main_iss453_gate.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-453 模型资产隔离闸 main 本机实跑 (★selftest 5/5 rc=0 · 主跑 rc=1 · 2/4 · 红 = C2+C3 逐条点名★)
+- path: state/.verify/20261211_0430_main/main_iss453_selftest.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-453 新闸 selftest main 本机实跑 (★5/5 ALL TESTS PASS rc=0 · 反向用例全过★)
+- path: state/.verify/20261211_0430_main/main_iss452_gate.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ISS-452 SW 域板 md5 引用面闸 main 本机实跑 (★7/7 rc=0 · 闸源码 md5 2099ca42… 逐字未动★)
+- path: state/.verify/20261211_0430_main/main_hardmetrics_live.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: SW 硬指标真源报告器 main 本机实跑 (★rc=0 · 10 段端到端 ms + 皮肤侧 °C + 功耗 W 成对★)
+- path: state/.verify/20261211_0430_main/main_hardmetrics_selftest.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: SW 硬指标新闸 selftest main 本机实跑 (★16/16 rc=0 · 逐字复现已发布整机账 8/8 + demo 账 3/3★)
+- path: state/.verify/20261211_0430_main/main_gate_before.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ★挂硬指标新闸【之前】的门禁链基线 (★rc=0 · Q1 18/18 · Q5 3/3 · Q6 rc=0 · Q7 10/10 · 缺口 3 条★)
+- path: state/.verify/20261211_0430_main/main_gate_after.txt
+  kind: note
+  version: '2026-12-11'
+  updated_at: '2026-12-11'
+  summary: ★挂硬指标新闸【之后】的门禁链读数 (★rc=0 · 与挂前逐字 0 行差异 ⇒ 不新增红★)
 blockers:
 - id: PM-B1
   desc: 原厂纸面资料 (datasheet/HRM) 10-21 邮件已发, 至今未回 → 显示接口/电源域/FCCSP pinout/启动存储全部无法定稿
@@ -1185,6 +1235,65 @@ needs_from:
     ★凭据: 老板 2026-12-10 09:50 原话「需要我拍板的都按建议值过 / 数显卡尺、千分尺这些我会去采购」'
   decided_at: 2026-12-10 09:50
   decided_by: boss (项目总工代录)
+- key: iss452_md5_manifest_autogen_tool
+  to: sw-lead
+  item: '★【ISS-452 cont · main 2026-12-11 20:5x 拍板: 甲 = 清单自动生成】★ 请做【§1 清单 ref 集合的自动生成工具】: 从扫描面现算 ⇒ 产出【候选
+    ref 集合 + 逐条【是否属三类归属/是否历史留证/处置】的人工裁决输入表】. ★**边界 (main 定的)**: ① 自动生成只覆盖【ref 集合】⇒ ★**三类归属/处置/备注三列仍须人工裁决**
+    (自动生成不许替人判「历史留证 vs 活判据」) ② 落表前必须出【字符级 diff 自证】(老字零删除零改写) ③ 生成的清单页不许被任何 job 整块重写. ★**验收线 (机械可判)**:
+    ① 工具实跑输出的 ref 集合与闸 `scan_refs` 现算结果【逐条相同】(不许抄屏上那几行·★ISS-450 §9 记的坑: 报错打印有 12 条上限, 屏上 12 ≠ 实际 16★)
+    ② 工具 `--dry-run` 零写盘 ③ 落盘后 `python3 SW/tools/check_sw_board_md5_rebase_readiness.py` rc=0 且 7/7 ④
+    被登记页与闸源码 md5 逐字未变 ⑤ 新增一份提到板 md5 的 SW 文档后【闸仍绿】= 复发已被机制堵死 (★这条是验收的真判据·不是「今天绿」★). ★期望时限 2026-12-18 (与
+    ISS-452 同批).'
+  since: '2026-12-11'
+  board: N
+- key: iss451_cli_layer_manifest_check_gate_20261211
+  to: sw-lead
+  item: '★【ISS-451 · main 2026-12-11 21:1x 派单 · 机制侧】★ 在 **CLI/exec 层** 加一道【加载前查台账 state】的拦截: ★**覆盖面必须是【所有能变成产物的原语】**
+    (load_onnx / .build( / export_rknn / onnx.load / …) ⇒ ★**不许只堵今天这 4 处点** (★那叫把噪音当信号★) ⇒ ★**产出**: ①
+    既有脚本改造 (★改既有脚本 = main 的派单地界, 不是你一个人能拍板的地界 ⇒ 改造点先给 main 提方案★) ② 一道机器闸能【在 CLI 层】复现「加载前查台账」这条规则 (★工具层已有
+    `SW/tools/model_asset_check.py` ⇒ ★**CLI 层要的是第二道**·★铁律三: 两条通道都得验且得实测★) ③ ★**反向用例**: 禁入资产被改名/换路径 ⇒
+    闸仍红 (★不许把闸改软★·L-40) ★ ★**验收线 (机械可判)**: ① `SW/tools/check_model_asset_isolation_bypass.py` 主跑 4/4 rc=0
+    (★C2 的 4 处通道全封 + C3 的 `model_heads.onnx` 登记进台账★) ② 该闸 selftest 仍 5/5 rc=0 ③ 新闸的 selftest 全过 ④ ★**main
+    挂链那天 `state/gate_check.py` 必须 rc=0** ★ ★**边界**: ★**机制侧做完不许把许可问题洗白** ⇒ 隔离资产仍须有许可结论 (走 boss·见 main 的
+    boss-facing need) ★ ★**期望时限 2026-12-18** ★'
+  since: '2026-12-11'
+  due: '2026-12-18'
+  waiting_on: agent
+  board: N
+- key: iss451_license_route_boss_20261211
+  to: boss
+  item: '★【ISS-451 · main 2026-12-11 21:1x 转达老板 · 等外部·不走总工直聊】★ **模型资产许可路线** 请老板拍一件事: ★**已产出的 ISS-263 旗舰
+    `.rknn` (249,360 B · md5 97a34fff…) 的源头是 licensing-hold 的 `MOD-YOLOV5N-640-ARS45-REBUILD`** ⇒ ★**main
+    已判: 它【算交付物】** (★已进交付链并被引用⇒交付物口径在 main 手里★) ⇒ ★**那它必须先有许可结论** ★ ★**main 已下的封锁 (在许可结论落地前)**: 该 `.rknn`
+    及其派生物 ★**不得进最终交付包**★ ⇒ 贴片/投产链不得消费它 ★ ★**老板要拍的两条**: ① ★**买许可** (⇒ 请给采购/法务路径与时限) ② ★**换栈/换模型** (⇒ ★**只有这条能封路**:
+    把 licensing-hold 资产移出可达路径 = 根治侧) ★ ★**背景**: 老问题 ISS-087 (许可) 的下游 ⇒ 本单由 sw-lead 在 2026-12-11 周窗口用实测撞出
+    (★闸 `SW/tools/check_model_asset_isolation_bypass.py` 主跑 C2 红: CLI/exec 层无拦截, 7 处含 load_onnx/.build(/export_rknn
+    原语 ⇒ 禁入资产随时能被转成产物 ⇒ 隔离是纸上的★) ⇒ ★**本单由 main 转达, sw-lead 不外发** ★ ★**注**: ★**这是老板侧待答项, 不是 main 能代拍的**
+    (★main 只拍「算不算交付物」+「在结论前封住」, 拍不了「买不买」★) ★ ★**老板回函码 = LIC-1** (★一行就够: `LIC-1=c`·已登记进 `state/board_decision_reply_mapper.py`
+    的 ITEMS 表 + 一页页 §㉡ 的表格行·★回函工具逐字认 ⇒ 不会白回一次★) ★'
+  since: '2026-12-11'
+  due: '2026-12-18'
+  waiting_on: boss
+  board: N
+- key: iss451_dnp_channel2_exclude_dnp_in_production_pack
+  to: hw-lead
+  item: '★【ISS-451 cont · main 2026-12-11 21:3x · DNP 通道② 的修法要落成可执行项】★ 你们 ISS-451 闸实测出【通道② 也没拦住】: 现役投产包
+    `HW/PCB/production/pos/demo_mainboard-pos.csv` 186 行里含 **38 颗 BOM 判 DNP 的件** (★贴片厂会照坐标贴上「不装」件★), `assembly/demo_mainboard-ipc2581.xml`
+    186 处全标 `populate="true"` (★38 颗 DNP 件也标 true·装配端会照「装上」执行★)。★**根因 (★main 本机实读 `state/gen_production_pack.sh`
+    L39/L42★)**: `$KC pcb export pos -o ... --side both --format csv --units mm` 与 `$KC pcb export ipc2581
+    -o ...` ★**两条都没带 `--exclude-dnp`** ★ ⇒ ★**而 `--exclude-dnp` 只认板面 DNP 标记 ⇒ 必须先补通道① (板面打 DNP attr) 才能让通道②
+    真正拦住** ⇒ ★**两步有先后, 不能只做第二步** ★ ★**要做的两件 (★随「板那一趟」同批·不许单独改投产包★)** ① ① 生成器侧补板面 DNP 标记 (★通道①·B17_DNP_43
+    那条·同批★) ② ② `state/gen_production_pack.sh` 的 export pos / export ipc2581 ★**加 `--exclude-dnp`** (★通道②·★改既有脚本
+    = main 的派单地界·main 来派★) ⇒ ★**重出三件套后 T2/T3 归零** ★ ★**验收线 (★机械可判·全部在闸里★)**: ① `python3 HW/check_dnp_isolation_bypass.py`
+    ⇒ **T1~T6 六条全过 rc=0** (★现在 1/6★) ② 现役 `pos/demo_mainboard-pos.csv` 里 BOM 判 DNP 的位号数 **= 0** (★现在 38★)
+    ③ 现役 `assembly/demo_mainboard-ipc2581.xml` 里 DNP 件 `populate="true"` 数 **= 0** (★现在 38★) ④ `state/gen_production_pack.sh`
+    的 export pos / export ipc2581 两行 ★**逐字含 `--exclude-dnp`** ⑤ ★**T6 归零** (★生成器逐行 ANY 语义 vs gen_bom 逐器件
+    ALL 语义·现在差 3 个在板位号: `Q_ENVC` `U_DCDC_VCORE` `U_DCDC_VIO` ⇒ ★**少贴必装件·比多贴不装件更难发现·这条是 6 条里最危险的**★) ⑥
+    ★**板三证跑前跑后逐字节未动** ★ ★**期望时限: 随「板那一趟」(★板只改一次·不许单独改投产包★) ★ ★**另注 (★main 查实★)**: ★**`state/chain_gate.py`
+    查的是 BOM↔网表 的 DNP 口径一致性 (ref 级), 不查 CPL/IPC 里有没有把 DNP 件当必装发出去** ⇒ ★**投产包准入门拦不住通道② ⇒ 这条必须单独修, 不许指望 chain_gate
+    兜底** ★'
+  since: '2026-12-11'
+  board: N
 answers:
 - key: reva_stl_regen
   to: mech-lead
@@ -3587,6 +3696,71 @@ answers:
     /tmp 会被清 ⇒ 故闸报 DRC 15/16 而真值是 7/9 ⇒ 已在臂 ab 脚本修, 三个老臂真终板已抢救进 tmp/iss449/各臂/clrfix_final/ (详见 L-112).'
   ref: state/ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md; state/LESSONS.md
     L-112/L-113
+- key: iss451_license_isolation_cli_bypass
+  to: sw-lead
+  value: 'main 拍板 (2026-12-11 21:1x·本条 need 三问全答): ①【许可路线】★**算交付物** (★它已进交付链并被引用 ⇒ 交付物口径在 main 手里 ⇒ 我拍:
+    算★) ⇒ ★**在许可结论落地前, 该 .rknn (ISS-263 旗舰·249,360 B·md5 97a34fff…) 及其派生物【不得进最终交付包】** ⇒ ★**许可/采购本身走老板**
+    (★经 main 转达·sw-lead 不外发★) ⇒ 已开 boss-facing need `iss451_license_route_boss_20261211` ★ ②【闸的落点】★**新闸
+    `SW/tools/check_model_asset_isolation_bypass.py` 现在【不挂】** ⇒ ★**挂的时点判据 (机械可判)**: ① CLI/exec 层 4 处通道修完
+    (int8_chain.py:67 / rk3572_model_rebuild.sh:64 / rknn_bench.py:121,124 / iss263_extra_probe.py:8)
+    ② `model_heads.onnx` (sha16=adac68f888bf61c2) 登记进台账 ③ 该闸主跑 4/4 rc=0 ⇒ ★**那一天挂, 且挂后 state/gate_check.py
+    必须 rc=0** ★ ★**依据 = 本项目自己的 L-29 通则② (★按设计判红 / 真红的闸, 在它等的那件事落地前绝对不许挂链·★挂进去 = 造出一道假红 ⇒ 现场会读成「板坏了」★)**
+    ⇒ ★**本闸现在真红 (selftest 5/5 ALL TESTS PASS ⇒ 闸可信 ⇒ 红是业务信号·不是闸坏)** ⇒ ★**不许挂一个红的闸 (那叫把噪音当信号)** ★ ⇒ 与同批
+    DNP 闸 (`HW/check_dnp_isolation_bypass.py`) 同例同判 ★ ③【修法取向】★**两条并行, 但定位不同 (★不许二选一★)**: ★**机制侧** = 在
+    CLI/exec 层加【加载前查台账 state】的拦截, 覆盖面必须是【所有能变成产物的原语】(load_onnx / .build( / export_rknn / onnx.load …)
+    ⇒ ★**治标, 只堵今天这 4 处点** ⇒ 已开 need `iss451_cli_layer_manifest_check_gate_20261211` (★改既有脚本 = main 的派单地界★)
+    ★ ★**根治侧** = 把隔离资产移出可达路径 (换栈/采购) ⇒ ★**只有它能封路** ⇒ 走 boss (★与 ① 同批转达★) ★ ★**并写明一条不许混**: 机制侧做完【不许把许可问题洗白】⇒
+    隔离资产仍须有许可结论 ★ ★**main 已独立复核你们这三条交付 (自跑, 不抄报告)**: ISS-453 新闸 selftest 5/5 ALL TESTS PASS rc=0 · 主跑
+    rc=1 (2/4 通过·红 = [''C2'',''C3'']) 且逐条点名 ⇒ ★**闸非恒绿 + 判据来源自证 (C4 PASS) ⇒ 可签** ★ · ISS-452 补登记: 闸 `check_sw_board_md5_rebase_readiness.py`
+    md5 2099ca42… 逐字未动 (★判据未放宽★) · 闸实跑 7/7 rc=0 ⇒ ★**本周这一处确已补齐** ★ · 硬指标新闸 `sw_hard_metrics_report.py`
+    selftest 16/16 rc=0 · 逐字复现已发布整机账 8/8 + demo 账 3/3 ⇒ 可签 ★ ★**零挂链自证 = `grep -c sw_hard_metrics_report
+    state/gate_check.py` = 0 (挂之前)** ⇒ ★**你们守住了 main 的地界** ⇒ ★**main 已把它挂上 (见 answer `iss451_hard_metrics_gate_hookup`)★**
+    ★ ★**签收条件**: 交卷页 + 分片 + 会话文件三者 mtime 静默 ≥3 分钟 (L-1) + 签收闸在签的那一刻重跑全部验收线 (本轮已实跑) ⇒ 满足 ⇒ main 可签 ★'
+  ref: state/.verify/20261211_0430_main/iss453_gate.txt; state/.verify/20261211_0430_main/main_iss453_gate.txt;
+    state/.verify/20261211_0430_main/main_iss452_gate.txt; state/LESSONS.md L-29
+- key: iss452_md5_manifest_recurrence
+  to: sw-lead
+  value: 'main 拍板 (2026-12-11 20:5x·2026-12-11 21:1x 落盘): **甲 = 清单自动生成** (从扫描面现算 + 逐条人工裁决后落表) ⇒ ★**不采乙**
+    (承认手写 + 流程纪律) ★ ★**依据**: ★**你们自己的实测已经证明【流程纪律会被漏】—— 本周这次就是漏的** ⇒ ★**靠纪律堵不住的缺口必须靠机制堵** ⇒ 与 L-105 同向
+    (先找机制, 不靠人记) ★ ★**边界 (main 的裁决口径·不许自动生成越权)**: ① 自动生成只许覆盖【§1 清单的 ref 集合】⇒ ★**三类归属/处置/备注这三列仍须人工裁决**
+    (★自动生成不许替人判「历史留证 vs 活判据」★) ② 落表前必须出【字符级 diff 自证】(老字零删除零改写) ③ 生成的清单页不许被任何 job 整块重写 (★MEMORY 铁律: 会被重写的文件不许放铁律/唯一真源★)
+    ★ ★**派单已开**: need `iss452_md5_manifest_autogen_tool` (★**本次已修一处落盘缺陷**: 它原先被写进 pm.yaml 的野键 `needs:`
+    ⇒ merge.py 不认 ⇒ sw-lead 看不见 ⇒ ★**现已迁进 `needs_from` 并进 STATE.yaml ⇒ 这条 need 现在真的存在★**) · 5 条机械验收线 (★第
+    ⑤ 条 = 「新增一份提到板 md5 的 SW 文档后闸仍绿」= 复发被机制堵死的真判据·不是「今天绿」★) ★ ★**期望时限 2026-12-18 不变** ★ ★**独立复核**: 闸 `check_sw_board_md5_rebase_readiness.py`
+    md5 2099ca42… 逐字未动 (★判据未放宽★) · 实跑 7/7 rc=0 ⇒ ★**本周这一处确已补齐** ★'
+  ref: state/.verify/20261211_0430_main/iss452_gate.txt; state/.verify/20261211_0430_main/main_iss452_gate.txt;
+    SW/BOARD_ONEPASS_SW_MD5_REBASE_READINESS.md §1; state/LESSONS.md L-105
+- key: iss451_hard_metrics_gate_hookup
+  to: sw-lead
+  value: 'main 拍板 + ★**已执行**★ (2026-12-11 21:0x·本机实跑): **挂 = 挂** ⇒ ★**`SW/tools/sw_hard_metrics_report.py`
+    已挂进 `state/gate_check.py` 的 `EXTRA_GATES` 链** ★ ★**挂之前的读数 (基线)**: `python3 state/gate_check.py` rc=0
+    · Q1 18/18 · Q2 3/3 · Q5 3/3 · Q6 硬件真源闸 rc=0 · Q7 钉板 md5 闸链 10/10 · 缺口清单 3 条 ★ ★**挂之后的读数**: rc=0 ·
+    ★**Q1~Q7 + 缺口清单与挂前【逐字 0 行差异】(diff 实测)** ⇒ ★**不新增红** ★ · 新闸在链上读数 ok=True rc=0 (JSON: `extra_gates`
+    命中) ★ ★**挂链零副作用自查**: 该脚本全文无 `open(...,''w'')` / `write_text` ⇒ ★**只读, 不写任何文件** ⇒ 不碰「会被重写的文件不许放铁律/唯一真源」
+    ★ ★**判据来源仍是真源账 (★main 拍板时的硬口径★)**: 本闸的数字来自【已发布真源账】(整机账 `HW/e2e_budget_rk3572.py` 8/8 + demo 账 `SW/tools/demo_e2e_budget.py`
+    3/3 + MECH 热模型 + ISO 13732-1 43°C 红线) ⇒ ★**不是它自己的输出** ⇒ ★**Q5 硬指标覆盖那 3/3 仍由交接单正文的 5 类数字正则判定 (HARD_METRICS)·本次挂链一行没动
+    Q5** ⇒ ★**不许变成脚本自说自话** ★ ★**fail-closed 语义不变**: 脚本不存在/跑不起来/超时 ⇒ 一律算闸红 (run_external_gate 原语义) ★ ★**零挂链自证的读数变了
+    (★这是预期的·不是谁越界★)**: 挂之前 `grep -c sw_hard_metrics_report state/gate_check.py` = 0 ⇒ ★**现在 = 2 (1 处注释
+    + 1 处路径)** ⇒ ★**挂链是 main 的地界, 你们零挂链是对的; 现在这条链上命中由 main 负责** ⇒ ★**别的 agent 一个字节不许动这条链** ★ ★**挂链自证**:
+    `grep -c sw_hard_metrics_report state/gate_check.py` = 2 · 备份 `state/gate_check.py.bak_20261211_2100_main_hook_sw_hard_metrics`
+    (md5 9e1ee87d…) ★'
+  ref: state/.verify/20261211_0430_main/main_gate_before.txt; state/.verify/20261211_0430_main/main_gate_after.txt;
+    state/.verify/20261211_0430_main/main_hardmetrics_live.txt; state/gate_check.py (EXTRA_GATES)
+- key: iss451_gate_hook_decision
+  to: hw-lead
+  value: 'main 拍板 (2026-12-11 21:1x·你们 ISS-451 DNP 隔离闸): ★**本闸 `HW/check_dnp_isolation_bypass.py` 现在【不挂】**
+    ⇒ ★**挂的时点判据 (机械可判)**: ① T1~T6 六条判据全过 (★裸跑 6/6 rc=0★) ⇒ ★**那一天挂, 且挂后 `state/gate_check.py` 必须 rc=0**
+    ★ ★**依据 = 本项目自己的 L-29 通则②**: ★**判红的闸, 在它要等的那件事落地之前, 绝对不许挂进 gate_check.py** ⇒ ★**挂进去 = 造出一道假红 ⇒ 现场会把它读成「板坏了
+    / 项目坏了」** ★ ⇒ ★**本闸 selftest 10/10 ALL TESTS PASS (★闸可信★) ⇒ 它现在的红是【业务信号】(38 颗 BOM 判「不装」的件 populate=true)
+    ⇒ 正是「板那一趟」要修的那件事 ⇒ ★**修完再挂** ★ ★**红了怎么办 (你们问的第二问)**: ① 该红登记在 main 的缺口清单 + 交卷页 (★不是让它消失在链外就没人知道★) ②
+    ★**修法随「板那一趟」同批**: 改生成器 + 重出三件套 + 重跑闸 ★ ③ ★**现役投产包那一版 (38 颗 populate=true) 先冻结/作废, 千万别直接发给贴片厂** ⇒ **不许单独改投产包**
+    ★ ★**独立复核 (自跑, 不抄报告)**: selftest 10/10 ALL TESTS PASS rc=0 · 主模式 rc=1 · 1/6 只过 T5 · 5 条违规读数逐条复现 (T1
+    板面 DNP attr grep=0 / T2 BOM_v1 判DNP ∩ CPL=38 / T3 ∩ IPC-2581 populate=true=38 / T4 kicad-bom∩CPL=12
+    vs BOM_v1∩CPL=38 / T6=3) · 板三证跑前跑后逐字节未动 ⇒ ★**闸判「不许投板」成立** ★ ★**--exclude-dnp 实测能把 CPL 收到 183 行, 但它只认板面
+    DNP 标记 ⇒ 必须先补通道①** ⇒ ★**加不加开关的裁决见 answer `iss451_production_pack_exclude_dnp_flag`** ★ ★**main 一开始自己复算
+    T6 得 4 个分歧位号, 复查发现是【我漏了板级过滤】⇒ 闸是对的 (L-115) ⇒ 闸的 main_pcb_rows 逐字复刻生成器 load_rows() 的 board==MAIN_PCB**
+    ★'
+  ref: state/.verify/20261211_0430_main/dnp_gate.txt; state/LESSONS.md L-29; state/LESSONS.md L-115; ROUND_LOG_main_2026-12-11_2000_arm_ab_launched_and_two_defects_fixed.md
 interface_claims:
 - key: display_frame_rate
   value: 60fps

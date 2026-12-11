@@ -154,6 +154,16 @@ ITEMS = [
      "ask": "demo 三件外购件按默认建议走吗? ①camera = 公开现货 IMX415 模组 ②屏 = 公开现货 8HD/10FHD DSI 一体屏 "
             "③视涯 0.49\" 只在整机阶段 ⇒ demo 不依赖任何定制件",
      "sugg": "拍 (★main 建议·非已决定★)"},
+    # ★★2026-12-11 21:2x (main): 补 1 条【模型资产许可路线 · 只有老板能解】的项 ★★
+    #   ★**为什么加** (★闭环闸 T3b 实测★): 一页页 §㉡ 的表格行里写了「回函码」⇒ 那个 key 必须在 ITEMS 里
+    #   ⇒ 否则老板照页上回 = 本工具逐字拒收 = 白回一次 (★与 2026-12-09 那 3 条同族★)
+    #   ★**落表路径说明**: 这条 need 在 main 自己的分片 pm.yaml (to=boss · waiting_on=boss) ⇒ main 代录 `decision` 字段
+    #   ★**★不许代拍★**: 许可/采购是老板侧的决定 ⇒ main 只拍「算不算交付物」+「在结论落地前封住」, 拍不了「买不买」★
+    {"code": "LIC-1", "key": "iss451_license_route_boss_20261211", "path": "needs-decision (★main 代录 decision 字段★)",
+     "ask": "ISS-451 模型资产许可路线: 已产出的 ISS-263 旗舰 .rknn (249,360 B · md5 97a34fff…) 源头是 licensing-hold 的 "
+            "MOD-YOLOV5N-640-ARS45-REBUILD ⇒ main 已判它【算交付物】⇒ 必须先有许可结论 ⇒ 请老板拍: "
+            "a = 买许可 (给采购/法务路径与时限) · b = 换栈/换模型 (把 licensing-hold 资产移出可达路径 = 根治侧) · c = 先封住再谈 (该 .rknn 及其派生物在许可结论落地前不得进最终交付包)",
+     "sugg": "c 先封住 + b 换栈并行 (★main 建议·非已决定★) ⇒ 买许可排第三 (★买许可不封路, 只解一道文书问题★)"},
 ]
 # ★★撞码表: 老板若回这些裸字母 ⇒ 必须拒收并说明它真正的含义 ★★
 COLLIDE = {
@@ -238,7 +248,7 @@ def cmd_list():
         print("    老板要答 = %s" % it["ask"])
         print("    建议默认值 = %s" % it["sugg"])
     print("-" * 88)
-    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径 / CL-1 / CL-2 / BUY-1 + 其余 need key 本身)★")
+    print("★ 回函规则: ★**回 need key 或本文的码 (W-2 / W-1c / SD-1 / LS-1 / U-1 / 上位 / W-3 / Q3 / C_VBUS_GND / DNP-口径 / CL-1 / CL-2 / BUY-1 / LIC-1 + 其余 need key 本身)★")
     print("  ★**不许回裸 A4 / A5** (★已被落表器占成 V-5 / V-6 ⇒ 会白回或落错项★)")
     print("  ★ 收到回函后 main 用 `python3 state/board_decision_reply_mapper.py --reply \"<原文>\"` 逐条对拍, 零错才落表 ★")
 

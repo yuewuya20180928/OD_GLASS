@@ -1,0 +1,77 @@
+==============================================================================
+ISS-451 · 「DNP 装配隔离」双通道旁路审计闸 (★hw-lead · 2026-12-11★)
+==============================================================================
+  PROJ = /home/yuewuya/.openclaw/workspace/projects/smart_glasses
+  PCB  = /home/yuewuya/.openclaw/workspace/projects/smart_glasses/HW/PCB/demo_mainboard.kicad_pcb
+  PROD = /home/yuewuya/.openclaw/workspace/projects/smart_glasses/HW/PCB/production
+
+── 板三证 (跑前) ──
+  md5   = 611b869e13518c3c023fb178f91a0075   ✔ 基线一致
+  size  = 4940213 B   ✔
+  mtime = 2026-11-06 07:07:17.362193413   ✔ 基线一致
+
+── T1 板面 DNP 标记数 (★通道① 工具层★) ──
+  板 footprint 总数            : 186
+  BOM 判 DNP 且在板的位号数    : 38
+  ★其中板文件里【已打 DNP 标记】: 0
+  ★其中板文件里【零标记】      : 38
+  ❌ 板面【一个 DNP 标记都没有】 ⇒ 装配隔离规则在通道① 已完全失效
+  ❌ 38 颗在板上但零标记 (前 12: BT_432243, C_BULK_LIGHT_1V8, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_LIGHT_1V8, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_V_CORE)
+
+── T2 CPL (贴片坐标) 漏装数 (★通道② CLI/exec 层·现役产出包读数★) ──
+  CPL 行数                     : 186
+  ★BOM 判 DNP 却出现在 CPL 里  : 38
+  ★前 12: BT_432243, C_BULK_LIGHT_1V8, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_LIGHT_1V8, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_V_CORE
+  ❌ 通道② 未拦住 ⇒ 贴片厂会贴上不装件
+
+── T3 IPC-2581 (装配指令) 误装数 (★通道②·现役产出包读数★) ──
+  populate="true" 的位号数    : 186
+  ★BOM 判 DNP 却 populate=true  : 38
+  ★前 12: BT_432243, C_BULK_LIGHT_1V8, C_BULK_SENSOR_AVDD, C_BULK_SENSOR_CORE, C_BULK_SENSOR_VDD_IO, C_BULK_V_CORE, C_BULK_V_SOC_IO, C_HF_LIGHT_1V8, C_HF_SENSOR_AVDD, C_HF_SENSOR_CORE, C_HF_SENSOR_VDD_IO, C_HF_V_CORE
+  ❌ 通道② 未拦住 ⇒ 装配端会按「装上」执行
+
+── T4 产出包三件套对同一批位号的 DNP 判定一致性 ──
+  kicad-bom.xml 标 DNP 的位号数 : 43
+  ★kicad-bom 判 DNP 却出现在 CPL: 38
+  ★CPL 漏装 ∩ kicad-bom 漏装    : 38
+  ❌ 同一包里两份产物互相矛盾 ⇒ 装配端拿到矛盾指令
+
+── T5 通道② 独立可判 (★实测 `kicad-cli pcb export pos --exclude-dnp`★) ──
+  ① 真盘副本 (零 DNP 标记): 加不加 --exclude-dnp ⇒ CPL 行数 186 / 186
+     ⇒ ✅ ★★零标记 ⇒ 【两条通道同时失效】★★ (★--exclude-dnp 只认板上的 DNP 标记★)
+  ② (attr dnp) 单标沙盒: 不加 --exclude-dnp ⇒ CPL 186 行 / 加 ⇒ 183 行
+     ⇒ ✅ 不加时【漏】3 行 / 加时【不漏】⇒ ★★--exclude-dnp 是【真的第二条路】★★
+  ③ exclude_from_bom 单标沙盒: 不加 ⇒ 186 行 / 加 ⇒ 186 行
+     ⇒ ✅ 加不加【都漏】⇒ ★★「只打 exclude_from_bom」是半截修法★
+
+── T6 生成器 DNP 语义 vs gen_bom 语义 ──
+  生成器语义 (逐行 ANY) ⇒ DNP  : 51 个位号
+  gen_bom 语义 (逐器件 ALL) ⇒ : 47 个位号
+  ★差集里【在板上】的          : 3
+    ★Q_ENVC           BOM dnp=必装    value=AO3400A (AOS N-MOS SOT-23 · VGS(th) max 
+    ★U_DCDC_VCORE     BOM dnp=必装    value=EN 输入 (高 = 使能)
+    ★U_DCDC_VIO       BOM dnp=必装    value=EN 输入 (高 = 使能)
+  ❌ 语义不一致 ⇒ 少贴必装件的风险
+
+── 板三证 (跑后) ──
+  md5 611b869e13518c3c023fb178f91a0075 → 611b869e13518c3c023fb178f91a0075   ✔ 零写板
+  size 4940213 → 4940213   ✔
+  mtime 2026-11-06 07:07:17.362193413 → 2026-11-06 07:07:17.362193413   ✔
+
+── 汇总 ──
+  ❌ T1 板面 DNP 标记数 (通道①)
+  ❌ T2 CPL 漏装数 (通道②)
+  ❌ T3 IPC-2581 误装数 (通道②)
+  ❌ T4 三件套口径一致
+  ✅ T5 通道② 独立可判 (--exclude-dnp 实测三条)
+  ❌ T6 生成器/gen_bom DNP 语义一致
+  ⇒ 1/6 条通过
+
+  ❌ 违规 5 条:
+     · T1 板面 DNP 标记 0 个 ≠ 盘面 DNP 在板位号 38 个 ⇒ 通道① 漏 38 颗
+     · T2 CPL 里有 38 颗 BOM 判 DNP 的件 (贴片厂会照坐标贴上「不装」的件)
+     · T3 IPC-2581 里有 38 颗 BOM 判 DNP 的件标 populate="true"
+     · T4 kicad-bom.xml 与 CPL 对 38 颗位号的 DNP 判定互相矛盾
+     · T6 生成器语义与 gen_bom 语义差 3 个在板位号 (★生成器会把 BOM 说「必装」的件标成 DNP ⇒ 装配端【少贴必装件】·比多贴不装件更难发现★)
+
+  ❌ 闸红 ⇒ 装配隔离规则存在旁路 ⇒ 不许投板

@@ -126,3 +126,36 @@ python3 HW/check_netlist_selfconsistency.py --expect-resolved 2>&1 | head -6
 | `tmp/iss449/iss449f1g_trip020ab/` | ★**臂 ab 产物目录 (在跑)** ★ |
 | `tmp/iss449/<r\|z\|aa>/clrfix_final/` | ★**三个真终板从 /tmp 抢救进项目盘 (★tmpfs 一清就没★)** ★ |
 | `state/.verify/20261211_0430_main/` | ★**官方板 DRC json + 三臂闸读数 + hw-lead 闸两板读数 (只读产物)** ★ |
+
+---
+
+## ★追加 (20:2x~20:5x · 第二个投板卡点 DNP 装配隔离 · 已独立复核)
+
+### B1-补 · 新增卡点 (★独立于布线★)
+
+★**投板现在有两个独立卡点** (★之前只有一个 = 布线 unc 45→0★):
+
+| # | 卡点 | 实测 | 谁判的 |
+|---|---|---|---|
+| ① | ★**布线未归零** ★ | 官方板 unc 45 · DRC 0 · 板三证 35.55 天未动 | `stage_gate.py` G1 |
+| ② | ★**DNP 装配隔离双通道旁路** ★ | ★**闸 rc=1 · 1/6 通过 · 5 条违规**★ | `HW/check_dnp_isolation_bypass.py` (hw-lead 12-11 20:18 · ISS-451) |
+
+★**卡点② 的 5 条违规 (main 逐条复现·板三证跑前跑后未动)**:
+- ★**T1 板面 DNP 标记 0 个** (★186 封装 grep DNP attr = 0 ⇒ **通道① 工具层完全失效**★)
+- ★**T2 CPL 里 38 颗 BOM 判 DNP 的件** (★现役 `production/pos/demo_mainboard-pos.csv` 186 行全带坐标 ⇒ **贴片厂会照坐标贴上「不装」件**★)
+- ★**T3 IPC-2581 里 38 颗标 `populate="true"`** (★装配端会照「装上」执行★)
+- ★**T4 同一包两份产物对同一批位号 DNP 判定互相矛盾** (★kicad-bom ∩CPL = 12 vs BOM_v1 ∩CPL = 38★)
+- ★**T6 生成器语义(逐行 ANY) vs gen_bom 语义(逐器件 ALL) 差 3 个在板位号** (`Q_ENVC` `U_DCDC_VIO`… 实测 `Q_ENVC`/`U_DCDC_VCORE`/`U_DCDC_VIO`) ⇒ ★**生成器会把 BOM 说「必装」的件标成 DNP ⇒ 装配端【少贴必装件】·比多贴不装件更难发现**★ ⇒ ★**这条是 5 条里最危险的**★
+
+★**有解 (实测)**: `--exclude-dnp` 能把 CPL 收到 **183 行** (★但它只认板面 DNP 标记 ⇒ 必须先补通道①★) ⇒ **随「板那一趟」同批修** (改生成器 + 重出三件套 + 重跑闸) ⇒ ★**不许单独改投产包**★
+
+### B2-补 · 复核时我自己错了一处 (L-115)
+
+- ★**我第一遍复算 T6 得 4 个分歧位号 (多 `J_CHG`) ⇒ 第一反应是「闸漏了」** ★
+- ★**复查**: 闸的 `main_pcb_rows()` = 逐字复刻生成器 `load_rows()` 的 `board == "MAIN_PCB"` 过滤; 而 `J_CHG` 的 11 行网表**全部 `board=HINGE`** (★board 列分布 = MAIN_PCB 404 / CHG_BOARD 94 / HINGE 15★) ⇒ ★**它不在 MAIN_PCB ⇒ 生成器不会给它打 DNP ⇒ 与 BOM(必装)一致 ⇒ 不是分歧** ★ ⇒ ★**闸对, 我错** ★
+- ⇒ **LESSONS L-115**: 复核别人的闸 ⇒ **先读它逐字复刻了谁**, 再用同一口径复算; **自己的数比闸多时, 那个多出来的最可能是自己漏了过滤**。
+
+### B3-补 · 臂 ab 的 A/B 干净性已实测
+
+- ★**臂 ab 与臂 z 的 [PRIO] 段逐字一致** (★全量 diff = 0 行差异★) ⇒ ★**变量确实只在 rip-up 段起作用** (★`PCB_RIPUP_ESC` 的调用点就在 ripup_and_reroute 里★) ⇒ ★**A/B 干净 + 机制归因明确** ★
+- 20:40 实况: 已布 60 网 / ok=False 12 · **已过 PRIO 段** (58 个优先网已布) ⇒ **正进入 rip-up 段 (变量生效段)** · 内存 available 11.2GB (★按 L-111 只跑文本/轻闸★) · 板三证未动。
