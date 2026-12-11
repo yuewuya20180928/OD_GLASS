@@ -2841,6 +2841,13 @@ artifacts:
     + 回读自证 + 备份 + 字段白名单 + verify_by≠owner + fixed 时 verify_result/verify_date 留空 ⇒ ★实际改 4 条: 新登记 ISS-451
     (status=fixing · verify_by=main) + ISS-181/141/154 追加留痕; 条数 443→444 · 体积 6665229→6513625 B (97.7%)
     · 非目标条目逐字未变 (自证通过) ★'
+- path: HANDOFF/2026-12-12_hw-lead_esd_area_decision_inputs.md
+  kind: handoff
+  version: '1.0'
+  updated_at: '2026-12-12'
+  summary: 'USB-C 入口 ESD 区三件决策输入: (1) C2/C3 官方封装几何 DCK 1-2 中心距 0.65mm + 判据 中心距>=0.4mm => C1 不通过; (2) ESD
+    距 J_USB_C <=3.0mm 的出处+代价+实测 (官方板 47.9938mm / 臂z 2.0275mm / 圆内净空 4.662mm2=16.5%); (3) 脚表/网表/BOM 逐行改动清单
+    (C1/C2/C3 三变体)'
 blockers:
 - id: HW-B1
   desc: 'ARS45 显示输出接口未确认 (DSI TX? DP TX? 两者?) — 原理图对策已给: 光机侧连接器定死, SoC 侧同时留 DSI_TX/DP_TX 双出口走 0Ω/DNP'
@@ -5935,6 +5942,25 @@ needs_from:
   since: '2026-12-11'
   due: '2026-12-14'
   waiting_on: agent
+- key: esd_c1_drt_official_land_20261212
+  to: main
+  item: 'C1 TPD2EUSB30DRTR 的 TI 官方 DRT land (EXAMPLE BOARD LAYOUT) 逐字数值仍是 [0数据] (SLVSAC2G PDF 正文 10 页不含机械页):
+    1-2 脚中心距到底是不是 0.35mm? 端子宽 0.15 还是 0.22? 官方 land 的 pad 尺寸与 x 向长度? => 直接决定『7 条 clearance 是选型问题还是自建 land
+    问题』; 求解法: 向 TI 索取 DRT0003A / 4206292-2 的 EXAMPLE BOARD LAYOUT, 或用一只实物 DRT-3 反测. 零外发纪律 => 本单不代做.'
+  since: '2026-12-12'
+- key: esd_usb_cd_budget_20261212
+  to: main
+  item: 'USB 2.0 480Mbps 差分对上 ESD 结电容 Cd 上限必须拍 (作业包 d4 原判据串写 <=1.0pF/线): C2 TPD2E2U06DCKR Cd=1.5pF typ
+    / 1.9 max, C3 ESD752DCKR Cd=3pF typ / 5 max => 两个 3 脚双通道候选都超 1.0pF/线 => 这条判据与候选集本身冲突; 另 C3 的 Cd 口径官网自打架
+    (datasheet SLVSJ54A 写 3pF, TI SLVAEX9B 3.5 表写 2.5pF). 老板 / ESD 域拍 Cd 上限后才能在 C2/C3 之间定.'
+  since: '2026-12-12'
+- key: esd_dck_placement_margin_20261212
+  to: main
+  item: '换 SC70-3 (DCK) 后的落位余量需实测复核: 臂 z 终板现在落 (140.100,7.275) = 2.0275mm 是靠自建 DRT land (courtyard 1.49x0.99)
+    比 ISS-307 假设 (1.50x1.30) 小换来的, 与 J_USB_C courtyard 只隔 0.085mm; 换 DCK (courtyard 2.50x1.75) 后真实窗口下移到
+    y 约 8.05..8.25 => 距接口 2.80~3.00mm => 3.0mm 余量掉到 0.00~0.20mm => 请臂 ad/ae 在落位那一趟按实测复核 (courtyard 不重叠
+    + R9 <=3.000mm 两条同时压在这条 0.20mm 宽的窗口上).'
+  since: '2026-12-12'
 answers:
 - key: pcb_outline_confirm
   to: mech-lead
@@ -6799,6 +6825,23 @@ answers:
     → GND ⇒ V_SOC_IO 经 0Ω 直通地 (与 U_SUPV 装不装无关) ⇒ 只修 DNP 隔离不动两颗 0Ω, 板照样死 ⇒ 两条必须同批解; ★R3-A4 早就红着但它只读板文件从不读产出包
     ⇒ 本闸补的正是产出包这一段★'
   ref: HW/DNP_ISOLATION_BYPASS.md §1~§4 + §B6
+- key: esd_area_decision_inputs_20261212
+  to: main
+  value: '(1) 选型: C2 TPD2E2U06DCKR 与 C3 ESD752DCKR 同为 TI SC70-3 (DCK), 1-2 脚中心距 0.65mm, TI 官方 land 3x(0.95)
+    x 3x(0.4) @ (0.65) => 净缝 0.250mm; C1 TPD2EUSB30DRTR (DRT) 中心距 0.35mm 净缝 0.200mm (零余量). 判据: 差分对中心距
+    = 0.2 铜宽 + 0.2 间距 = 0.400mm, 故 ESD 1-2 脚中心距必须 >= 0.400mm => C1 过不了, C2/C3 都过得去; C2 与 C3 封装几何逐位相同 (同一张
+    DCK0003A / 4220745-F), 选型几何无法区分, 只剩 Cd (1.5pF vs 3pF) / IEC (25kV vs 30kV) / VRWM (5.5V vs 24V). (2)
+    落位: <=3.0mm 出处 = state/gen_schematic_pages.py L155 (P9 / ISS-085) + HW/check_netlist_selfconsistency.py
+    L128 ESD_MAX_DIST_MM=3.0 (R9 L1452) + HW/SCHEMATIC_LANDING_WORKPACKET_V1.md 3.3 / 5.6; TI 官方只说 as
+    close as possible 无数字, 3.0mm 是项目自己的数. 实测: 官方板 D_ESD_USB_D (94.950,21.800) 距 J_USB_C (140.000,5.250)
+    = 47.9938mm; 臂 z 终板 (140.100,7.275) = 2.0275mm 余量 0.9725mm; 3.0mm 圆净空仅 4.662mm2 = 16.5%; 临界 courtyard
+    高 hc <= 2.66mm; 窗口 C1 y7.65..8.25 (2.400mm) / C2·C3 y7.85..8.25 (2.600mm). (3) 落表: 三个候选行结构相同 (网表 2->3
+    行 / 脚表 2->3 行 / BOM 1->1 行), 改动 = 网表 L417 改 value/opn/footprint/note + L417 后新增 NET_USB_D_N_TYPEC
+    行 + L418 改 note; 脚表 L172 改 value/opn/footprint + 新增 D_ESD_USB_D.2 (pin2) + L173 的 pin_id/pin 由 .2/2
+    改 .3/3 (net 仍 GND); BOM L62 改 value/opn/footprint + memo 补 3 焊盘. 真源 = state/gen_netlist.py L122 +
+    L1451-1456 / state/gen_kicad_sch.py L874 (符号是 2 脚的, 必须换 3 脚) / state/gen_netlist_pins.py / state/gen_bom.py
+    / tmp/iss449/boardtrip/gen_pcb_netlist_board_batch.py L543. 零写板 零落表 零跑布线器.'
+  ref: HANDOFF/2026-12-12_hw-lead_esd_area_decision_inputs.md
 interface_claims:
 - key: pcb_outline
   value: 60x30mm

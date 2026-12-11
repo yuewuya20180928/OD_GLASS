@@ -1,0 +1,43 @@
+★★「板那一趟」就绪检查表 (★2026-12-12 05:0x main 实测·★本轮全部只读·零写板★)★★
+★目的: 一旦有胜出臂 (落桶 5→0 且 T6 净 ≥ 0) ⇒ 这一趟 = 一条命令, 不再临场找入口 ★
+
+① 唯一写板入口 = `tmp/iss449/apply_final_board.sh <ARM_TAG>` (★5,730 B·12-04 落的★)
+   ★步骤链 (★脚本头部逐字★): 0 前置检查 → 1 落表侧 (三张真源表 + 派生文件) → 2 落板 (板 + .kicad_pro + .kicad_prl·一次性)
+     → 3 自验 + 放行 (`state/verify_and_release.sh` ⇒ 写 .layout_done.json + 跑门禁 + stage_gate) → 4 投产包 (`state/gen_production_pack.sh`: Gerber/钻孔/坐标/装配/3D/原理图源)
+     → 5 发布闸 (`state/board_publish_gate.sh`) ★⇒ 每步都回读指纹 ★
+
+② 前置条件实测状态 (★2026-12-12 05:0x★)
+   ★C4 两份基准文件网名一致 = **True** ✔ (★`logs/iss428/c4_disposition_landing_45.json` 21 必须布通 + 24 遗留行 · `c4_legacy_list_45.json` 23 网名 ⇒ 两边逐字一致 ⇒ ★脚本第 0 步的 fail-closed 不会卡★)
+   ★胜出臂板 + fresh DRC = ★待定 (★臂 ad/ae 在跑·收工后才有 final_clrfix_*.kicad_pcb + .kicad_pro + .kicad_prl + .drc.json★)
+   ★落表侧入口: `tmp/iss449/boardtrip/netlist_batch/apply_netlist_batch.sh` 存在则用它; 否则回落 V-2 命令
+     (`state/land_v_values.py --decision V-2=1 --v2-arch 2 --v2-model "TPD2EUSB30DRTR" --v2-evidence "[官方]" --apply --boss-decision "2026-12-01 A3 = 1/arch=2/model=TPD2EUSB30DRTR" --issue ISS-307`)
+     ★⇒ todo② (V-2 ESD 改 3 脚双通道 + 型号 C1) ★**就在这一步里·不许单独先落**★ (★网表写 3 脚而板仍 2 脚 = 网表↔板中间态 ⇒ 违「板只改一次」★)
+
+③ 落桶落地命令 (★todo①·★落桶 ≠ 0 时必须 ABORT·不许悄悄降级★)
+   `python3 state/_apply_20261205_0010_main_c4_rebucket_measured.py --board <胜出臂 final_clrfix 板> --drc <同目录 .drc.json> --apply`
+   ★--dry 读数本轮已存: `state/.verify/20261212_0430_main/rebucket_trip020z.txt` (5) / `rebucket_trip020q.txt` (6) / `rebucket_trip020r.txt` (6) / `rebucket_official.txt` (18)★
+
+④ 判词命令 (★三套口径 + 总闸·★收工后一条命令出终判★)
+   `python3 state/_judge_arm_two_criteria.py --gate <gate_臂>.txt --rebucket <rebucket_臂>.txt --base-gate <gate_臂z>.txt --base-rebucket <rebucket_trip020z.txt> --arm <X> --base-arm z`
+   ★总闸 = 落桶 5→0 (必要) 且 T6 净 ≥ 0 (不许全局变坏) · selftest 23/23 ALL TESTS PASS★
+
+⑤ 板面零写基线 (★本轮实测·★trip 执行前必须还是这三个数★)
+   ★板 `611b869e13518c3c023fb178f91a0075` / 4,940,213 B / mtime `2026-11-06 07:07:17.362193413` ★
+   ★网表 `6aee500e60ba0732f83a9cf557ba90ab` · 脚表 `9174309df1ec9411ac8e8d9e80ee386a` · BOM `5b9993992405904a60ac96a020b375d8` ★
+   ★⇒ G1 仍开 · 不许投板 ★
+
+⑥ 下一臂 (臂 af) 的前置: hw-lead 的 (乙) LED_G 几何方案 (★只作备份方案·★臂 ad 的 [PRIO] 阶段 LED_G 已通⇒几何不是落桶的必需品★) + (甲) 轮1 上限 (★仅当 06:15/07:05 tripwire 触发才需要·★在此之前不动 `state/gen_pcb_routing.py`·保 A/B 洁净★)
+
+⑦ ★★2026-12-12 05:2x main 新增: 【落板前四道 G1 闸】守卫 (★执行器已加装·★selftest 契约已更新★)★★
+   ★守卫脚本: `tmp/iss449/boardtrip_precheck.sh <ARM_TAG>` (★纯读 + 只写读数文件·零碰真板★)
+   ★四闸 (★G1 硬判据·★全部必须绿·★任一红 ⇒ exit 3 ⇒ 拒绝落板★):
+     闸① DRC 违规数 = 0            (★臂 z 真终板实测 = 7 ⇒ 红★)
+     闸② T1 21 条「必须布通」= 21/21 (★臂 z = 15/21 ⇒ 红★)
+     闸③ T6 未连网 ⊆ C4 遗留清单 (★清单外 = 0★; 臂 z = 19 ⇒ 红★)
+     闸④ 落桶 硬清单 29 网实测不通 = 0 (★臂 z = 5 ⇒ 红★)
+     ★另: 读不到 (如沙盒臂没有路由日志) ⇒ 读数 = -1 ⇒ ★按红处理★ (★读不到 ≠ 合格·L-35 同族★)
+   ★执行器加装点: `tmp/iss449/apply_final_board.sh` 第 0 步 (★真终板守卫之后·★备份 `apply_final_board.sh.bak_20261212_0515_main_precheck_guard`★)
+   ★selftest 契约变更 (★main 05:2x·★cron 的 4 用例版本备份在 `selftest_final_board_guard.sh.bak_20261212_0520_main_contract_change`★):
+     ★旧期望「真终板上 rc=0 ⇒ 能走到步骤 1」作废★ ⇒ 新期望「真终板但四闸红 ⇒ rc=3 且输出含『落板前闸红』」⇒ ★更严★
+     ★现 5 用例 ALL PASS (rc=0)·真板 md5 前后同 `611b869e…`★
+   ★★**⇒ 落板的真实距离 (按臂 z 真终板)**: DRC **7→0** · T1 **15→21** · 清单外 **19→0** · 落桶 **5→0** ⇒ ★**这比「落桶 5→0」严得多**★

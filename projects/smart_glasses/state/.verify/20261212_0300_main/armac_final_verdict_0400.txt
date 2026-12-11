@@ -1,0 +1,117 @@
+★★臂 ac (iss449f1g_trip020ac) 终判词留证 ★★
+★停机时刻 = 2026-12-12 04:00:57 (★kill -TERM python ⇒ timeout rc=143 ⇒ 臂脚本走【没出板 ⇒ exit 2】分支★)
+★起跑 03:11:08 · 存活 49m50s · 原硬截止 11:11 (★提前停机·理由见 ⑦★)
+★源日志 = logs/iss449/iss449f1g_trip020ac/01_arm_route.log
+★源日志 md5 = d945cf4b9fa38214ef822915a844cadb · 9182 B · 98 行
+★[PRIO] 行数 = 59 (唯一 56)
+
+━━ ① 唯一变量 (★运行时实测·★不是脚本推导★)
+   ★来源 = /proc/104932/environ (★停机前实测·★下列内容为逐字抄录★)
+   ★PCB_PRIORITY_NETS = 62 段 / 56 唯一网名 (★分母 = 56 · ★我先前说过的 40 / 57 / 73 三种说法全部错★)
+   ★集合A 5 条位次 = CSI_D0_D3_P=1 · LED_B=2 · CARRIER_BOARD_EN=3 · I2C_B_SCL=4 · LED_G=5 ⇒ 全在最前 5 位 ✓
+   ★名单内重复项 6 个: LED_G · I2C_A_SCL · ID_DETECT_0 · LIGHT_3V3 · SPI_MISO_BOOT · I2C_B_SCL
+   ★其余 51 项 = 臂 z 原名单 40 项 ∪ 旧 23 项名单(去重后新增) ⇒ 与臂 z 的差别 = 集合A 提到最前 + 一个旧名单被并进来
+
+━━ ② 布局底 (★实测·★不是引用旧快照★)
+   ★臂 ac 自己快照 logs/iss449/iss449f1g_trip020ac/03_arm_env_snapshot.txt 的 PCB_PART_POS = 5095 B / 186 件
+   ★C_AC_CSI_D0_CK_N=(44.300,60.100) · C_AC_CSI_D0_D0_N=(63.500,60.100) ⇒ ★y=60.1 ⇒ = acdown 底 ✓
+   ★★臂脚本 case 表那行【布局底】引的是 logs/iss449/iss449d2_swlast_ripup_multi/03_arm_env_snapshot.txt (★12-04 陈旧文件·其 PCB_PART_POS 仅 773 B·186 件全部对不上★) ⇒ ★那行是错的; 但布局底证据在臂 ac 自己的快照里 ⇒ 取证链闭合★
+   ★GEN 副本 md5 = 12b90d0933ab0ab063ac38ddefc86bb8 = 臂 z 逐字节相同 ⇒ 零改源码 ✓
+
+━━ ③ [PRIO] 逐条 (★对照基线 臂 z 同名★)
+  CSI_D0_D3_P          ac: ok=True  失败脚=0  L=78.6    | z: ok=False 失败脚=1 L=0.0         ★修好★
+  LED_B                ac: ok=True  失败脚=0  L=50.1    | z: ok=False 失败脚=1 L=3.5         ★修好★
+  CARRIER_BOARD_EN     ac: ok=True  失败脚=0  L=120.4   | z: ok=False 失败脚=1 L=92.5        ★修好★
+  I2C_B_SCL            ac: ok=False 失败脚=4  L=0.0     | z: ok=False 失败脚=4 L=0.0         
+  LED_G                ac: ok=False 失败脚=1  L=3.1     | z: ok=False 失败脚=1 L=3.1         
+  CAM_RESET_N          ac: ok=True  失败脚=0  L=64.2    | z: ok=True 失败脚=0 L=64.2         
+  SPI_MISO_BOOT        ac: ok=True  失败脚=0  L=27.0    | z: ok=True 失败脚=0 L=27.0         
+  CSI_MCLK_SRC         ac: ok=True  失败脚=0  L=25.1    | z: ok=True 失败脚=0 L=28.2         
+  CSI_D0_D1_N          ac: ok=True  失败脚=0  L=34.3    | z: ok=True 失败脚=0 L=34.3         
+  CSI_D0_D1_N_SRC      ac: ok=True  失败脚=0  L=39.5    | z: ok=True 失败脚=0 L=38.8         
+  CSI_D0_D1_P          ac: ok=True  失败脚=0  L=40.5    | z: ok=True 失败脚=0 L=40.5         
+  CSI_D0_D3_N          ac: ok=True  失败脚=0  L=77.3    | z: ok=True 失败脚=0 L=77.3         
+  CSI_D0_D0_N_SRC      ac: ok=True  失败脚=0  L=60.4    | z: ok=True 失败脚=0 L=46.0         
+  CSI_D0_CK_N          ac: ok=True  失败脚=0  L=51.2    | z: ok=True 失败脚=0 L=50.0         
+  CSI_D0_D0_N          ac: ok=True  失败脚=0  L=32.2    | z: ok=True 失败脚=0 L=31.3         
+  CSI_D0_D0_P          ac: ok=True  失败脚=0  L=36.1    | z: ok=True 失败脚=0 L=34.8         
+  DSI_D0_CK_N          ac: ok=False 失败脚=1  L=83.8    | z: ok=True 失败脚=0 L=140.0        ★弄坏★
+  DSI_D0_CK_P          ac: ok=False 失败脚=1  L=83.8    | z: ok=True 失败脚=0 L=146.8        ★弄坏★
+  DSI_D0_D0_N          ac: ok=False 失败脚=1  L=5.3     | z: ok=True 失败脚=0 L=82.0         ★弄坏★
+  DSI_D0_D1_N          ac: ok=True  失败脚=0  L=143.2   | z: ok=True 失败脚=0 L=143.3        
+  DSI_D0_D1_P          ac: ok=False 失败脚=1  L=76.4    | z: ok=False 失败脚=1 L=74.6        
+  DSI_D0_D2_N          ac: ok=True  失败脚=0  L=164.5   | z: ok=True 失败脚=0 L=165.8        
+  DSI_D0_D2_P          ac: ok=True  失败脚=0  L=172.4   | z: ok=True 失败脚=0 L=170.6        
+  DSI_D0_D3_N          ac: ok=False 失败脚=1  L=1.9     | z: ok=True 失败脚=0 L=118.3        ★弄坏★
+  DSI_D0_D3_P          ac: ok=True  失败脚=0  L=132.7   | z: ok=True 失败脚=0 L=122.9        
+  BOOT_N               ac: ok=True  失败脚=0  L=60.4    | z: ok=True 失败脚=0 L=60.9         
+  PG_AND               ac: ok=True  失败脚=0  L=66.6    | z: ok=False 失败脚=2 L=150.1       ★修好★
+  RAIL_DEMO_5V         ac: ok=False 失败脚=5  L=347.8   | z: ok=True 失败脚=0 L=183.1        ★弄坏★
+  LIGHT_3V3            ac: ok=False 失败脚=2  L=104.6   | z: ok=True 失败脚=0 L=184.4        ★弄坏★
+  BAT_SW               ac: ok=True  失败脚=0  L=25.3    | z: ok=True 失败脚=0 L=26.6         
+  USB_CC1              ac: ok=True  失败脚=0  L=51.6    | z: ok=True 失败脚=0 L=51.6         
+  KEY_VOL_M            ac: ok=True  失败脚=0  L=26.8    | z: ok=True 失败脚=0 L=32.2         
+  KEY_VOL_P            ac: ok=False 失败脚=1  L=13.4    | z: ok=True 失败脚=0 L=30.8         ★弄坏★
+  DSI_D0_D0_N_SRC      ac: ok=True  失败脚=0  L=58.0    | z: ok=True 失败脚=0 L=58.0         
+  DSI_D0_D0_P_SRC      ac: ok=True  失败脚=0  L=63.5    | z: ok=True 失败脚=0 L=63.5         
+  DSI_D0_D1_N_SRC      ac: ok=True  失败脚=0  L=70.5    | z: ok=True 失败脚=0 L=70.5         
+  DSI_D0_D1_P_SRC      ac: ok=True  失败脚=0  L=76.4    | z: ok=True 失败脚=0 L=76.4         
+  ID_DETECT_0          ac: ok=True  失败脚=0  L=25.3    | z: ok=True 失败脚=0 L=25.1         
+  I2C_A_SCL            ac: ok=True  失败脚=0  L=60.1    | z: ok=True 失败脚=0 L=57.7         
+  FSIN_OUT             ac: ok=True  失败脚=0  L=3.1     | z: ok=True 失败脚=0 L=3.1          
+  LIGHT_5V             ac: ok=True  失败脚=0  L=36.1    | z: ok=True 失败脚=0 L=36.2         
+  I2C_A_SDA            ac: ok=False 失败脚=3  L=0.0     | z: ok=True 失败脚=0 L=59.2         ★弄坏★
+  I2C_B_SDA            ac: ok=False 失败脚=2  L=21.5    | z: ok=True 失败脚=0 L=80.1         ★弄坏★
+  LED_G_D              ac: ok=True  失败脚=0  L=1.5     | z: ok=True 失败脚=0 L=1.5          
+  KEY_CAM              ac: ok=True  失败脚=0  L=32.3    | z: ok=False 失败脚=1 L=10.3        ★修好★
+  JTAG_TDI             ac: ok=True  失败脚=0  L=14.3    | z: ok=True 失败脚=0 L=14.3         
+  SPI_SCLK_BOOT        ac: ok=True  失败脚=0  L=15.0    | z: ok=True 失败脚=0 L=15.0         
+  SPI_MOSI_BOOT        ac: ok=True  失败脚=0  L=21.5    | z: ok=True 失败脚=0 L=21.5         
+  UART_RX              ac: ok=False 失败脚=1  L=0.0     | z: ok=False 失败脚=1 L=0.0         
+  USB_CC2              ac: ok=True  失败脚=0  L=44.1    | z: ok=True 失败脚=0 L=44.1         
+  BAT_DET              ac: ok=True  失败脚=0  L=52.7    | z: ok=True 失败脚=0 L=51.8         
+  ID_DETECT_1          ac: ok=False 失败脚=1  L=6.0     | z: ok=False 失败脚=1 L=6.6         
+  JTAG_TDO             ac: ok=True  失败脚=0  L=15.2    | z: ok=True 失败脚=0 L=15.2         
+  JTAG_TMS             ac: ok=True  失败脚=0  L=19.6    | z: ok=True 失败脚=0 L=19.6         
+  UART_TX              ac: ok=False 失败脚=1  L=7.5     | z: ok=True 失败脚=0 L=71.3         ★弄坏★
+  LED_B_D              ac: ok=True  失败脚=0  L=26.0    | z: ok=True 失败脚=0 L=27.1         
+
+━━ ④ 净变化 (★首次/末次两种口径同结果 ⇒ 账不因重复行而变★)
+   首次口径: 修好 5 · 弄坏 10 · ★净 -5★
+   末次口径: 修好 5 · 弄坏 10 · ★净 -5★
+   修好: ['CSI_D0_D3_P', 'LED_B', 'CARRIER_BOARD_EN', 'PG_AND', 'KEY_CAM']
+   弄坏: ['DSI_D0_CK_N', 'DSI_D0_CK_P', 'DSI_D0_D0_N', 'DSI_D0_D3_N', 'RAIL_DEMO_5V', 'LIGHT_3V3', 'KEY_VOL_P', 'I2C_A_SDA', 'I2C_B_SDA', 'UART_TX']
+   ★★判词: 排序刀 (集合A 提到最前) 在 [PRIO] 阶段 = 【修好 5 弄坏 10 ⇒ 净 −5】⇒ ★★判负·且随推进持续恶化 (+0 → −3 → −5)★ ★
+   ★★弄坏里 4 条是 DSI 差分对/时钟对 (DSI_D0_CK_N/P · DSI_D0_D0_N · DSI_D0_D3_N) ⇒ 高速对被布坏★
+
+━━ ⑤ T1 判红 5 条 (★区分「已落 / 已轮到但没通 / 尚未轮到」★)
+   DSI_D0_D3_N_SRC    ★★尚未出现在 [PRIO] 输出里 ⇒ 还没轮到★
+   I2C_B_SCL          ok=False 失败脚=4 L=0.0 ⇒ 已轮到但没通✘
+   ID_DETECT_1        ok=False 失败脚=1 L=6.0 ⇒ 已轮到但没通✘
+   KEY_CAM            ok=True 失败脚=0 L=32.3 ⇒ ★已通✔★
+   UART_RX            ok=False 失败脚=1 L=0.0 ⇒ 已轮到但没通✘
+   ★⇒ 判红 5 条: 已通 1 (KEY_CAM) · 已轮到没通 3 (I2C_B_SCL 失败脚=4 · ID_DETECT_1=1 · UART_RX=1) · 还没轮到 1 (DSI_D0_D3_N_SRC)
+
+━━ ⑥ 出板证据
+   [SAVE] 出现次数 = 0 · 臂 ac 目录 .kicad_pcb = 0 个 ⇒ ★零板★
+   停机: kill -TERM python ⇒ timeout rc=143 ⇒ 臂脚本【❌ 没出板 ⇒ 如实记录】⇒ exit 2 ⇒ 三个 PID 全退
+
+━━ ⑦ 停机理由 (★每条都有上文实测支撑★)
+   1) [PRIO] 阶段已 100% 完成 (56/56) ⇒ 排序刀的全局价值已判负 ⇒ 臂 ac 的【唯一目的=证明这把刀有效】已被证伪
+   2) 轮1 rip-up 无候选上限 (★gen_pcb_routing.py L4954★) ⇒ 第一落盘点 L4968【MIPI 后】不可达 ⇒ 收工也拿不到落桶 dry / T1 / T6 终判词 ⇒ 继续 = 纯烧墙钟
+   3) 臂 ac 配方已完整留证 ⇒ 下一臂【臂 ac 配方 + 轮1 cap】会重跑同一配方并真正出板 ⇒ ★rip-up 轮的证据不必在臂 ac 上单独采★
+
+━━ ⑧ 下一把刀 = 【唯一出板钥匙】
+   ★hw-lead 单 (甲)【轮1 PCB_RIPUP_MAX 上限】⇒ 让 L4968 落盘点可达 ⇒ 有板 ⇒ 三套口径才有终判词
+   ★hw-lead 单 (乙)【LED_G 几何修法】(★0.4mm pitch BTB 邻脚互挤 ⇒ 顺序刀救不了★)
+   ★★已排除的刀 (★本轮实测★): 排序刀 = 净负 (修好 5 弄坏 10) · 预算刀 = 臂 o 救回 0 脚 · ESC 刀 = 机制有效但结构性零板 (臂 ab [SAVE] 0) · 层数刀 = 官方板 8 层已用满
+   ★★PCB_PRIO_RETRY 早已开着 (★所有臂脚本 export 里都有 PCB_PRIO_RETRY=1★) ⇒ 【优先阶段失败的网没被再试过】这个机制缺口【早就被补过】⇒ I2C_B_SCL/UART_RX 是【试了也不通】不是【没被试过】⇒ ★不是新刀★
+
+━━ ★★★ 订正 (★2026-12-12 04:3x main · ★★上面 §⑦ 第 2 条理由是错的★★) ★★★ ━━
+★**停机经过**: 04:00:57 main 自己下 `kill -TERM` (★journal 实读: `kill -TERM python ⇒ timeout rc=143`★) ⇒ ★**凶手 = main 自己·有意停机·不是墙钟/不是 OOM/不是外部杀手** ⇒ ★**播报里的「死因未定位」到此结案** ★
+★★**被订正的那一条**: ★**「轮1 rip-up 无候选上限 ⇒ 第一落盘点 L4968 不可达 ⇒ 零板必然」= ★错的★** ★
+   ★**反证 (★本机实测·同一条代码路径★)**: ★**臂 z / 臂 q / 臂 r 都跑完轮1 并落到 `[SAVE]`** (★臂 z 日志 L138 `  [RIPUP] 收尾: 尝试 24 个失败网 ⇒ 重布成功 0 个` ⇒ L139 `  [SAVE] 阶段性 commit: 4159 个图元 (MIPI 后)`★; 臂 q L140/L141; 臂 r L139/L140) ★
+   ★**机时**: 臂 z **2h49m31s** · 臂 q **2h41m53s** · 臂 r **2h39m49s** ⇒ ★**臂 ac 被杀在 49m50s ⇒ 离 `[SAVE]` 还差 ~2 小时 ⇒ ★它本来会出板★** ★
+   ★**错因**: ★**把【带 `PCB_RIPUP_ESC=1` 的臂 t / 臂 ab】的失败形状 (42min/网 ⇒ 21h) 外推成了【不带 ESC 的臂 ac】的命运 ⇒ ★实际差别在【轮1 里那一刀贵不贵】, 不在【轮1 有没有上限】★** ★
+★★**其余各条仍成立**: ① [PRIO] 阶段已 100% 完成 (56/56) ⇒ 排序刀 (集合A 提到最前) 在 [PRIO] 阶段 = **修好 5 弄坏 10 净 −5 ⇒ 判负** (★这条不变★) · ⑥ 零板 (★本臂确实零板·但原因是【被杀早了】而不是【出不了板】★) ★
+★★**本条订正的用处**: ★**下一臂 ad = 同一配方 + 集合A + 预算刀 + ring4 + SHARE_ROW + CONN_LIGHT 逃逸 ⇒ 目标 = 【落桶 5→0】(臂 ac 已把它打到 2) 而非【出板】(出板本就会发生)★** ★
