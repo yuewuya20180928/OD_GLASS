@@ -1,0 +1,53 @@
+==============================================================================
+★★ 臂板三套判据机械判词 (★iss449f1g_trip020ad vs 基线 trip020z_truefinal★)
+==============================================================================
+
+━━ (a) ★落桶口径★ = 硬清单 29 网实测不通
+   本臂硬清单未通: 3 个 → ['CSI_MCLK_SRC', 'I2C_A_SCL', 'KEY_VOL_P']
+   基线(trip020z_truefinal)未通   : 5 个 → ['CARRIER_BOARD_EN', 'CSI_D0_D3_P', 'I2C_B_SCL', 'LED_B', 'LED_G']
+   ★落桶判词: 判正 (进步 2 条: ['CARRIER_BOARD_EN', 'CSI_D0_D3_P', 'I2C_B_SCL', 'LED_B', 'LED_G'])★
+
+━━ (b) ★T1 口径★ = 21 行「必须布通」逐行
+   本臂: 通 15 / 21 行
+   基线(trip020z_truefinal): 通 15 / 21 行
+   ★逐行净变化: 修好 3 行 / 弄坏 3 行 / 净 +0
+     修好: ['#12 I2C_B_SCL', '#13 I2C_B_SCL', '#17 KEY_CAM']
+     弄坏: ['#3 I2C_A_SDA', '#10 I2C_A_SCL', '#14 I2C_B_SDA']
+   ★T1 天花板 = 15/21 (★31 臂无一超过·顺序/预算类刀在此口径净 ≤ 0★)
+   ★T1 只覆盖 20 个网名 ⇒ 【看不见 T6 口径里的变化】⇒ 两套必须分开看
+   ★本臂 21 行逐行 (供人工复核·不许只报总数):
+     #1  LIGHT_3V3              ✔ 通
+     #2  LIGHT_5V               ✔ 通
+     #3  I2C_A_SDA              ✘ 未通
+     #4  PWR_GOOD               ✔ 通
+     #5  ID_DETECT_1            ✘ 未通
+     #6  SPI_SCLK_BOOT          ✔ 通
+     #7  SPI_MOSI_BOOT          ✔ 通
+     #8  SPI_MISO_BOOT          ✔ 通
+     #9  ID_DETECT_0            ✔ 通
+     #10 I2C_A_SCL              ✘ 未通
+     #11 CAM_RESET_N            ✔ 通
+     #12 I2C_B_SCL              ✔ 通
+     #13 I2C_B_SCL              ✔ 通
+     #14 I2C_B_SDA              ✘ 未通
+     #15 FSIN_OUT               ✔ 通
+     #16 BAT_DET                ✔ 通
+     #17 KEY_CAM                ✔ 通
+     #18 JTAG_TDI               ✔ 通
+     #19 USB_CC2                ✔ 通
+     #20 UART_RX                ✘ 未通
+     #21 DSI_D0_D3_N_SRC        ✘ 未通
+
+━━ (c) ★T6 口径★ = 未连网全名单 (★这才是 L-113「逐网名净变化」的真口径★)
+   本臂未连网: 22 个网名
+   基线(trip020z_truefinal)未连网: 24 个网名
+   ★逐网名净变化: 修好 12 / 弄坏 10 / 净 +2
+     修好网名: ['BAT_CELL_P', 'CARRIER_BOARD_EN', 'CSI_D0_CK_P', 'CSI_D0_D0_P_SRC', 'CSI_D0_D3_P', 'CSI_MCLK', 'I2C_B_SCL', 'KEY_CAM', 'LED_B', 'LED_G', 'RESET_N_SOC', 'VBUS_DET_D']
+     弄坏网名: ['CSI_D0_D2_P', 'CSI_MCLK_SRC', 'DSI_D0_CK_N_SRC', 'DSI_D0_D1_P_SRC', 'DSI_D0_D2_P_SRC', 'DSI_D0_D3_P_SRC', 'I2C_A_SCL', 'I2C_A_SDA', 'I2C_B_SDA', 'KEY_VOL_P']
+   ★实测 16 臂横比: 【无一臂 > 0】(最好 = 臂 aa / 臂 q 各 −2; 臂 z 自己 = 0)
+        ⇒ 顺序/预算类刀在【全局】口径上是零和甚至负
+
+━━ ★★总闸 (★必须三套同时看·不许只看落桶★)★★
+   ★判负: 落桶未全通 (未通 3 个)
+        ★T6 净 +2
+==============================================================================

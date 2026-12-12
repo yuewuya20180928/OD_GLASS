@@ -1,0 +1,102 @@
+[07:07:22] 看门狗 v2 起 (★45s 轮询 · 最多 5.25h · ★守卫已修正为短名命中★ · ★闸/DRC/分桶/判词全落 state/.verify/20261212_0430_main★)
+[07:33:03] === iss449f1g_trip020ad 收工 ⇒ 抢真终板 (md5 77543bfc55dfcc971cbe5e4316195423 · age 65s) ===
+===== 抢真终板 · TAG=iss449f1g_trip020ad =====
+✔ 已抢救: tmp/iss449/iss449f1g_trip020ad/clrfix_final/final_clrfix_iss449f1g_trip020ad.kicad_pcb
+  md5 = 77543bfc55dfcc971cbe5e4316195423  3622913 B
+
+── 对【真终板】跑 fresh DRC ──
+  写出 state/.verify/20261212_0430_main/final_clrfix_iss449f1g_trip020ad.kicad_pcb.drc.json
+  真终板 DRC: 违规=11 · 未连网=30 · {'clearance': 10, 'copper_sliver': 1}
+
+── 用【真终板】重跑闸读数 ──
+  闸读数 → state/.verify/20261212_0430_main/gate_iss449f1g_trip020ad_truefinal.txt
+日志  : logs/iss449/iss449f1g_trip020ad/01_arm_route.log (★T10「退铜名单」按这份日志判·★没给就按板路径推断★)
+   ⇒ 通 15 / 21
+── T10 · 退铜名单 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★) ──
+   ⇒ 退铜 3 条: EN_VIO, SUPV_CT, VBUS_DET
+── T11 · 差分死腿名单 (★逐对点名·★P/N 侧板上零铜⇒那条高速通道根本不存在★) ──
+      ★死腿: CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_P_SRC
+      ★死腿: CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: DSI_D0_CK_P_SRC / DSI_D0_CK_N_SRC 缺 DSI_D0_CK_N_SRC
+      ★死腿: DSI_D0_D0_P / DSI_D0_D0_N 缺 DSI_D0_D0_P
+      ★死腿: DSI_D0_D1_P_SRC / DSI_D0_D1_N_SRC 缺 DSI_D0_D1_P_SRC
+      ★死腿: DSI_D0_D2_P_SRC / DSI_D0_D2_N_SRC 缺 DSI_D0_D2_P_SRC,DSI_D0_D2_N_SRC
+      ★死腿: DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_P_SRC,DSI_D0_D3_N_SRC
+   ⇒ 死腿 7 条
+── T6 · 未连网 vs C4 遗留清单 ──
+   未连网 22 个网名: CSI_D0_D1_P_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_MCLK_SRC, DSI_D0_CK_N_SRC, DSI_D0_D0_P, DSI_D0_D1_P, DSI_D0_D1_P_SRC, DSI_D0_D2_N_SRC, DSI_D0_D2_P_SRC, DSI_D0_D3_N_SRC, DSI_D0_D3_P_SRC, GND, I2C_A_SCL, I2C_A_SDA, I2C_B_SDA, ID_DETECT_1, KEY_VOL_P, RAIL_BOARD_5V, SENSOR_CORE, SPI_CSn_BOOT, UART_RX
+   清单外 16 个: CSI_D0_D1_P_SRC, CSI_MCLK_SRC, DSI_D0_CK_N_SRC, DSI_D0_D2_P_SRC, DSI_D0_D3_N_SRC, DSI_D0_D3_P_SRC, GND, I2C_A_SCL, I2C_A_SDA, I2C_B_SDA, ID_DETECT_1, KEY_VOL_P, RAIL_BOARD_5V, SENSOR_CORE, SPI_CSn_BOOT, UART_RX
+  T1 · 21 条「必须布通」逐条全通                          FAIL  (通 15 / 21 (未通 6))
+  T5 · DRC 违规数 = 0                             FAIL  (违规 11 条 ['clearance', 'copper_sliver'])
+  T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)                  FAIL  (未连网 22 个网名 · 清单外 16 个 ['CSI_D0_D1_P_SRC', 'CSI_MCLK_SRC', 'DSI_D0_CK_N_SRC', 'DSI_D0_D2_P_SRC', 'DSI_D0_D3_N_SRC', 'DSI_D0_D3_P_SRC', 'GND', 'I2C_A_SCL', 'I2C_A_SDA', 'I2C_B_SDA', 'ID_DETECT_1', 'KEY_VOL_P', 'RAIL_BOARD_5V', 'SENSOR_CORE', 'SPI_CSn_BOOT', 'UART_RX'])
+  T10 · 退铜名单为空 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★)      FAIL  (退铜 3 条 ['EN_VIO', 'SUPV_CT', 'VBUS_DET'] (★verdict 读数 76 条·逐条点名★))
+
+── C4 实测分桶 (--dry · 不落) ──
+  ★硬清单 (老板 2026-12-06 拍板甲): 29 网名 ⇒ 不许因实测不通降级为遗留
+=== 实测分桶 (★板=tmp/iss449/iss449f1g_trip020ad/clrfix_final/final_clrfix_iss449f1g_trip020ad.kicad_pcb★) ===
+  必须布通 (实测通): 33 行
+  45 行内实测不通 → 遗留: 12 行
+  45 行之外实测未连网 → 补行登记: 10 个: ['CSI_D0_D1_P_SRC', 'CSI_MCLK_SRC', 'DSI_D0_CK_N_SRC', 'DSI_D0_D2_P_SRC', 'DSI_D0_D3_P_SRC', 'GND', 'KEY_VOL_P', 'RAIL_BOARD_5V', 'SENSOR_CORE', 'SPI_CSn_BOOT']
+  原遗留里本板已通 → 划掉: 17 个: ['CSI_D0_D0_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D1_P', 'CSI_D0_D3_N', 'CSI_D0_D3_N_SRC', 'DSI_D0_CK_N', 'DSI_D0_CK_P', 'DSI_D0_D0_N', 'DSI_D0_D0_N_SRC', 'DSI_D0_D0_P_SRC', 'DSI_D0_D1_N', 'DSI_D0_D1_N_SRC', 'DSI_D0_D2_N', 'LED_G', 'LED_G_D']
+  新遗留网名数: 19 (原 23)
+  未连网总数: 22 个网名
+  ★★★硬清单里实测不通 (★甲口径 ⇒ 落桶 ABORT / stage_gate 判红★): 3 个: ['CSI_MCLK_SRC', 'I2C_A_SCL', 'KEY_VOL_P']
+
+(--dry/未加 --apply ⇒ 只报不落)
+
+★ 真终板 = tmp/iss449/iss449f1g_trip020ad/clrfix_final/final_clrfix_iss449f1g_trip020ad.kicad_pcb (md5 77543bfc55dfcc971cbe5e4316195423)
+★ 对拍用: bash tmp/iss449/resolve_final_board.sh iss449f1g_trip020ad --promote
+[07:33:05] iss449f1g_trip020ad rescue rc=0
+[07:33:05] iss449f1g_trip020ad 落桶 dry 已存
+[07:33:05] iss449f1g_trip020ad 判词已存 ⇒    ★落桶判词: 判正 (进步 2 条: ['CARRIER_BOARD_EN', 'CSI_D0_D3_P', 'I2C_B_SCL', 'LED_B', 'LED_G'])★ ━━ ★★总闸 (★必须三套同时看·不许只看落桶★)★★    ★判负: 落桶未全通 (未通 3 个) 
+[07:33:58] === iss449f1g_trip020ae 收工 ⇒ 抢真终板 (md5 1ada4675070a2fe2eaf00c6cb1556911 · age 63s) ===
+===== 抢真终板 · TAG=iss449f1g_trip020ae =====
+✔ 已抢救: tmp/iss449/iss449f1g_trip020ae/clrfix_final/final_clrfix_iss449f1g_trip020ae.kicad_pcb
+  md5 = 1ada4675070a2fe2eaf00c6cb1556911  3429036 B
+
+── 对【真终板】跑 fresh DRC ──
+  写出 state/.verify/20261212_0430_main/final_clrfix_iss449f1g_trip020ae.kicad_pcb.drc.json
+  真终板 DRC: 违规=9 · 未连网=29 · {'clearance': 9}
+
+── 用【真终板】重跑闸读数 ──
+  闸读数 → state/.verify/20261212_0430_main/gate_iss449f1g_trip020ae_truefinal.txt
+日志  : logs/iss449/iss449f1g_trip020ae/01_arm_route.log (★T10「退铜名单」按这份日志判·★没给就按板路径推断★)
+   ⇒ 通 15 / 21
+── T10 · 退铜名单 (★布线器说通了·板上却零铜·★剔铜那一刀的痕迹★) ──
+   ⇒ 退铜 3 条: EN_VIO, SUPV_CT, VBUS_DET
+── T11 · 差分死腿名单 (★逐对点名·★P/N 侧板上零铜⇒那条高速通道根本不存在★) ──
+      ★死腿: CSI_D0_D0_P_SRC / CSI_D0_D0_N_SRC 缺 CSI_D0_D0_P_SRC
+      ★死腿: CSI_D0_D1_P_SRC / CSI_D0_D1_N_SRC 缺 CSI_D0_D1_P_SRC
+      ★死腿: CSI_D0_D2_P / CSI_D0_D2_N 缺 CSI_D0_D2_P,CSI_D0_D2_N
+      ★死腿: CSI_D0_D3_P / CSI_D0_D3_N 缺 CSI_D0_D3_P
+      ★死腿: DSI_D0_CK_P_SRC / DSI_D0_CK_N_SRC 缺 DSI_D0_CK_N_SRC
+      ★死腿: DSI_D0_D0_P / DSI_D0_D0_N 缺 DSI_D0_D0_P
+      ★死腿: DSI_D0_D2_P_SRC / DSI_D0_D2_N_SRC 缺 DSI_D0_D2_N_SRC
+      ★死腿: DSI_D0_D3_P_SRC / DSI_D0_D3_N_SRC 缺 DSI_D0_D3_N_SRC
+   ⇒ 死腿 8 条
+── T6 · 未连网 vs C4 遗留清单 ──
+   未连网 25 个网名: CSI_D0_CK_P, CSI_D0_D0_P_SRC, CSI_D0_D1_P_SRC, CSI_D0_D2_N, CSI_D0_D2_P, CSI_D0_D3_P, CSI_MCLK, DSI_D0_CK_N_SRC, DSI_D0_D0_P, DSI_D0_D1_P, DSI_D0_D2_N_SRC, DSI_D0_D3_N_SRC, GND, I2C_B_SCL, I2C_B_SDA, ID_DETECT_1, KEY_CAM, LED_B, LED_G, RAIL_BOARD_5V, RESET_N_SOC, SENSOR_CORE, SPI_CSn_BOOT, UART_TX, VBUS_DET_D
+   清单外 19 个: CSI_D0_CK_P, CSI_D0_D0_P_SRC, CSI_D0_D1_P_SRC, CSI_D0_D3_P, CSI_MCLK, DSI_D0_CK_N_SRC, DSI_D0_D3_N_SRC, GND, I2C_B_SCL, I2C_B_SDA, ID_DETECT_1, KEY_CAM, LED_B, RAIL_BOARD_5V, RESET_N_SOC, SENSOR_CORE, SPI_CSn_BOOT, UART_TX, VBUS_DET_D
+  T1 · 21 条「必须布通」逐条全通                          FAIL  (通 15 / 21 (未通 6))
+  T5 · DRC 违规数 = 0                             FAIL  (违规 9 条 ['clearance'])
+  T6 · 未连网 ⊆ C4 遗留清单 (23 个网名)                  FAIL  (未连网 25 个网名 · 清单外 19 个 ['CSI_D0_CK_P', 'CSI_D0_D0_P_SRC', 'CSI_D0_D1_P_SRC', 'CSI_D0_D3_P', 'CSI_MCLK', 'DSI_D0_CK_N_SRC', 'DSI_D0_D3_N_SRC', 'GND', 'I2C_B_SCL', 'I2C_B_SDA', 'ID_DETECT_1', 'KEY_CAM', 'LED_B', 'RAIL_BOARD_5V', 'RESET_N_SOC', 'SENSOR_CORE', 'SPI_CSn_BOOT', 'UART_TX', 'VBUS_DET_D'])
+
+── C4 实测分桶 (--dry · 不落) ──
+  ★硬清单 (老板 2026-12-06 拍板甲): 29 网名 ⇒ 不许因实测不通降级为遗留
+=== 实测分桶 (★板=tmp/iss449/iss449f1g_trip020ae/clrfix_final/final_clrfix_iss449f1g_trip020ae.kicad_pcb★) ===
+  必须布通 (实测通): 33 行
+  45 行内实测不通 → 遗留: 12 行
+  45 行之外实测未连网 → 补行登记: 14 个: ['CSI_D0_CK_P', 'CSI_D0_D0_P_SRC', 'CSI_D0_D1_P_SRC', 'CSI_D0_D3_P', 'CSI_MCLK', 'DSI_D0_CK_N_SRC', 'GND', 'LED_B', 'RAIL_BOARD_5V', 'RESET_N_SOC', 'SENSOR_CORE', 'SPI_CSn_BOOT', 'UART_TX', 'VBUS_DET_D']
+  原遗留里本板已通 → 划掉: 17 个: ['CSI_D0_D0_N', 'CSI_D0_D0_N_SRC', 'CSI_D0_D1_N', 'CSI_D0_D1_N_SRC', 'CSI_D0_D1_P', 'CSI_D0_D3_N', 'CSI_D0_D3_N_SRC', 'DSI_D0_CK_N', 'DSI_D0_CK_P', 'DSI_D0_D0_N', 'DSI_D0_D0_N_SRC', 'DSI_D0_D0_P_SRC', 'DSI_D0_D1_N', 'DSI_D0_D1_N_SRC', 'DSI_D0_D1_P_SRC', 'DSI_D0_D2_N', 'LED_G_D']
+  新遗留网名数: 21 (原 23)
+  未连网总数: 25 个网名
+  ★★★硬清单里实测不通 (★甲口径 ⇒ 落桶 ABORT / stage_gate 判红★): 4 个: ['CSI_D0_D3_P', 'I2C_B_SCL', 'LED_B', 'LED_G']
+
+(--dry/未加 --apply ⇒ 只报不落)
+
+★ 真终板 = tmp/iss449/iss449f1g_trip020ae/clrfix_final/final_clrfix_iss449f1g_trip020ae.kicad_pcb (md5 1ada4675070a2fe2eaf00c6cb1556911)
+★ 对拍用: bash tmp/iss449/resolve_final_board.sh iss449f1g_trip020ae --promote
+[07:34:00] iss449f1g_trip020ae rescue rc=0
+[07:34:01] iss449f1g_trip020ae 落桶 dry 已存
+[07:34:01] iss449f1g_trip020ae 判词已存 ⇒    ★落桶判词: 判正 (进步 1 条: ['CARRIER_BOARD_EN'])★ ━━ ★★总闸 (★必须三套同时看·不许只看落桶★)★★    ★判负: 落桶未全通 (未通 4 个) 
+[07:34:01] 两臂都判完 ⇒ 看门狗退场
