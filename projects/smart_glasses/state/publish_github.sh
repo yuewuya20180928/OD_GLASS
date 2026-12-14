@@ -156,6 +156,23 @@ rsync -a --delete --max-size=50m \
       --exclude '/HW/PCB/*.kicad_pcb' \
       --exclude '*.kicad_pcb' \
       "$PROJ/" projects/smart_glasses/
+# ★★★2026-12-14 22:5x (main · 老板指令①③): **朱雀 (ZHUQUE) 纳入发布树** ★★★
+#   ★**背景**: 老板 2026-12-14 三条指令 ⇒ ARS45 异常结项 + 朱雀立项 ⇒ ★**朱雀的 9 件骨架文件原本【不在发布树里】**
+#     (本脚本只 rsync `$PROJ/` = projects/smart_glasses/) ⇒ ★**离机备份为零**, 而本 job 的 GitHub 同步已被我停用
+#     ⇒ ★**"断电续传凭据"对新项目同样要成立** ⇒ ⇒ 把 `projects/zhuque/` 也 rsync 进发布树 ★
+#   ★**做法**: ★**新增一段 rsync, 不动上面那段** ⇒ ★**老项目的发布行为逐字不变** (★只加一行增量路径★)
+#   ★**排除项**: 与上面同口径 (bak / pyc / tmp / .git); ★**朱雀目前无板无大二进制 ⇒ 不需要板级隔离**;
+#     ★**将来朱雀出板后, 必须把 `*.kicad_pcb` / Gerber / 钻孔 / 坐标 一并加进下面的 exclude** (★不许把板推进公开仓★)
+#   ★**真值反查闸门扫的是【整棵发布树】⇒ 朱雀的文件自动进扫描范围** (★不需要额外配置★)
+if [ -d "$WS/projects/zhuque" ]; then
+  mkdir -p projects/zhuque
+  rsync -a --delete --max-size=50m \
+      --exclude '__pycache__' --exclude '*.pyc' --exclude '.git' \
+      --exclude '*.tmp' --exclude '.*_bak' --exclude '*_backup' --exclude '.*_backup' \
+      --exclude '.bak_*' --exclude '*.bak_*' --exclude '.trash' --exclude '/.trash' --exclude '/tmp' \
+      --exclude '*.kicad_pcb' \
+      "$WS/projects/zhuque/" projects/zhuque/
+fi
 # ★★2026-11-05 09:40 补漏 (实测): **Gerber 有两份** —— `HW/PCB/gerbers/` (顶层副本) 与
 #   `HW/PCB/production/gerbers/` (投产集), 32 个文件名集合相同 + md5 逐个相同 (实测 F_Cu.gtl
 #   8f0329fb… 两边一致) ⇒⇒ 只排除/只撤 `production/` 那份, **顶层副本照样被 rsync 抄进发布树

@@ -1,0 +1,87 @@
+# 朱雀 (ZHUQUE) · 状态真源
+# ★**口径**: 本文件是朱雀的【状态真源】; 需求在 REQ/REQUIREMENTS.md, 待办在 TODO.md, 教训在 state/LESSONS.md
+# ★**纪律**: 状态变更必须带日期 + 证据等级; 数字不许写死历史常数 (期望值自算)
+
+project:
+  code_name: ZHUQUE
+  display_name: 朱雀
+  prefix: ZQ
+  status: active                # ★planning ⇒ active ⇒ building ⇒ verifying ⇒ closed
+  phase: P0_立项与决策收口
+  started_at: "2026-12-14"
+  owner: main                   # 项目总工 = main / moli
+  upstream_project: smart_glasses   # ★ARS45, 已异常结项 (2026-12-14)
+
+goal:
+  one_liner: "基于 RK3572: 可见光采集 → YOLO(COCO80) → 画框 → OLED 显示"
+  scope_in:
+    - 硬件原理图设计 + 评审
+    - PCB 设计 + 评审 (无尺寸限制 / 无结构约束 / 不做热设计)
+    - 软件功能验证 (采集 / 推理 / 画框 / 显示)
+  scope_out:
+    - 结构与工业设计
+    - 热仿真与散热设计
+    - 量产 / 认证 / 可靠性
+    - 眼镜形态与产品定义
+    - ★对外采购与询价 (★一律自己查官网/datasheet, 不外发★)
+
+facts:                          # ★全部继承自 ARS45 实读, 证据等级见括号
+  soc: RK3572 SoM (FET3572C, 4x100pin)                        # [官网]
+  rknn_chain: rknn3-toolkit 1.2.0 + target_platform='rk3572'   # [实测] ISS-263
+  rknn_wrong_chain: rknn-toolkit2 2.3.2 / 2.5.0 → ValueError (rk3572 不在目标列表)  # [实测] ISS-147
+  model_candidate: yolov5n @640 INT8 COCO80 (F1 0.2927) / yolov5s (F1 0.3017)      # [实测]
+  model_license: AGPL-3.0 (Ultralytics) ⇒ 商用需 Enterprise License, 官方无公开价   # [官方]
+  ref_impl: Radxa Cubie A7S (Allwinner A733 NPU) OD API + v24 pipeline, 稳态 10.34 FPS  # [实测] ★不是 RK 平台★
+  camera_candidates: IMX415 (I2C 0x1a, 1.8V 域) / AR0234CS (I2C 0x10, VDD_IO 2.8V)   # [官网]
+  oled_precedent: none  # [0数据] ⇒ 新选型
+
+decisions:                      # ★D-0x 等老板拍板; 未拍 = 不许开工依赖它的活
+  - id: D-01
+    topic: 模型许可口径 (商用 / 换 Apache-2.0 模型 / 仅自用)
+    status: waiting_boss
+    blocks: [RQ-02, ZS-02]
+  - id: D-02
+    topic: OLED 型号 + 接口 + 尺寸
+    status: waiting_boss
+    recommendation: 1.3" SH1106 I2C
+    blocks: [RQ-04, ZQ-04, ZQ-06]
+  - id: D-03
+    topic: camera sensor
+    status: waiting_boss
+    recommendation: IMX415
+    blocks: [RQ-01, ZQ-03, ZQ-06]
+  - id: D-04
+    topic: RK 主控形态 (SoM / 自研)
+    status: waiting_boss
+    recommendation: 沿用 SoM (已有 pin 表与电压域)
+    blocks: [ZQ-05, ZQ-06]
+  - id: D-05
+    topic: 新画板 vs 沿用 ARS45 demo 板
+    status: waiting_boss
+    recommendation: 新画板
+    blocks: [ZQ-06, ZQ-07]
+  - id: D-06
+    topic: OLED 显示内容 (类别 ID vs 中文)
+    status: waiting_boss
+    recommendation: 只画框 + 类别 ID
+    blocks: [ZS-03]
+
+todo_buckets:                   # ★分桶 = 能不能真的动 (与 ARS45 同口径)
+  A_internal: 8                # 不等任何人 (ZQ-01..ZQ-08)
+  B_waiting_boss: 6            # D-01..D-06
+  C_external: 0                # ★按"自己查资料"政策 ⇒ 无外部阻塞项
+  in_flight: 0
+
+gates:                          # ★每个环节一个能跑的判据 (ARS45 用 90 CPU-小时买来的)
+  schematic: ERC==0 and 图脚数==表脚数==规格脚号 and 占位脚号==0
+  pcb:        DRC违规==0 and 焊盘级等价(缺失0/多余0/同号异网0) and 臂数<=4
+  chain:      投产包不比原理图旧 (chain_gate 准入)
+  dnp:        板面/坐标/BOM 三方 DNP 逐颗一致
+  latency:    age 模型 (曝光→出光 + 取流→显示, 不许相加)
+  power:      功耗 W 与温度 °C 成对
+  license:    CLI 层实跑反例必须失败 (禁入资产不可引用)
+
+history:
+  - date: "2026-12-14"
+    event: 立项
+    note: "ARS45 异常结项同日; 朱雀骨架 + REQ + TODO + 复用清单 + 负面案例 + 继承教训 落盘; 待老板拍 D-01..D-06"
