@@ -1,3 +1,19 @@
+★**★项目现状指针 (2026-12-14 22:3x · 老板三条指令已执行★)**★
+
+★★**① ARS45 智能眼镜 = 已【异常结项】· 目录转只读归档 · 不再派活 · cron 全停** ★★
+- ★**结项补充页**: `projects/smart_glasses/HANDOFF/2026-12-14_ARS45_ABNORMAL_CLOSURE.md` (★暂停清单 / 结项快照 / 正面 10 例 / 负面 12 例 / 资产清单 / 未闭项移交 / 结项判词★) ★
+- ★**结项时点实读**: 446 issue (verified 303 / closed 114 / 闭环率 93.5% / deferred 22 / open 5 / fixing 2) · ★**板三证逐字节未动** `611b869e…` / 4,940,213 B / 2026-11-06 07:07:17 (板龄 38.5 天) · 布线 unc 45 / DRC 0 · 板↔网表 多余 2 + 同号异网 3 + 占位脚号 158 · 实测 0/11 · 投产包 38 颗 DNP 缺陷 ★
+- ★**停用的 cron**: `ebbb9be3` 每日巡检 · `ba77b4ca` 周交付窗口 · `13699a48` GitHub 同步 · `1a076d10` token 守护 (★全部 enabled=false★) ⇒ ★**ARS45 不再自动写盘** ★
+- ★**纪律**: 除"按老板新指令回写"外, **不改板/网表/三表/闸/台账, 不派活给三个总工** ★
+
+★★**② 朱雀 (ZHUQUE) = 新项目已立项 · `projects/zhuque/`** ★★
+- ★**需求**: RK3572 → 可见光采集 → YOLO(COCO80) → 画框 → OLED 显示; ★**只做原理图+PCB+软件功能验证; 无结构/无热/板尺寸不限** ★
+- ★**骨架**: `README.md` · `REQ/REQUIREMENTS.md` (RQ-01~RQ-25 + 决策点 D-01~D-06) · `TODO.md` (A 桶 8 条 / B 桶 6 条) · `docs/REUSE_FROM_ARS45.md` (选择性复用) · `docs/NEGATIVE_CASES.md` (★15 例根因★) · `state/LESSONS.md` (继承 + L-145~L-149) · `state/STATE.yaml` · `HW/README.md` · `SW/README.md` ★
+- ★**已锁事实**: RK3572 SoM (FET3572C) · ★**RKNN 链 = `rknn3-toolkit 1.2.0` + `target_platform='rk3572'`** (★旧的 rknn-toolkit2 2.3.2/2.5.0 都 ValueError★) · 模型 yolov5n F1 0.2927 ★**许可 AGPL-3.0** ⇒ ★**D-01 必须先拍** ★ · 参考实现 = A733 NPU OD API 10.34 FPS (★不是 RK 平台★) ★
+- ★**等老板拍**: ★**D-01 模型许可 / D-02 OLED / D-03 sensor / D-04 主控形态 / D-05 新画板 vs 旧板 / D-06 显示内容** ★
+
+★★**③ 新铁律落 `projects/smart_glasses/state/LESSONS.md` L-145~L-149 (★main 独占写, 只追加·前 1627 行逐字未变✔★)**: 占位封装=承诺作废 · 隔离只在工具层=没做 · 交付产物三方一致 · 新平台第一问=工具链支不支持该 target · 模型许可是架构级决策 ★
+
 <!-- PROGRESS-BLOCK-START -->
 
 ★**进展播报 2026-12-12 10:41:39** (机器读数 · 脚本自动生成)
